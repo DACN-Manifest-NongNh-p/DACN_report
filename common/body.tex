@@ -1,0 +1,44 @@
+% ============ THÂN BÁO CÁO / DOCUMENT BODY (dùng chung cho cả hai bản) ============
+% \ContentDir = content/vi hoặc content/en, khai báo trong main_vi.tex / main_en.tex.
+\input{common/titlepage}
+\cleardoublepage
+\input{common/members}
+
+% ---- Phần mở đầu ----
+\cleardoublepage
+\input{\ContentDir/0_Front_Matter}
+
+\cleardoublepage
+\tableofcontents
+\input{\ContentDir/0_Front_Matter/Abbreviations}
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{section}{\LblListOfFigures}
+\listoffigures
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{section}{\LblListOfTables}
+\listoftables
+
+% ---- Nội dung chính ----
+% Mọi nội dung trích từ nguồn khác hoặc có sự hỗ trợ của AI đều phải được
+% trích dẫn (\cite{...}), từ Chương 1 đến hết báo cáo.
+\include{\ContentDir/1_Introduction}
+\include{\ContentDir/2_Background}
+\include{\ContentDir/3_Related_Works}
+\include{\ContentDir/4_Proposed_System}
+\include{\ContentDir/5_Analysis_Design}
+\include{\ContentDir/6_Implementation_Testing}
+\include{\ContentDir/7_Evaluation}
+\include{\ContentDir/8_Conclusion}
+\include{\ContentDir/9_Capstone_Plan}
+
+% ---- Tài liệu tham khảo ----
+\cleardoublepage
+\nocite{*}
+\printbibliography[heading=bibintoc,title={\LblReferences}]
+
+% ---- Phụ lục ----
+\appendix
+\input{\ContentDir/Appendix/Appendix_1}
+\input{\ContentDir/Appendix/Appendix_2}

@@ -1,0 +1,34 @@
+# ---- Build output: only build/main_vi.pdf and build/main_en.pdf are tracked ----
+build/*
+!build/main_vi.pdf
+!build/main_en.pdf
+
+# Leftovers from building without -output-directory
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.fls
+*.fdb_latexmk
+*.hst
+*.ver
+_minted*/
+/main_*.pdf
+
+# ---- Editors / OS ----
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

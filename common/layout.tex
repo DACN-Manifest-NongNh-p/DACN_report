@@ -1,0 +1,55 @@
+% ============ LAYOUT (dùng các nhãn \Lbl... trong lang/<ngôn ngữ>.tex) ============
+\usepackage[backend=biber, style=numeric, sorting=ynt]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\addbibresource{references.bib}
+
+% ---- Tên hình/bảng/mục lục theo ngôn ngữ (đặt sau babel để không bị ghi đè) ----
+\AtBeginDocument{%
+    \renewcommand{\figurename}{\LblFigure}%
+    \renewcommand{\tablename}{\LblTable}%
+    \renewcommand{\contentsname}{\LblContents}%
+    \renewcommand{\listfigurename}{\LblListOfFigures}%
+    \renewcommand{\listtablename}{\LblListOfTables}%
+}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[figure]{labelsep=space}
+
+\newtheorem{theorem}{\LblTheorem}[section]
+\newtheorem{defn}{\LblDefinition}[section]
+\newtheorem{vd}{\LblExample}[section]
+\newtheorem{proof}{\LblProof}
+
+% ---- Tiêu đề chương: "CHƯƠNG 1. ..." / "CHAPTER 1. ...", mỗi chương sang trang mới ----
+\titleformat{\section}{\normalfont\Large\bfseries\raggedright\hyphenpenalty=10000}{\LblChapter~\thesection.}{0.5em}{\MakeUppercase}
+\newcommand{\sectionbreak}{\clearpage}
+
+% ---- Số hiệu hình/bảng/phương trình: chương.mục.số, reset theo từng \subsection ----
+\makeatletter
+\renewcommand{\thefigure}{\arabic{section}.\arabic{subsection}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}.\arabic{subsection}.\arabic{table}}
+\renewcommand{\theequation}{\arabic{section}.\arabic{subsection}.\arabic{equation}}
+\@addtoreset{figure}{subsection}
+\@addtoreset{table}{subsection}
+\@addtoreset{equation}{subsection}
+\makeatother
+
+% ---- Header / footer ----
+\setlength{\headheight}{40pt}
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[L]{
+ \begin{tabular}{rl}
+    \begin{picture}(25,15)(0,0)
+    \put(0,-8){\includegraphics[width=8mm, height=8mm]{image/HCMUT_official_logo.png}}
+   \end{picture}&
+	\begin{tabular}{l}
+		\textbf{\ttfamily \LblHeaderUniversity}\\
+		\textbf{\ttfamily \LblHeaderSchool}
+	\end{tabular}
+ \end{tabular}
+}
+\fancyfoot{}
+\fancyfoot[L]{\scriptsize \ttfamily \LblFooter}
+\fancyfoot[R]{\scriptsize \ttfamily \LblPage{} {\thepage}/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}

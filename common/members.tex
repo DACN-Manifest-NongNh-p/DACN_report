@@ -1,0 +1,28 @@
+% ============ DANH SÁCH THÀNH VIÊN / MEMBER LIST ============
+% Nhiệm vụ của từng người: content/<ngôn ngữ>/0_Front_Matter/Member_Tasks.tex
+\input{\ContentDir/0_Front_Matter/Member_Tasks}
+\begin{center}
+    \fontsize{13pt}{0pt}\selectfont \textbf{\LblMemberList}
+\end{center}
+
+% Danh sách nhiệm vụ gọn trong một ô bảng
+\newcommand{\taskitem}{\par\noindent\hangindent=1em\hangafter=1\makebox[1em][l]{\textbullet}}
+\newcommand{\tasks}[1]{{\raggedright\setlength{\parskip}{0pt}\let\item\taskitem #1\par}}
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{8pt}
+    \begin{tabular}{|c|m{4.2cm}|c|m{6.2cm}|>{\centering\arraybackslash}m{1.5cm}|}
+        \hline
+        \textbf{\LblNo} & \textbf{\LblFullName} & \textbf{\LblStudentID} & \textbf{\LblTasks} & \textbf{\LblCompletion}\\
+        \hline
+        1 & \StudentOneName & \StudentOneID & \tasks{\StudentOneTasks} & 100 \\
+        \hline
+        2 & \StudentTwoName & \StudentTwoID & \tasks{\StudentTwoTasks} & 100 \\
+        \hline
+        3 & \StudentThreeName & \StudentThreeID & \tasks{\StudentThreeTasks} & 100 \\
+        \hline
+    \end{tabular}
+\end{table}
+\textbf{\LblNote:}
