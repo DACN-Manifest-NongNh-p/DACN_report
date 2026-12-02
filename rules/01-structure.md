@@ -39,7 +39,13 @@ Paths are relative to `content/<vi|en>/`. Both versions use the same file names.
 | | 5.2 Technology solution | Front-end, back-end, AI; each choice justified by criteria and compared with alternatives | |
 | | 5.3 Design | 5.3.1 → 5.3.10, one file each in `5_3_Design/` | |
 | | 5.4 Summary | | |
-| **6. Implementation and testing** | 6.1 → 6.3 | | `6_Implementation_Testing/` |
+| **6. Implementation and testing** | 6.1 Source code organization | Components of the code base, how they fit together and how the system is started | `6_Implementation_Testing/` |
+| | 6.2 Front-end implementation | Directory structure; configuration and setup | |
+| | 6.3 Back-end implementation | Directory structure; configuration and setup | |
+| | 6.4 Database implementation | Schema, migrations, seed data | |
+| | 6.5 AI agent implementation | Directory structure; configuration and setup | |
+| | 6.6 Testing | | |
+| | 6.7 Summary | | |
 | **7. System evaluation** | 7.1 → 7.3 | Front-end, back-end and AI evaluation | `7_Evaluation/` |
 | | 7.4 Summary | | |
 | **8. Conclusion** | 8.1 Achievements | What has been done and achieved | `8_Conclusion/` |
@@ -70,7 +76,8 @@ Move material when a section presents **too much description, design detail or t
 | Database (5.3.5) | The ERD / overview schema and the main design decisions | Full data dictionary, every table and column |
 | API (5.3.7) | API design principles and a representative example | Full endpoint list and request/response specifications |
 | UI/UX (5.3.8) | Design principles and the key screens | All remaining screens |
-| Test cases (5.3.9, 6.2) | Test strategy and a summary of results | Full test case tables |
+| Directory trees, configuration files (6.2–6.5) | The top-level structure and the settings that matter for understanding the system | Full directory trees, complete configuration listings, environment variable tables |
+| Test cases (5.3.9, 6.6) | Test strategy and a summary of results | Full test case tables |
 | Requirements (4.3) | Requirements grouped and summarized per user group | Long detailed requirement tables |
 
 Guidelines (SHOULD):
