@@ -1,30 +1,36 @@
-# 04. Đồng bộ hai bản Việt – Anh
+# 04. Keeping the two versions in sync
 
-## Nguyên tắc
+## Principles
 
-- **Bản Tiếng Việt là bản gốc.** Viết hoặc sửa bản VI trước, sau đó cập nhật bản EN tương ứng **trong cùng một commit**.
-- Hai bản có **cùng nội dung**: cùng các ý, cùng hình, bảng, số liệu và trích dẫn. Bản EN là bản dịch đầy đủ, không phải bản tóm tắt.
-- Dịch theo ý, viết tự nhiên theo văn phong học thuật tiếng Anh, không dịch máy từng chữ. Thuật ngữ theo `06-terminology.md`.
+- **Both versions are written together.** Every piece of content is written in Vietnamese **and** English in the same pass, so that the two versions say exactly the same thing. A section is not "done" in one language while the other is still pending.
+- **AI agents MUST write both versions at the same time**: whenever an agent writes or edits a paragraph, figure caption, table or section in one version, it writes or edits the corresponding part of the other version in the same change, before reporting the work as done.
+- The Vietnamese version is the **reference** when the two versions disagree: fix the English version to match it, unless the disagreement reveals an error in the Vietnamese text.
+- Both versions MUST carry **the same content**: the same points, in the same order, with the same figures, tables, numbers and references. The English version is a full equivalent, not a summary or an extension.
+- Write each version naturally in its own language (academic Vietnamese, academic American English) rather than translating word by word. Terms follow `06-terminology.md`.
+- A pull request that changes only one version is not merged, unless the change is language-specific (e.g. a typo) and the description says so.
 
-## Những thứ phải giống hệt nhau
+## Must be identical
 
-- Danh sách file trong `content/vi/` và `content/en/` (trừ `Summary.tex` chỉ có ở VI và `Abstract.tex` chỉ có ở EN).
-- Số lượng và thứ tự `\section`, `\subsection`, `\subsubsection` trong mỗi file.
-- Toàn bộ `\label`, `\ref`, `\cite`.
-- Đường dẫn ảnh (hai bản dùng chung `image/`).
+- The list of files in `content/vi/` and `content/en/` (except `Summary.tex`, VI only, and `Abstract.tex`, EN only).
+- The number and order of `\section`, `\subsection` and `\subsubsection` in each file.
+- The number and order of paragraphs, figures, tables, lists and code listings in each section.
+- All `\label`s, `\ref`s and `\nocite`s.
+- Image paths (both versions share `image/`).
+- The appendices: same files, same order, same `\AppendixSection` topics.
+- The ownership header of each file.
 
-## Những thứ được phép khác
+## May differ
 
-- Phần mở đầu: bản VI có *Tóm tắt báo cáo*, bản EN có *Abstract*.
-- Caption và chữ trong bảng (dịch theo ngôn ngữ của bản).
-- Bảng *Danh mục từ viết tắt*: bản VI có thêm cột nghĩa tiếng Việt.
+- Front matter: *Tóm tắt báo cáo* in VI, *Abstract* in EN.
+- Captions and text inside tables (each in its own language).
+- The *List of abbreviations* (the VI version has an extra Vietnamese-meaning column).
 
-## Kiểm tra
+## Check
 
 ```powershell
 python tools/check_sync.py
 ```
 
-Script báo file nào chỉ có ở một bản, hoặc file nào khác số mục và label giữa hai bản. Script **không** kiểm tra được nội dung đã dịch đủ hay chưa, nên vẫn cần người đọc lại.
+The script reports files present in only one version and files whose headings or labels differ. It cannot check that the content is equivalent, so the author and the reviewer MUST read both versions side by side.
 
-> TODO: phân công ai phụ trách bản EN, quy trình review bản dịch.
+> TODO: who reviews the English wording of each chapter.

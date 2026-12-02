@@ -1,23 +1,23 @@
-# 06. Bảng thuật ngữ
+# 06. Terminology
 
-Dùng **thống nhất** các thuật ngữ dưới đây trong cả hai bản. Ở bản Tiếng Việt, lần xuất hiện đầu tiên ghi kèm thuật ngữ tiếng Anh trong ngoặc, ví dụ: *nhà cung cấp (Supplier)*.
+Use the terms below **consistently** in both versions. In the Vietnamese version, give the English term in parentheses at the first occurrence only, e.g. *nhà cung cấp (Supplier)*; afterwards use the Vietnamese term alone. Terms marked **(keep)** are standard names of business objects and stay in English in both versions.
 
-Nguồn: tài liệu nghiệp vụ của dự án (`../docs/README.md`, `../docs/analysis/`, `../docs/data-specification/`).
+Source: `farmora_docs` (`README.md`, `analysis/`, `data-specification/`).
 
-## Tác nhân
+## Actors
 
-| Tiếng Việt | Tiếng Anh | Ghi chú |
+| Vietnamese | English | Notes |
 |---|---|---|
-| Nhà cung cấp | Supplier | Nông hộ, hộ kinh doanh, hợp tác xã, doanh nghiệp nông nghiệp |
-| Đơn vị thu mua | Buyer | Doanh nghiệp chế biến, xuất khẩu, bán lẻ, thương nhân phân phối |
-| Điều phối viên | Coordinator | Thẩm định hồ sơ, xử lý ngoại lệ, hỗ trợ tranh chấp |
+| Nhà cung cấp | Supplier | Farm households, household businesses, cooperatives, agricultural enterprises |
+| Đơn vị thu mua | Buyer | Processors, exporters, retailers, distributors |
+| Điều phối viên | Coordinator | Verifies applicants, handles exceptions and disputes |
 | Quản trị viên | Admin | |
-| Đơn vị vận tải | Logistics Partner | Không có tài khoản trên hệ thống |
-| Đơn vị kiểm định độc lập | Independent Inspector | |
+| Đơn vị vận tải | Logistics partner | Has no account on the platform |
+| Đơn vị kiểm định độc lập | Independent inspector | |
 
-## Quy trình nghiệp vụ (`B0 → B8`)
+## Business processes (`B0 → B8`)
 
-| Mã | Tiếng Việt | Tiếng Anh |
+| Code | Vietnamese | English |
 |---|---|---|
 | B0 | Tiếp nhận và xác minh nhà cung cấp | Supplier onboarding and verification |
 | B0-Buyer | Đăng ký và xác minh đơn vị thu mua | Buyer registration and verification |
@@ -32,28 +32,33 @@ Nguồn: tài liệu nghiệp vụ của dự án (`../docs/README.md`, `../docs
 | B7 | Giao nhận và nghiệm thu | Delivery and acceptance |
 | B8 | Đối soát và theo dõi thanh toán | Settlement and payment tracking |
 
-## Khái niệm nghiệp vụ
+## Business concepts
 
-| Tiếng Việt | Tiếng Anh |
+| Vietnamese | English |
 |---|---|
-| Vùng sản xuất | Production Area |
-| Mã số vùng trồng | Production Unit Code (PUC) |
-| Kế hoạch sản xuất | Production Plan |
-| Lô hàng cung ứng | Supply Lot |
+| Vùng sản xuất | Production area |
+| Mã số vùng trồng | Production unit code (PUC) |
+| Kế hoạch sản xuất | Production plan |
+| Lô hàng cung ứng | Supply Lot **(keep)** |
 | Nhu cầu thu mua | Demand |
-| Đề xuất cung ứng | Supplier Proposal |
-| Giá thầu | Bid |
-| Lệnh mua / lệnh bán | Buy Order / Sell Order |
-| Phiên khớp lệnh | Matching Session |
+| Đề xuất cung ứng | Supplier proposal |
+| Giá đặt (đấu giá) | Bid |
+| Lệnh mua / lệnh bán | Buy order / sell order |
+| Phiên khớp lệnh | Matching session |
 | Giao dịch | Transaction |
-| Bảng điều khoản giao dịch | Term Sheet |
+| Bảng điều khoản giao dịch | Term Sheet **(keep)** |
 | Hợp đồng | Contract |
-| Kế hoạch vận chuyển | Transportation Plan |
-| Sự cố vận chuyển | Transportation Incident |
-| Biên bản giao nhận | Delivery Record |
-| Biên bản nghiệm thu | Acceptance Record |
-| Sai lệch giao nhận | Delivery Discrepancy |
+| Kế hoạch vận chuyển | Transportation plan |
+| Sự cố vận chuyển | Transportation incident |
+| Biên bản giao nhận | Delivery record |
+| Biên bản nghiệm thu | Acceptance record |
+| Sai lệch giao nhận | Delivery discrepancy |
 | Đối soát | Settlement |
-| Nghĩa vụ thanh toán | Payment Obligation |
+| Nghĩa vụ thanh toán | Payment obligation |
 
-> TODO: bổ sung thuật ngữ kỹ thuật (kiến trúc, AI, dữ liệu thời gian thực, ...) khi viết các chương 2, 5, 6.
+## Adding terms
+
+- Add a term here **before** using it in the report, in the same pull request.
+- Prefer an established Vietnamese term; keep English only when `02-writing-style.md` allows it.
+
+> TODO: technical terms (architecture, AI, real-time data, ...) as Chapters 2, 5 and 6 are written.

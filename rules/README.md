@@ -1,25 +1,30 @@
-# Quy tắc viết báo cáo
+# Report writing rules
 
-Thư mục này quy định cách viết báo cáo Đồ án chuyên ngành, áp dụng cho **cả thành viên nhóm lẫn AI agent**. Khi quy tắc ở đây mâu thuẫn với thói quen cá nhân hoặc mặc định của công cụ, **quy tắc ở đây được ưu tiên**.
+These rules govern how the Specialized Project report is written. They apply to **every team member and every AI agent**. They are **mandatory**: a pull request that breaks a rule is not merged until it is fixed.
 
-| File | Nội dung |
+The words **MUST**, **MUST NOT** and **SHOULD** are used as follows: *MUST / MUST NOT* is a hard requirement; *SHOULD* is the default, and any deviation needs a reason stated in the pull request.
+
+| File | Covers |
 |---|---|
-| [`01-structure.md`](01-structure.md) | Cấu trúc báo cáo theo template của khoa, mỗi chương cần trình bày gì, nằm ở file nào |
-| [`02-writing-style.md`](02-writing-style.md) | Văn phong, giọng văn, cách trình bày đoạn văn |
-| [`03-latex-conventions.md`](03-latex-conventions.md) | Quy ước LaTeX: label, hình, bảng, code, danh sách |
-| [`04-bilingual.md`](04-bilingual.md) | Đồng bộ bản Tiếng Việt và bản Tiếng Anh |
-| [`05-citations.md`](05-citations.md) | Trích dẫn, tài liệu tham khảo, ghi nhận nội dung có AI hỗ trợ |
-| [`06-terminology.md`](06-terminology.md) | Bảng thuật ngữ thống nhất Việt – Anh |
+| [`00-sources-of-truth.md`](00-sources-of-truth.md) | Required repositories and documents; how to use sources; no inference; handling conflicts |
+| [`01-structure.md`](01-structure.md) | Department template, length (50–150 pages), main body vs. appendices, group vs. individual content, content quality |
+| [`02-writing-style.md`](02-writing-style.md) | Language, tone, wording, concision |
+| [`03-latex-conventions.md`](03-latex-conventions.md) | Files, labels, figures, tables (caption below), appendices, code |
+| [`04-bilingual.md`](04-bilingual.md) | Writing the Vietnamese and English versions together, in sync |
+| [`05-references.md`](05-references.md) | APA references, no inline citations, AI assistance disclosure |
+| [`06-terminology.md`](06-terminology.md) | Standard Vietnamese–English terms |
+| [`07-git-workflow.md`](07-git-workflow.md) | Branch per chapter, pull requests, review and merge |
+| [`08-review-checklist.md`](08-review-checklist.md) | Checklist to pass before opening and before approving a pull request |
 
-## Thứ tự ưu tiên
+## Order of precedence
 
-1. Yêu cầu trực tiếp của GVHD hoặc hội đồng.
-2. Template báo cáo của khoa (xem `01-structure.md`).
-3. Các file quy tắc trong thư mục này.
-4. Quy ước chung trong `AGENTS.md` và `README.md`.
+1. Direct instructions from the supervisor or the committee.
+2. The department report template (see `01-structure.md`).
+3. The rule files in this folder.
+4. General notes in `AGENTS.md` and `README.md`.
 
-## Cập nhật quy tắc
+## Changing a rule
 
-- Các chỗ đánh dấu **`> TODO`** là phần nhóm sẽ bổ sung chi tiết sau.
-- Mỗi quy tắc mới nên ghi ngắn gọn, có ví dụ đúng/sai nếu cần.
-- Khi đổi một quy tắc đã áp dụng, rà lại các phần báo cáo đã viết để sửa theo.
+- Rules change only through a pull request that edits this folder, approved by the team.
+- When a rule changes, sections already written MUST be brought in line with it.
+- Places marked **`> TODO`** are decisions the team has not made yet.

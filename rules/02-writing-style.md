@@ -1,27 +1,35 @@
-# 02. Văn phong
+# 02. Writing style
 
-## Nguyên tắc chung
+## General
 
-- Văn phong **học thuật, khách quan**, dùng ngôi thứ nhất số nhiều: "nhóm", "chúng tôi" (bản EN: *we*). Không dùng "em", "mình", "tôi".
-- Câu rõ ràng, đi thẳng vào ý. Mỗi đoạn văn trình bày một ý chính.
-- Mỗi nhận định phải có căn cứ: tài liệu tham khảo, tài liệu nghiệp vụ của dự án, mã nguồn hoặc kết quả thực nghiệm. Không viết nhận định chung chung không kiểm chứng được.
-- Không phóng đại ("vượt trội", "hoàn hảo", "đột phá") nếu không có số liệu chứng minh.
-- Ưu tiên đoạn văn liền mạch. Chỉ dùng danh sách gạch đầu dòng khi liệt kê các mục song song, ngắn.
+- The style MUST be **clear, formal and academic**. Use the first person plural: "nhóm" / "chúng tôi" in Vietnamese, *we* in English. MUST NOT use "em", "mình", "tôi".
+- Write **only statements that are convincing and show value**: each paragraph makes a point and supports it with evidence. Remove anything that does not serve the argument.
+- Be **concise**. MUST NOT add long notes, asides or over-explanations. Explain a concept only as far as the reader needs it to follow the report.
+- One main idea per paragraph. Paragraphs SHOULD follow on from each other; use transitions so the reasoning reads as one line.
+- MUST NOT exaggerate ("vượt trội", "hoàn hảo", "đột phá", *revolutionary*, *seamless*) unless measured results support the claim.
+- Prefer continuous prose. Use bullet lists only for short, parallel items (e.g. a list of requirements).
+- MUST NOT state anything the sources of truth do not support (`00-sources-of-truth.md`).
 
-## Tiếng Việt
+## Vietnamese version
 
-- Viết đúng chính tả, dấu câu; dùng dấu thanh theo kiểu thống nhất trong toàn báo cáo.
-- Thuật ngữ chuyên ngành: dùng thuật ngữ tiếng Việt nếu đã phổ biến, kèm thuật ngữ tiếng Anh trong ngoặc ở **lần xuất hiện đầu tiên**, ví dụ: *lô hàng cung ứng (Supply Lot)*. Các lần sau dùng thống nhất một cách gọi. Xem `06-terminology.md`.
-- Tên riêng của công nghệ, sản phẩm giữ nguyên tiếng Anh: Spring Boot, React, Keycloak, PostgreSQL.
+- Write in **standard Vietnamese**. MUST NOT mix Vietnamese and English within sentences ("hệ thống sẽ handle request rồi trả về response").
+- MUST NOT overuse English technical terms. Use the established Vietnamese term whenever one exists. Keep an English term only when:
+  - it is a proper name (Spring Boot, React, Keycloak, PostgreSQL), or
+  - no clear Vietnamese equivalent exists, or it is the standard name of a business object in the project (e.g. *Supply Lot*, *Term Sheet*).
+- When a Vietnamese term is introduced, give the English term in parentheses **at its first occurrence only**, e.g. *lô hàng cung ứng (Supply Lot)*. Afterwards use one form consistently. See `06-terminology.md`.
+- Spelling, punctuation and tone marks MUST be correct and consistent throughout.
 
-## Tiếng Anh
+## English version
 
-- Dùng **American English**, nhất quán trong toàn báo cáo.
-- Tiêu đề mục dùng *sentence case* (chỉ viết hoa chữ cái đầu và tên riêng), khớp với các tiêu đề đã có.
+- Use **American English** consistently.
+- Section titles use *sentence case*, matching the existing titles.
+- Vietnamese proper names keep their diacritics (Võ Thị Ngọc Châu).
 
-## Từ viết tắt
+## Abbreviations
 
-- Viết đầy đủ ở lần xuất hiện đầu tiên, kèm viết tắt trong ngoặc. Các lần sau chỉ dùng viết tắt.
-- Mọi từ viết tắt dùng trong báo cáo phải có trong *Danh mục từ viết tắt* (`0_Front_Matter/Abbreviations.tex`) của cả hai bản.
+- Spell out an abbreviation at its first occurrence, followed by the abbreviation in parentheses; afterwards use only the abbreviation.
+- Every abbreviation used MUST appear in the *List of abbreviations* of both versions.
 
-> TODO: các quy định chi tiết về văn phong của nhóm/GVHD.
+## Citations in the text
+
+- MUST NOT put citation markers in sentences: no `[1]`, `[2]`, no `(Author, Year)`. All sources appear only in the References list (`05-references.md`).

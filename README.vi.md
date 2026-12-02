@@ -24,12 +24,32 @@ Báo cáo được viết bằng **hai ngôn ngữ** trên cùng một khung dù
 
 ## Mục lục
 
+- [Workspace và nguồn tài liệu](#workspace-và-nguồn-tài-liệu)
 - [Yêu cầu cài đặt](#yêu-cầu-cài-đặt)
 - [Cách build](#cách-build)
 - [Cấu trúc thư mục](#cấu-trúc-thư-mục)
 - [Viết báo cáo](#viết-báo-cáo)
 - [Quy trình làm việc](#quy-trình-làm-việc)
 - [Lỗi thường gặp](#lỗi-thường-gặp)
+
+## Workspace và nguồn tài liệu
+
+Báo cáo được viết từ các nguồn tài liệu gốc của nhóm. Clone ba repo **nằm cạnh nhau**, giữ nguyên tên thư mục mặc định:
+
+```powershell
+git clone https://github.com/DACN-Manifest-NongNh-p/DACN_report.git
+git clone https://github.com/DACN-Manifest-NongNh-p/agri-supply-demand-platform.git
+git clone https://github.com/DACN-Manifest-NongNh-p/farmora_docs.git
+```
+
+| Nguồn | Nội dung |
+|---|---|
+| [`agri-supply-demand-platform`](https://github.com/DACN-Manifest-NongNh-p/agri-supply-demand-platform) | Mã nguồn hệ thống |
+| [`farmora_docs`](https://github.com/DACN-Manifest-NongNh-p/farmora_docs) | Phân tích nghiệp vụ, đặc tả dữ liệu, UML, kiến trúc AI |
+| [Tài liệu nghiên cứu](https://docs.google.com/document/d/1cqscavjEHf4sTCS6Om_HgrL2F548GB-kmVLLMVWF78I/edit?tab=t.kb95pbvbeu2m#heading=h.cdolmc5jivfs) | Ghi chép nghiên cứu, công trình liên quan |
+| [Thư viện tài liệu tham khảo](https://drive.google.com/drive/folders/1FFIy2hyDpSlq3HDeQWXDid6IjQIDMRih) | Các bài báo, tài liệu nhóm đã thu thập |
+
+Cách sử dụng các nguồn này được quy định trong [`rules/00-sources-of-truth.md`](rules/00-sources-of-truth.md).
 
 ## Yêu cầu cài đặt
 
@@ -87,7 +107,7 @@ DACN_report/
 │       └── Appendix/
 ├── image/                     # Hình dùng chung cho cả hai bản (image/chapterN/)
 ├── references.bib             # Tài liệu tham khảo dùng chung
-├── rules/                     # Quy tắc viết báo cáo
+├── rules/                     # Quy tắc bắt buộc (nguồn, cấu trúc, văn phong, tài liệu tham khảo, git)
 ├── tools/check_sync.py        # Kiểm tra content/vi và content/en khớp nhau
 ├── AGENTS.md, CLAUDE.md       # Hướng dẫn cho các AI agent
 └── build/                     # Kết quả build (chỉ commit hai file PDF)
@@ -108,35 +128,30 @@ Báo cáo theo template của khoa:
 | Chương 7 | Đánh giá hệ thống | System evaluation |
 | Chương 8 | Tổng kết | Conclusion |
 | Kế hoạch | Kế hoạch thực hiện Đồ án tốt nghiệp | Capstone Project Plan |
-| Cuối báo cáo | Tài liệu tham khảo, Phụ lục | References, Appendices |
+| Cuối báo cáo | Tài liệu tham khảo (APA), Phụ lục | References (APA), Appendices |
 
 ## Viết báo cáo
 
-Quy tắc viết đầy đủ nằm trong [`rules/`](rules/README.md). Những điểm chính:
+Các quy tắc trong [`rules/`](rules/README.md) là **bắt buộc** với mọi thành viên và mọi AI agent. Những điểm chính:
 
-- **Viết cả hai bản.** Mỗi file trong `content/vi/` có một file cùng tên trong `content/en/`, cùng tiêu đề mục và cùng `\label`.
-- **Dùng `\ContentDir` trong đường dẫn:** `\input{\ContentDir/1_Introduction/1_1_Motivation}`. Hình dùng đường dẫn chung `image/chapterN/...`.
-- **Chữ cố định đặt trong `lang/`**, thông tin chung trong `common/metadata.tex`. Không ghi cứng tên đề tài, GVHD hay các nhãn trong `common/` hoặc `content/`.
-- **Trích dẫn mọi nguồn bên ngoài và mọi phần có AI hỗ trợ**, từ Chương 1 đến hết báo cáo.
+- **Nguồn:** chỉ viết từ các nguồn tài liệu gốc, có chọn lọc, không suy diễn. Tài liệu bên ngoài phải được người viết mục đó duyệt; các nguồn trái ý nhau phải được người viết xác nhận trước khi viết.
+- **Độ dài:** 50–150 trang A4 mỗi bản, thể hiện rõ phần nội dung chung của nhóm và phần riêng của từng sinh viên.
+- **Văn phong:** rõ ràng, chuẩn mực, ngắn gọn; không viết đan xen Việt – Anh, không lạm dụng thuật ngữ tiếng Anh.
+- **Tài liệu tham khảo:** không trích dẫn trực tiếp kiểu `[1]` trong câu; nguồn được khai báo bằng `\nocite{key}` và liệt kê theo chuẩn **APA 7**.
+- **Bảng:** caption đặt **dưới** bảng.
+- **Phụ lục:** mục nào trình bày quá nhiều mô tả, thiết kế hoặc hình vẽ thì giữ phần cốt lõi ở thân báo cáo, phần chi tiết chuyển xuống một phụ lục riêng (`\AppendixSection{...}`).
+- **Hai bản:** mỗi file trong `content/vi/` có file tương ứng trong `content/en/`, cùng tiêu đề mục và `\label`; đường dẫn dùng `\ContentDir`.
 - Chỗ chưa viết được đánh dấu `% TODO`.
-
-Ví dụ chèn hình:
-
-```latex
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{image/chapter5/erd.png}
-    \caption{Sơ đồ thực thể -- liên kết}
-    \label{fig:erd}
-\end{figure}
-```
 
 ## Quy trình làm việc
 
-1. Viết hoặc cập nhật bản Tiếng Việt, rồi bản Tiếng Anh, trong cùng một commit.
-2. Chạy `python tools/check_sync.py` để kiểm tra hai bản cùng cấu trúc.
-3. Chạy `latexmk`, đảm bảo cả hai PDF build không lỗi.
-4. Commit mã nguồn cùng với `build/main_vi.pdf` và `build/main_en.pdf`.
+Chi tiết: [`rules/07-git-workflow.md`](rules/07-git-workflow.md).
+
+1. Tạo branch từ `main` mới nhất, mỗi chương (hoặc mỗi mục) một branch: `chapter/4-proposed-system`.
+2. Viết đồng thời bản Tiếng Việt và bản Tiếng Anh trên branch đó.
+3. Chạy `latexmk` và `python tools/check_sync.py`, rà theo [`rules/08-review-checklist.md`](rules/08-review-checklist.md).
+4. Commit mã nguồn cùng với `build/main_vi.pdf` và `build/main_en.pdf` đã build lại.
+5. Mở pull request; PR được merge (squash) sau khi ít nhất một thành viên khác duyệt. Không ai commit trực tiếp lên `main`.
 
 ## Lỗi thường gặp
 
@@ -149,5 +164,5 @@ Ví dụ chèn hình:
 | `minted v3 ... could not find output directory` | Build bằng `latexmk`, lệnh này đặt biến `TEXMF_OUTPUT_DIRECTORY` |
 | `I can't write on file 'content/....aux'` | Build bằng `latexmk`, lệnh này tạo `build/content/<ngôn ngữ>/` |
 | `Undefined control sequence \ContentDir` | Đang build riêng một file con: kiểm tra dòng `% !TEX root` ở đầu file |
-| Trích dẫn hiện `[?]` hoặc không thấy Tài liệu tham khảo | Build lại để `biber` chạy; mục này chỉ xuất hiện khi `references.bib` đã có tài liệu |
+| Không thấy hoặc thiếu mục Tài liệu tham khảo | Build lại để `biber` chạy; chỉ các nguồn đã khai báo bằng `\nocite{key}` mới được liệt kê |
 | Mục lục hoặc tham chiếu hiện `??` | Build thêm một lần nữa |

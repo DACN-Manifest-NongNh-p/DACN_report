@@ -24,12 +24,32 @@ The report is written in **two languages** from a single shared frame:
 
 ## Contents
 
+- [Workspace and sources](#workspace-and-sources)
 - [Requirements](#requirements)
 - [Building](#building)
 - [Project structure](#project-structure)
 - [Writing the report](#writing-the-report)
 - [Workflow](#workflow)
 - [Troubleshooting](#troubleshooting)
+
+## Workspace and sources
+
+The report is written from the team's own sources of truth. Clone the three repositories **side by side**, with their default folder names:
+
+```powershell
+git clone https://github.com/DACN-Manifest-NongNh-p/DACN_report.git
+git clone https://github.com/DACN-Manifest-NongNh-p/agri-supply-demand-platform.git
+git clone https://github.com/DACN-Manifest-NongNh-p/farmora_docs.git
+```
+
+| Source | Content |
+|---|---|
+| [`agri-supply-demand-platform`](https://github.com/DACN-Manifest-NongNh-p/agri-supply-demand-platform) | System source code |
+| [`farmora_docs`](https://github.com/DACN-Manifest-NongNh-p/farmora_docs) | Business analysis, data specification, UML, AI architecture |
+| [Research document](https://docs.google.com/document/d/1cqscavjEHf4sTCS6Om_HgrL2F548GB-kmVLLMVWF78I/edit?tab=t.kb95pbvbeu2m#heading=h.cdolmc5jivfs) | Research notes and related works |
+| [Reference library](https://drive.google.com/drive/folders/1FFIy2hyDpSlq3HDeQWXDid6IjQIDMRih) | Collected papers and materials |
+
+How these sources may be used is defined in [`rules/00-sources-of-truth.md`](rules/00-sources-of-truth.md).
 
 ## Requirements
 
@@ -87,7 +107,7 @@ DACN_report/
 │       └── Appendix/
 ├── image/                     # Figures shared by both versions (image/chapterN/)
 ├── references.bib             # Bibliography shared by both versions
-├── rules/                     # Writing rules for the report
+├── rules/                     # Mandatory writing rules (sources, structure, style, references, git workflow)
 ├── tools/check_sync.py        # Checks that content/vi and content/en match
 ├── AGENTS.md, CLAUDE.md       # Instructions for AI coding agents
 └── build/                     # Build output (only the two PDFs are committed)
@@ -108,35 +128,30 @@ The report follows the department template:
 | Chapter 7 | Đánh giá hệ thống | System evaluation |
 | Chapter 8 | Tổng kết | Conclusion |
 | Plan | Kế hoạch thực hiện Đồ án tốt nghiệp | Capstone Project Plan |
-| End matter | Tài liệu tham khảo, Phụ lục | References, Appendices |
+| End matter | Tài liệu tham khảo (APA), Phụ lục | References (APA), Appendices |
 
 ## Writing the report
 
-The full writing rules are in [`rules/`](rules/README.md). The essentials:
+The writing rules in [`rules/`](rules/README.md) are **mandatory** for every member and every AI agent. The essentials:
 
-- **Write both versions.** Every file in `content/vi/` has a counterpart with the same name in `content/en/`, with the same headings and the same `\label`s.
-- **Use `\ContentDir` in paths:** `\input{\ContentDir/1_Introduction/1_1_Motivation}`. Images use the shared path `image/chapterN/...`.
-- **Fixed text goes in `lang/`**, shared data in `common/metadata.tex`. Do not hard-code the title, the supervisor or labels in `common/` or `content/`.
-- **Cite every external source and every AI-assisted part**, from Chapter 1 to the end of the report.
+- **Sources:** write only from the sources of truth, selectively and without inference. External material needs the section writer's approval; conflicting sources are confirmed with the writer before writing.
+- **Length:** 50–150 A4 pages per version, with group content and each student's individual content clearly identified.
+- **Style:** clear, formal and concise; no mixing of English and Vietnamese, no overuse of English terms.
+- **References:** no inline citations such as `[1]`; sources are registered with `\nocite{key}` and listed in **APA 7** style.
+- **Tables:** caption **below** the table.
+- **Appendices:** sections overloaded with description, design detail or diagrams keep the essentials in the body; the detail moves to a dedicated appendix (`\AppendixSection{...}`).
+- **Both versions:** every file in `content/vi/` has a counterpart in `content/en/` with the same headings and `\label`s; paths use `\ContentDir`.
 - Unfinished places are marked `% TODO`.
-
-Example figure:
-
-```latex
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{image/chapter5/erd.png}
-    \caption{Entity-relationship diagram}
-    \label{fig:erd}
-\end{figure}
-```
 
 ## Workflow
 
-1. Write or update the Vietnamese version, then the English version, in the same commit.
-2. Run `python tools/check_sync.py` to check that both versions have the same structure.
-3. Run `latexmk` and make sure both PDFs build without errors.
-4. Commit the sources together with `build/main_vi.pdf` and `build/main_en.pdf`.
+Details: [`rules/07-git-workflow.md`](rules/07-git-workflow.md).
+
+1. Create a branch from the latest `main`, one per chapter (or section): `chapter/4-proposed-system`.
+2. Write the Vietnamese and English versions together, on that branch.
+3. Run `latexmk` and `python tools/check_sync.py`, and go through [`rules/08-review-checklist.md`](rules/08-review-checklist.md).
+4. Commit the sources together with the rebuilt `build/main_vi.pdf` and `build/main_en.pdf`.
+5. Open a pull request; it is merged (squash) after at least one other member approves. Nobody commits to `main` directly.
 
 ## Troubleshooting
 
@@ -149,5 +164,5 @@ Example figure:
 | `minted v3 ... could not find output directory` | Build with `latexmk`, which sets `TEXMF_OUTPUT_DIRECTORY` |
 | `I can't write on file 'content/....aux'` | Build with `latexmk`, which creates `build/content/<lang>/` |
 | `Undefined control sequence \ContentDir` | A sub-file was compiled on its own: check its `% !TEX root` line |
-| Citations show `[?]` or References is missing | Rebuild so `biber` runs; References only appears once `references.bib` has entries |
+| References section is missing or incomplete | Rebuild so `biber` runs; only sources registered with `\nocite{key}` are listed |
 | `??` in the table of contents or references | Build once more |

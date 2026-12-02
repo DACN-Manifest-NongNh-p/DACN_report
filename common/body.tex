@@ -21,8 +21,8 @@
 \listoftables
 
 % ---- Nội dung chính ----
-% Mọi nội dung trích từ nguồn khác hoặc có sự hỗ trợ của AI đều phải được
-% trích dẫn (\cite{...}), từ Chương 1 đến hết báo cáo.
+% Every source used (including AI assistance) must be registered with \nocite{key}
+% in the file where it is used, from Chapter 1 to the end. No inline [1]/(Author, Year) markers.
 \include{\ContentDir/1_Introduction}
 \include{\ContentDir/2_Background}
 \include{\ContentDir/3_Related_Works}
@@ -35,10 +35,12 @@
 
 % ---- Tài liệu tham khảo ----
 \cleardoublepage
-\nocite{*}
+% Only sources registered with \nocite{key} in the content files are listed (APA, alphabetical).
 \printbibliography[heading=bibintoc,title={\LblReferences}]
 
 % ---- Phụ lục ----
+% Each appendix file starts with \AppendixSection{<title>}; numbering is automatic,
+% in the order of the \input lines below (see rules/01-structure.md, "Main body vs. appendices").
 \appendix
+\SetAppendixNumbering
 \input{\ContentDir/Appendix/Appendix_1}
-\input{\ContentDir/Appendix/Appendix_2}

@@ -1,6 +1,9 @@
 % ============ LAYOUT (dùng các nhãn \Lbl... trong lang/<ngôn ngữ>.tex) ============
-\usepackage[backend=biber, style=numeric, sorting=ynt]{biblatex}
-\DeclareLanguageMapping{vietnamese}{english}
+% References follow APA 7 (biblatex-apa). Sources are not cited inline in the text;
+% they are registered with \nocite{key} in the file where they are used (see rules/05-references.md).
+\usepackage{csquotes}
+\usepackage[backend=biber, style=apa]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english-apa}
 \addbibresource{references.bib}
 
 % ---- Tên hình/bảng/mục lục theo ngôn ngữ (đặt sau babel để không bị ghi đè) ----
@@ -13,6 +16,8 @@
 }
 \captionsetup{font=small,labelfont=bf}
 \captionsetup[figure]{labelsep=space}
+% Table captions go BELOW the table: put \caption after the tabular.
+\captionsetup[table]{position=bottom}
 
 \newtheorem{theorem}{\LblTheorem}[section]
 \newtheorem{defn}{\LblDefinition}[section]
@@ -32,6 +37,24 @@
 \@addtoreset{table}{subsection}
 \@addtoreset{equation}{subsection}
 \makeatother
+
+% ---- Appendices ----
+% \AppendixSection{Title} starts a numbered appendix: "Phụ lục n -- Title" / "Appendix n -- Title".
+% A \label right after it gives the appendix number, e.g. Phụ lục~\ref{app:api-specification}.
+% Figures/tables/equations inside are numbered PL<n>.<k> (VI) / A<n>.<k> (EN).
+\newcounter{appendixno}
+\newcommand{\AppendixSection}[1]{%
+    \clearpage
+    \refstepcounter{appendixno}%
+    \setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}%
+    \section*{\LblAppendix~\theappendixno~--~#1}%
+    \addcontentsline{toc}{section}{\LblAppendix~\theappendixno~--~#1}%
+}
+\newcommand{\SetAppendixNumbering}{%
+    \renewcommand{\thefigure}{\LblAppendixShort\theappendixno.\arabic{figure}}%
+    \renewcommand{\thetable}{\LblAppendixShort\theappendixno.\arabic{table}}%
+    \renewcommand{\theequation}{\LblAppendixShort\theappendixno.\arabic{equation}}%
+}
 
 % ---- Header / footer ----
 \setlength{\headheight}{40pt}

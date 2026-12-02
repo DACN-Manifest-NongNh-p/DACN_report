@@ -1,37 +1,39 @@
-# 03. Quy ước LaTeX
+# 03. LaTeX conventions
 
-## Tổ chức file
+## Files
 
-- Mỗi chương có một file chính `content/<lang>/<N>_<Tên>.tex` chứa `\section{...}` và `\label{sec:...}`. File này chỉ `\input` các file mục con.
-- Mỗi mục n.m là một file riêng trong thư mục cùng tên chương, bắt đầu bằng `\subsection{...}`.
-- Đường dẫn luôn dùng `\ContentDir`:
+- Each chapter has a main file `content/<lang>/<N>_<Name>.tex` holding `\section{...}` and `\label{sec:...}`; it only `\input`s its section files.
+- Each section n.m is its own file in the chapter's folder and starts with `\subsection{...}`.
+- Paths MUST use `\ContentDir`:
 
   ```latex
   \input{\ContentDir/4_Proposed_System/4_1_Business_Context}
   ```
 
-- File mới trong `content/` phải có dòng đầu `% !TEX root = ...` trỏ tới `main_vi.tex` hoặc `main_en.tex` (đường dẫn tương đối).
-- Không dùng `\section`, `\subsection` có dấu `*` cho nội dung trong chương, để mục lục và đánh số luôn đúng.
+- Every new file in `content/` MUST start with `% !TEX root = ...` (relative path to `main_vi.tex` or `main_en.tex`), followed by the ownership header (`01-structure.md`).
+- Starred headings (`\section*`, `\subsection*`) MUST NOT be used inside chapters, so the contents and numbering stay correct. (Appendices are the exception; see below.)
+- Fixed strings of the frame (labels, part titles) belong in `lang/vi.tex` and `lang/en.tex`, never hard-coded in `common/`.
 
-## Label
+## Labels and cross-references
 
-Label viết thường, phân cách bằng dấu gạch ngang, có tiền tố theo loại. Hai bản dùng **cùng một label**.
+Labels are lowercase, hyphen-separated, with a type prefix. Both versions MUST use **the same label**.
 
-| Loại | Tiền tố | Ví dụ |
+| Type | Prefix | Example |
 |---|---|---|
-| Chương, mục | `sec:` | `sec:business-context` |
-| Hình | `fig:` | `fig:system-architecture` |
-| Bảng | `tab:` | `tab:functional-requirements` |
-| Phương trình | `eq:` | `eq:matching-score` |
-| Đoạn code | `lst:` | `lst:matching-service` |
-| Phụ lục | `app:` | `app:meeting-minutes` |
+| Chapter, section | `sec:` | `sec:business-context` |
+| Figure | `fig:` | `fig:system-architecture` |
+| Table | `tab:` | `tab:functional-requirements` |
+| Equation | `eq:` | `eq:matching-score` |
+| Code listing | `lst:` | `lst:matching-service` |
+| Appendix | `app:` | `app:use-case-specifications` |
 
-Tham chiếu bằng `\ref{...}` kèm chữ loại phía trước: `Hình~\ref{fig:erd}`, `Bảng~\ref{tab:...}`, `Chương~\ref{sec:...}` (bản EN: `Figure~\ref{...}`, ...). Dùng `~` để chữ và số không bị tách dòng.
+Reference with the type word and a non-breaking space: `Hình~\ref{fig:erd}`, `Bảng~\ref{tab:...}`, `Chương~\ref{sec:...}` (EN: `Figure~\ref{...}`, `Table~\ref{...}`, `Chapter~\ref{...}`).
 
-## Hình
+## Figures
 
-- Ảnh đặt ở `image/chapterN/`, tên file viết thường, gạch ngang: `system-architecture.png`. Ưu tiên `.png` hoặc `.pdf` (vector) cho lược đồ.
-- Mọi hình có `\caption` và `\label`, và phải được nhắc tới trong đoạn văn **trước** khi hình xuất hiện.
+- Images live in `image/chapterN/`; file names are lowercase and hyphenated (`system-architecture.png`). Prefer `.pdf` (vector) or high-resolution `.png` for diagrams.
+- Every figure MUST have a `\caption` (below the figure) and a `\label`, and MUST be referred to in the text **before** it appears.
+- Text inside figures MUST be legible at print size.
 
 ```latex
 \begin{figure}[H]
@@ -42,18 +44,48 @@ Tham chiếu bằng `\ref{...}` kèm chữ loại phía trước: `Hình~\ref{fi
 \end{figure}
 ```
 
-- Hình hoặc lược đồ lấy từ nguồn khác phải ghi nguồn trong caption, ví dụ `\caption{... (nguồn: \cite{key})}`.
+## Tables
 
-## Bảng
+- The caption MUST be placed **below the table**: write `\caption` and `\label` **after** the `tabular`.
+- Every table MUST have a `\label` and be referred to in the text before it appears.
+- Tables longer than one page use `longtable` (caption at the end, below the table).
 
-- Caption của bảng đặt **phía trên** bảng. Mọi bảng có `\label`.
-- Bảng dài hơn một trang dùng `longtable`.
+```latex
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Mã} & \textbf{Yêu cầu} \\
+        \hline
+        FR-01 & ... \\
+        \hline
+    \end{tabular}
+    \caption{Các yêu cầu chức năng chính}
+    \label{tab:functional-requirements}
+\end{table}
+```
 
-> TODO: quy định kiểu bảng (kẻ khung đầy đủ hay `booktabs`) dùng thống nhất trong toàn báo cáo.
+> TODO: one table style for the whole report (full grid as above, or `booktabs`).
+
+## Appendices
+
+When to move material to an appendix: `01-structure.md`, "Main body vs. appendices".
+
+- Each appendix is one file `content/<lang>/Appendix/Appendix_<n>.tex`, in **both** languages, starting with `\AppendixSection{<title>}` and a label with the `app:` prefix:
+
+  ```latex
+  \AppendixSection{Đặc tả use case}          % EN: \AppendixSection{Use case specifications}
+  \label{app:use-case-specifications}
+  ```
+
+- `\AppendixSection` prints *Phụ lục n -- Title* / *Appendix n -- Title*, adds it to the contents and numbers it automatically. Never write the number by hand.
+- Add the file to the appendix list in `common/body.tex` (`\input{\ContentDir/Appendix/Appendix_<n>}`). The order of these lines is the numbering order.
+- Inside an appendix, use `\subsection*` / `\subsubsection*` for sub-headings. Figures, tables and equations are numbered automatically as `PL<n>.<k>` (VI) / `A<n>.<k>` (EN).
+- Refer to an appendix with `Phụ lục~\ref{app:...}` / `Appendix~\ref{app:...}`.
 
 ## Code
 
-- Dùng `minted`, chỉ trích đoạn ngắn, cần thiết để minh hoạ. Không dán nguyên file.
+- Use `minted`, with short excerpts that illustrate a point. MUST NOT paste whole files.
 
 ```latex
 \begin{minted}[fontsize=\small, breaklines]{java}
@@ -61,10 +93,9 @@ Tham chiếu bằng `\ref{...}` kèm chữ loại phía trước: `Hình~\ref{fi
 \end{minted}
 ```
 
-## Khác
+## Typography
 
-- Đơn vị và số liệu: có khoảng trắng giữa số và đơn vị (`50~ms`, `2~GB`).
-- Dấu gạch: `--` cho khoảng (`2--5`), `---` cho gạch dài trong câu (bản EN).
-- Chuỗi cố định của khung báo cáo (nhãn, tiêu đề phần) đặt trong `lang/vi.tex` và `lang/en.tex`, không ghi cứng trong `common/`.
-
-> TODO: các quy ước LaTeX bổ sung.
+- A space between a number and its unit: `50~ms`, `2~GB`.
+- Dashes: `--` for ranges (`2--5`), `---` for a dash within a sentence (EN).
+- No citation commands in the text: use `\nocite{key}` only (`05-references.md`).
+- After every build, there MUST be no LaTeX errors and no `Overfull \hbox` warnings in `build/*.log`.
