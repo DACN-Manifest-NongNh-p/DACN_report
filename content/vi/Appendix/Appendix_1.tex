@@ -1,9 +1,178 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
-\AppendixSection{...}
-\label{app:appendix-1}
+\AppendixSection{Chi tiết hiện thực thành phần AI}
+\label{app:ai-implementation}
+% Nguồn: S2 agri-supply-demand-platform (nhánh dev): ai/, docs/policy/, compose.yml, backend/src/main/resources/application.yml,
+%        frontend/src/components/chatbot/agent/snapshot.ts.
 
-% TODO: đặt tên và nội dung cho phụ lục 1.
-% Gợi ý: dùng cho phần thiết kế chi tiết được chuyển từ thân báo cáo xuống
-% (xem rules/01-structure.md, mục "Main body vs. appendices").
+Phụ lục này bổ sung cho Mục~\ref{sec:ai-agent-implementation}: vai trò của từng tệp trong dịch vụ AI, các điểm cuối của dịch vụ, các biến môi trường và các giới hạn được đặt trong mã nguồn.
+
+\subsection*{Vai trò của các tệp}
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{5.5cm}|p{9.5cm}|}
+    \hline
+    \textbf{Tệp} & \textbf{Vai trò} \\
+    \hline
+    \endhead
+    \texttt{ai/app/main.py} & Ứng dụng FastAPI và các điểm cuối của dịch vụ \\
+    \hline
+    \texttt{ai/app/config.py} & Đọc cấu hình từ biến môi trường \\
+    \hline
+    \texttt{ai/app/es.py} & Kết nối Elasticsearch dùng chung \\
+    \hline
+    \texttt{ai/app/ingest/loaders.py} & Đọc tài liệu, kiểm tra phần khai báo, lấy thông số vận hành từ API và điền vào văn bản \\
+    \hline
+    \texttt{ai/app/ingest/chunking.py} & Phân đoạn tài liệu theo tiêu đề cấp ba, tách đoạn dài quá 400 từ \\
+    \hline
+    \texttt{ai/app/ingest/embedding.py} & Tải mô hình nhúng một lần và tạo vector cho đoạn văn và câu truy vấn \\
+    \hline
+    \texttt{ai/app/ingest/indexer.py} & Tạo chỉ mục có đánh phiên bản, ghi dữ liệu, chuyển bí danh và xóa chỉ mục cũ \\
+    \hline
+    \texttt{ai/app/ingest/pipeline.py} & Nối các bước nạp và tái sử dụng vector của đoạn không đổi \\
+    \hline
+    \texttt{ai/app/ingest/startup.py} & Nạp tự động trong luồng nền khi dịch vụ khởi động \\
+    \hline
+    \texttt{ai/app/ingest/\_\_main\_\_.py} & Chạy việc nạp từ dòng lệnh \\
+    \hline
+    \texttt{ai/app/retrieval/search.py} & Truy xuất lai BM25 và kNN, lọc theo vai trò, gộp bằng RRF \\
+    \hline
+    \texttt{ai/app/agent/prompts.py} & Lời nhắc hệ thống và danh sách trang của từng vai trò \\
+    \hline
+    \texttt{ai/app/agent/tools.py} & Khai báo công cụ cho mô hình và đánh số nguồn trích dẫn \\
+    \hline
+    \texttt{ai/app/agent/loop.py} & Vòng lặp gọi hàm của chế độ trò chuyện \\
+    \hline
+    \texttt{ai/app/agent/step.py} & Các vòng trao đổi của chế độ thao tác trên trang \\
+    \hline
+    \texttt{ai/app/agent/sessions.py} & Lưu trạng thái các lượt đang chạy trong bộ nhớ \\
+    \hline
+    \texttt{ai/scripts/sync\_farmora\_docs.py} & Đồng bộ tài liệu nghiệp vụ từ \texttt{farmora\_docs} vào kho tri thức \\
+    \hline
+    \texttt{ai/eval/} & Thư mục dành cho bộ câu hỏi đánh giá \\
+    \hline
+    \texttt{ai/Dockerfile}, \texttt{ai/requirements.txt} & Ảnh Docker và các thư viện của dịch vụ \\
+    \hline
+    \texttt{docs/policy/*.md} & Bảy tài liệu quy định dành cho người dùng \\
+    \hline
+    \texttt{docs/policy/business/} & Mười bốn tài liệu nghiệp vụ được đồng bộ, dành cho điều phối viên và quản trị viên \\
+    \hline
+    \caption{Vai trò của các tệp trong thành phần AI}
+    \label{tab:ai-files}
+\end{longtable}
+}
+
+\subsection*{Các điểm cuối của dịch vụ AI}
+
+Dịch vụ AI chỉ được API Spring Boot gọi tới. Bảng~\ref{tab:ai-endpoints} liệt kê các điểm cuối của dịch vụ.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+        \hline
+        \textbf{Điểm cuối} & \textbf{Chức năng} \\
+        \hline
+        \texttt{GET /health} & Trạng thái Elasticsearch, chỉ mục, các mô hình và lần nạp tự động \\
+        \hline
+        \texttt{POST /ingest} & Nạp lại kho tri thức; trả mã 422 khi một tài liệu sai định dạng \\
+        \hline
+        \texttt{GET /search} & Truy xuất theo câu hỏi và vai trò, trả về 1--20 đoạn (mặc định 5); trả mã 409 khi chưa có chỉ mục \\
+        \hline
+        \texttt{POST /chat} & Một lượt trò chuyện; tin nhắn tối đa 2000 ký tự \\
+        \hline
+        \texttt{POST /agent/step} & Một vòng của lượt thao tác trên trang: bắt đầu bằng tin nhắn, tiếp tục bằng mã lượt và kết quả thao tác \\
+        \hline
+    \end{tabular}
+    \caption{Các điểm cuối của dịch vụ AI}
+    \label{tab:ai-endpoints}
+\end{table}
+
+\subsection*{Biến môi trường}
+
+Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột giá trị mặc định ghi giá trị khi chạy trực tiếp, kèm giá trị trong Docker khi hai giá trị khác nhau.
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{4.6cm}|p{4.6cm}|p{5.8cm}|}
+    \hline
+    \textbf{Biến} & \textbf{Mặc định} & \textbf{Ý nghĩa} \\
+    \hline
+    \endhead
+    \texttt{ES\_URL} & \texttt{http://localhost:9200}; Docker: \texttt{http://elasticsearch:9200} & Địa chỉ Elasticsearch \\
+    \hline
+    \texttt{ES\_INDEX} & \texttt{policy} & Bí danh chỉ mục được truy vấn \\
+    \hline
+    \texttt{GEMINI\_API\_KEY} & (trống) & Khóa API Gemini, bí mật \\
+    \hline
+    \texttt{GEMINI\_MODEL} & \texttt{gemini-3.5-flash-lite} & Mô hình ngôn ngữ lớn \\
+    \hline
+    \texttt{EMBEDDING\_MODEL} & \texttt{BAAI/bge-m3} & Mô hình nhúng; đổi mô hình cần lập chỉ mục lại toàn bộ \\
+    \hline
+    \texttt{DOCS\_DIR} & \texttt{../docs}; Docker: \texttt{/knowledge/docs} & Thư mục tài liệu \\
+    \hline
+    \texttt{SITE\_API\_URL} & \texttt{http://localhost:8082}; Docker: địa chỉ máy chủ, cổng 8082 & API Spring Boot cung cấp thông số vận hành \\
+    \hline
+    \texttt{AUTO\_INGEST} & \texttt{off}; Docker: \texttt{always} & Chế độ nạp tự động: \texttt{always}, \texttt{missing} hoặc \texttt{off} \\
+    \hline
+    \texttt{AI\_PORT} & \texttt{8000} & Cổng của dịch vụ AI trong Docker \\
+    \hline
+    \texttt{HF\_CACHE\_DIR} & ổ đĩa \texttt{ai-models} & Nơi lưu mô hình nhúng đã tải \\
+    \hline
+    \texttt{ES\_JAVA\_OPTS} & \texttt{-Xms1g -Xmx1g} & Bộ nhớ của Elasticsearch \\
+    \hline
+    \texttt{AI\_SERVICE\_URL} & \texttt{http://localhost:8000} & Địa chỉ dịch vụ AI, phía Spring Boot \\
+    \hline
+    \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & \texttt{10} & Số lượt mỗi người dùng được bắt đầu trong một phút, phía Spring Boot \\
+    \hline
+    \caption{Các biến môi trường của thành phần AI}
+    \label{tab:ai-environment}
+\end{longtable}
+}
+
+\subsection*{Các giới hạn trong mã nguồn}
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{7cm}|p{3cm}|p{5cm}|}
+    \hline
+    \textbf{Giới hạn} & \textbf{Giá trị} & \textbf{Tệp} \\
+    \hline
+    \endhead
+    Độ dài tối đa của một đoạn & 400 từ & \texttt{chunking.py} \\
+    \hline
+    Số đoạn trả về mỗi lần tìm & 5 & \texttt{tools.py} \\
+    \hline
+    Số ứng viên mỗi lượt tìm & $\max(4k, 20)$ & \texttt{search.py} \\
+    \hline
+    Hằng số RRF & 60 & \texttt{search.py} \\
+    \hline
+    Số tin nhắn lịch sử gửi kèm & 10 & \texttt{loop.py} \\
+    \hline
+    Số vòng dùng công cụ ở chế độ trò chuyện & 4 & \texttt{loop.py} \\
+    \hline
+    Nhiệt độ sinh của mô hình & 0,2 & \texttt{loop.py}, \texttt{step.py} \\
+    \hline
+    Thời hạn mỗi lần gọi Gemini & 60~giây & \texttt{loop.py} \\
+    \hline
+    Số thao tác trên trang mỗi lượt & 15 & \texttt{step.py} \\
+    \hline
+    Số lần gọi mô hình mỗi vòng & 6 & \texttt{step.py} \\
+    \hline
+    Độ dài ảnh chụp trang gửi cho mô hình & 8000 ký tự & \texttt{step.py} \\
+    \hline
+    Số bước của kế hoạch & 2--6 & \texttt{tools.py}, \texttt{step.py} \\
+    \hline
+    Thời hạn của một lượt & 10~phút & \texttt{sessions.py} \\
+    \hline
+    Số phần tử trong ảnh chụp trang & 200 & \texttt{snapshot.ts} \\
+    \hline
+    Thời gian chờ Elasticsearch khi nạp tự động & 180~giây & \texttt{startup.py} \\
+    \hline
+    Số lượt mỗi người dùng mỗi phút & 10 & \texttt{application.yml} \\
+    \hline
+    \caption{Các giới hạn của trợ lý trong mã nguồn}
+    \label{tab:ai-limits}
+\end{longtable}
+}

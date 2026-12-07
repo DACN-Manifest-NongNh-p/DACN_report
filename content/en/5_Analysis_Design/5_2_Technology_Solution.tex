@@ -12,4 +12,50 @@
 % TODO
 
 \subsubsection{AI algorithms, technologies and models}
-% TODO
+\label{sec:ai-technologies}
+% Sources: S1 farmora_docs/AI Architecture/; S2 ai/ (requirements.txt, Dockerfile, app/config.py,
+%          app/ingest/, app/retrieval/search.py, app/agent/), compose.yml.
+% TODO: criteria and alternatives from the research document (S3/S4) are not added yet.
+
+The design in Section~\ref{sec:ai-model-design} defines the kinds of artificial intelligence (AI) components Farmora needs, but apart from Kafka the diagrams do not name specific products. In the specialized project phase, the team first implemented an assistant that answers questions about the platform's policies and acts on the page for the user, following the retrieval-augmented generation (RAG) approach. Specific technologies were chosen for the components this problem needs; the other components remain at the design level. Table~\ref{tab:ai-design-technologies} places each choice next to the corresponding design component.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4cm}|p{11cm}|}
+        \hline
+        \textbf{Design component} & \textbf{Technology in the specialized project phase} \\
+        \hline
+        AI service & Python 3.12, FastAPI 0.115 \\
+        \hline
+        Large language model & Google Gemini, model \texttt{gemini-3.5-flash-lite}, library \texttt{google-genai} 2.33 \\
+        \hline
+        Embedding model & BAAI/bge-m3, run locally on the central processing unit (CPU) through \texttt{sentence-transformers} 3.3 \\
+        \hline
+        Vector database & Elasticsearch 8.17, vector field with cosine similarity \\
+        \hline
+        Retrieval and reranking & Hybrid keyword and vector retrieval on Elasticsearch, merged by rank; no separate reranker yet \\
+        \hline
+        Planning & Gemini function-calling loop with a step limit \\
+        \hline
+        Graph database & Not chosen yet \\
+        \hline
+        Kafka & Not used; ingestion runs synchronously inside the AI service \\
+        \hline
+        Model Context Protocol (MCP) server & Not used; tools are declared directly to the model \\
+        \hline
+    \end{tabular}
+    \caption{AI components in the design and the technologies chosen}
+    \label{tab:ai-design-technologies}
+\end{table}
+
+\paragraph{Selection criteria}
+
+The source code records the criteria the team used when choosing technologies in this phase. The first is \emph{Vietnamese language support}: the index uses the International Components for Unicode (ICU) analyzer, which ignores accents and case when matching keywords, so the query ``don hang'' still matches ``đơn hàng''. The second is \emph{model availability}: the Gemini 2.5 models are closed to new projects, and the full Gemini 3.x flash models were overloaded when the team tested them. The third is \emph{running without a graphics processing unit (GPU)}: the embedding model runs on the CPU, and the AI service's Docker image installs the CPU-only build of PyTorch because the default build bundles CUDA and is several GB larger. The fourth is \emph{ease of use}: bge-m3 needs no prefix to distinguish queries from passages, unlike the e5 family of models. The fifth is \emph{version compatibility}: the Python Elasticsearch client must have the same major version (8.x) as the server. In addition, every message sent to the assistant is a paid model call, so \emph{operating cost} is controlled by limiting the number of messages each user may send per minute.
+
+\paragraph{Comparison with alternatives}
+
+For retrieval, there are three options: the BM25 (Best Matching 25) keyword ranking function alone, k-nearest neighbors (kNN) search over embeddings alone, and a combination of the two. BM25 matches the exact words in a text; kNN matches by meaning, even when the question uses different words from the text. The two complement each other, so the team chose the hybrid option: both queries are run and the two result lists are merged with reciprocal rank fusion (RRF). RRF scores each passage from its ranks alone, as the sum of $1/(60 + r)$ where $r$ is the rank in each list, so the BM25 scores and the cosine scores do not need to be brought onto the same scale. The measured results of the three options are presented in Section~\ref{sec:ai-evaluation}.
+
+For the large language model, the Gemini 2.5 models are closed to new projects and the full Gemini 3.x flash models were overloaded when tested, so the team chose Gemini 3.5 flash-lite. For the embedding model, bge-m3 was chosen over the e5 family because it needs no prefix.
+% TODO: compare with other LLM providers, other embedding models and other vector databases (S3/S4).
+% TODO: the graph database, Kafka and MCP are not compared because they are not implemented yet.

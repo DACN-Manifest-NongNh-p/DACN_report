@@ -2,4 +2,134 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsubsection{Thiết kế mô hình AI}
-% TODO
+\label{sec:ai-model-design}
+% Nguồn: S1, farmora_docs/AI Architecture/ (Ingestion Architecture.drawio, Agent Architecture.drawio).
+% TODO: các sơ đồ chưa được nhóm duyệt chính thức; cập nhật mục này nếu sơ đồ thay đổi.
+% TODO: nhóm xác nhận các lập luận thiết kế được suy ra từ cấu trúc sơ đồ
+%       (tách hai kiến trúc, tiến trình xử lý song song, phân loại ý định trước khi xử lý).
+
+Thành phần AI của Farmora được thiết kế thành hai kiến trúc tách biệt nhưng nối với nhau qua dữ liệu. Kiến trúc nạp tri thức chịu trách nhiệm đưa dữ liệu từ nguồn vào các kho tri thức; kiến trúc tác tử dùng các kho tri thức đó để phục vụ yêu cầu của người dùng. Điểm nối giữa hai kiến trúc là ba kho dữ liệu xuất hiện trong cả hai sơ đồ: cơ sở dữ liệu vector (vector database), cơ sở dữ liệu đồ thị (graph database) và kho dữ liệu cục bộ (local data). Nhờ cách tách này, việc thay đổi cách nạp tri thức không đòi hỏi thay đổi cách tác tử truy cập tri thức, và ngược lại. Mục này trình bày thiết kế; mức độ hiện thực trong giai đoạn đồ án chuyên ngành được trình bày tại Mục~\ref{sec:ai-agent-implementation}.
+
+\paragraph{Kiến trúc nạp tri thức}
+% TODO: nhóm duyệt sơ đồ nạp tri thức đã vẽ lại (nguồn dữ liệu, kích hoạt, dead-letter, phát hiện thay đổi,
+%       siêu dữ liệu quyền đọc, cổng chất lượng, kho dữ liệu cục bộ); xuất image/chapter5/ai-ingestion-architecture.png.
+
+Hình~\ref{fig:ai-ingestion-architecture} mô tả luồng nạp tri thức (ingestion), đi qua bốn chặng nối tiếp: tiếp nhận, xử lý tài liệu, tạo tri thức và phát hành phiên bản.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/ai-ingestion-architecture.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-ingestion-architecture.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-ingestion-architecture.png}}}
+    \caption{Kiến trúc nạp tri thức của thành phần AI}
+    \label{fig:ai-ingestion-architecture}
+\end{figure}
+
+Tri thức đến từ ba nguồn: các tài liệu quy định dành cho người dùng, các tài liệu nghiệp vụ được đồng bộ từ bộ tài liệu dự án, và các thông số vận hành mà quản trị viên có thể thay đổi, được lấy trực tiếp từ API của mô-đun nghiệp vụ. Việc nạp được kích hoạt khi dịch vụ khởi động, khi có yêu cầu nạp lại, khi một tài liệu thay đổi hoặc khi quản trị viên đổi một thông số. Nhờ đó, câu trả lời của trợ lý luôn dựa trên phiên bản tài liệu và giá trị thông số đang áp dụng.
+
+Ở chặng tiếp nhận, dữ liệu đi qua cổng tiếp nhận (ingestion gateway) rồi lần lượt qua hai bước kiểm tra. Bước kiểm tra hợp lệ (validation) xác nhận mỗi tài liệu có đủ phần khai báo, gồm mã, tiêu đề và các vai trò được đọc, khai báo đủ các thông số được dùng, và không trùng mã với tài liệu khác. Bước khử trùng lặp và phát hiện thay đổi (deduplication and change detection) tính mã băm từ mô hình nhúng và nội dung, rồi bỏ qua những phần không thay đổi so với phiên bản đang dùng. Chỉ phần mới hoặc đã thay đổi được đưa vào topic Processing Document của Kafka; tài liệu không hợp lệ được chuyển sang Dead-letter Topic để kiểm tra, sửa và nạp lại, thay vì làm dừng cả quá trình.
+
+Ở chặng xử lý tài liệu, nhiều tiến trình xử lý (worker) đọc từ Kafka và chạy song song, mỗi tiến trình thực hiện cùng một chuỗi ba bước: làm sạch (clean), phân đoạn (chunk) và bổ sung siêu dữ liệu (metadata enrichment). Siêu dữ liệu gắn với mỗi đoạn gồm các vai trò được đọc, đường dẫn tiêu đề, mã tài liệu, phiên bản, ngày hiệu lực và tệp nguồn. Trong đó, danh sách vai trò được đọc là dữ liệu mà bộ lọc quyền của kiến trúc tác tử dùng khi truy xuất; đây là điểm nối trực tiếp giữa hai kiến trúc. Một tiến trình xử lý thất bại sau nhiều lần thử cũng chuyển tài liệu sang Dead-letter Topic. Việc tổ chức thành các tiến trình giống nhau chạy song song cho phép tăng số tiến trình khi lượng tài liệu tăng mà không phải thay đổi các bước xử lý.
+
+Ở chặng tạo tri thức, bộ điều phối nạp tri thức (ingestion orchestrator) tách luồng thành hai nhánh độc lập. Nhánh tri thức trích xuất tri thức (knowledge extraction) để thu được thực thể (entity) và quan hệ (relation), rồi lập chỉ mục tri thức (knowledge indexing). Nhánh vector tạo vector nhúng (embedding) bằng mô hình nhúng (embedding model), rồi lập chỉ mục vector (vector indexing). Mô hình nhúng này cũng được dùng để nhúng câu truy vấn trong bước truy xuất của kiến trúc tác tử, vì vector của các mô hình khác nhau không so sánh được với nhau.
+
+Ở chặng phát hành, hai nhánh hội tụ tại bước đối chiếu chéo (cross reference), nơi các thực thể được liên kết với các đoạn văn mà chúng được trích ra. Bước quản lý phiên bản (versioning) tạo một phiên bản chỉ mục mới, đặt tên theo mô hình nhúng và thời điểm tạo. Trước khi phiên bản mới được đưa vào sử dụng, cổng chất lượng (quality gate) chạy bộ câu hỏi đánh giá; nếu tỷ lệ truy xuất đúng không đạt ngưỡng, phiên bản đang dùng được giữ nguyên. Khi đạt, bước kích hoạt phiên bản tri thức (activate knowledge version) chuyển sang phiên bản mới trong một thao tác duy nhất, ghi vào cơ sở dữ liệu đồ thị và cơ sở dữ liệu vector, và giữ phiên bản trước để khôi phục khi cần. Kho dữ liệu cục bộ lưu bản chụp tài liệu của mỗi phiên bản, phục vụ khôi phục và kiểm tra lại. Bảng~\ref{tab:ai-ingestion-stages} tóm tắt bốn chặng của kiến trúc.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+        \hline
+        \textbf{Chặng} & \textbf{Thành phần trong sơ đồ} \\
+        \hline
+        Tiếp nhận & Nguồn dữ liệu (tài liệu quy định, tài liệu nghiệp vụ, thông số vận hành), kích hoạt nạp, cổng tiếp nhận, kiểm tra hợp lệ, khử trùng lặp và phát hiện thay đổi, Kafka (Processing Document, Dead-letter Topic) \\
+        \hline
+        Xử lý tài liệu & Các tiến trình xử lý song song, mỗi tiến trình gồm làm sạch, phân đoạn, bổ sung siêu dữ liệu (vai trò được đọc, đường dẫn tiêu đề, phiên bản) \\
+        \hline
+        Tạo tri thức & Bộ điều phối nạp tri thức; nhánh tri thức (trích xuất tri thức, thực thể, quan hệ, lập chỉ mục tri thức); nhánh vector (vector nhúng, mô hình nhúng, lập chỉ mục vector) \\
+        \hline
+        Phát hành & Đối chiếu chéo, quản lý phiên bản, cổng chất lượng, kích hoạt phiên bản tri thức; cơ sở dữ liệu đồ thị, cơ sở dữ liệu vector, kho dữ liệu cục bộ \\
+        \hline
+    \end{tabular}
+    \caption{Các chặng của kiến trúc nạp tri thức}
+    \label{tab:ai-ingestion-stages}
+\end{table}
+
+\paragraph{Kiến trúc tác tử}
+% Nguồn: farmora_docs/AI Architecture/Agent Architecture.drawio (vẽ lại, bộ điều phối được mở rộng);
+%        các bước của bộ điều phối bám theo ai/app/agent/ (loop.py, step.py, sessions.py) và ai/README.md.
+% TODO: nhóm duyệt sơ đồ, đặc biệt tên và nhiệm vụ của bốn tác tử; xuất image/chapter5/ai-agent-architecture.png.
+
+Hình~\ref{fig:ai-agent-architecture} mô tả kiến trúc tác tử (agent). Người dùng gửi yêu cầu qua khung trò chuyện (chatbox); yêu cầu đi qua mô-đun nghiệp vụ, nơi token được kiểm tra, vai trò người dùng được xác định và số lượt của mỗi người dùng được giới hạn, rồi mới tới bộ điều phối tác tử (agent orchestrator). Kiến trúc có ba phần: bộ điều phối ở giữa quyết định một lượt được xử lý như thế nào; mô hình ngôn ngữ lớn (Large Language Model -- LLM) và bốn tác tử ở bên phải thực hiện suy luận và hành động; các nguồn dữ liệu nằm sau bộ lọc quyền (permission filter).
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/ai-agent-architecture.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-agent-architecture.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-agent-architecture.png}}}
+    \caption{Kiến trúc tác tử của thành phần AI}
+    \label{fig:ai-agent-architecture}
+\end{figure}
+
+Bộ chọn công cụ (tool selector) của bộ điều phối phân yêu cầu tới bốn tác tử, chia theo loại nguồn: tác tử tri thức truy xuất quy định và tài liệu nghiệp vụ; tác tử thao tác giao diện chuyển trang, nhấp, gõ chữ, chọn và cuộn trên trang; tác tử dữ liệu đọc dữ liệu riêng của người dùng, như lô hàng, lệnh hay giá đặt, qua API của nền tảng, vì dữ liệu này không được đưa vào chỉ mục; tác tử tra cứu web lấy thông tin bên ngoài. Đầu ra của cả bốn tác tử đều đi vào bộ lọc quyền, lọc theo vai trò và chủ sở hữu dữ liệu; không tác tử nào truy cập trực tiếp nguồn dữ liệu. Sau bộ lọc quyền, mỗi loại nguồn có cách truy cập riêng: tương tác web (web interaction), chạy trong trình duyệt của người dùng, phải qua bước đánh giá rủi ro (risk assessment), tức là các thao tác có hệ quả cần người dùng đồng ý; cơ sở dữ liệu vector và cơ sở dữ liệu đồ thị được truy cập qua bước truy xuất và xếp hạng lại (retrieve and rerank); kho dữ liệu cục bộ và tìm kiếm web (web search) được truy cập trực tiếp. Các nguồn này được đặt trong một máy chủ MCP. Như vậy, quyền truy cập được kiểm soát tại một điểm chung trước mọi nguồn dữ liệu, còn rủi ro được đánh giá riêng cho thao tác trên trang. Bảng~\ref{tab:ai-agent-components} nhóm các thành phần của kiến trúc tác tử theo chức năng.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+        \hline
+        \textbf{Nhóm} & \textbf{Thành phần trong sơ đồ} \\
+        \hline
+        Giao tiếp & Người dùng, khung trò chuyện, thành phần chuyển tiếp trong mô-đun nghiệp vụ \\
+        \hline
+        Điều phối & Bộ điều phối tác tử: kiểm tra đầu vào, dựng ngữ cảnh, định tuyến ý định, lập kế hoạch, điều phối công cụ, kiểm soát vòng lặp, tổng hợp kết quả, quản lý trạng thái \\
+        \hline
+        Ngữ cảnh & Lời nhắc hệ thống, khuôn mẫu kết quả, ảnh chụp trang, bộ nhớ ngắn hạn, bộ nhớ dài hạn \\
+        \hline
+        Suy luận & Mô hình ngôn ngữ lớn, lập kế hoạch theo ReAct và CoT \\
+        \hline
+        Thực thi & Tác tử tri thức, thao tác giao diện, dữ liệu, tra cứu web \\
+        \hline
+        Kiểm soát & Bộ lọc quyền, đánh giá rủi ro, kiểm soát vòng lặp \\
+        \hline
+        Nguồn dữ liệu & Máy chủ MCP: tương tác web, kho dữ liệu cục bộ, cơ sở dữ liệu vector, cơ sở dữ liệu đồ thị, tìm kiếm web; truy xuất và xếp hạng lại \\
+        \hline
+    \end{tabular}
+    \caption{Các nhóm thành phần của kiến trúc tác tử}
+    \label{tab:ai-agent-components}
+\end{table}
+
+\paragraph{Bộ điều phối tác tử}
+
+Bộ điều phối gồm bảy bước và một thành phần quản lý trạng thái, được trình bày trong khung giữa của Hình~\ref{fig:ai-agent-architecture}; Bảng~\ref{tab:ai-orchestrator-steps} tóm tắt nhiệm vụ của từng bước.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+        \hline
+        \textbf{Bước} & \textbf{Nhiệm vụ} \\
+        \hline
+        1. Kiểm tra đầu vào & Giới hạn độ dài tin nhắn; coi nội dung do công cụ trả về là dữ liệu, không phải mệnh lệnh \\
+        \hline
+        2. Dựng ngữ cảnh & Quản lý hội thoại: ghép lời nhắc hệ thống theo vai trò, khuôn mẫu kết quả, ảnh chụp trang, bộ nhớ ngắn hạn, bộ nhớ dài hạn và tin nhắn mới \\
+        \hline
+        3. Định tuyến ý định & Phân loại yêu cầu và quyết định LLM được dùng công cụ nào: hỏi đáp đơn giản không dùng công cụ; tìm kiếm, tóm tắt dùng tác tử tri thức; yêu cầu phức hợp được lập kế hoạch và dùng mọi công cụ \\
+        \hline
+        4. Lập kế hoạch & Gọi LLM cho mọi loại yêu cầu, với ngữ cảnh và các công cụ được phép; nhận về câu trả lời cuối cùng hoặc các lời gọi công cụ; công bố kế hoạch nhiều bước \\
+        \hline
+        5. Điều phối công cụ & Chạy công cụ phía máy chủ; trả thao tác trên trang về trình duyệt và tiếp tục lượt khi có kết quả \\
+        \hline
+        6. Kiểm soát vòng lặp & Giới hạn số vòng, số thao tác, số lần gọi mô hình và thời gian mỗi lần gọi; khi chạm giới hạn, gỡ công cụ để buộc LLM trả lời \\
+        \hline
+        7. Tổng hợp kết quả & Kiểm tra câu trả lời theo khuôn mẫu kết quả; ánh xạ trích dẫn tới nguồn; kèm tiến độ kế hoạch \\
+        \hline
+        Quản lý trạng thái & Giữ hội thoại, các lời gọi đang chờ, kế hoạch và bộ đếm bước giữa các vòng trao đổi; chỉ người bắt đầu lượt được tiếp tục lượt đó \\
+        \hline
+    \end{tabular}
+    \caption{Các bước của bộ điều phối tác tử}
+    \label{tab:ai-orchestrator-steps}
+\end{table}
+
+Ba bước đầu chuẩn bị đầu vào. Bước dựng ngữ cảnh đảm nhận việc quản lý hội thoại (conversation management): truy vấn của người dùng được bổ sung ngữ cảnh gồm lời nhắc hệ thống (system prompt) theo vai trò, khuôn mẫu kết quả (result template) quy định định dạng câu trả lời, ảnh chụp trang hiện tại, bộ nhớ ngắn hạn (short-term memory) chứa các tin nhắn gần nhất và bộ nhớ dài hạn (long-term memory). Sau đó, bộ định tuyến ý định (intent router) phân loại yêu cầu thành bốn loại: hỏi đáp đơn giản (SimpleQA), yêu cầu phức hợp (Composite), tóm tắt (Summarization) và tìm kiếm (Search). Mọi loại yêu cầu đều được LLM trả lời; loại ý định chỉ quyết định LLM được dùng những công cụ nào. Với câu hỏi đơn giản, LLM được gọi một lần và không kèm công cụ, nhưng vẫn viết câu trả lời theo khuôn mẫu kết quả; với tìm kiếm và tóm tắt, LLM được dùng tác tử tri thức; với yêu cầu phức hợp, LLM lập kế hoạch nhiều bước và được dùng mọi công cụ. Nhờ vậy, câu hỏi đơn giản không tốn thêm các lượt truy xuất, còn mọi câu trả lời vẫn có cùng một định dạng.
+
+Trọng tâm của bộ điều phối là vòng lặp giữa bước lập kế hoạch và bước điều phối công cụ, theo cách tiếp cận ReAct (Reasoning and Acting) kết hợp chuỗi suy luận (Chain-of-Thought -- CoT): LLM suy luận để chọn hành động, bộ điều phối công cụ thực hiện hành động qua các tác tử, rồi kết quả được đưa trở lại cho LLM để suy luận tiếp, cho tới khi LLM trả về câu trả lời cuối cùng. Vì định dạng đã do LLM tuân theo khuôn mẫu kết quả, bước tổng hợp kết quả chỉ kiểm tra lại câu trả lời và ánh xạ các trích dẫn tới nguồn tương ứng. Bước kiểm soát vòng lặp tồn tại để mỗi lượt luôn kết thúc: một mô hình quá tải có thể giữ yêu cầu trong nhiều phút, và một mô hình liên tục gọi công cụ có thể không bao giờ trả lời, nên số vòng và thời gian chờ đều phải có giới hạn.
+
+Vì thao tác trên trang chỉ chạy được trong trình duyệt của người dùng, một lượt có thể gồm nhiều vòng trao đổi giữa trình duyệt và dịch vụ AI: bộ điều phối công cụ trả thao tác về trình duyệt, và lượt được tiếp tục khi trình duyệt gửi lại kết quả cùng ảnh chụp trang mới. Thành phần quản lý trạng thái (state management) giữ toàn bộ lượt giữa các vòng này, nên trình duyệt không phải gửi lại cả hội thoại. Giới hạn cụ thể của từng bước và mức độ hiện thực được trình bày tại Mục~\ref{sec:ai-agent-implementation}.

@@ -12,4 +12,50 @@
 % TODO
 
 \subsubsection{Thuật toán, công nghệ và mô hình AI}
-% TODO
+\label{sec:ai-technologies}
+% Nguồn: S1 farmora_docs/AI Architecture/; S2 ai/ (requirements.txt, Dockerfile, app/config.py,
+%        app/ingest/, app/retrieval/search.py, app/agent/), compose.yml.
+% TODO: tiêu chí và phương án thay thế lấy từ tài liệu nghiên cứu (S3/S4) chưa được bổ sung.
+
+Thiết kế ở Mục~\ref{sec:ai-model-design} xác định các loại thành phần trí tuệ nhân tạo (Artificial Intelligence -- AI) mà Farmora cần, nhưng ngoài Kafka, sơ đồ không chỉ định sản phẩm cụ thể. Trong giai đoạn đồ án chuyên ngành, nhóm hiện thực trước bài toán trợ lý trả lời câu hỏi về quy định của nền tảng và thao tác trên trang thay người dùng, theo hướng sinh câu trả lời tăng cường bằng truy xuất (Retrieval-Augmented Generation -- RAG). Công nghệ cụ thể được chọn cho những thành phần phục vụ bài toán này; các thành phần còn lại được giữ ở mức thiết kế. Bảng~\ref{tab:ai-design-technologies} đặt từng lựa chọn cạnh thành phần thiết kế tương ứng.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4cm}|p{11cm}|}
+        \hline
+        \textbf{Thành phần thiết kế} & \textbf{Công nghệ trong giai đoạn đồ án chuyên ngành} \\
+        \hline
+        Dịch vụ AI & Python 3.12, FastAPI 0.115 \\
+        \hline
+        Mô hình ngôn ngữ lớn & Google Gemini, mô hình \texttt{gemini-3.5-flash-lite}, thư viện \texttt{google-genai} 2.33 \\
+        \hline
+        Mô hình nhúng & BAAI/bge-m3, chạy cục bộ trên bộ xử lý trung tâm (CPU) qua thư viện \texttt{sentence-transformers} 3.3 \\
+        \hline
+        Cơ sở dữ liệu vector & Elasticsearch 8.17, trường vector với độ tương đồng cosine \\
+        \hline
+        Truy xuất và xếp hạng lại & Truy xuất lai theo từ khóa và theo vector trên Elasticsearch, gộp theo thứ hạng; chưa có bộ xếp hạng lại riêng \\
+        \hline
+        Lập kế hoạch & Vòng lặp gọi hàm (function calling) của Gemini, có giới hạn số bước \\
+        \hline
+        Cơ sở dữ liệu đồ thị & Chưa chọn \\
+        \hline
+        Kafka & Chưa sử dụng; việc nạp tri thức chạy đồng bộ trong dịch vụ AI \\
+        \hline
+        Máy chủ Model Context Protocol (MCP) & Chưa sử dụng; công cụ được khai báo trực tiếp cho mô hình \\
+        \hline
+    \end{tabular}
+    \caption{Thành phần AI trong thiết kế và công nghệ được chọn}
+    \label{tab:ai-design-technologies}
+\end{table}
+
+\paragraph{Tiêu chí lựa chọn}
+
+Mã nguồn ghi lại các tiêu chí nhóm dùng khi chọn công nghệ trong giai đoạn này. Thứ nhất là \emph{khả năng xử lý tiếng Việt}: chỉ mục dùng bộ phân tích International Components for Unicode (ICU), bỏ dấu và chữ hoa khi so khớp từ khóa, nhờ đó truy vấn ``don hang'' vẫn khớp với ``đơn hàng''. Thứ hai là \emph{tính sẵn sàng của mô hình}: các mô hình Gemini 2.5 không còn mở cho dự án mới, còn các mô hình Gemini 3.x flash bản đầy đủ bị quá tải khi nhóm thử nghiệm. Thứ ba là \emph{khả năng chạy trên máy không có bộ xử lý đồ họa (GPU)}: mô hình nhúng chạy trên CPU, và ảnh Docker của dịch vụ AI cài PyTorch bản chỉ dùng CPU vì bản mặc định kèm CUDA lớn hơn vài GB. Thứ tư là \emph{sự đơn giản khi sử dụng}: bge-m3 không cần thêm tiền tố phân biệt câu truy vấn và đoạn văn, khác với các mô hình họ e5. Thứ năm là \emph{tương thích phiên bản}: thư viện Elasticsearch của Python phải cùng phiên bản chính (8.x) với máy chủ. Ngoài ra, mỗi tin nhắn gửi trợ lý là một lần gọi mô hình có tính phí, nên \emph{chi phí vận hành} được kiểm soát bằng giới hạn số tin nhắn của mỗi người dùng trong một phút.
+
+\paragraph{So sánh với các phương án khác}
+
+Với bài toán truy xuất, có ba phương án: chỉ dùng hàm xếp hạng theo từ khóa BM25 (Best Matching 25), chỉ dùng phép tìm k láng giềng gần nhất (k-Nearest Neighbors -- kNN) trên vector nhúng, và kết hợp hai cách. BM25 khớp đúng các từ có trong văn bản; kNN khớp theo nghĩa, kể cả khi câu hỏi dùng từ khác với văn bản. Hai cách bổ sung cho nhau, nên nhóm chọn phương án lai: chạy cả hai truy vấn rồi gộp hai danh sách kết quả bằng phương pháp gộp thứ hạng nghịch đảo (Reciprocal Rank Fusion -- RRF). RRF tính điểm của mỗi đoạn chỉ từ thứ hạng của nó trong từng danh sách, cụ thể là tổng các giá trị $1/(60 + r)$ với $r$ là thứ hạng, nên không cần đưa điểm BM25 và điểm cosine về cùng một thang đo. Kết quả đo của ba phương án được trình bày tại Mục~\ref{sec:ai-evaluation}.
+
+Với mô hình ngôn ngữ lớn, các mô hình Gemini 2.5 không còn mở cho dự án mới và các mô hình Gemini 3.x flash bản đầy đủ bị quá tải khi thử nghiệm, nên nhóm chọn Gemini 3.5 flash-lite. Với mô hình nhúng, bge-m3 được chọn thay vì các mô hình họ e5 vì không cần tiền tố.
+% TODO: so sánh với nhà cung cấp mô hình ngôn ngữ lớn khác, mô hình nhúng khác, cơ sở dữ liệu vector khác (S3/S4).
+% TODO: cơ sở dữ liệu đồ thị, Kafka và MCP chưa được so sánh vì chưa hiện thực.
