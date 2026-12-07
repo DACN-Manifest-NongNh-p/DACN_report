@@ -3,4 +3,134 @@
 % Owner: TODO (<full name> (<student ID>))
 \subsection{AI evaluation}
 \label{sec:ai-evaluation}
-% TODO
+% Source: measured on 2026-12-07; raw results in eval_results/2026-12-07/ai/ (README.md describes each file).
+%         Code: agri-supply-demand-platform branch dev, commit f391c0f, plus uncommitted changes: the mode parameter
+%         of app/retrieval/search.py, eval/compare_retrieval.py, eval/agent_tasks.py, the --out/--pause options of eval/run.py.
+% TODO: full test of the agent in the browser, which needs test accounts in the local Keycloak.
+
+The AI component is evaluated on four aspects: retrieval quality, comparing three retrieval approaches; the quality of the assistant's answers; the ability of the UI action agent to choose the right page; and the cost of knowledge ingestion. The measurements were taken on 7 December 2026 on the same machine as Section~\ref{sec:backend-evaluation}. The AI service ran directly on the machine, with the bge-m3 embedding model on the CPU and the large language model \texttt{gemini-3.5-flash-lite}; Elasticsearch 8.17 ran in Docker. The knowledge base holds 21 documents, 7 policy documents and 14 business documents, split into 674 chunks. The operating parameters took their default values, because the business module's API was not running during the measurements.
+
+\subsubsection{Evaluation question set}
+
+The question set has 52 questions, divided into four groups as shown in Table~\ref{tab:ai-eval-groups}. Each question records the asker's role, the expected chunk (the document and the keywords that chunk must contain), the points the answer must include, the phrases the answer must not contain, and whether the assistant must decline. The full list, with the result of each question, is given in Appendix~\ref{app:ai-eval-questions}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.6cm}|p{1.3cm}|p{10cm}|}
+        \hline
+        \textbf{Group} & \textbf{Questions} & \textbf{Purpose} \\
+        \hline
+        Policies & 37 & Users' questions about the seven policy documents, including questions about figures and questions worded differently from the text \\
+        \hline
+        No diacritics & 5 & Five questions of the group above, typed without Vietnamese diacritics \\
+        \hline
+        Business documents & 7 & Six questions from coordinators and admins about internal documents; one question in which a buyer asks about an internal document, to check for leaks \\
+        \hline
+        Special cases & 3 & A greeting, an out-of-scope question (market price), a buyer asking about an internal process \\
+        \hline
+    \end{tabular}
+    \caption{Groups of evaluation questions}
+    \label{tab:ai-eval-groups}
+\end{table}
+
+\subsubsection{Comparison of retrieval approaches}
+
+Three approaches were compared on the 48 questions that have an expected chunk: BM25 alone, kNN over embeddings alone, and hybrid retrieval that merges the two lists with RRF, which is the approach the assistant uses. Each approach returns five chunks; a question counts as correctly retrieved when one of them is an expected chunk. Three metrics are used: Hit@1 is the number of questions whose expected chunk comes first; Recall@5 is the number of questions with an expected chunk in the top five; MRR (mean reciprocal rank) is the mean of the reciprocal rank of the first expected chunk, 0 when it is not found. Each question was asked three times with each approach to measure latency. Table~\ref{tab:ai-retrieval-overall} presents the overall results.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{1.6cm}|p{1.9cm}|p{1.4cm}|p{2.2cm}|p{2.2cm}|p{1.6cm}|}
+        \hline
+        \textbf{Approach} & \textbf{Hit@1} & \textbf{Recall@5} & \textbf{MRR} & \textbf{Latency p50 (ms)} & \textbf{Latency p95 (ms)} & \textbf{Leaks} \\
+        \hline
+        BM25 & 38/48 & 46/48 & 0.859 & 9.9 & 19.0 & 0 \\
+        \hline
+        kNN & 32/48 & 42/48 & 0.743 & 133.4 & 185.2 & 0 \\
+        \hline
+        Hybrid (RRF) & 34/48 & 46/48 & 0.818 & 137.0 & 156.1 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{Overall results of the three retrieval approaches}
+    \label{tab:ai-retrieval-overall}
+\end{table}
+
+Over the whole question set, BM25 gives the best results: the same Recall@5 as hybrid retrieval but a higher MRR, and about 14 times faster because it does not embed the query. No approach returned a chunk that the asker's role may not read, over 468 queries in total. The overall figures, however, hide the differences between question groups, presented in Table~\ref{tab:ai-retrieval-groups}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.2cm}|p{1.2cm}|p{2.6cm}|p{2.6cm}|p{2.6cm}|}
+        \hline
+        \textbf{Group} & \textbf{Questions} & \textbf{BM25} & \textbf{kNN} & \textbf{Hybrid (RRF)} \\
+        \hline
+        Policies & 37 & 37/37; 0.910 & 35/37; 0.774 & 37/37; 0.872 \\
+        \hline
+        No diacritics & 5 & 5/5; 1.000 & 2/5; 0.400 & 4/5; 0.507 \\
+        \hline
+        Business documents & 6 & 4/6; 0.431 & 5/6; 0.833 & 5/6; 0.750 \\
+        \hline
+    \end{tabular}
+    \caption{Recall@5 and MRR of the three approaches by question group}
+    \label{tab:ai-retrieval-groups}
+\end{table}
+
+The two single approaches are strong in different groups. BM25 retrieves all five questions typed without diacritics, thanks to the ICU analyzer, which ignores accents when matching, while kNN finds only two, which shows that the embedding model does not place an unaccented question close to the corresponding accented text. Conversely, on business documents kNN reaches an MRR of 0.833 against 0.431 for BM25. One explanation is that questions about business documents are often worded differently from the text, while the documents use many English terms, so matching by meaning has an advantage over matching by words; the current question set is too small to confirm this cause. Hybrid retrieval lies between the two approaches in both groups: it keeps most of kNN's advantage on business documents, but is pulled down by kNN on unaccented questions, and trails BM25 on the policy group. On this question set, merging the two lists with equal weights does not yet exploit the strengths of each approach. Two directions for improvement are giving BM25 a higher weight in the merge, or removing diacritics from the query before embedding it; both must be evaluated on a question set different from the one used to find the problem.
+
+\subsubsection{Answer quality}
+
+All 52 questions were sent to the assistant in chat mode, using hybrid retrieval. Each answer was checked automatically against three criteria: it contains the required points, it cites the expected document, and it declines when the question is outside the policies. Table~\ref{tab:ai-answer-auto} presents the automatic results. One request failed because of an error when calling the model; when run again, that question passed every criterion.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{8.5cm}|p{3.2cm}|}
+        \hline
+        \textbf{Criterion} & \textbf{Result} \\
+        \hline
+        Required points present in the answer & 71/83 (85.5\%) \\
+        \hline
+        Declines when it should & 50/51 \\
+        \hline
+        Cites the expected document & 45/51 \\
+        \hline
+        Passes every criterion & 37/51 (72.5\%) \\
+        \hline
+    \end{tabular}
+    \caption{Automatic checks of the answers}
+    \label{tab:ai-answer-auto}
+\end{table}
+
+Keyword checks easily raise false alarms when an answer uses different wording. Every answer that failed an automatic check was therefore read again. Of the 14 such answers, 10 were in fact correct: for example, the answer said ``trừ 20 điểm uy tín'' (minus 20 reputation points) instead of ``-20'', ``3.000~kg'' instead of ``3000'', or repeated a forbidden phrase inside the negation ``không thu phí đăng bán'' (no listing fee). The results after manual review are shown in Table~\ref{tab:ai-answer-manual}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{8.5cm}|p{3.2cm}|}
+        \hline
+        \textbf{Verdict} & \textbf{Questions} \\
+        \hline
+        Correct & 48 \\
+        \hline
+        Correct, but with unrelated content & 2 \\
+        \hline
+        Missing the main point & 1 \\
+        \hline
+        Wrong & 1 \\
+        \hline
+    \end{tabular}
+    \caption{Answers after manual review (52 questions)}
+    \label{tab:ai-answer-manual}
+\end{table}
+
+The wrong answer and the problematic ones reveal two specific weaknesses. First, of the 51 answers, 47 called the search tool; the other four were the greeting, the out-of-scope question and two questions about the terms of use. In one of those two, the assistant did not search and replied that the policies had no information, although the document holds the answer. The system prompt requires searching before answering any business question, but the model does not always follow it; this is why the design has an intent router that decides when retrieval is mandatory. Second, the system prompt currently contains information about the development team, and the model repeated it in two unrelated answers; this information should be removed from the prompt. Regarding access control, in both questions in which a buyer asks about an internal process, the assistant cited no internal document and replied that the policies had no information.
+
+The time to answer one question has a median of 1.97~seconds, a p95 of 3.82~seconds and a maximum of 5.90~seconds. While running the 52 questions, the model's programming interface reported three times that the per-minute request quota was exceeded; the evaluation tool waited and resent the request in these cases. The model's quota is therefore a constraint to account for when many users use the assistant at the same time.
+
+\subsubsection{UI action agent}
+
+The agent's first step was tested with 11 requests from five roles, such as ``Tạo lô hàng mới'' (create a new lot) or ``Tôi muốn sửa thông số vận hành'' (I want to change the operating parameters). Each request was sent with a snapshot of the role's home page, in the same format the browser sends, and passes when the first navigation action leads to the expected page. The agent passed 10 of the 11 requests. For the remaining one, ``post a new demand for mangoes'', the agent chose another valid route: its plan was to open the list of demands and then press the button for a new demand, instead of opening the posting page directly. The agent announced a plan for all 11 requests; its response time has a median of 1.56~seconds and a maximum of 2.72~seconds. This measurement checks only the agent's choice, not the execution of the actions in the browser.
+
+\subsubsection{Knowledge ingestion}
+
+The first ingestion embedded all 674 chunks and took 301.3~seconds, including loading the embedding model. Two rebuilds with unchanged documents each reused all 674 vectors, embedded no chunk, and took only 2.8~seconds, about 100 times faster. This confirms that detecting unchanged chunks by their hash makes it possible to rebuild after every document edit or parameter change at almost no cost in time.
+
+\subsubsection{Limitations of the evaluation}
+
+The question set is small and written by the team, and it is also the set used to find the weakness of hybrid retrieval; any adjustment based on these results must be checked on a different question set. Retrieval is scored by the document and keywords of the expected chunk, so a chunk with the same content in another document counts as a miss; this happens because the policy documents deliberately summarize each other's topics. Each question was sent to the language model only once, while the model's answers may vary between runs. Finally, the agent has been tested only on its first step, not end to end in the browser.

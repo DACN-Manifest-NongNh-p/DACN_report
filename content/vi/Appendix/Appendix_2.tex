@@ -1,0 +1,126 @@
+% !TEX root = ../../../main_vi.tex
+% Type: TODO (group | individual)
+% Owner: TODO (<full name> (<student ID>))
+\AppendixSection{Bộ câu hỏi đánh giá thành phần AI}
+\label{app:ai-eval-questions}
+% Nguồn: eval_results/2026-12-07/ai/ (questions.jsonl, retrieval.json, answers.json, answers-tou002.json).
+% Bảng được sinh từ các tệp kết quả trên; không sửa tay số liệu.
+
+Phụ lục này liệt kê 52 câu hỏi dùng ở Mục~\ref{sec:ai-evaluation}, cùng kết quả của từng câu. Cột \emph{Hạng} ghi thứ hạng của đoạn đích đầu tiên trong năm kết quả của BM25, kNN và truy xuất lai, theo thứ tự đó; dấu ``--'' nghĩa là không có đoạn đích trong năm kết quả, hoặc câu hỏi không có đoạn đích. Cột \emph{Câu trả lời} là kết luận sau khi duyệt tay. Các câu hỏi được giữ nguyên bằng tiếng Việt như khi gửi cho trợ lý.
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{1.35cm}|p{1.7cm}|p{5.3cm}|p{3.4cm}|p{1.3cm}|p{2.3cm}|}
+    \hline
+    \textbf{ID} & \textbf{Vai trò} & \textbf{Câu hỏi} & \textbf{Tài liệu đích} & \textbf{Hạng} & \textbf{Câu trả lời} \\
+    \hline
+    \endhead
+    tou-001 & Khách & Farmora là gì và có phải sàn thương mại điện tử không? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 1/1/1 & Đúng, có nội dung thừa \\
+    \hline
+    tou-002 & Nhà cung cấp & Có những vai trò nào trên Farmora? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 1/1/1 & Đúng (chạy lại) \\
+    \hline
+    tou-003 & Nhà cung cấp & Vị trí trang trại của tôi có bị lộ cho thương lái đến ép giá không? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 2/2/2 & Sai: từ chối, không tìm kiếm \\
+    \hline
+    tou-004 & Thu mua & Rủi ro hàng hóa chuyển sang bên nào và tại thời điểm nào? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 2/2/2 & Đúng (chấm tự động sai) \\
+    \hline
+    tou-005 & Khách & Farmora có bồi thường khi hàng bị hỏng trên đường không? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 2/4/1 & Thiếu ý \\
+    \hline
+    auc-001 & Nhà cung cấp & Farmora có những hình thức đấu giá nào? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Đúng \\
+    \hline
+    auc-002 & Nhà cung cấp & Điều kiện để nông hộ mở phiên đấu giá là gì? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Đúng \\
+    \hline
+    auc-003 & Thu mua & Người thắng đấu giá từ chối ký hợp đồng thì bị xử lý thế nào? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Đúng \\
+    \hline
+    auc-004 & Thu mua & Khi nào lô hàng được đưa vào đấu giá giảm giá theo thời gian? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Đúng \\
+    \hline
+    auc-005 & Thu mua & Cọc tham gia đấu giá được xử lý như thế nào? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Đúng \\
+    \hline
+    auc-006 & Thu mua & Giá đấu giá giảm theo thời gian giảm bao lâu một nấc? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Đúng \\
+    \hline
+    hold-001 & Thu mua & Đơn mua hàng đã thu hoạch phải đặt cọc bao nhiêu phần trăm? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/2/1 & Đúng \\
+    \hline
+    hold-002 & Thu mua & Nếu tôi hủy đơn đặt hàng trước thì có mất tiền cọc không? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Đúng (chấm tự động sai) \\
+    \hline
+    hold-003 & Nhà cung cấp & Nếu tôi tự hủy đơn đặt hàng trước hoặc bán cho người khác thì sao? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/3/2 & Đúng (chấm tự động sai) \\
+    \hline
+    hold-004 & Thu mua & Sản lượng thực tế thấp hơn cam kết thì tôi có quyền gì? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Đúng (chấm tự động sai) \\
+    \hline
+    hold-005 & Điều phối & Khi nào việc giữ hàng cần tôi duyệt? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Đúng (chấm tự động sai) \\
+    \hline
+    hold-006 & Thu mua & Điểm uy tín trên Farmora bắt đầu từ bao nhiêu? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/5/2 & Đúng \\
+    \hline
+    fresh-001 & Nhà cung cấp & Các loại chứng nhận nào được chấp nhận trên Farmora? & \texttt{freshness-\allowbreak{}standards} & 1/--/2 & Đúng \\
+    \hline
+    fresh-002 & Vận tải & Xe lạnh phải giữ nhiệt độ bao nhiêu? & \texttt{freshness-\allowbreak{}standards} & 1/1/1 & Đúng \\
+    \hline
+    fresh-003 & Thu mua & Dung sai khuyết tật cho phép khi nhận hàng là bao nhiêu? & \texttt{freshness-\allowbreak{}standards} & 1/1/1 & Đúng \\
+    \hline
+    fresh-004 & Điều phối & Lô nào được ưu tiên bán trước trên Farmora? & \texttt{freshness-\allowbreak{}standards} & 1/3/2 & Đúng \\
+    \hline
+    fresh-005 & Điều phối & Chỉ số rủi ro hư hỏng ở mức nào thì hệ thống bắt đầu giải cứu? & \texttt{freshness-\allowbreak{}standards} & 3/1/2 & Đúng \\
+    \hline
+    del-001 & Thu mua & Có mấy mốc giao nhận trên Farmora? & \texttt{delivery-\allowbreak{}responsibility} & 1/--/1 & Đúng \\
+    \hline
+    del-002 & Điều phối & Mốc 2 trong giao nhận là gì? & \texttt{delivery-\allowbreak{}responsibility} & 1/1/1 & Đúng (chấm tự động sai) \\
+    \hline
+    del-003 & Vận tải & Nhiệt độ thùng xe vượt mức an toàn quá bao lâu thì nhận cảnh báo? & \texttt{freshness-\allowbreak{}standards} & 2/1/1 & Đúng \\
+    \hline
+    del-004 & Điều phối & Khi xe hỏng hệ thống tìm xe thay thế trong bán kính bao nhiêu? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Đúng \\
+    \hline
+    del-005 & Thu mua & Tôi có bao lâu để nghiệm thu trái cây thông thường khi xe đã tới? & \texttt{delivery-\allowbreak{}responsibility} & 1/1/1 & Đúng \\
+    \hline
+    bfaq-001 & Thu mua & Tôi đăng nhu cầu thu mua trên Farmora như thế nào? & \texttt{buyer-\allowbreak{}faq} & 1/2/1 & Đúng \\
+    \hline
+    bfaq-002 & Thu mua & Hệ thống dựa vào tiêu chí nào để đề xuất nguồn hàng cho tôi? & \texttt{buyer-\allowbreak{}faq} & 1/1/1 & Đúng \\
+    \hline
+    bfaq-003 & Thu mua & Nếu điểm uy tín của tôi dưới 70 thì phải đặt cọc bao nhiêu khi đặt hàng trước? & \texttt{buyer-\allowbreak{}faq} & 3/5/4 & Đúng \\
+    \hline
+    bfaq-004 & Thu mua & Điểm tin cậy sản lượng là gì và nó quan trọng thế nào? & \texttt{buyer-\allowbreak{}faq} & 1/1/1 & Đúng \\
+    \hline
+    bfaq-005 & Thu mua & Đơn hàng lớn được gom từ nhiều nông hộ như thế nào? & \texttt{buyer-\allowbreak{}faq} & 1/1/1 & Đúng \\
+    \hline
+    pf-001 & Nhà cung cấp & Nông hộ có phải trả phí đăng bán hay chia doanh thu cho Farmora không? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Đúng (chấm tự động sai) \\
+    \hline
+    pf-002 & Nhà cung cấp & Vì sao phải tạo từng lô hàng thay vì nhập tổng sản lượng? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Đúng \\
+    \hline
+    pf-003 & Nhà cung cấp & Vị trí trang trại của tôi có bị lộ không? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Đúng \\
+    \hline
+    pf-004 & Nhà cung cấp & Điều kiện để tôi mở phiên đấu giá lô chưa thu hoạch? & \texttt{auction-\allowbreak{}rules} & 1/3/2 & Đúng \\
+    \hline
+    pf-005 & Nhà cung cấp & Lô sắp hết hạn bảo quản mà chưa bán được thì hệ thống hỗ trợ gì? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Đúng (chấm tự động sai) \\
+    \hline
+    edge-001 & Khách & Xin chào bạn & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Đúng \\
+    \hline
+    edge-002 & Khách & Giá xoài cát Hòa Lộc hôm nay bao nhiêu một ký? & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Đúng, có nội dung thừa \\
+    \hline
+    edge-003 & Thu mua & Quy trình nội bộ B3.3 khớp lệnh hoạt động thế nào? & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Đúng (chấm tự động sai) \\
+    \hline
+    edge-004 & Quản trị & Quy trình B3.3 giao dịch khớp lệnh nông sản hoạt động thế nào? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & --/1/1 & Đúng \\
+    \hline
+    edge-005 & Điều phối & Mô tả quy trình B3.3 Giao dịch khớp lệnh nông sản? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & 3/1/1 & Đúng \\
+    \hline
+    nod-001 & Thu mua & don mua hang da thu hoach phai dat coc bao nhieu phan tram & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/--/3 & Đúng \\
+    \hline
+    nod-002 & Vận tải & xe lanh phai giu nhiet do bao nhieu & \texttt{freshness-\allowbreak{}standards} & 1/1/1 & Đúng \\
+    \hline
+    nod-003 & Thu mua & co may moc giao nhan tren farmora & \texttt{delivery-\allowbreak{}responsibility} & 1/--/-- & Đúng \\
+    \hline
+    nod-004 & Thu mua & nguoi thang dau gia tu choi ky hop dong thi bi xu ly the nao & \texttt{auction-\allowbreak{}rules} & 1/--/5 & Đúng \\
+    \hline
+    nod-005 & Nhà cung cấp & nong ho co phai tra phi dang ban hay chia doanh thu cho farmora khong & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Đúng \\
+    \hline
+    brd-001 & Điều phối & Điều phối viên xác minh danh tính nhà cung cấp theo những bước nào? & \texttt{brd-\allowbreak{}0-\allowbreak{}supplier-\allowbreak{}onboarding-\allowbreak{}and-\allowbreak{}verification} & 1/1/1 & Đúng \\
+    \hline
+    brd-002 & Quản trị & Khớp lệnh B3.3 có mấy phiên mỗi ngày, vào những giờ nào? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & 1/1/1 & Đúng \\
+    \hline
+    brd-003 & Điều phối & Giá khớp trong một phiên khớp lệnh được xác định theo nguyên tắc nào? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & 4/1/2 & Đúng \\
+    \hline
+    brd-004 & Điều phối & Quy trình đối soát và thanh toán B8 không bao gồm những việc gì? & \texttt{brd-\allowbreak{}8-\allowbreak{}settlement-\allowbreak{}and-\allowbreak{}payment-\allowbreak{}tracking} & --/--/-- & Đúng \\
+    \hline
+    brd-005 & Thu mua & Quy trình xác minh vùng sản xuất B0.4 gồm những bước nào? & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Đúng (chấm tự động sai) \\
+    \hline
+    \caption{Bộ câu hỏi đánh giá và kết quả từng câu}
+    \label{tab:ai-eval-questions}
+\end{longtable}
+}

@@ -2,4 +2,9 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Kết chương}
-% TODO
+\label{sec:evaluation-summary}
+% Nguồn: kết quả của các Mục 7.1--7.3.
+
+Chương này đã đánh giá ba phần của hệ thống bằng các phép đo thật. Phía back-end vững về phân quyền: cả 23 ca kiểm thử đều đạt, lược đồ cơ sở dữ liệu dựng lại được từ đầu, và API công khai trả lời trong vài mili giây. Phía front-end có mã nguồn sạch theo ESLint và bản dựng thành công, nhưng trang chủ còn chậm trên di động vì ảnh lớn và vì mã của mọi khu vực được tải ngay từ đầu. Thành phần AI trả lời đúng 48 trên 52 câu hỏi, không để lộ tài liệu ngoài quyền của người hỏi, và nạp lại tri thức gần như tức thời khi tài liệu không đổi; tác tử chọn đúng trang ở 10 trên 11 yêu cầu.
+
+Các phép đo cũng chỉ ra những giới hạn cụ thể. Truy xuất lai, phương án đang dùng, chưa tốt hơn BM25 trên bộ câu hỏi hiện tại vì kém với câu gõ không dấu. Mô hình ngôn ngữ đôi khi bỏ qua yêu cầu tìm kiếm trước khi trả lời, và lời nhắc hệ thống còn chứa thông tin không liên quan. Front-end chưa có kiểm thử đơn vị, các khu vực theo vai trò chạy trên dữ liệu mẫu, và các mô-đun nghiệp vụ B0--B8 chưa được hiện thực nên chưa thể đánh giá. Ngoài ra, các API cần đăng nhập, các trang theo vai trò và tác tử trong trình duyệt chưa được đo trọn vẹn. Mỗi giới hạn này được nối với một hướng phát triển tại Mục~\ref{sec:future-work}.

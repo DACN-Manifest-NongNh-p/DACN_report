@@ -2,4 +2,9 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Chapter summary}
-% TODO
+\label{sec:evaluation-summary}
+% Source: results of Sections 7.1--7.3.
+
+This chapter evaluated three parts of the system with real measurements. The back-end is sound on access control: all 23 test cases pass, the database schema can be rebuilt from scratch, and the public API answers within a few milliseconds. The front-end code is clean according to ESLint and the build succeeds, but the landing page is still slow on mobile because of large images and because the code of every area is loaded up front. The AI component answers 48 of 52 questions correctly, does not leak documents outside the asker's rights, and rebuilds its knowledge almost instantly when the documents have not changed; the agent chooses the right page for 10 of 11 requests.
+
+The measurements also point to specific limitations. Hybrid retrieval, the approach in use, does not yet outperform BM25 on the current question set because it is weak on questions typed without diacritics. The language model sometimes skips the required search before answering, and the system prompt still contains unrelated information. The front-end has no unit tests, the role areas run on sample data, and the B0--B8 business modules are not implemented yet and so cannot be evaluated. In addition, the authenticated APIs, the role pages and the agent in the browser have not been measured end to end. Each of these limitations is linked to a direction for future work in Section~\ref{sec:future-work}.

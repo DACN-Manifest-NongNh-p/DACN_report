@@ -1,0 +1,126 @@
+% !TEX root = ../../../main_en.tex
+% Type: TODO (group | individual)
+% Owner: TODO (<full name> (<student ID>))
+\AppendixSection{AI evaluation question set}
+\label{app:ai-eval-questions}
+% Source: eval_results/2026-12-07/ai/ (questions.jsonl, retrieval.json, answers.json, answers-tou002.json).
+% The table is generated from the result files above; do not edit the figures by hand.
+
+This appendix lists the 52 questions used in Section~\ref{sec:ai-evaluation}, with the result of each one. The \emph{Rank} column gives the rank of the first expected chunk in the top five results of BM25, kNN and hybrid retrieval, in that order; ``--'' means no expected chunk in the top five, or a question without an expected chunk. The \emph{Answer} column is the verdict after manual review. The questions are kept in Vietnamese, as they were sent to the assistant.
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{1.35cm}|p{1.7cm}|p{5.3cm}|p{3.4cm}|p{1.3cm}|p{2.3cm}|}
+    \hline
+    \textbf{ID} & \textbf{Role} & \textbf{Question} & \textbf{Expected document} & \textbf{Rank} & \textbf{Answer} \\
+    \hline
+    \endhead
+    tou-001 & Guest & Farmora là gì và có phải sàn thương mại điện tử không? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 1/1/1 & Correct, extra content \\
+    \hline
+    tou-002 & Supplier & Có những vai trò nào trên Farmora? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 1/1/1 & Correct (re-run) \\
+    \hline
+    tou-003 & Supplier & Vị trí trang trại của tôi có bị lộ cho thương lái đến ép giá không? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 2/2/2 & Wrong: refused, no search \\
+    \hline
+    tou-004 & Buyer & Rủi ro hàng hóa chuyển sang bên nào và tại thời điểm nào? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 2/2/2 & Correct (false alarm) \\
+    \hline
+    tou-005 & Guest & Farmora có bồi thường khi hàng bị hỏng trên đường không? & \texttt{terms-\allowbreak{}of-\allowbreak{}use} & 2/4/1 & Incomplete \\
+    \hline
+    auc-001 & Supplier & Farmora có những hình thức đấu giá nào? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Correct \\
+    \hline
+    auc-002 & Supplier & Điều kiện để nông hộ mở phiên đấu giá là gì? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Correct \\
+    \hline
+    auc-003 & Buyer & Người thắng đấu giá từ chối ký hợp đồng thì bị xử lý thế nào? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Correct \\
+    \hline
+    auc-004 & Buyer & Khi nào lô hàng được đưa vào đấu giá giảm giá theo thời gian? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Correct \\
+    \hline
+    auc-005 & Buyer & Cọc tham gia đấu giá được xử lý như thế nào? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Correct \\
+    \hline
+    auc-006 & Buyer & Giá đấu giá giảm theo thời gian giảm bao lâu một nấc? & \texttt{auction-\allowbreak{}rules} & 1/1/1 & Correct \\
+    \hline
+    hold-001 & Buyer & Đơn mua hàng đã thu hoạch phải đặt cọc bao nhiêu phần trăm? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/2/1 & Correct \\
+    \hline
+    hold-002 & Buyer & Nếu tôi hủy đơn đặt hàng trước thì có mất tiền cọc không? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Correct (false alarm) \\
+    \hline
+    hold-003 & Supplier & Nếu tôi tự hủy đơn đặt hàng trước hoặc bán cho người khác thì sao? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/3/2 & Correct (false alarm) \\
+    \hline
+    hold-004 & Buyer & Sản lượng thực tế thấp hơn cam kết thì tôi có quyền gì? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Correct (false alarm) \\
+    \hline
+    hold-005 & Coordinator & Khi nào việc giữ hàng cần tôi duyệt? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Correct (false alarm) \\
+    \hline
+    hold-006 & Buyer & Điểm uy tín trên Farmora bắt đầu từ bao nhiêu? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/5/2 & Correct \\
+    \hline
+    fresh-001 & Supplier & Các loại chứng nhận nào được chấp nhận trên Farmora? & \texttt{freshness-\allowbreak{}standards} & 1/--/2 & Correct \\
+    \hline
+    fresh-002 & Logistics & Xe lạnh phải giữ nhiệt độ bao nhiêu? & \texttt{freshness-\allowbreak{}standards} & 1/1/1 & Correct \\
+    \hline
+    fresh-003 & Buyer & Dung sai khuyết tật cho phép khi nhận hàng là bao nhiêu? & \texttt{freshness-\allowbreak{}standards} & 1/1/1 & Correct \\
+    \hline
+    fresh-004 & Coordinator & Lô nào được ưu tiên bán trước trên Farmora? & \texttt{freshness-\allowbreak{}standards} & 1/3/2 & Correct \\
+    \hline
+    fresh-005 & Coordinator & Chỉ số rủi ro hư hỏng ở mức nào thì hệ thống bắt đầu giải cứu? & \texttt{freshness-\allowbreak{}standards} & 3/1/2 & Correct \\
+    \hline
+    del-001 & Buyer & Có mấy mốc giao nhận trên Farmora? & \texttt{delivery-\allowbreak{}responsibility} & 1/--/1 & Correct \\
+    \hline
+    del-002 & Coordinator & Mốc 2 trong giao nhận là gì? & \texttt{delivery-\allowbreak{}responsibility} & 1/1/1 & Correct (false alarm) \\
+    \hline
+    del-003 & Logistics & Nhiệt độ thùng xe vượt mức an toàn quá bao lâu thì nhận cảnh báo? & \texttt{freshness-\allowbreak{}standards} & 2/1/1 & Correct \\
+    \hline
+    del-004 & Coordinator & Khi xe hỏng hệ thống tìm xe thay thế trong bán kính bao nhiêu? & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/1/1 & Correct \\
+    \hline
+    del-005 & Buyer & Tôi có bao lâu để nghiệm thu trái cây thông thường khi xe đã tới? & \texttt{delivery-\allowbreak{}responsibility} & 1/1/1 & Correct \\
+    \hline
+    bfaq-001 & Buyer & Tôi đăng nhu cầu thu mua trên Farmora như thế nào? & \texttt{buyer-\allowbreak{}faq} & 1/2/1 & Correct \\
+    \hline
+    bfaq-002 & Buyer & Hệ thống dựa vào tiêu chí nào để đề xuất nguồn hàng cho tôi? & \texttt{buyer-\allowbreak{}faq} & 1/1/1 & Correct \\
+    \hline
+    bfaq-003 & Buyer & Nếu điểm uy tín của tôi dưới 70 thì phải đặt cọc bao nhiêu khi đặt hàng trước? & \texttt{buyer-\allowbreak{}faq} & 3/5/4 & Correct \\
+    \hline
+    bfaq-004 & Buyer & Điểm tin cậy sản lượng là gì và nó quan trọng thế nào? & \texttt{buyer-\allowbreak{}faq} & 1/1/1 & Correct \\
+    \hline
+    bfaq-005 & Buyer & Đơn hàng lớn được gom từ nhiều nông hộ như thế nào? & \texttt{buyer-\allowbreak{}faq} & 1/1/1 & Correct \\
+    \hline
+    pf-001 & Supplier & Nông hộ có phải trả phí đăng bán hay chia doanh thu cho Farmora không? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Correct (false alarm) \\
+    \hline
+    pf-002 & Supplier & Vì sao phải tạo từng lô hàng thay vì nhập tổng sản lượng? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Correct \\
+    \hline
+    pf-003 & Supplier & Vị trí trang trại của tôi có bị lộ không? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Correct \\
+    \hline
+    pf-004 & Supplier & Điều kiện để tôi mở phiên đấu giá lô chưa thu hoạch? & \texttt{auction-\allowbreak{}rules} & 1/3/2 & Correct \\
+    \hline
+    pf-005 & Supplier & Lô sắp hết hạn bảo quản mà chưa bán được thì hệ thống hỗ trợ gì? & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Correct (false alarm) \\
+    \hline
+    edge-001 & Guest & Xin chào bạn & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Correct \\
+    \hline
+    edge-002 & Guest & Giá xoài cát Hòa Lộc hôm nay bao nhiêu một ký? & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Correct, extra content \\
+    \hline
+    edge-003 & Buyer & Quy trình nội bộ B3.3 khớp lệnh hoạt động thế nào? & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Correct (false alarm) \\
+    \hline
+    edge-004 & Admin & Quy trình B3.3 giao dịch khớp lệnh nông sản hoạt động thế nào? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & --/1/1 & Correct \\
+    \hline
+    edge-005 & Coordinator & Mô tả quy trình B3.3 Giao dịch khớp lệnh nông sản? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & 3/1/1 & Correct \\
+    \hline
+    nod-001 & Buyer & don mua hang da thu hoach phai dat coc bao nhieu phan tram & \texttt{hold-\allowbreak{}and-\allowbreak{}cancellation} & 1/--/3 & Correct \\
+    \hline
+    nod-002 & Logistics & xe lanh phai giu nhiet do bao nhieu & \texttt{freshness-\allowbreak{}standards} & 1/1/1 & Correct \\
+    \hline
+    nod-003 & Buyer & co may moc giao nhan tren farmora & \texttt{delivery-\allowbreak{}responsibility} & 1/--/-- & Correct \\
+    \hline
+    nod-004 & Buyer & nguoi thang dau gia tu choi ky hop dong thi bi xu ly the nao & \texttt{auction-\allowbreak{}rules} & 1/--/5 & Correct \\
+    \hline
+    nod-005 & Supplier & nong ho co phai tra phi dang ban hay chia doanh thu cho farmora khong & \texttt{producer-\allowbreak{}faq} & 1/1/1 & Correct \\
+    \hline
+    brd-001 & Coordinator & Điều phối viên xác minh danh tính nhà cung cấp theo những bước nào? & \texttt{brd-\allowbreak{}0-\allowbreak{}supplier-\allowbreak{}onboarding-\allowbreak{}and-\allowbreak{}verification} & 1/1/1 & Correct \\
+    \hline
+    brd-002 & Admin & Khớp lệnh B3.3 có mấy phiên mỗi ngày, vào những giờ nào? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & 1/1/1 & Correct \\
+    \hline
+    brd-003 & Coordinator & Giá khớp trong một phiên khớp lệnh được xác định theo nguyên tắc nào? & \texttt{brd-\allowbreak{}3-\allowbreak{}3-\allowbreak{}agricultural-\allowbreak{}order-\allowbreak{}matching} & 4/1/2 & Correct \\
+    \hline
+    brd-004 & Coordinator & Quy trình đối soát và thanh toán B8 không bao gồm những việc gì? & \texttt{brd-\allowbreak{}8-\allowbreak{}settlement-\allowbreak{}and-\allowbreak{}payment-\allowbreak{}tracking} & --/--/-- & Correct \\
+    \hline
+    brd-005 & Buyer & Quy trình xác minh vùng sản xuất B0.4 gồm những bước nào? & \texttt{-\allowbreak{}-\allowbreak{}} & -- & Correct (false alarm) \\
+    \hline
+    \caption{Evaluation questions and the result of each one}
+    \label{tab:ai-eval-questions}
+\end{longtable}
+}
