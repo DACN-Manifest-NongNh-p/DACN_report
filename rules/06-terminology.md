@@ -56,6 +56,66 @@ Source: `farmora_docs` (`README.md`, `analysis/`, `data-specification/`).
 | Đối soát | Settlement |
 | Nghĩa vụ thanh toán | Payment obligation |
 
+## AI architecture
+
+Source: `farmora_docs/AI Architecture/`. In the Vietnamese version the English term follows in parentheses at first use.
+
+| Vietnamese | English |
+|---|---|
+| Trí tuệ nhân tạo | Artificial intelligence (AI) |
+| Mô hình ngôn ngữ lớn | Large language model (LLM) |
+| Tác tử | Agent |
+| Bộ điều phối tác tử | Agent orchestrator |
+| Bộ định tuyến ý định | Intent router |
+| Quản lý hội thoại | Conversation management |
+| Bộ nhớ ngắn hạn / dài hạn | Short-term / long-term memory |
+| Quản lý trạng thái | State management |
+| Chuỗi suy luận | Chain-of-thought (CoT) |
+| Bộ chọn công cụ | Tool selector |
+| Bộ lọc quyền | Permission filter |
+| Đánh giá rủi ro | Risk assessment |
+| Truy xuất và xếp hạng lại | Retrieval and reranking |
+| Lời nhắc hệ thống | System prompt |
+| Khuôn mẫu kết quả | Result template |
+| Nạp tri thức | Ingestion |
+| Cổng tiếp nhận | Ingestion gateway |
+| Kiểm tra hợp lệ | Validation |
+| Khử trùng lặp | Deduplication |
+| Tiến trình xử lý | Worker |
+| Làm sạch / phân đoạn | Clean / chunk |
+| Bổ sung siêu dữ liệu | Metadata enrichment |
+| Trích xuất tri thức | Knowledge extraction |
+| Thực thể / quan hệ | Entity / relation |
+| Vector nhúng / mô hình nhúng | Embedding / embedding model |
+| Lập chỉ mục | Indexing |
+| Đối chiếu chéo | Cross reference |
+| Quản lý phiên bản | Versioning |
+| Cơ sở dữ liệu vector / đồ thị | Vector / graph database |
+| Sinh câu trả lời tăng cường bằng truy xuất | Retrieval-augmented generation (RAG) |
+| Truy xuất lai | Hybrid retrieval |
+| Gộp thứ hạng nghịch đảo | Reciprocal rank fusion (RRF) |
+| Bí danh chỉ mục | Index alias |
+| Gọi hàm | Function calling |
+| Lượt (của trợ lý) | Turn |
+| Ảnh chụp trang | Page snapshot |
+| Kho tri thức | Knowledge base |
+
+## Real-time architecture
+
+Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
+
+| Vietnamese | English |
+|---|---|
+| Sổ lệnh | Order book |
+| Lệnh mua / lệnh bán | Buy order / sell order |
+| Kênh sự kiện | Event bus |
+| Cổng thời gian thực | Real-time gateway |
+| Redis Sentinel: nút chính, nút bản sao, nút giám sát | Redis Sentinel: master, replica, sentinel node |
+| Bảng outbox / thành phần chuyển tiếp outbox | Outbox table / outbox relay |
+| Tiến trình cập nhật trạng thái | Projection worker |
+| Bộ cân bằng tải | Load balancer |
+| Kênh phát--nhận | Publish--subscribe (Pub/Sub) channel |
+
 ## Adding terms
 
 - Add a term here **before** using it in the report, in the same pull request.

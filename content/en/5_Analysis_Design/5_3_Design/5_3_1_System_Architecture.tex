@@ -2,6 +2,89 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsubsection{System architecture}
-% The general architecture with a component diagram, and the architecture
-% with the selected technologies.
-% TODO
+\label{sec:system-architecture}
+% Sources: farmora_docs/System Architecture/ (Component Diagram.drawio, Component Diagram - Technology.drawio,
+%          Realtime Architecture.drawio); farmora_docs/README.md section 2; farmora_docs/analysis/3. and 3.3.;
+%          S2 README.md (implementation status); Arch.pdf (the team's October architecture).
+% TODO: the team must approve the component diagram; export image/chapter5/component-diagram.png and component-diagram-technology.png.
+% TODO: the real-time diagram was redrawn to follow NFR-B3.3-06 (public / per-user / per-auction channels, outbox,
+%       Sentinel, load balancer); the team must approve it and decide Q-07 (B3.3) and Q-02 (B3.2).
+% TODO: the team must confirm the reasoning drawn from the diagrams' structure (modules split by B0--B8; three real-time layers).
+
+Farmora's architecture is presented from three viewpoints: the component diagram shows the components and their relations, the technology view ties each component to the technology chosen for it, and the real-time architecture shows how market data reaches users. The architecture of the AI component is presented separately in Section~\ref{sec:ai-model-design}.
+
+\paragraph{Overall architecture}
+
+Figure~\ref{fig:component-diagram} is Farmora's component diagram. The system has six groups: the web application, the business module, the identity provider, the event bus with the real-time components, the AI service and the storage node. Each component is colored by how far it was implemented in the specialized project phase: implemented, partly implemented, or designed only. Solid lines are implemented flows; dashed lines are flows that are designed only.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/component-diagram.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/component-diagram.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: component-diagram.png}}}
+    \caption{Component diagram of Farmora}
+    \label{fig:component-diagram}
+\end{figure}
+
+The web application is the users' single entry point. It has four components: the role-based user interface, the AI assistant widget, the live market board and the login component. Users sign in through the identity provider; the application then calls the business module's API with the token issued by the identity provider, and the business module checks that token before processing the request.
+
+The business module is split into components that follow the process groups of the business documents: identity and verification (B0, B0-Buyer), supply, made of production plans and Supply Lots (B1, B2), trading, made of procurement, auctions and the matching engine (B3), term sheets and contracts (B4), transportation (B5, B6), and delivery and settlement (B7, B8). The three remaining components serve the whole system: catalog and configuration, notification, and the component that forwards requests to the AI assistant. With this split, the scope of each component can be checked directly against the requirement document of the corresponding process group. In the specialized project phase, the catalog and configuration component and the assistant proxy were implemented; the identity and notification components were partly implemented; the other business components are designed only, and their user interfaces run on sample data.
+
+The components communicate in two ways. Synchronous communication is used for requests that need an immediate answer: the web application calls the business module, and the business module reads and writes the databases and forwards questions to the AI service. Asynchronous communication goes through the event bus: the business module publishes events, and the real-time worker and the ingestion pipeline consume them. The event bus has three groups of topics: market and trading data (matching sessions, orders, auctions), business events, and documents to be ingested.
+
+The AI service receives requests only from the business module, never directly from the browser. During ingestion it reads the operating parameters from the catalog and configuration component; when answering it calls a third-party large language model. The storage node has five stores: a relational database for business data; Redis for caching, hold locks and real-time publishing; Elasticsearch for search and vectors; a graph database for the AI component's knowledge; and file storage for evidence files such as verification documents and delivery evidence.
+
+The current diagram is the result of revising the team's October architecture. The earlier version had a VNPay payment gateway, an API gateway in front of the business module, and two machine learning models for spoilage prediction and matching. The payment gateway was removed because the business documents state that Farmora does not integrate online payment gateways in the current scope; the API gateway was removed because the web application calls the business module directly, and token checks are done by the business module; the two machine learning models were replaced by a retrieval-based assistant, because the business documents do not use AI to grade quality automatically, and matching is done by the matching engine following the rules of B3.3.
+
+\paragraph{Architecture with the selected technologies}
+
+Figure~\ref{fig:component-diagram-technology} ties each component to the technology chosen for it: React 19 and Vite for the web application; Spring Boot 3.5 on Java 21 for the business module; Keycloak 26 for the identity provider; Kafka for the event bus; Python 3.12 and FastAPI for the AI service, with the bge-m3 embedding model and the Gemini large language model; PostgreSQL 16, Redis, Elasticsearch 8.17 and MinIO for the storage node. No product has been chosen for the graph database yet. The reasons for these choices are given in Section~\ref{sec:ai-technologies} and the other parts of the technology solution.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/component-diagram-technology.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/component-diagram-technology.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: component-diagram-technology.png}}}
+    \caption{Architecture of Farmora with the selected technologies}
+    \label{fig:component-diagram-technology}
+\end{figure}
+
+\paragraph{Real-time architecture}
+
+Of Farmora's three trading mechanisms, agricultural order matching (B3.3) is designated as the main channel. Buyers place buy orders and suppliers place sell orders from a Supply Lot; the orders are kept in an order book and matched in three sessions a day, at 08:00, 11:00 and 14:00, with the order book closing 10 minutes before each match time. In auctions (B3.2), the remaining time of a session must be updated for buyers without reloading the page. These requirements call for data to be pushed to users when it changes. At the same time, the B3.3 specification limits what is public: users see only their own orders, other users' limit prices are not public, and the clearing price and aggregate volume are published after each session. The real-time architecture in Figure~\ref{fig:realtime-architecture} is therefore designed around one principle: data is classified by who may see it at the moment it is published, instead of being broadcast to every user.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/realtime-architecture.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/realtime-architecture.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: realtime-architecture.png}}}
+    \caption{Real-time architecture of Farmora}
+    \label{fig:realtime-architecture}
+\end{figure}
+
+On the write path, users place, amend or cancel orders, or submit bids, through the business module's API with the token issued by the identity provider. The business module validates the request and reserves the quantity on the Supply Lot; the matching engine runs the matching sessions, and the auction component manages the timer and the bids. Each change is written to PostgreSQL, the source of truth, together with a row in an outbox table, in a single database transaction. The outbox relay reads this table and publishes events to Kafka only after the transaction has been committed. This meets the B3.3 requirement that session results are recorded atomically, and ensures that users never receive a result that is later rolled back.
+
+Events are split into three topics by who may see them, as shown in Table~\ref{tab:realtime-topics}. The partition key keeps events in order within one product, one user or one auction.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3cm}|p{2.6cm}|p{6.6cm}|p{2.4cm}|}
+        \hline
+        \textbf{Topic} & \textbf{Scope} & \textbf{Content} & \textbf{Partition key} \\
+        \hline
+        \texttt{market.session} & Public & Session status, time to cut-off, clearing price and aggregate volume after the session & Product code \\
+        \hline
+        \texttt{order.events} & Per user & Status of the user's own orders, match results to confirm, holds & User id \\
+        \hline
+        \texttt{auction.events} & Per auction & Remaining time, bids & Auction id \\
+        \hline
+    \end{tabular}
+    \caption{Topics of the real-time architecture}
+    \label{tab:realtime-topics}
+\end{table}
+
+The projection worker reads the three topics and does two things in Redis: it writes the latest state of each product, user and auction, then publishes a message on the matching publish--subscribe (Pub/Sub) channel, namely \texttt{public:market:\{product\}}, \texttt{user:\{userId\}} or \texttt{auction:\{auctionId\}}. Redis runs in Sentinel mode with one master node, two replica nodes and three sentinel nodes; when the master fails, the sentinels vote to promote a replica in its place.
+
+On the push path, the live market board opens a Server-Sent Events (SSE) connection with the token, through a load balancer, to one of N identical real-time gateways. The gateway checks the token against the identity provider's keys and allows subscriptions only to the channels the user may see: the public channel, the user's own channel, and the channels of auctions the user owns or takes part in. On connection, the gateway first sends the latest state read from Redis and then streams the changes; when the connection drops, the browser reconnects and resumes after the last event it received, using the \texttt{Last-Event-ID} value. SSE was chosen because the data only needs to flow one way, from the server to the browser; every write still goes through the business module's API.
+
+This design splits data delivery into three layers: an event layer (Kafka), a state layer (Redis) and a delivery layer (the real-time gateways). Because the gateways hold no state and read only from Redis, the number of gateways can grow with the number of connected users without affecting the business module or the event bus. Two questions in the business documents are still open and are noted on the diagram: whether the order book is public (Q-07 of B3.3), and whether buyers may see each other's bids (Q-02 of B3.2). The current design keeps the order book private; if the team decides to make it public, only one more topic is needed, carrying aggregated market depth without identities. The real-time architecture has not been implemented in the specialized project phase.

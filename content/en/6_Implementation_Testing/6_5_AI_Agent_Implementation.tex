@@ -2,10 +2,115 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{AI agent implementation}
-% Source of truth: agri-supply-demand-platform/ai/
+\label{sec:ai-agent-implementation}
+% Sources: S2 agri-supply-demand-platform (dev branch): ai/, docs/policy/, compose.yml, docker/elasticsearch/,
+%          backend/.../AssistantService.java, AssistantController.java, application.yml,
+%          frontend/src/components/chatbot/.
+% TODO: docs/policy/business/ and ai/scripts/sync_farmora_docs.py are not committed yet; check again once merged.
+% TODO: the team must confirm the design-versus-implementation table (Table tab:ai-design-vs-implementation).
+
+In the specialized project phase, the AI component was implemented for the platform's assistant: it answers questions about Farmora's policies from the policy texts, with citations, and acts on the page for the user when asked. The assistant is built as a separate Python service behind the Spring Boot API. The browser never calls the AI service directly: the Spring Boot API checks the token issued by Keycloak, determines the user's role from the token and only then forwards the request. This arrangement follows from the need to restrict documents by role: the role decides which documents the assistant may read, so it must come from a verified token, not from data sent by the browser.
+
+Table~\ref{tab:ai-design-vs-implementation} compares the components of the design in Section~\ref{sec:ai-model-design} with what has been implemented. The implementation follows two main ideas of the design, namely that knowledge is released in versions and that every data access passes through a permission filter, but at the scale of a single service: there is no Kafka, graph database, MCP server or multi-agent setup yet.
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{5cm}|p{10cm}|}
+    \hline
+    \textbf{Design component} & \textbf{What has been implemented} \\
+    \hline
+    \endhead
+    Ingestion gateway, validation, deduplication & Checks of the header block of each document and of duplicate document ids; no separate gateway \\
+    \hline
+    Kafka, parallel workers & Not yet; ingestion runs synchronously, when the service starts or when it is called \\
+    \hline
+    Clean, chunk, metadata enrichment & Chunking by level-three heading; metadata taken from the document header block \\
+    \hline
+    Knowledge extraction, graph database & Not yet \\
+    \hline
+    Embedding, vector indexing & bge-m3 model; Elasticsearch index \\
+    \hline
+    Change detection & Hash of model and content; unchanged chunks reuse their vectors \\
+    \hline
+    Quality gate & Not yet; the \texttt{ai/eval/} folder only describes the evaluation question set so far \\
+    \hline
+    Versioning and activation & Each ingestion creates a new versioned index, then moves the alias to it in a single operation \\
+    \hline
+    Agent orchestrator, large language model, system prompt & Function-calling loop with Gemini; system prompt that depends on the user's role \\
+    \hline
+    Result template & Rules in the prompt: short answers, citations as numbers in square brackets \\
+    \hline
+    Intent router & Not yet; the model decides by itself whether to call a tool \\
+    \hline
+    Short-term and long-term memory & Short-term: the last 10 messages and the state of the running turn; long-term: not yet \\
+    \hline
+    Planning, state management & A \texttt{plan} tool that announces 2--6 steps; turn state kept in the service's memory \\
+    \hline
+    Tool selector, agents & The knowledge and UI action agents are implemented as tools of a single agent (seven tools); the data and web research agents are not yet \\
+    \hline
+    Permission filter & Documents filtered by role at retrieval time \\
+    \hline
+    Risk assessment, web interaction & Page actions run in the browser; consequential buttons need the user's consent \\
+    \hline
+    Retrieval and reranking & Hybrid BM25 and kNN retrieval merged with RRF; no reranking step yet \\
+    \hline
+    MCP server, web search, local data & Not yet \\
+    \hline
+    \caption{Design and implementation of the AI component}
+    \label{tab:ai-design-vs-implementation}
+\end{longtable}
+}
 
 \subsubsection{Directory structure}
-% TODO
+
+The source code of the AI component consists of the \texttt{ai/} folder and the knowledge base in \texttt{docs/policy/} of the code repository. The top-level structure is shown below; the full directory tree and the role of each file are given in Appendix~\ref{app:ai-implementation}.
+
+\begin{minted}[fontsize=\small]{text}
+ai/
+    app/
+        main.py       config.py       es.py
+        ingest/       retrieval/      agent/
+    scripts/
+    eval/
+    Dockerfile
+    requirements.txt
+docs/policy/
+    *.md
+    business/
+\end{minted}
+
+\paragraph{Knowledge base}
+The knowledge base has two parts. The first is seven hand-written policy documents for users: terms of use, auction rules, holds and cancellation, freshness standards, delivery responsibility, and two FAQ documents for suppliers and buyers. Each document starts with a header block giving its id, title, the roles allowed to read it, language, version and effective date. The documents follow writing rules that suit chunking: each level-three heading covers one whole question or rule and names its subject again instead of writing ``as above'', because each chunk is retrieved on its own. Numbers that the admin can change, such as the hold period or the deposit rate, are not written out but written as \texttt{\{\{rule:<key>\}\}}; at ingestion time the current value is fetched from the platform's API, so the assistant's answers always match the parameters in force. Per-user data, such as orders or bids, is never indexed.
+
+The second part is fourteen business documents, the overview and the business requirement documents B0 to B8, synchronized from the \texttt{farmora\_docs} repository by the \texttt{sync\_farmora\_docs.py} script. The script builds the header block from each document's information table, keeps three heading levels, drops the table of contents, the traceability matrix and the diagrams, and splits long tables into several tables that repeat the header row, so each chunk keeps its column names. Because these documents are still drafts and describe the designed process, they are available only to coordinators and admins. When chunked, the seven policy documents give 109 chunks and the fourteen business documents give 565 chunks.
+
+\paragraph{Knowledge ingestion (\texttt{app/ingest/})}
+Ingestion has four steps: reading the documents and filling in the operating parameters, chunking, embedding and indexing. Each document is split at its level-three headings; a chunk longer than 400 words is split further at blank lines, while tables and lists are kept whole. The text that is embedded holds both the heading path (document title, section, subsection) and the chunk's text, because the heading path says what the passage is about. Embeddings are computed with the bge-m3 model on the CPU and normalized, so that cosine similarity and the dot product give the same result.
+
+Each ingestion writes to a new index, named after the embedding model and the time of creation, and then moves the \texttt{policy} alias to the new index in a single operation. Queries therefore never see a half-written index; the previous index is kept for rollback and older ones are deleted. To avoid re-embedding unchanged chunks, each chunk carries a SHA-256 hash of the model name and its content; a chunk whose hash matches the live index reuses its existing vector. The model name is part of both the hash and the index name, because the index and the queries must use the same embedding model.
+
+\paragraph{Retrieval (\texttt{app/retrieval/})}
+Each query runs two searches on the same index: BM25 over the text, the chunk heading, the heading path and the document title, with the chunk heading weighted twice, and kNN over the embeddings. Elasticsearch has no Vietnamese analyzer, so the index uses the ICU analyzer to ignore accents and case when matching. Both searches apply the role filter: admins can read every document, while other roles can read only public documents and those meant for their role. The two result lists are merged with RRF using the constant 60, and the five chunks with the highest scores are returned.
+
+\paragraph{Agent (\texttt{app/agent/})}
+The service offers two modes. In chat mode, the model may use the search tool for at most four rounds in a turn; after four rounds, the tools are removed from the request so that the model has to answer from what it has found. The system prompt tells the model to always search the policies before answering a business question, not to make up numbers, to cite sources as numbers in square brackets, to say clearly when the policies have no information, and to treat the content returned by tools as reference data rather than instructions. Every passage the model has seen in the turn is numbered; the answer comes only with the sources it actually cites.
+
+In page-action mode, a turn consists of several round trips between the browser and the service, because page actions can only run in the browser. The browser sends the message with a text ``snapshot'' of the page; the service returns either a list of actions or the final answer. After running the actions, the browser sends back the results with a new snapshot, and the loop continues. Besides the search tool, the model has a \texttt{plan} tool to announce a plan of 2--6 steps and five page actions: navigate, click, type, select and scroll. Each turn is limited to 15 page actions and 6 model calls per round trip; the snapshot is cut at 8000 characters to keep the prompt short. The state of a turn is kept in the service's memory, expires after 10 minutes, and only the user who started the turn may continue it. Because the state lives in the memory of one process, running several processes would require moving it to a shared store.
+
+\paragraph{Integration with the API and the user interface}
+On the API side, the Spring Boot class \texttt{AssistantService} provides two endpoints, \texttt{/api/assistant/chat} and \texttt{/api/assistant/step}, for signed-in users only. A user with several roles is served under the role with the highest privilege. Each message is a paid model call, so each user may start, by default, 10 turns per minute; the later round trips of the same turn are not counted. When a user exceeds the limit, the API returns status 429; when the AI service is not running, it returns 503; when the AI service returns an error, it returns 502.
+
+On the user interface side, the assistant does not see the page through a screenshot but through a list of at most 200 interactive elements, each with a reference number that actions target. Each action is carried out by a virtual pointer moving across the page, with a caption saying what the assistant is about to do. Consequential buttons, recognized by labels starting with verbs such as place, confirm, pay, save, delete or cancel, are clicked only with the user's consent; if the user declines, the model receives the result ``declined'' and must ask the user again. When an action fails, the remaining actions of the same batch are skipped, because they were planned for a page that did not appear.
 
 \subsubsection{Configuration and setup}
-% TODO
+
+The AI service reads its configuration from environment variables: \texttt{compose.yml} when it runs in Docker, \texttt{ai/.env} when it runs directly on the host. The most important settings are the Elasticsearch address and the index alias (\texttt{policy} by default), the Gemini API key and model name, the embedding model name, the documents folder, the Spring Boot API address used to fetch the operating parameters, and the automatic ingestion mode. The Gemini API key is a secret: it is set only in \texttt{ai/.env} and never committed to the repository. Changing the embedding model requires a full re-index, because vectors from different models cannot be compared with each other. The automatic ingestion mode takes one of three values: \texttt{always} ingests at every start, \texttt{missing} ingests only when there is no index yet, and \texttt{off} does not ingest. The default is \texttt{off} on the host and \texttt{always} in Docker; thanks to vector reuse, ingestions after the first one are fast. The full list of environment variables is given in Appendix~\ref{app:ai-implementation}.
+
+When run in Docker, \texttt{compose.yml} starts two related services. The \texttt{elasticsearch} service uses an Elasticsearch 8.17 image with the \texttt{analysis-icu} plugin installed, runs a single node with security turned off, and is therefore meant for development only. The \texttt{ai} service is built from \texttt{ai/Dockerfile} on Python 3.12, installs the CPU-only build of PyTorch, exposes port 8000, mounts the \texttt{docs/} folder read-only, and keeps the downloaded embedding model (about 2~GB) in a separate volume so that it is not downloaded again after each rebuild. The \texttt{ai} service starts only once Elasticsearch is healthy, and automatic ingestion runs in a background thread that waits up to 180~seconds for Elasticsearch. The services are started as follows:
+
+\begin{minted}[fontsize=\small]{bash}
+docker compose up -d --build elasticsearch ai
+curl http://localhost:8000/health
+\end{minted}
+
+The \texttt{/health} endpoint reports the state of Elasticsearch, whether the index exists, the model names, whether the Gemini key is configured, and the result of the automatic ingestion. On the API side, Spring Boot reads the AI service address from \texttt{AI\_SERVICE\_URL} (default \texttt{http://localhost:8000}) and the message limit from \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} (default 10). The connection to the AI service times out after 3~seconds; the response timeout is 120~seconds, because a turn may search several times and each model call may take up to 60~seconds.

@@ -2,4 +2,134 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsubsection{AI model design}
-% TODO
+\label{sec:ai-model-design}
+% Source: S1, farmora_docs/AI Architecture/ (Ingestion Architecture.drawio, Agent Architecture.drawio).
+% TODO: the diagrams have not been formally approved by the team; update this section if they change.
+% TODO: the team must confirm the design rationale that is reasoned from the structure of the diagrams
+%       (decoupling of the two architectures, parallel workers, classifying intents first).
+
+The AI component of Farmora is designed as two separate architectures connected through data. The ingestion architecture brings data from its sources into the knowledge stores; the agent architecture uses those stores to serve user requests. The two architectures meet at three data stores that appear in both diagrams: a vector database, a graph database and local data. With this separation, changing how knowledge is ingested does not require changing how the agent accesses it, and vice versa. This section presents the design; what was implemented in the specialized project phase is described in Section~\ref{sec:ai-agent-implementation}.
+
+\paragraph{Ingestion architecture}
+% TODO: the team must approve the redrawn ingestion diagram (sources, trigger, dead-letter paths, change detection,
+%       access metadata, quality gate, local data); export image/chapter5/ai-ingestion-architecture.png.
+
+Figure~\ref{fig:ai-ingestion-architecture} shows the ingestion flow, which passes through four consecutive stages: intake, document processing, knowledge building and release.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/ai-ingestion-architecture.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-ingestion-architecture.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-ingestion-architecture.png}}}
+    \caption{Ingestion architecture of the AI component}
+    \label{fig:ai-ingestion-architecture}
+\end{figure}
+
+Knowledge comes from three sources: the policy documents for users, the business documents synchronized from the project documentation, and the operating parameters that the admin can change, fetched directly from the business module's API. Ingestion is triggered when the service starts, when a rebuild is requested, when a document changes or when the admin changes a parameter. The assistant's answers are therefore always based on the document versions and parameter values in force.
+
+In the intake stage, data passes through the ingestion gateway and then through two checks in turn. Validation confirms that each document has a complete header block, with its id, title and the roles allowed to read it, declares every parameter it uses, and does not share its id with another document. Deduplication and change detection computes a hash from the embedding model and the content, and skips the parts that have not changed since the version in use. Only new or changed parts are put on Kafka's Processing Document topic; invalid documents go to the Dead-letter Topic to be inspected, fixed and replayed, instead of stopping the whole run.
+
+In the document processing stage, several workers read from Kafka and run in parallel, each performing the same three steps: clean, chunk and metadata enrichment. The metadata attached to each chunk holds the roles allowed to read it, the heading path, the document id, the version, the effective date and the source file. The list of roles allowed to read is the data the agent architecture's permission filter uses at retrieval time; it is the direct link between the two architectures. A worker that still fails after several retries also sends the document to the Dead-letter Topic. Organizing the work as identical parallel workers allows more workers to be added as the volume of documents grows, without changing the processing steps.
+
+In the knowledge building stage, the ingestion orchestrator splits the flow into two independent branches. The knowledge branch performs knowledge extraction to obtain entities and relations, followed by knowledge indexing. The vector branch computes embeddings with the embedding model, followed by vector indexing. The same embedding model also embeds the queries in the agent architecture's retrieval step, because vectors from different models cannot be compared with each other.
+
+In the release stage, the two branches meet at the cross-reference step, where entities are linked to the passages they were extracted from. Versioning creates a new index version, named after the embedding model and the time of creation. Before the new version is put into use, the quality gate runs the evaluation question set; if the retrieval hit rate does not reach the threshold, the version in use is kept. When it passes, knowledge version activation switches to the new version in a single operation, writes it to the graph database and the vector database, and keeps the previous version for rollback. The local data store keeps a snapshot of the documents of each version, for rollback and later checks. Table~\ref{tab:ai-ingestion-stages} summarizes the four stages of the architecture.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+        \hline
+        \textbf{Stage} & \textbf{Components in the diagram} \\
+        \hline
+        Intake & Data sources (policy documents, business documents, operating parameters), ingestion trigger, ingestion gateway, validation, deduplication and change detection, Kafka (Processing Document, Dead-letter Topic) \\
+        \hline
+        Document processing & Parallel workers, each performing clean, chunk and metadata enrichment (roles allowed to read, heading path, version) \\
+        \hline
+        Knowledge building & Ingestion orchestrator; knowledge branch (knowledge extraction, entities, relations, knowledge indexing); vector branch (embedding, embedding model, vector indexing) \\
+        \hline
+        Release & Cross reference, versioning, quality gate, knowledge version activation; graph database, vector database, local data \\
+        \hline
+    \end{tabular}
+    \caption{Stages of the ingestion architecture}
+    \label{tab:ai-ingestion-stages}
+\end{table}
+
+\paragraph{Agent architecture}
+% Source: farmora_docs/AI Architecture/Agent Architecture.drawio (redrawn, with the orchestrator opened up);
+%         the orchestrator steps follow ai/app/agent/ (loop.py, step.py, sessions.py) and ai/README.md.
+% TODO: the team must approve the diagram, in particular the names and tasks of the four agents; export image/chapter5/ai-agent-architecture.png.
+
+Figure~\ref{fig:ai-agent-architecture} shows the agent architecture. The user sends a request through the chatbox; the request passes through the business module, where the token is checked, the user's role is determined and the number of turns per user is limited, and only then reaches the agent orchestrator. The architecture has three parts: the orchestrator in the middle decides how a turn is processed; the large language model (LLM) and four agents on the right do the reasoning and the acting; the data sources sit behind the permission filter.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/ai-agent-architecture.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-agent-architecture.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-agent-architecture.png}}}
+    \caption{Agent architecture of the AI component}
+    \label{fig:ai-agent-architecture}
+\end{figure}
+
+The orchestrator's tool selector dispatches requests to four agents, divided by kind of source: the knowledge agent retrieves policies and business documents; the UI action agent navigates, clicks, types, selects and scrolls on the page; the data agent reads the user's own data, such as lots, orders or bids, through the platform's APIs, because this data is never indexed; and the web research agent fetches external information. The output of all four agents goes into the permission filter, which filters by role and data owner; no agent accesses a data source directly. Behind the permission filter, each kind of source has its own access path: web interaction, which runs in the user's browser, goes through a risk assessment step, meaning that consequential actions need the user's consent; the vector database and the graph database are accessed through a retrieval and reranking step; local data and web search are accessed directly. These sources sit inside an MCP server. Access rights are therefore checked at one common point in front of every data source, while risk is assessed separately for page actions. Table~\ref{tab:ai-agent-components} groups the components of the agent architecture by function.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+        \hline
+        \textbf{Group} & \textbf{Components in the diagram} \\
+        \hline
+        Interaction & User, chatbox, forwarding component in the business module \\
+        \hline
+        Orchestration & Agent orchestrator: input guard, context builder, intent router, planner, tool dispatcher, loop controller, response composer, state manager \\
+        \hline
+        Context & System prompt, result template, page snapshot, short-term memory, long-term memory \\
+        \hline
+        Reasoning & Large language model, ReAct and CoT planning \\
+        \hline
+        Execution & Knowledge, UI action, data and web research agents \\
+        \hline
+        Control & Permission filter, risk assessment, loop controller \\
+        \hline
+        Data sources & MCP server: web interaction, local data, vector database, graph database, web search; retrieval and reranking \\
+        \hline
+    \end{tabular}
+    \caption{Component groups of the agent architecture}
+    \label{tab:ai-agent-components}
+\end{table}
+
+\paragraph{Agent orchestrator}
+
+The orchestrator consists of seven steps and a state manager, shown in the central frame of Figure~\ref{fig:ai-agent-architecture}; Table~\ref{tab:ai-orchestrator-steps} summarizes the task of each step.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+        \hline
+        \textbf{Step} & \textbf{Task} \\
+        \hline
+        1. Input guard & Limits message length; treats tool output as data, not instructions \\
+        \hline
+        2. Context builder & Conversation management: combines the role-specific system prompt, the result template, the page snapshot, short-term memory, long-term memory and the new message \\
+        \hline
+        3. Intent router & Classifies the request and decides which tools the LLM may use: none for simple questions; the knowledge agent for search and summarization; a plan and every tool for composite requests \\
+        \hline
+        4. Planner & Calls the LLM for every type of request, with the context and the allowed tools; receives a final answer or tool calls; announces multi-step plans \\
+        \hline
+        5. Tool dispatcher & Runs server-side tools; returns page actions to the browser and resumes the turn when their results arrive \\
+        \hline
+        6. Loop controller & Limits rounds, page actions, model calls and the time of each call; at a limit, removes the tools so the LLM must answer \\
+        \hline
+        7. Response composer & Checks the answer against the result template; maps the citations to their sources; adds the plan progress \\
+        \hline
+        State manager & Keeps the conversation, pending calls, plan and step counters between round trips; only the user who started a turn may resume it \\
+        \hline
+    \end{tabular}
+    \caption{Steps of the agent orchestrator}
+    \label{tab:ai-orchestrator-steps}
+\end{table}
+
+The first three steps prepare the input. The context builder handles conversation management: the user's query is enriched with context made of the role-specific system prompt, the result template that sets the answer format, the current page snapshot, short-term memory holding the most recent messages, and long-term memory. The intent router then classifies the request into one of four types: simple question answering (SimpleQA), composite request (Composite), summarization (Summarization) and search (Search). Every type of request is answered by the LLM; the intent only decides which tools the LLM may use. For a simple question, the LLM is called once without tools, but still writes the answer following the result template; for search and summarization, the LLM may use the knowledge agent; for a composite request, the LLM makes a multi-step plan and may use every tool. Simple questions therefore cost no extra retrieval rounds, while every answer keeps the same format.
+
+The core of the orchestrator is the loop between the planner and the tool dispatcher, following the ReAct (Reasoning and Acting) approach combined with chain-of-thought (CoT): the LLM reasons to choose an action, the tool dispatcher carries out the action through the agents, and the result is fed back to the LLM to reason again, until the LLM returns a final answer. Since the LLM already follows the result template for the format, the response composer only checks the answer and maps the citations to their sources. The loop controller exists so that every turn ends: an overloaded model can hold a request for minutes, and a model that keeps calling tools may never answer, so both the number of rounds and the waiting time must be bounded.
+
+Because page actions can only run in the user's browser, a turn may take several round trips between the browser and the AI service: the tool dispatcher returns the actions to the browser, and the turn resumes when the browser sends back the results with a new page snapshot. The state manager keeps the whole turn between these round trips, so the browser does not have to resend the conversation. The concrete limits of each step and what has been implemented are given in Section~\ref{sec:ai-agent-implementation}.
