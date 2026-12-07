@@ -2,4 +2,114 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Đánh giá phía back-end}
-% TODO
+\label{sec:backend-evaluation}
+% Nguồn: đo ngày 2026-12-07 trên agri-supply-demand-platform, nhánh dev, commit f391c0f.
+%        Số liệu thô: eval_results/2026-12-07/ (mvn-test.log, api-fresh.log, latency-public.json).
+% TODO: đo thời gian phản hồi của các API cần đăng nhập (/api/me, /api/admin/users) sau khi nạp tài khoản test
+%       vào Keycloak cục bộ (docker/keycloak/seed/).
+
+Phía back-end được đánh giá trên ba mặt: kiểm thử tự động, khả năng khởi tạo lược đồ cơ sở dữ liệu từ đầu, và thời gian phản hồi của API. Mọi phép đo được thực hiện ngày 07/12/2026 trên mã nguồn ở commit \texttt{f391c0f} của nhánh \texttt{dev}, trên một máy Apple M2 với 16~GB bộ nhớ, macOS 15.7.3, Java 21.0.8 và Maven 3.9.11.
+
+\subsubsection{Kiểm thử tự động}
+
+Bộ kiểm thử của back-end gồm 23 ca kiểm thử trong năm lớp, chạy bằng lệnh \texttt{mvn test}. Ba lớp kiểm thử tầng điều khiển (controller) chạy API trong môi trường kiểm thử của Spring với token giả lập theo từng vai trò, không cần cơ sở dữ liệu hay Keycloak; hai lớp còn lại kiểm thử trực tiếp tầng dịch vụ. Bảng~\ref{tab:be-tests} tóm tắt kết quả: cả 23 ca đều đạt, và toàn bộ lần chạy, kể cả biên dịch, mất 3,55~giây.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+        \hline
+        \textbf{Lớp kiểm thử} & \textbf{Số ca} & \textbf{Nội dung} & \textbf{Kết quả} \\
+        \hline
+        \texttt{UserControllerSecurityTest} & 5 & Ghi nhận người dùng khi đăng nhập; chỉ quản trị viên xem và đồng bộ danh sách người dùng & 5/5 đạt \\
+        \hline
+        \texttt{SiteControllerSecurityTest} & 4 & Ai cũng đọc được nội dung trang; chỉ quản trị viên đổi thông số vận hành & 4/4 đạt \\
+        \hline
+        \texttt{AssistantControllerSecurityTest} & 4 & Chỉ người đã đăng nhập dùng được trợ lý; tin nhắn rỗng bị từ chối & 4/4 đạt \\
+        \hline
+        \texttt{PlatformRuleServiceTest} & 7 & Giá trị mặc định, lưu và khôi phục thông số; từ chối giá trị ngoài khoảng và các cặp giá trị mâu thuẫn & 7/7 đạt \\
+        \hline
+        \texttt{AssistantServiceTest} & 3 & Xác định vai trò có quyền cao nhất; báo lỗi khi dịch vụ AI không chạy; giới hạn số lượt & 3/3 đạt \\
+        \hline
+        \textbf{Tổng} & \textbf{23} & & \textbf{23/23 đạt} \\
+        \hline
+    \end{tabular}
+    \caption{Kết quả kiểm thử tự động phía back-end}
+    \label{tab:be-tests}
+\end{table}
+
+Trọng tâm của bộ kiểm thử là phân quyền, vì đây là quy tắc chung của toàn bộ API: chỉ tin vào token, và các API quản trị phải được kiểm tra quyền. Bảng~\ref{tab:be-security-cases} liệt kê các trường hợp phân quyền đã được kiểm thử.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.6cm}|p{4.2cm}|p{3.3cm}|p{2.4cm}|}
+        \hline
+        \textbf{API} & \textbf{Người gọi} & \textbf{Kết quả mong đợi} & \textbf{Thực tế} \\
+        \hline
+        \texttt{GET /api/public/site} & Chưa đăng nhập & 200 & 200 \\
+        \hline
+        \texttt{PUT /api/admin/rules} & Chưa đăng nhập & 401 & 401 \\
+        \hline
+        \texttt{PUT /api/admin/rules} & Điều phối viên & 403 & 403 \\
+        \hline
+        \texttt{PUT /api/admin/rules} & Quản trị viên & 200 & 200 \\
+        \hline
+        \texttt{GET /api/me} & Chưa đăng nhập & 401 & 401 \\
+        \hline
+        \texttt{GET /api/admin/users} & Đơn vị thu mua & 403 & 403 \\
+        \hline
+        \texttt{POST /api/admin/users/sync} & Điều phối viên / quản trị viên & 403 / 200 & 403 / 200 \\
+        \hline
+        \texttt{POST /api/assistant/chat}, \texttt{/step} & Chưa đăng nhập & 401 & 401 \\
+        \hline
+        \texttt{POST /api/assistant/chat} & Đơn vị thu mua, tin nhắn rỗng & 400 & 400 \\
+        \hline
+    \end{tabular}
+    \caption{Các trường hợp phân quyền được kiểm thử}
+    \label{tab:be-security-cases}
+\end{table}
+
+Bộ kiểm thử hiện chỉ bao phủ các phần đã hiện thực của back-end: phân quyền ở tầng điều khiển, thông số vận hành và thành phần chuyển tiếp trợ lý. Chưa có kiểm thử tích hợp với cơ sở dữ liệu thật, và các mô-đun nghiệp vụ B0--B8 chưa có kiểm thử vì chưa được hiện thực.
+
+\subsubsection{Khởi tạo lược đồ cơ sở dữ liệu}
+
+Để kiểm tra lược đồ có thể dựng lại từ đầu, API được khởi động trên một cơ sở dữ liệu PostgreSQL 16 hoàn toàn trống, chạy trong một container tạm. Flyway áp dụng lần lượt ba tệp di trú như trong Bảng~\ref{tab:be-migrations}; sau đó Hibernate kiểm tra lược đồ khớp với các thực thể, và API khởi động xong trong 3,35~giây. Bảng \texttt{product} chứa 11 sản phẩm mẫu từ tệp di trú đầu tiên.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{1.6cm}|p{6.4cm}|p{3.2cm}|p{2.6cm}|}
+        \hline
+        \textbf{Phiên bản} & \textbf{Nội dung} & \textbf{Thời gian} & \textbf{Kết quả} \\
+        \hline
+        V1 & Cấu hình trang, thông báo, thông số vận hành, danh mục sản phẩm & 17~ms & Thành công \\
+        \hline
+        V2 & Bảng người dùng & 5~ms & Thành công \\
+        \hline
+        V3 & Đồng bộ người dùng từ Keycloak & 2~ms & Thành công \\
+        \hline
+    \end{tabular}
+    \caption{Kết quả di trú lược đồ trên cơ sở dữ liệu trống}
+    \label{tab:be-migrations}
+\end{table}
+
+\subsubsection{Thời gian phản hồi}
+
+Thời gian phản hồi được đo trên cùng API và cơ sở dữ liệu ở trên, với máy khách chạy trên cùng máy. Mỗi API được gọi 30 lần để khởi động, rồi 300 lần tuần tự để lấy các phân vị thứ 50, 95 và 99 (p50, p95, p99), sau đó 1000 lần với 10 luồng đồng thời để đo thông lượng. Bảng~\ref{tab:be-latency} trình bày kết quả.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.9cm}|p{1.2cm}|p{1.3cm}|p{1.3cm}|p{1.3cm}|p{2.3cm}|p{2.2cm}|}
+        \hline
+        \textbf{API} & \textbf{Mã} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{p95, 10 luồng (ms)} & \textbf{Thông lượng (yêu cầu/s)} \\
+        \hline
+        \texttt{GET /api/health} & 200 & 0,8 & 1,0 & 1,2 & 4,1 & 3958 \\
+        \hline
+        \texttt{GET /api/public/site} & 200 & 3,7 & 6,6 & 8,3 & 12,3 & 1189 \\
+        \hline
+        \texttt{GET /api/me} (không token) & 401 & 0,3 & 0,4 & 0,5 & 2,9 & 5368 \\
+        \hline
+    \end{tabular}
+    \caption{Thời gian phản hồi của API}
+    \label{tab:be-latency}
+\end{table}
+
+API \texttt{/api/public/site} chậm hơn \texttt{/api/health} vì nó đọc nội dung trang, thông báo, thông số vận hành và danh mục sản phẩm từ cơ sở dữ liệu, nhưng vẫn giữ p95 dưới 7~ms khi gọi tuần tự và dưới 13~ms với 10 luồng đồng thời; không có yêu cầu nào lỗi. Yêu cầu không có token bị lớp bảo mật từ chối trước khi tới tầng điều khiển, nên được trả về nhanh nhất. Vì máy khách, API và cơ sở dữ liệu chạy trên cùng một máy, các số liệu này chưa gồm độ trễ mạng và chỉ phản ánh thời gian xử lý của API.

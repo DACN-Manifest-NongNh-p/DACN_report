@@ -2,4 +2,69 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Đánh giá phía front-end}
-% TODO
+\label{sec:frontend-evaluation}
+% Nguồn: đo ngày 2026-12-07 trên agri-supply-demand-platform, nhánh dev, commit f391c0f.
+%        Số liệu thô: eval_results/2026-12-07/ (lint.log, build.log, lh-home-*.json, lh-desk-*.json).
+% TODO: Lighthouse cho các trang theo vai trò và checklist chức năng chạy tay, cần tài khoản test trong Keycloak cục bộ.
+
+Phía front-end được đánh giá trên hai mặt: chất lượng mã nguồn cùng bản dựng (build), và hiệu năng cùng khả năng truy cập của trang khi chạy trong trình duyệt. Các phép đo dùng cùng máy và cùng phiên bản mã nguồn như Mục~\ref{sec:backend-evaluation}, với Node.js 22.18.0, Google Chrome 158 và Lighthouse 12.8.2.
+
+\subsubsection{Chất lượng mã nguồn và bản dựng}
+
+Mã nguồn front-end gồm 219 tệp TypeScript với 32.388 dòng. Công cụ kiểm tra mã ESLint chạy trên toàn bộ mã nguồn trong 8,6~giây và không báo lỗi hay cảnh báo nào. Lệnh dựng bản phát hành chạy kiểm tra kiểu của TypeScript rồi đóng gói bằng Vite; cả hai bước đều thành công, tổng cộng mất 6,1~giây, trong đó bước đóng gói chỉ mất 0,4~giây. Bảng~\ref{tab:fe-bundle} trình bày kích thước của bản dựng.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5.2cm}|p{2.6cm}|p{3cm}|p{3.4cm}|}
+        \hline
+        \textbf{Thành phần} & \textbf{Kích thước (kB)} & \textbf{Sau nén gzip (kB)} & \textbf{Tải khi mở trang đầu} \\
+        \hline
+        Toàn bộ JavaScript & 3222 & 921 & \\
+        \hline
+        \quad Gói \texttt{routes} & 1108 & 302 & Có \\
+        \hline
+        \quad Gói \texttt{index} & 910 & 252 & Có \\
+        \hline
+        \quad Gói \texttt{format} & 54 & 19 & Có \\
+        \hline
+        \quad Gói \texttt{marketChart} (biểu đồ thị trường) & 546 & 184 & Không \\
+        \hline
+        \quad Tiến trình nền của bản đồ (maplibre) & 508 & -- & Không \\
+        \hline
+        Toàn bộ CSS & 407 & 67 & \\
+        \hline
+        Hình ảnh & 1518 & -- & \\
+        \hline
+    \end{tabular}
+    \caption{Kích thước bản dựng front-end (1~kB = 1000 byte)}
+    \label{tab:fe-bundle}
+\end{table}
+
+Bốn gói JavaScript vượt ngưỡng 500~kB mà Vite dùng để cảnh báo. Tệp định tuyến của ứng dụng nhập trực tiếp màn hình của mọi khu vực; chỉ các trang chi tiết giao hàng và chuyến xe, bản đồ tuyến đường, biểu đồ thị trường và thư viện đọc tệp Excel được tải khi cần. Vì vậy, ngay khi mở trang đầu, trình duyệt đã tải ba gói \texttt{index}, \texttt{routes} và \texttt{format}, tổng cộng khoảng 2072~kB, tức 574~kB sau nén, kể cả khi người dùng chỉ xem trang chủ. Đây là cơ hội cải thiện rõ ràng nhất: tách mỗi khu vực theo vai trò thành một gói riêng, chỉ được tải khi người dùng mở khu vực đó.
+
+\subsubsection{Hiệu năng và khả năng truy cập}
+
+Lighthouse được chạy trên bản dựng phát hành, phục vụ bằng \texttt{vite preview}, với trang chủ công khai. Mỗi cấu hình được chạy ba lần: cấu hình di động mô phỏng mạng và bộ xử lý chậm, và cấu hình máy tính để bàn. Kết quả của ba lần chạy gần như trùng nhau; Bảng~\ref{tab:fe-lighthouse} trình bày điểm và các chỉ số chính, gồm thời điểm hiển thị nội dung đầu tiên (First Contentful Paint -- FCP), thời điểm hiển thị phần tử lớn nhất (Largest Contentful Paint -- LCP), tổng thời gian luồng chính bị chặn (Total Blocking Time -- TBT) và độ dịch chuyển bố cục (Cumulative Layout Shift -- CLS).
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{2.2cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.2cm}|p{1.1cm}|p{1.1cm}|p{1.3cm}|p{0.9cm}|}
+        \hline
+        \textbf{Cấu hình} & \textbf{Hiệu năng} & \textbf{Truy cập} & \textbf{Thực hành tốt} & \textbf{SEO} & \textbf{FCP} & \textbf{LCP} & \textbf{TBT} & \textbf{CLS} \\
+        \hline
+        Di động & 57 & 91 & 96 & 83 & 4,5~s & 9,2~s & 50--60~ms & 0 \\
+        \hline
+        Máy tính & 83 & 91 & 96 & 83 & 0,9~s & 1,7~s & 0~ms & 0 \\
+        \hline
+    \end{tabular}
+    \caption{Kết quả Lighthouse trên trang chủ}
+    \label{tab:fe-lighthouse}
+\end{table}
+
+Trên máy tính, trang chủ hiển thị phần tử lớn nhất sau 1,7~giây và không có độ trễ tương tác. Trên di động, điểm hiệu năng chỉ đạt 57 do LCP kéo dài 9,2~giây. Lighthouse xác định phần tử lớn nhất là ảnh nền đầu trang có kích thước 1920~$\times$~1280 điểm ảnh, và chỉ ra bốn hướng cải thiện có mức tiết kiệm ước tính lớn nhất: dùng ảnh đúng kích thước theo màn hình (2,55~giây), giảm JavaScript không dùng tới (2,1~giây), dùng định dạng ảnh mới (1,95~giây) và tải trước ảnh nền đầu trang (1,35~giây). Bố cục trang ổn định, với CLS bằng 0 ở cả hai cấu hình.
+
+Điểm truy cập 91 bị trừ ở ba điểm: một số cặp màu chữ và màu nền không đủ độ tương phản, một phần tử có vai trò theo chuẩn Accessible Rich Internet Applications (ARIA) thiếu các phần tử con bắt buộc, và một số ảnh có văn bản thay thế trùng với chữ bên cạnh. Điểm tối ưu cho công cụ tìm kiếm (Search Engine Optimization -- SEO) bị trừ do trang chưa có thẻ mô tả và tệp \texttt{robots.txt} chưa hợp lệ. Điểm thực hành tốt bị trừ do lỗi trong bảng điều khiển của trình duyệt; các lỗi này phát sinh vì API và Keycloak không chạy trong lúc đo, nên không phản ánh lỗi của trang.
+
+\subsubsection{Giới hạn của đánh giá}
+
+Front-end hiện chưa có kiểm thử đơn vị, nên chất lượng mã nguồn mới được bảo đảm bằng kiểm tra kiểu của TypeScript và ESLint. Các khu vực theo vai trò, gồm nhà cung cấp, đơn vị thu mua, điều phối viên và đơn vị vận tải, đang chạy trên dữ liệu mẫu trong trình duyệt; vì vậy kết quả ở mục này đánh giá giao diện và bản dựng, chưa đánh giá luồng nghiệp vụ thật. Lighthouse mới được chạy trên trang chủ công khai, vì các trang theo vai trò cần đăng nhập.

@@ -2,4 +2,69 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Front-end evaluation}
-% TODO
+\label{sec:frontend-evaluation}
+% Source: measured on 2026-12-07 on agri-supply-demand-platform, branch dev, commit f391c0f.
+%         Raw results: eval_results/2026-12-07/ (lint.log, build.log, lh-home-*.json, lh-desk-*.json).
+% TODO: Lighthouse on the role pages and a manual functional checklist, which need test accounts in the local Keycloak.
+
+The front-end is evaluated on two aspects: the quality of the source code and the build, and the performance and accessibility of the page in the browser. The measurements use the same machine and source code version as Section~\ref{sec:backend-evaluation}, with Node.js 22.18.0, Google Chrome 158 and Lighthouse 12.8.2.
+
+\subsubsection{Source code quality and build}
+
+The front-end source code consists of 219 TypeScript files with 32,388 lines. The ESLint code checker runs over the whole code base in 8.6~seconds and reports no errors or warnings. The production build runs the TypeScript type check and then bundles with Vite; both steps succeed, taking 6.1~seconds in total, of which bundling takes only 0.4~seconds. Table~\ref{tab:fe-bundle} presents the size of the build.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5.2cm}|p{2.6cm}|p{3cm}|p{3.4cm}|}
+        \hline
+        \textbf{Part} & \textbf{Size (kB)} & \textbf{Gzip-compressed (kB)} & \textbf{Loaded on the first page} \\
+        \hline
+        All JavaScript & 3222 & 921 & \\
+        \hline
+        \quad \texttt{routes} bundle & 1108 & 302 & Yes \\
+        \hline
+        \quad \texttt{index} bundle & 910 & 252 & Yes \\
+        \hline
+        \quad \texttt{format} bundle & 54 & 19 & Yes \\
+        \hline
+        \quad \texttt{marketChart} bundle (market chart) & 546 & 184 & No \\
+        \hline
+        \quad Map worker (maplibre) & 508 & -- & No \\
+        \hline
+        All CSS & 407 & 67 & \\
+        \hline
+        Images & 1518 & -- & \\
+        \hline
+    \end{tabular}
+    \caption{Size of the front-end build (1~kB = 1000 bytes)}
+    \label{tab:fe-bundle}
+\end{table}
+
+Four JavaScript bundles exceed the 500~kB threshold at which Vite issues a warning. The application's routing file imports the screens of every area directly; only the delivery and trip detail pages, the route map, the market chart and the Excel reader library are loaded on demand. As a result, as soon as the first page opens, the browser downloads the \texttt{index}, \texttt{routes} and \texttt{format} bundles, about 2072~kB in total, or 574~kB compressed, even when the user only views the landing page. This is the clearest opportunity for improvement: splitting each role area into its own bundle, loaded only when the user opens that area.
+
+\subsubsection{Performance and accessibility}
+
+Lighthouse was run on the production build, served with \texttt{vite preview}, against the public landing page. Each configuration was run three times: the mobile configuration, which simulates a slow network and processor, and the desktop configuration. The three runs gave almost identical results; Table~\ref{tab:fe-lighthouse} presents the scores and the main metrics, namely first contentful paint (FCP), largest contentful paint (LCP), total blocking time (TBT) and cumulative layout shift (CLS).
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{2.2cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.2cm}|p{1.1cm}|p{1.1cm}|p{1.3cm}|p{0.9cm}|}
+        \hline
+        \textbf{Preset} & \textbf{Perfor\-mance} & \textbf{Access\-ibility} & \textbf{Best practices} & \textbf{SEO} & \textbf{FCP} & \textbf{LCP} & \textbf{TBT} & \textbf{CLS} \\
+        \hline
+        Mobile & 57 & 91 & 96 & 83 & 4.5~s & 9.2~s & 50--60~ms & 0 \\
+        \hline
+        Desktop & 83 & 91 & 96 & 83 & 0.9~s & 1.7~s & 0~ms & 0 \\
+        \hline
+    \end{tabular}
+    \caption{Lighthouse results on the landing page}
+    \label{tab:fe-lighthouse}
+\end{table}
+
+On desktop, the landing page shows its largest element after 1.7~seconds and has no interaction delay. On mobile, the performance score is only 57 because LCP takes 9.2~seconds. Lighthouse identifies the largest element as the 1920~$\times$~1280-pixel hero background image, and lists the four improvements with the largest estimated savings: serving images sized for the screen (2.55~seconds), reducing unused JavaScript (2.1~seconds), using modern image formats (1.95~seconds) and preloading the hero image (1.35~seconds). The layout is stable, with a CLS of 0 in both configurations.
+
+The accessibility score of 91 loses points in three places: some text and background color pairs lack sufficient contrast, one element with an Accessible Rich Internet Applications (ARIA) role is missing its required child elements, and some images have alternative text that repeats the adjacent text. The search engine optimization (SEO) score loses points because the page has no description tag and its \texttt{robots.txt} file is invalid. The best practices score loses points because of errors in the browser console; these errors occurred because the API and Keycloak were not running during the measurement, so they do not reflect faults of the page.
+
+\subsubsection{Limitations of the evaluation}
+
+The front-end has no unit tests yet, so its code quality is ensured only by the TypeScript type check and ESLint. The role areas, for suppliers, buyers, coordinators and logistics providers, run on sample data in the browser; the results in this section therefore evaluate the user interface and the build, not real business flows. Lighthouse has been run only on the public landing page, because the role pages require signing in.

@@ -2,4 +2,114 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Back-end evaluation}
-% TODO
+\label{sec:backend-evaluation}
+% Source: measured on 2026-12-07 on agri-supply-demand-platform, branch dev, commit f391c0f.
+%         Raw results: eval_results/2026-12-07/ (mvn-test.log, api-fresh.log, latency-public.json).
+% TODO: measure the response time of the authenticated APIs (/api/me, /api/admin/users) after importing the
+%       test accounts into the local Keycloak (docker/keycloak/seed/).
+
+The back-end is evaluated on three aspects: automated tests, the ability to build the database schema from scratch, and the response time of the API. All measurements were taken on 7 December 2026 on the source code at commit \texttt{f391c0f} of the \texttt{dev} branch, on an Apple M2 machine with 16~GB of memory, macOS 15.7.3, Java 21.0.8 and Maven 3.9.11.
+
+\subsubsection{Automated tests}
+
+The back-end test suite has 23 test cases in five classes, run with \texttt{mvn test}. Three controller-level classes run the API in Spring's test environment with simulated tokens for each role, without a database or Keycloak; the other two test the service layer directly. Table~\ref{tab:be-tests} summarizes the results: all 23 cases pass, and the whole run, compilation included, takes 3.55~seconds.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+        \hline
+        \textbf{Test class} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
+        \hline
+        \texttt{UserControllerSecurityTest} & 5 & Records users at sign-in; only admins list and synchronize users & 5/5 pass \\
+        \hline
+        \texttt{SiteControllerSecurityTest} & 4 & Anyone can read the site content; only admins change the operating parameters & 4/4 pass \\
+        \hline
+        \texttt{AssistantControllerSecurityTest} & 4 & Only signed-in users can use the assistant; empty messages are rejected & 4/4 pass \\
+        \hline
+        \texttt{PlatformRuleServiceTest} & 7 & Default values, storing and restoring parameters; rejects out-of-range values and conflicting pairs of values & 7/7 pass \\
+        \hline
+        \texttt{AssistantServiceTest} & 3 & Picks the highest-privilege role; reports an unavailable AI service; limits the number of turns & 3/3 pass \\
+        \hline
+        \textbf{Total} & \textbf{23} & & \textbf{23/23 pass} \\
+        \hline
+    \end{tabular}
+    \caption{Results of the back-end automated tests}
+    \label{tab:be-tests}
+\end{table}
+
+The suite focuses on access control, because it is a rule that applies to the whole API: only the token is trusted, and the admin APIs must check permissions. Table~\ref{tab:be-security-cases} lists the access-control cases that are tested.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.6cm}|p{4.2cm}|p{3.3cm}|p{2.4cm}|}
+        \hline
+        \textbf{API} & \textbf{Caller} & \textbf{Expected} & \textbf{Actual} \\
+        \hline
+        \texttt{GET /api/public/site} & Not signed in & 200 & 200 \\
+        \hline
+        \texttt{PUT /api/admin/rules} & Not signed in & 401 & 401 \\
+        \hline
+        \texttt{PUT /api/admin/rules} & Coordinator & 403 & 403 \\
+        \hline
+        \texttt{PUT /api/admin/rules} & Admin & 200 & 200 \\
+        \hline
+        \texttt{GET /api/me} & Not signed in & 401 & 401 \\
+        \hline
+        \texttt{GET /api/admin/users} & Buyer & 403 & 403 \\
+        \hline
+        \texttt{POST /api/admin/users/sync} & Coordinator / admin & 403 / 200 & 403 / 200 \\
+        \hline
+        \texttt{POST /api/assistant/chat}, \texttt{/step} & Not signed in & 401 & 401 \\
+        \hline
+        \texttt{POST /api/assistant/chat} & Buyer, empty message & 400 & 400 \\
+        \hline
+    \end{tabular}
+    \caption{Access-control cases that are tested}
+    \label{tab:be-security-cases}
+\end{table}
+
+The suite currently covers only the implemented parts of the back-end: controller-level access control, the operating parameters and the assistant proxy. There are no integration tests against a real database yet, and the B0--B8 business modules have no tests because they are not implemented yet.
+
+\subsubsection{Building the database schema}
+
+To check that the schema can be rebuilt from scratch, the API was started against a completely empty PostgreSQL 16 database running in a temporary container. Flyway applied the three migration files in order, as shown in Table~\ref{tab:be-migrations}; Hibernate then validated that the schema matches the entities, and the API finished starting in 3.35~seconds. The \texttt{product} table holds 11 sample products from the first migration file.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{1.6cm}|p{6.4cm}|p{3.2cm}|p{2.6cm}|}
+        \hline
+        \textbf{Version} & \textbf{Content} & \textbf{Time} & \textbf{Result} \\
+        \hline
+        V1 & Site configuration, announcements, operating parameters, product catalog & 17~ms & Success \\
+        \hline
+        V2 & User table & 5~ms & Success \\
+        \hline
+        V3 & User synchronization from Keycloak & 2~ms & Success \\
+        \hline
+    \end{tabular}
+    \caption{Schema migration results on an empty database}
+    \label{tab:be-migrations}
+\end{table}
+
+\subsubsection{Response time}
+
+Response times were measured on the same API and database as above, with the client running on the same machine. Each API was called 30 times to warm up, then 300 times in sequence to obtain the 50th, 95th and 99th percentiles (p50, p95, p99), and then 1000 times with 10 concurrent threads to measure throughput. Table~\ref{tab:be-latency} presents the results.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.9cm}|p{1.2cm}|p{1.3cm}|p{1.3cm}|p{1.3cm}|p{2.3cm}|p{2.2cm}|}
+        \hline
+        \textbf{API} & \textbf{Status} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{p95, 10 threads (ms)} & \textbf{Throughput (requests/s)} \\
+        \hline
+        \texttt{GET /api/health} & 200 & 0.8 & 1.0 & 1.2 & 4.1 & 3958 \\
+        \hline
+        \texttt{GET /api/public/site} & 200 & 3.7 & 6.6 & 8.3 & 12.3 & 1189 \\
+        \hline
+        \texttt{GET /api/me} (no token) & 401 & 0.3 & 0.4 & 0.5 & 2.9 & 5368 \\
+        \hline
+    \end{tabular}
+    \caption{Response time of the API}
+    \label{tab:be-latency}
+\end{table}
+
+\texttt{/api/public/site} is slower than \texttt{/api/health} because it reads the site content, announcements, operating parameters and product catalog from the database, but it keeps p95 below 7~ms in sequence and below 13~ms with 10 concurrent threads; no request failed. A request without a token is rejected by the security layer before it reaches the controller, so it returns fastest. Because the client, the API and the database run on the same machine, these figures exclude network latency and reflect only the API's processing time.
