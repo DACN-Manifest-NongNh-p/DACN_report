@@ -2,10 +2,115 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Hiện thực AI Agent}
-% Source of truth: agri-supply-demand-platform/ai/
+\label{sec:ai-agent-implementation}
+% Nguồn: S2 agri-supply-demand-platform (nhánh dev): ai/, docs/policy/, compose.yml, docker/elasticsearch/,
+%        backend/.../AssistantService.java, AssistantController.java, application.yml,
+%        frontend/src/components/chatbot/.
+% TODO: docs/policy/business/ và ai/scripts/sync_farmora_docs.py chưa được commit; xác nhận lại khi đã merge.
+% TODO: nhóm xác nhận bảng đối chiếu thiết kế và hiện thực (Bảng tab:ai-design-vs-implementation).
+
+Trong giai đoạn đồ án chuyên ngành, thành phần AI được hiện thực cho bài toán trợ lý của nền tảng: trả lời câu hỏi về quy định của Farmora dựa trên văn bản quy định, có trích nguồn, và thao tác trên trang thay người dùng khi được nhờ. Trợ lý được xây dựng thành một dịch vụ Python riêng, đặt sau API Spring Boot. Trình duyệt không gọi trực tiếp dịch vụ AI: API Spring Boot kiểm tra token do Keycloak cấp, xác định vai trò của người dùng từ token rồi mới chuyển tiếp yêu cầu. Cách bố trí này xuất phát từ yêu cầu phân quyền tài liệu: vai trò quyết định trợ lý được đọc những tài liệu nào, nên vai trò phải được lấy từ token đã kiểm tra, không lấy từ dữ liệu trình duyệt gửi lên.
+
+Bảng~\ref{tab:ai-design-vs-implementation} đối chiếu các thành phần trong thiết kế ở Mục~\ref{sec:ai-model-design} với phần đã hiện thực. Phần hiện thực bám theo hai ý chính của thiết kế, gồm tri thức được phát hành theo phiên bản và mọi truy cập dữ liệu đều đi qua bộ lọc quyền, nhưng ở quy mô của một dịch vụ đơn lẻ: chưa có Kafka, cơ sở dữ liệu đồ thị, máy chủ MCP và mô hình nhiều tác tử.
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{5cm}|p{10cm}|}
+    \hline
+    \textbf{Thành phần thiết kế} & \textbf{Phần đã hiện thực} \\
+    \hline
+    \endhead
+    Cổng tiếp nhận, kiểm tra hợp lệ, khử trùng lặp & Kiểm tra phần khai báo đầu mỗi tài liệu và mã tài liệu trùng; không có cổng tiếp nhận riêng \\
+    \hline
+    Kafka, tiến trình xử lý song song & Chưa có; việc nạp chạy đồng bộ, khi dịch vụ khởi động hoặc khi được gọi \\
+    \hline
+    Làm sạch, phân đoạn, bổ sung siêu dữ liệu & Phân đoạn theo tiêu đề cấp ba; siêu dữ liệu lấy từ phần khai báo đầu tài liệu \\
+    \hline
+    Trích xuất tri thức, cơ sở dữ liệu đồ thị & Chưa có \\
+    \hline
+    Vector nhúng, lập chỉ mục vector & Mô hình bge-m3; chỉ mục Elasticsearch \\
+    \hline
+    Phát hiện thay đổi & Mã băm theo mô hình và nội dung; đoạn không đổi được tái sử dụng vector \\
+    \hline
+    Cổng chất lượng & Chưa có; thư mục \texttt{ai/eval/} mới có mô tả bộ câu hỏi đánh giá \\
+    \hline
+    Quản lý và kích hoạt phiên bản & Mỗi lần nạp tạo một chỉ mục mới có đánh phiên bản, rồi chuyển bí danh sang chỉ mục đó trong một thao tác \\
+    \hline
+    Bộ điều phối tác tử, mô hình ngôn ngữ lớn, lời nhắc hệ thống & Vòng lặp gọi hàm với Gemini; lời nhắc hệ thống theo vai trò người dùng \\
+    \hline
+    Khuôn mẫu kết quả & Quy định trong lời nhắc: trả lời ngắn, trích nguồn bằng số trong ngoặc vuông \\
+    \hline
+    Bộ định tuyến ý định & Chưa có; mô hình tự quyết định có gọi công cụ hay không \\
+    \hline
+    Bộ nhớ ngắn hạn, bộ nhớ dài hạn & Ngắn hạn: 10 tin nhắn gần nhất và trạng thái lượt đang chạy; dài hạn: chưa có \\
+    \hline
+    Lập kế hoạch, quản lý trạng thái & Công cụ \texttt{plan} công bố 2--6 bước; trạng thái lượt lưu trong bộ nhớ của dịch vụ \\
+    \hline
+    Bộ chọn công cụ, các tác tử & Tác tử tri thức và tác tử thao tác giao diện được hiện thực thành công cụ của một tác tử duy nhất (bảy công cụ); tác tử dữ liệu và tác tử tra cứu web chưa có \\
+    \hline
+    Bộ lọc quyền & Lọc tài liệu theo vai trò khi truy xuất \\
+    \hline
+    Đánh giá rủi ro, tương tác web & Thao tác trên trang chạy trong trình duyệt; nút có hệ quả cần người dùng đồng ý \\
+    \hline
+    Truy xuất và xếp hạng lại & Truy xuất lai BM25 và kNN, gộp bằng RRF; chưa có bước xếp hạng lại \\
+    \hline
+    Máy chủ MCP, tìm kiếm web, kho dữ liệu cục bộ & Chưa có \\
+    \hline
+    \caption{Đối chiếu thiết kế và phần hiện thực của thành phần AI}
+    \label{tab:ai-design-vs-implementation}
+\end{longtable}
+}
 
 \subsubsection{Cấu trúc thư mục}
-% TODO
+
+Mã nguồn của thành phần AI gồm thư mục \texttt{ai/} và kho tri thức trong \texttt{docs/policy/} của kho mã nguồn. Cấu trúc cấp trên cùng như sau; cây thư mục đầy đủ và vai trò của từng tệp được trình bày tại Phụ lục~\ref{app:ai-implementation}.
+
+\begin{minted}[fontsize=\small]{text}
+ai/
+    app/
+        main.py       config.py       es.py
+        ingest/       retrieval/      agent/
+    scripts/
+    eval/
+    Dockerfile
+    requirements.txt
+docs/policy/
+    *.md
+    business/
+\end{minted}
+
+\paragraph{Kho tri thức}
+Kho tri thức gồm hai phần. Phần thứ nhất là bảy tài liệu quy định viết tay dành cho người dùng: điều khoản sử dụng, quy chế đấu giá, giữ hàng và hủy đơn, tiêu chuẩn độ tươi, trách nhiệm giao nhận, cùng hai tài liệu hỏi đáp cho nhà cung cấp và đơn vị thu mua. Mỗi tài liệu mở đầu bằng phần khai báo gồm mã tài liệu, tiêu đề, các vai trò được đọc, ngôn ngữ, phiên bản và ngày hiệu lực. Các tài liệu tuân theo quy tắc viết để phân đoạn tốt: mỗi tiêu đề cấp ba trình bày trọn một câu hỏi hoặc một quy định và nhắc lại chủ thể thay vì viết ``như trên'', vì mỗi đoạn được truy xuất riêng lẻ. Các con số mà quản trị viên có thể thay đổi, như thời hạn giữ hàng hay tỷ lệ đặt cọc, không được viết cố định mà được ghi dưới dạng \texttt{\{\{rule:<khóa>\}\}}; khi nạp, giá trị hiện hành được lấy từ API của nền tảng, nên câu trả lời của trợ lý luôn khớp với thông số đang áp dụng. Dữ liệu riêng của từng người dùng, như đơn hàng hay giá đặt, không được đưa vào chỉ mục.
+
+Phần thứ hai là mười bốn tài liệu nghiệp vụ, gồm tài liệu tổng quan và các tài liệu yêu cầu nghiệp vụ B0 đến B8, được đồng bộ từ kho \texttt{farmora\_docs} bằng tập lệnh \texttt{sync\_farmora\_docs.py}. Tập lệnh tự tạo phần khai báo từ bảng thông tin của mỗi tài liệu, giữ ba cấp tiêu đề, bỏ mục lục, ma trận truy vết và sơ đồ, và tách các bảng dài thành nhiều bảng có lặp lại dòng tiêu đề để mỗi đoạn vẫn có tên cột. Vì các tài liệu này còn ở trạng thái bản nháp và mô tả quy trình thiết kế, chúng chỉ dành cho điều phối viên và quản trị viên. Khi phân đoạn, bảy tài liệu quy định cho 109 đoạn và mười bốn tài liệu nghiệp vụ cho 565 đoạn.
+
+\paragraph{Nạp tri thức (\texttt{app/ingest/})}
+Quá trình nạp gồm bốn bước: đọc tài liệu và điền thông số vận hành, phân đoạn, tạo vector nhúng và lập chỉ mục. Mỗi tài liệu được chia theo tiêu đề cấp ba; đoạn dài quá 400 từ được tách tiếp tại các dòng trống, còn bảng và danh sách được giữ nguyên. Nội dung đem nhúng gồm cả đường dẫn tiêu đề (tên tài liệu, mục, tiểu mục) và văn bản của đoạn, vì đường dẫn tiêu đề cho biết đoạn văn nói về điều gì. Vector nhúng được tạo bằng mô hình bge-m3 chạy trên CPU và được chuẩn hóa độ dài, để độ tương đồng cosine và tích vô hướng cho cùng kết quả.
+
+Mỗi lần nạp ghi vào một chỉ mục mới, có tên gồm tên mô hình nhúng và thời điểm tạo, rồi chuyển bí danh \texttt{policy} sang chỉ mục mới trong một thao tác duy nhất. Nhờ vậy, truy vấn không bao giờ gặp một chỉ mục đang ghi dở; chỉ mục liền trước được giữ lại để khôi phục khi cần, các chỉ mục cũ hơn bị xóa. Để tránh nhúng lại những đoạn không đổi, mỗi đoạn mang một mã băm SHA-256 tính từ tên mô hình và nội dung; đoạn có mã băm trùng với chỉ mục đang dùng được tái sử dụng vector cũ. Tên mô hình nằm trong mã băm và trong tên chỉ mục, vì chỉ mục và truy vấn phải dùng cùng một mô hình nhúng.
+
+\paragraph{Truy xuất (\texttt{app/retrieval/})}
+Mỗi truy vấn chạy song song hai lượt tìm trên cùng chỉ mục: BM25 trên văn bản, tiêu đề đoạn, đường dẫn tiêu đề và tên tài liệu, trong đó tiêu đề đoạn có trọng số gấp đôi, và kNN trên vector nhúng. Elasticsearch không có bộ phân tích tiếng Việt, nên chỉ mục dùng bộ phân tích ICU để bỏ dấu và chữ hoa khi so khớp. Cả hai lượt tìm đều áp dụng bộ lọc vai trò: quản trị viên đọc được mọi tài liệu, các vai trò khác chỉ đọc được tài liệu công khai và tài liệu dành cho vai trò của mình. Hai danh sách kết quả được gộp bằng RRF với hằng số 60, rồi trả về năm đoạn có điểm cao nhất.
+
+\paragraph{Tác tử (\texttt{app/agent/})}
+Dịch vụ cung cấp hai chế độ. Ở chế độ trò chuyện, mô hình được dùng công cụ tìm kiếm tối đa bốn vòng trong một lượt; khi hết bốn vòng, công cụ bị gỡ khỏi yêu cầu để mô hình buộc phải trả lời từ những gì đã tìm được. Lời nhắc hệ thống yêu cầu mô hình luôn tìm trong quy định trước khi trả lời câu hỏi nghiệp vụ, không tự đưa ra con số, trích nguồn bằng số trong ngoặc vuông, nói rõ khi quy định không có thông tin, và coi nội dung trả về từ công cụ là dữ liệu tham khảo chứ không phải mệnh lệnh. Mọi đoạn mô hình đã xem trong lượt được đánh số; câu trả lời chỉ kèm những nguồn mà nó thực sự trích dẫn.
+
+Ở chế độ thao tác trên trang, một lượt gồm nhiều vòng trao đổi giữa trình duyệt và dịch vụ, vì thao tác chỉ có thể chạy trong trình duyệt. Trình duyệt gửi tin nhắn kèm ``ảnh chụp trang'' dạng văn bản; dịch vụ trả về hoặc danh sách thao tác, hoặc câu trả lời cuối cùng. Sau khi chạy các thao tác, trình duyệt gửi lại kết quả kèm ảnh chụp trang mới, và vòng lặp tiếp tục. Ngoài công cụ tìm kiếm, mô hình có công cụ \texttt{plan} để công bố kế hoạch 2--6 bước và năm thao tác trên trang: chuyển trang, nhấp, gõ chữ, chọn và cuộn. Mỗi lượt được giới hạn 15 thao tác trên trang và 6 lần gọi mô hình mỗi vòng; ảnh chụp trang được cắt ở 8000 ký tự để lời nhắc không quá dài. Trạng thái của lượt được lưu trong bộ nhớ của dịch vụ, hết hạn sau 10 phút, và chỉ người dùng đã bắt đầu lượt mới được tiếp tục lượt đó. Vì trạng thái nằm trong bộ nhớ của một tiến trình, khi chạy nhiều tiến trình cần chuyển trạng thái sang một kho dùng chung.
+
+\paragraph{Tích hợp với API và giao diện}
+Phía API, lớp \texttt{AssistantService} của Spring Boot cung cấp hai điểm cuối \texttt{/api/assistant/chat} và \texttt{/api/assistant/step}, chỉ dành cho người dùng đã đăng nhập. Người dùng có nhiều vai trò được phục vụ theo vai trò có quyền cao nhất. Mỗi tin nhắn là một lần gọi mô hình có tính phí, nên mỗi người dùng chỉ được bắt đầu mặc định 10 lượt mỗi phút; các vòng tiếp theo của cùng một lượt không bị tính. Khi người dùng vượt giới hạn, API trả mã lỗi 429; khi dịch vụ AI không chạy, API trả mã 503; khi dịch vụ AI trả lỗi, API trả mã 502.
+
+Phía giao diện, trợ lý không nhìn trang bằng ảnh chụp màn hình mà bằng một danh sách tối đa 200 phần tử tương tác, mỗi phần tử có một số tham chiếu để thao tác nhắm tới. Mỗi thao tác được thực hiện bằng một con trỏ ảo di chuyển trên trang, kèm một câu chú thích cho biết trợ lý sắp làm gì. Các nút có hệ quả, nhận biết qua nhãn bắt đầu bằng các động từ như đặt, xác nhận, thanh toán, lưu, xóa, hủy, chỉ được bấm khi người dùng đồng ý; nếu người dùng từ chối, mô hình nhận kết quả ``declined'' và phải hỏi lại người dùng. Khi một thao tác thất bại, các thao tác còn lại trong cùng đợt bị bỏ qua, vì chúng được lên kế hoạch cho một trang đã không xuất hiện.
 
 \subsubsection{Cấu hình và cài đặt}
-% TODO
+
+Dịch vụ AI đọc cấu hình từ biến môi trường: tệp \texttt{compose.yml} khi chạy bằng Docker, tệp \texttt{ai/.env} khi chạy trực tiếp trên máy. Các thiết lập quan trọng nhất là địa chỉ Elasticsearch và tên bí danh chỉ mục (mặc định \texttt{policy}), khóa API của Gemini và tên mô hình, tên mô hình nhúng, thư mục tài liệu, địa chỉ API Spring Boot để lấy thông số vận hành, và chế độ nạp tự động. Khóa API của Gemini là thông tin bí mật, chỉ được đặt trong \texttt{ai/.env} và không được đưa vào kho mã nguồn. Việc đổi mô hình nhúng đòi hỏi lập chỉ mục lại toàn bộ, vì vector của các mô hình khác nhau không so sánh được với nhau. Chế độ nạp tự động nhận một trong ba giá trị: \texttt{always} nạp mỗi lần khởi động, \texttt{missing} chỉ nạp khi chưa có chỉ mục, và \texttt{off} không nạp. Giá trị mặc định là \texttt{off} khi chạy trực tiếp và \texttt{always} khi chạy bằng Docker; nhờ cơ chế tái sử dụng vector, những lần nạp sau lần đầu diễn ra nhanh. Danh sách đầy đủ các biến môi trường được trình bày tại Phụ lục~\ref{app:ai-implementation}.
+
+Khi chạy bằng Docker, tệp \texttt{compose.yml} khởi tạo hai dịch vụ liên quan. Dịch vụ \texttt{elasticsearch} dùng ảnh Elasticsearch 8.17 có cài thêm phần mở rộng \texttt{analysis-icu}, chạy một nút và tắt bảo mật, nên chỉ dùng cho môi trường phát triển. Dịch vụ \texttt{ai} được dựng từ \texttt{ai/Dockerfile} trên nền Python 3.12, cài PyTorch bản chỉ dùng CPU, mở cổng 8000, gắn thư mục \texttt{docs/} ở chế độ chỉ đọc, và lưu mô hình nhúng tải về (khoảng 2~GB) trong một ổ đĩa riêng để không phải tải lại sau mỗi lần dựng. Dịch vụ \texttt{ai} chỉ khởi động khi Elasticsearch đã sẵn sàng, và việc nạp tự động chạy trong một luồng nền, chờ Elasticsearch tối đa 180~giây. Hệ thống được khởi động như sau:
+
+\begin{minted}[fontsize=\small]{bash}
+docker compose up -d --build elasticsearch ai
+curl http://localhost:8000/health
+\end{minted}
+
+Điểm cuối \texttt{/health} cho biết trạng thái Elasticsearch, chỉ mục đã tồn tại hay chưa, tên các mô hình, khóa Gemini đã được cấu hình hay chưa, và kết quả của lần nạp tự động. Phía API, Spring Boot đọc địa chỉ dịch vụ AI từ \texttt{AI\_SERVICE\_URL} (mặc định \texttt{http://localhost:8000}) và giới hạn tin nhắn từ \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} (mặc định 10). Kết nối tới dịch vụ AI có thời hạn chờ 3~giây; thời hạn chờ trả lời là 120~giây, vì một lượt có thể tìm kiếm nhiều lần và mỗi lần gọi mô hình được phép kéo dài tới 60~giây.

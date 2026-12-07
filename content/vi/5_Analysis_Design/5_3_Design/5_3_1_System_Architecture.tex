@@ -2,6 +2,89 @@
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
 \subsubsection{Kiến trúc hệ thống}
-% Kiến trúc tổng quát với lược đồ thành phần (component diagram)
-% và kiến trúc gắn với các công nghệ đã chọn.
-% TODO
+\label{sec:system-architecture}
+% Nguồn: farmora_docs/System Architecture/ (Component Diagram.drawio, Component Diagram - Technology.drawio,
+%        Realtime Architecture.drawio); farmora_docs/README.md mục 2; farmora_docs/analysis/3. và 3.3.;
+%        S2 README.md (trạng thái hiện thực); Arch.pdf (bản kiến trúc tháng 10 của nhóm).
+% TODO: nhóm duyệt lược đồ thành phần; xuất ảnh image/chapter5/component-diagram.png và component-diagram-technology.png.
+% TODO: sơ đồ thời gian thực đã được vẽ lại theo NFR-B3.3-06 (phân kênh công khai / riêng / theo phiên đấu giá, outbox,
+%       Sentinel, bộ cân bằng tải); nhóm duyệt và chốt Q-07 (B3.3), Q-02 (B3.2).
+% TODO: nhóm xác nhận các lập luận suy ra từ cấu trúc sơ đồ (chia mô-đun theo B0--B8; tách ba lớp thời gian thực).
+
+Kiến trúc của Farmora được trình bày theo ba góc nhìn: lược đồ thành phần (component diagram) cho thấy các thành phần và quan hệ giữa chúng, kiến trúc theo công nghệ gắn mỗi thành phần với công nghệ đã chọn, và kiến trúc thời gian thực mô tả cách dữ liệu thị trường được đưa tới người dùng. Kiến trúc của thành phần AI được trình bày riêng tại Mục~\ref{sec:ai-model-design}.
+
+\paragraph{Kiến trúc tổng quan}
+
+Hình~\ref{fig:component-diagram} là lược đồ thành phần của Farmora. Hệ thống gồm sáu nhóm: ứng dụng web, mô-đun nghiệp vụ, dịch vụ định danh, kênh sự kiện cùng các thành phần thời gian thực, dịch vụ AI và nút lưu trữ. Mỗi thành phần được tô màu theo mức độ hiện thực trong giai đoạn đồ án chuyên ngành: đã hiện thực, hiện thực một phần, hoặc mới thiết kế. Đường nối nét liền là luồng đã hiện thực, đường nối nét đứt là luồng mới thiết kế.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/component-diagram.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/component-diagram.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: component-diagram.png}}}
+    \caption{Lược đồ thành phần của Farmora}
+    \label{fig:component-diagram}
+\end{figure}
+
+Ứng dụng web là điểm vào duy nhất của người dùng. Ứng dụng gồm bốn thành phần: giao diện theo vai trò, khung trợ lý AI, bảng thị trường trực tiếp và thành phần đăng nhập. Người dùng đăng nhập qua dịch vụ định danh; sau đó ứng dụng gọi API của mô-đun nghiệp vụ kèm token do dịch vụ định danh cấp, và mô-đun nghiệp vụ kiểm tra token đó trước khi xử lý.
+
+Mô-đun nghiệp vụ được chia thành các thành phần bám theo các nhóm quy trình trong tài liệu nghiệp vụ: định danh và xác minh (B0, B0-Buyer), nguồn cung gồm kế hoạch sản xuất và Supply Lot (B1, B2), giao dịch gồm thu mua, đấu giá và bộ máy khớp lệnh (Matching Engine) (B3), điều khoản và hợp đồng (B4), vận chuyển (B5, B6), giao nhận và đối soát (B7, B8). Ba thành phần còn lại phục vụ toàn hệ thống: danh mục và cấu hình, thông báo, và thành phần chuyển tiếp yêu cầu tới trợ lý AI. Với cách chia này, phạm vi của mỗi thành phần đối chiếu được trực tiếp với tài liệu yêu cầu của nhóm quy trình tương ứng. Trong giai đoạn đồ án chuyên ngành, thành phần danh mục và cấu hình cùng thành phần chuyển tiếp trợ lý đã được hiện thực; thành phần định danh và thông báo được hiện thực một phần; các thành phần nghiệp vụ còn lại mới ở mức thiết kế, và giao diện tương ứng đang chạy trên dữ liệu mẫu.
+
+Các thành phần giao tiếp theo hai cách. Giao tiếp đồng bộ dùng cho các yêu cầu cần trả lời ngay: ứng dụng web gọi mô-đun nghiệp vụ, mô-đun nghiệp vụ đọc ghi cơ sở dữ liệu và chuyển tiếp câu hỏi tới dịch vụ AI. Giao tiếp bất đồng bộ đi qua kênh sự kiện: mô-đun nghiệp vụ phát sự kiện, còn tiến trình thời gian thực và đường ống nạp tri thức tiêu thụ sự kiện. Kênh sự kiện gồm ba nhóm topic: dữ liệu thị trường và giao dịch (phiên khớp lệnh, lệnh, đấu giá), sự kiện nghiệp vụ, và tài liệu cần nạp tri thức.
+
+Dịch vụ AI chỉ nhận yêu cầu từ mô-đun nghiệp vụ, không nhận trực tiếp từ trình duyệt. Khi nạp tri thức, dịch vụ đọc thông số vận hành từ thành phần danh mục và cấu hình; khi trả lời, dịch vụ gọi mô hình ngôn ngữ lớn của bên thứ ba. Nút lưu trữ gồm năm kho: cơ sở dữ liệu quan hệ cho dữ liệu nghiệp vụ; Redis cho bộ nhớ đệm, khóa giữ hàng và phát tin thời gian thực; Elasticsearch cho tìm kiếm và vector; cơ sở dữ liệu đồ thị cho tri thức của thành phần AI; và kho lưu trữ tệp cho các tệp bằng chứng như tài liệu xác minh hay bằng chứng giao nhận.
+
+Lược đồ hiện tại là kết quả điều chỉnh từ bản kiến trúc tháng 10 của nhóm. Bản trước có cổng thanh toán VNPay, cổng API đứng trước mô-đun nghiệp vụ, và hai mô hình học máy dự báo hư hỏng và ghép nối. Cổng thanh toán được bỏ vì tài liệu nghiệp vụ xác định Farmora không tích hợp cổng thanh toán trực tuyến trong phạm vi hiện tại; cổng API được bỏ vì ứng dụng web gọi thẳng mô-đun nghiệp vụ, còn việc kiểm tra token do mô-đun nghiệp vụ đảm nhận; hai mô hình học máy được thay bằng trợ lý dựa trên truy xuất, vì tài liệu nghiệp vụ không dùng AI để chấm điểm chất lượng tự động, và việc ghép nối do bộ máy khớp lệnh thực hiện theo quy tắc của B3.3.
+
+\paragraph{Kiến trúc theo công nghệ}
+
+Hình~\ref{fig:component-diagram-technology} gắn mỗi thành phần với công nghệ được chọn: React 19 và Vite cho ứng dụng web; Spring Boot 3.5 trên Java 21 cho mô-đun nghiệp vụ; Keycloak 26 cho dịch vụ định danh; Kafka cho kênh sự kiện; Python 3.12 và FastAPI cho dịch vụ AI, với mô hình nhúng bge-m3 và mô hình ngôn ngữ lớn Gemini; PostgreSQL 16, Redis, Elasticsearch 8.17 và MinIO cho nút lưu trữ. Cơ sở dữ liệu đồ thị chưa được chọn sản phẩm. Lý do lựa chọn các công nghệ được trình bày tại Mục~\ref{sec:ai-technologies} và các mục còn lại của phần giải pháp công nghệ.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/component-diagram-technology.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/component-diagram-technology.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: component-diagram-technology.png}}}
+    \caption{Kiến trúc của Farmora theo công nghệ}
+    \label{fig:component-diagram-technology}
+\end{figure}
+
+\paragraph{Kiến trúc thời gian thực}
+
+Trong ba cơ chế giao dịch của Farmora, khớp lệnh nông sản theo phiên (B3.3) được xác định là kênh chính. Đơn vị thu mua đặt lệnh mua (buy order), nhà cung cấp đặt lệnh bán (sell order) từ một Supply Lot; các lệnh được lưu trong sổ lệnh (order book) và được khớp trong ba phiên mỗi ngày, lúc 08:00, 11:00 và 14:00, với sổ lệnh đóng 10 phút trước giờ khớp. Ở cơ chế đấu giá (B3.2), thời gian còn lại của phiên phải được cập nhật cho đơn vị thu mua mà không cần tải lại trang. Các yêu cầu này đòi hỏi dữ liệu được đẩy tới người dùng khi nó thay đổi. Tuy nhiên, đặc tả B3.3 đồng thời giới hạn những gì được công khai: người dùng chỉ thấy lệnh của mình, giá giới hạn của người khác không công khai, còn giá khớp và khối lượng tổng hợp được công bố sau mỗi phiên. Vì vậy, kiến trúc thời gian thực trong Hình~\ref{fig:realtime-architecture} được thiết kế theo nguyên tắc phân loại dữ liệu theo phạm vi được xem ngay từ khi phát, thay vì phát chung cho mọi người dùng.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{image/chapter5/realtime-architecture.png}{%
+        \includegraphics[width=\textwidth]{image/chapter5/realtime-architecture.png}%
+    }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: realtime-architecture.png}}}
+    \caption{Kiến trúc thời gian thực của Farmora}
+    \label{fig:realtime-architecture}
+\end{figure}
+
+Ở chiều ghi, người dùng đặt, sửa, hủy lệnh hoặc gửi giá đặt (bid) qua API của mô-đun nghiệp vụ, kèm token do dịch vụ định danh cấp. Mô-đun nghiệp vụ kiểm tra yêu cầu và giữ chỗ số lượng trên Supply Lot; bộ máy khớp lệnh chạy các phiên khớp, còn thành phần đấu giá quản lý thời gian và các giá đặt. Mỗi thay đổi được ghi vào PostgreSQL, nguồn dữ liệu gốc, cùng với một dòng trong bảng outbox, trong cùng một giao dịch cơ sở dữ liệu. Thành phần chuyển tiếp outbox (outbox relay) đọc bảng này và chỉ phát sự kiện vào Kafka sau khi giao dịch đã được xác nhận. Cách làm này đáp ứng yêu cầu của đặc tả B3.3 rằng kết quả phiên được ghi nguyên tử, và bảo đảm người dùng không nhận được một kết quả mà sau đó bị hủy.
+
+Sự kiện được chia thành ba topic theo phạm vi được xem, như trình bày trong Bảng~\ref{tab:realtime-topics}. Khóa phân vùng giữ thứ tự sự kiện trong cùng một mặt hàng, một người dùng hoặc một phiên đấu giá.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3cm}|p{2.6cm}|p{6.6cm}|p{2.4cm}|}
+        \hline
+        \textbf{Topic} & \textbf{Phạm vi} & \textbf{Nội dung} & \textbf{Khóa phân vùng} \\
+        \hline
+        \texttt{market.session} & Công khai & Trạng thái phiên, thời gian tới giờ đóng sổ, giá khớp và khối lượng tổng hợp sau phiên & Mã mặt hàng \\
+        \hline
+        \texttt{order.events} & Riêng từng người & Trạng thái lệnh của chính người dùng, kết quả khớp cần xác nhận, giữ chỗ & Mã người dùng \\
+        \hline
+        \texttt{auction.events} & Theo phiên đấu giá & Thời gian còn lại, các giá đặt & Mã phiên đấu giá \\
+        \hline
+    \end{tabular}
+    \caption{Các topic của kiến trúc thời gian thực}
+    \label{tab:realtime-topics}
+\end{table}
+
+Tiến trình cập nhật trạng thái (projection worker) đọc ba topic và làm hai việc trên Redis: ghi trạng thái mới nhất của từng mặt hàng, người dùng và phiên đấu giá, rồi phát thông báo trên kênh phát--nhận (Pub/Sub) tương ứng, gồm \texttt{public:market:\{product\}}, \texttt{user:\{userId\}} và \texttt{auction:\{auctionId\}}. Redis chạy theo mô hình Sentinel với một nút chính, hai nút bản sao và ba nút giám sát; khi nút chính gặp sự cố, các nút giám sát bỏ phiếu để nâng một nút bản sao lên thay.
+
+Ở chiều đẩy, bảng thị trường trực tiếp mở một kết nối Server-Sent Events (SSE) kèm token, qua bộ cân bằng tải, tới một trong N cổng thời gian thực giống hệt nhau. Cổng kiểm tra token với khóa của dịch vụ định danh và chỉ cho đăng ký các kênh mà người dùng được xem: kênh công khai, kênh của chính người dùng, và kênh của các phiên đấu giá người dùng sở hữu hoặc tham gia. Khi kết nối, cổng gửi trước trạng thái mới nhất đọc từ Redis, sau đó mới đẩy các thay đổi; khi kết nối bị gián đoạn, trình duyệt nối lại và nhận tiếp từ sự kiện cuối cùng đã nhận nhờ mã \texttt{Last-Event-ID}. SSE được chọn vì dữ liệu chỉ cần đi một chiều từ máy chủ tới trình duyệt; mọi thao tác ghi vẫn đi qua API của mô-đun nghiệp vụ.
+
+Thiết kế này tách việc phân phát dữ liệu thành ba lớp: lớp sự kiện (Kafka), lớp trạng thái (Redis) và lớp đẩy dữ liệu (các cổng thời gian thực). Vì các cổng không giữ trạng thái và chỉ đọc từ Redis, số cổng có thể tăng theo số người dùng đang kết nối mà không ảnh hưởng tới mô-đun nghiệp vụ hay kênh sự kiện. Hai vấn đề trong tài liệu nghiệp vụ còn mở và được ghi chú trên sơ đồ: sổ lệnh có công khai hay không (Q-07 của B3.3), và đơn vị thu mua có thấy giá đặt của nhau hay không (Q-02 của B3.2). Thiết kế hiện tại chọn phương án không công khai sổ lệnh; nếu nhóm quyết định công khai, chỉ cần thêm một topic cho độ sâu thị trường dạng gộp, không kèm danh tính. Kiến trúc thời gian thực chưa được hiện thực trong giai đoạn đồ án chuyên ngành.

@@ -1,9 +1,178 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
 % Owner: TODO (<full name> (<student ID>))
-\AppendixSection{...}
-\label{app:appendix-1}
+\AppendixSection{AI component implementation details}
+\label{app:ai-implementation}
+% Sources: S2 agri-supply-demand-platform (dev branch): ai/, docs/policy/, compose.yml, backend/src/main/resources/application.yml,
+%          frontend/src/components/chatbot/agent/snapshot.ts.
 
-% TODO: name and content of appendix 1.
-% Suggested use: detailed design material moved out of the main body
-% (see rules/01-structure.md, "Main body vs. appendices").
+This appendix complements Section~\ref{sec:ai-agent-implementation}: the role of each file of the AI service, the service's endpoints, the environment variables and the limits set in the source code.
+
+\subsection*{Role of the files}
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{5.5cm}|p{9.5cm}|}
+    \hline
+    \textbf{File} & \textbf{Role} \\
+    \hline
+    \endhead
+    \texttt{ai/app/main.py} & FastAPI application and the service's endpoints \\
+    \hline
+    \texttt{ai/app/config.py} & Reads the configuration from environment variables \\
+    \hline
+    \texttt{ai/app/es.py} & Shared Elasticsearch client \\
+    \hline
+    \texttt{ai/app/ingest/loaders.py} & Reads the documents, checks the header block, fetches the operating parameters from the API and fills them into the text \\
+    \hline
+    \texttt{ai/app/ingest/chunking.py} & Splits documents at level-three headings and splits chunks longer than 400 words \\
+    \hline
+    \texttt{ai/app/ingest/embedding.py} & Loads the embedding model once and embeds passages and queries \\
+    \hline
+    \texttt{ai/app/ingest/indexer.py} & Creates versioned indices, writes the data, moves the alias and deletes old indices \\
+    \hline
+    \texttt{ai/app/ingest/pipeline.py} & Chains the ingestion steps and reuses the vectors of unchanged chunks \\
+    \hline
+    \texttt{ai/app/ingest/startup.py} & Automatic ingestion in a background thread when the service starts \\
+    \hline
+    \texttt{ai/app/ingest/\_\_main\_\_.py} & Runs ingestion from the command line \\
+    \hline
+    \texttt{ai/app/retrieval/search.py} & Hybrid BM25 and kNN retrieval, role filter, RRF merge \\
+    \hline
+    \texttt{ai/app/agent/prompts.py} & System prompt and the pages of each role \\
+    \hline
+    \texttt{ai/app/agent/tools.py} & Tool declarations for the model and numbering of cited sources \\
+    \hline
+    \texttt{ai/app/agent/loop.py} & Function-calling loop of chat mode \\
+    \hline
+    \texttt{ai/app/agent/step.py} & Round trips of page-action mode \\
+    \hline
+    \texttt{ai/app/agent/sessions.py} & In-memory state of the running turns \\
+    \hline
+    \texttt{ai/scripts/sync\_farmora\_docs.py} & Synchronizes the business documents from \texttt{farmora\_docs} into the knowledge base \\
+    \hline
+    \texttt{ai/eval/} & Folder for the evaluation question set \\
+    \hline
+    \texttt{ai/Dockerfile}, \texttt{ai/requirements.txt} & Docker image and libraries of the service \\
+    \hline
+    \texttt{docs/policy/*.md} & Seven policy documents for users \\
+    \hline
+    \texttt{docs/policy/business/} & Fourteen synchronized business documents, for coordinators and admins \\
+    \hline
+    \caption{Role of the files in the AI component}
+    \label{tab:ai-files}
+\end{longtable}
+}
+
+\subsection*{Endpoints of the AI service}
+
+The AI service is called only by the Spring Boot API. Table~\ref{tab:ai-endpoints} lists the service's endpoints.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+        \hline
+        \textbf{Endpoint} & \textbf{Function} \\
+        \hline
+        \texttt{GET /health} & State of Elasticsearch, the index, the models and the automatic ingestion \\
+        \hline
+        \texttt{POST /ingest} & Rebuilds the knowledge base; returns 422 when a document is malformed \\
+        \hline
+        \texttt{GET /search} & Retrieval by question and role, returning 1--20 chunks (5 by default); returns 409 when there is no index yet \\
+        \hline
+        \texttt{POST /chat} & One chat turn; messages of at most 2000 characters \\
+        \hline
+        \texttt{POST /agent/step} & One round trip of a page-action turn: started with a message, continued with the turn id and the action results \\
+        \hline
+    \end{tabular}
+    \caption{Endpoints of the AI service}
+    \label{tab:ai-endpoints}
+\end{table}
+
+\subsection*{Environment variables}
+
+Table~\ref{tab:ai-environment} lists the environment variables; the default column gives the value on the host, followed by the value in Docker when the two differ.
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{4.6cm}|p{4.6cm}|p{5.8cm}|}
+    \hline
+    \textbf{Variable} & \textbf{Default} & \textbf{Meaning} \\
+    \hline
+    \endhead
+    \texttt{ES\_URL} & \texttt{http://localhost:9200}; Docker: \texttt{http://elasticsearch:9200} & Elasticsearch address \\
+    \hline
+    \texttt{ES\_INDEX} & \texttt{policy} & Index alias that is queried \\
+    \hline
+    \texttt{GEMINI\_API\_KEY} & (empty) & Gemini API key, secret \\
+    \hline
+    \texttt{GEMINI\_MODEL} & \texttt{gemini-3.5-flash-lite} & Large language model \\
+    \hline
+    \texttt{EMBEDDING\_MODEL} & \texttt{BAAI/bge-m3} & Embedding model; changing it requires a full re-index \\
+    \hline
+    \texttt{DOCS\_DIR} & \texttt{../docs}; Docker: \texttt{/knowledge/docs} & Documents folder \\
+    \hline
+    \texttt{SITE\_API\_URL} & \texttt{http://localhost:8082}; Docker: the host address, port 8082 & Spring Boot API that provides the operating parameters \\
+    \hline
+    \texttt{AUTO\_INGEST} & \texttt{off}; Docker: \texttt{always} & Automatic ingestion mode: \texttt{always}, \texttt{missing} or \texttt{off} \\
+    \hline
+    \texttt{AI\_PORT} & \texttt{8000} & Port of the AI service in Docker \\
+    \hline
+    \texttt{HF\_CACHE\_DIR} & volume \texttt{ai-models} & Where the downloaded embedding model is kept \\
+    \hline
+    \texttt{ES\_JAVA\_OPTS} & \texttt{-Xms1g -Xmx1g} & Elasticsearch memory \\
+    \hline
+    \texttt{AI\_SERVICE\_URL} & \texttt{http://localhost:8000} & AI service address, on the Spring Boot side \\
+    \hline
+    \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & \texttt{10} & Turns each user may start per minute, on the Spring Boot side \\
+    \hline
+    \caption{Environment variables of the AI component}
+    \label{tab:ai-environment}
+\end{longtable}
+}
+
+\subsection*{Limits in the source code}
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{7cm}|p{3cm}|p{5cm}|}
+    \hline
+    \textbf{Limit} & \textbf{Value} & \textbf{File} \\
+    \hline
+    \endhead
+    Maximum length of a chunk & 400 words & \texttt{chunking.py} \\
+    \hline
+    Chunks returned per search & 5 & \texttt{tools.py} \\
+    \hline
+    Candidates per search & $\max(4k, 20)$ & \texttt{search.py} \\
+    \hline
+    RRF constant & 60 & \texttt{search.py} \\
+    \hline
+    History messages sent along & 10 & \texttt{loop.py} \\
+    \hline
+    Tool rounds in chat mode & 4 & \texttt{loop.py} \\
+    \hline
+    Model temperature & 0.2 & \texttt{loop.py}, \texttt{step.py} \\
+    \hline
+    Timeout of each Gemini call & 60~seconds & \texttt{loop.py} \\
+    \hline
+    Page actions per turn & 15 & \texttt{step.py} \\
+    \hline
+    Model calls per round trip & 6 & \texttt{step.py} \\
+    \hline
+    Length of the page snapshot sent to the model & 8000 characters & \texttt{step.py} \\
+    \hline
+    Steps of a plan & 2--6 & \texttt{tools.py}, \texttt{step.py} \\
+    \hline
+    Lifetime of a turn & 10~minutes & \texttt{sessions.py} \\
+    \hline
+    Elements in a page snapshot & 200 & \texttt{snapshot.ts} \\
+    \hline
+    Wait for Elasticsearch during automatic ingestion & 180~seconds & \texttt{startup.py} \\
+    \hline
+    Turns each user may start per minute & 10 & \texttt{application.yml} \\
+    \hline
+    \caption{Assistant limits in the source code}
+    \label{tab:ai-limits}
+\end{longtable}
+}
