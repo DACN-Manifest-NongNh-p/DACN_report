@@ -28,6 +28,14 @@
 \titleformat{\section}{\normalfont\Large\bfseries\raggedright\hyphenpenalty=10000}{\LblChapter~\thesection.}{0.5em}{\MakeUppercase}
 \newcommand{\sectionbreak}{\clearpage}
 
+% ---- Tiêu đề căn giữa cho các phần mở đầu (lời cam đoan, lời cảm ơn, tóm tắt) ----
+\newcommand{\FrontMatterSection}[1]{%
+    \begingroup
+    \titleformat{\section}{\normalfont\Large\bfseries\filcenter\hyphenpenalty=10000}{\LblChapter~\thesection.}{0.5em}{\MakeUppercase}%
+    \section*{#1}%
+    \endgroup
+}
+
 % ---- Số hiệu hình/bảng/phương trình: chương.mục.số, reset theo từng \subsection ----
 \makeatletter
 \renewcommand{\thefigure}{\arabic{section}.\arabic{subsection}.\arabic{figure}}
