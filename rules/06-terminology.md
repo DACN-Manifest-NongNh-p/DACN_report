@@ -56,6 +56,19 @@ Source: `farmora_docs` (`README.md`, `analysis/`, `data-specification/`).
 | Đối soát | Settlement |
 | Nghĩa vụ thanh toán | Payment obligation |
 
+## Real-world business context (Section 4.1)
+
+Parties and concepts of agricultural trade as it operates outside the platform.
+
+| Vietnamese | English | Notes |
+|---|---|---|
+| Bên trung gian | Intermediary | Traders (thương lái), collectors (vựa), cooperatives acting as aggregators |
+| Cơ quan quản lý | Regulator | State agency that issues production unit codes |
+| Ngân hàng | Bank | |
+| Hợp tác xã (HTX) | Cooperative | |
+| Sản xuất theo hợp đồng | Contract farming | |
+| Tổn thất thực phẩm | Food loss | |
+
 ## AI architecture
 
 Source: `farmora_docs/AI Architecture/`. In the Vietnamese version the English term follows in parentheses at first use.

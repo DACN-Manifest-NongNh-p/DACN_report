@@ -1,7 +1,146 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
 \subsection{Ngữ cảnh nghiệp vụ}
-% Lĩnh vực ứng dụng, các quy trình nghiệp vụ và quy tắc nghiệp vụ (business rules).
-% Mô tả tổ chức nghiệp vụ, các chính sách, đặc biệt là các vấn đề pháp lý và đạo đức.
-% TODO
+\label{sec:business-context}
+
+Lĩnh vực của đề tài là giao dịch nông sản giữa các doanh nghiệp và tổ chức (Business-to-Business, B2B), trải dài từ vùng trồng đến khi bên bán nhận được tiền hàng. Mục này mô tả lĩnh vực đó như nó đang vận hành trong thực tế: bối cảnh chuỗi cung ứng, các bên tham gia, quy trình nghiệp vụ hiện tại, cùng các quy tắc nghiệp vụ, khung pháp lý và vấn đề đạo đức liên quan. Giải pháp của nhóm được trình bày ở mục tiếp theo.
+
+\subsubsection{Bối cảnh chuỗi cung ứng nông sản}
+\label{sec:supply-chain-context}
+
+Nông sản khác hàng công nghiệp ở bốn đặc điểm chi phối cách giao dịch. Thứ nhất, nguồn cung gắn với mùa vụ và vùng trồng, nên chỉ sẵn có vào những thời điểm và địa điểm nhất định. Thứ hai, sản lượng chỉ là con số dự kiến cho đến khi thu hoạch, trong khi bên mua cần cam kết về khối lượng từ trước. Thứ ba, cùng một mặt hàng có nhiều phẩm cấp và chứng nhận khác nhau, như VietGAP, GlobalG.A.P. hay hữu cơ, nên hai bên phải thống nhất quy cách và tiêu chuẩn chất lượng cho từng lô hàng. Thứ tư, nông sản dễ hao hụt, hư hỏng hoặc biến đổi chất lượng trong quá trình bốc xếp và vận chuyển. Tổn thất thực phẩm (food loss) xảy ra dọc chuỗi cung ứng, từ khi thu hoạch cho đến trước khâu bán lẻ, tức là đúng ở các khâu giao dịch B2B.
+\nocite{fao2019state}
+
+Tại Việt Nam, chuỗi cung ứng nông sản có nhiều tầng trung gian. Liên kết trực tiếp giữa nông hộ với doanh nghiệp chế biến hoặc xuất khẩu chưa phổ biến; với lúa gạo, hàng hóa đi qua người gom tại địa phương, cơ sở xay xát sơ cấp rồi thương nhân và môi giới trước khi đến doanh nghiệp xuất khẩu. Hợp tác xã (HTX) hoạt động theo định hướng thương mại còn rất ít: chưa đến 1\% nông hộ trồng cà phê là thành viên HTX. HTX yếu làm tăng chi phí giao dịch và tổn thất sau thu hoạch, đồng thời làm giảm vị thế đàm phán của nông hộ. Sản xuất theo hợp đồng cũng kém phát triển: với gạo xuất khẩu, hợp đồng trực tiếp chỉ chiếm khoảng 3--6\% nguồn cung. Vì hàng hóa qua nhiều tay mà không có hồ sơ đi kèm, bên bán khó truy vết nguồn cung, khó đưa ra cam kết giao hàng trước và khó chứng minh nguồn gốc với bên mua.
+\nocite{worldbank2016vietnam}
+
+Giao dịch nông sản B2B diễn ra dưới nhiều hình thái, khác nhau ở bên khởi xướng và cách hình thành giá (Bảng~\ref{tab:trading-forms}). Ở Việt Nam, kênh phổ biến nhất vẫn là mua bán qua thương lái và vựa với giá thương lượng theo từng chuyến hàng. Song song, Nhà nước khuyến khích liên kết trong sản xuất và tiêu thụ sản phẩm nông nghiệp, trong đó doanh nghiệp và nông hộ ký hợp đồng trước vụ. Hình thức này tương ứng với sản xuất theo hợp đồng (contract farming) mà Tổ chức Lương thực và Nông nghiệp Liên Hợp Quốc (FAO) xây dựng bộ nguyên tắc hướng dẫn cho cả bên mua và nông dân. Ở nước ngoài còn có các hình thái do bên bán khởi xướng, như đấu giá hoa bằng đồng hồ giảm giá tại Hà Lan, và các sàn giao dịch điện tử, như Thị trường nông nghiệp quốc gia điện tử (electronic National Agriculture Market, e-NAM) của Ấn Độ, nơi nông sản được phân loại và kiểm định chất lượng trước khi đưa ra giao dịch trực tuyến.
+\nocite{chinhphu2018nghidinh}
+\nocite{pultrone2012guiding}
+\nocite{royalflorahollandndbuying}
+\nocite{ministry2023revised}
+
+{
+\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{4cm}|}
+        \hline
+        \textbf{Hình thái} & \textbf{Bên khởi xướng} & \textbf{Cách hình thành giá} & \textbf{Ví dụ} \\
+        \hline
+        Mua bán qua trung gian & Thương lái, vựa tìm đến bên bán & Thương lượng trực tiếp theo từng chuyến hàng & Kênh thương lái phổ biến ở Việt Nam \\
+        \hline
+        Sản xuất theo hợp đồng & Bên mua ký với bên bán trước vụ & Thỏa thuận trong hợp đồng trước khi sản xuất & Liên kết sản xuất -- tiêu thụ ở Việt Nam; nguyên tắc của FAO \\
+        \hline
+        Đấu giá lô hàng & Bên bán đưa lô hàng ra bán & Giá giảm dần đến khi có bên mua chấp nhận & Đồng hồ đấu giá Royal FloraHolland (Hà Lan) \\
+        \hline
+        Sàn giao dịch điện tử & Cả bên bán và bên mua & Đặt giá cạnh tranh trực tuyến trên hàng đã phân loại & Sàn e-NAM (Ấn Độ) \\
+        \hline
+    \end{tabular}
+    \caption{Các hình thái giao dịch nông sản B2B}
+    \label{tab:trading-forms}
+\end{table}
+}
+
+Từ các đặc điểm trên, việc điều phối cung -- cầu nông sản phức tạp vì ba lý do. Cung và cầu lệch nhau về thời gian, địa điểm, khối lượng và chất lượng: bên bán có sản lượng dự kiến theo mùa vụ ở một vùng trồng, còn bên mua cần một khối lượng cụ thể, đúng phẩm cấp, giao tại một nơi vào một thời điểm. Thông tin giữa hai bên bất cân xứng: bên mua khó kiểm chứng năng lực pháp lý của bên bán, vùng trồng thực tế và lịch sử canh tác trước khi đặt hàng. Cuối cùng, một giao dịch kéo dài qua nhiều khâu và nhiều bên, từ thương lượng, vận chuyển, giao nhận đến thanh toán, nên chỉ cần thông tin đứt ở một khâu là các khâu sau bị ảnh hưởng.
+\nocite{worldbank2016vietnam}
+
+\subsubsection{Các bên tham gia và vai trò nghiệp vụ}
+\label{sec:business-participants}
+
+Hình~\ref{fig:business-context} cho thấy các bên tham gia một giao dịch nông sản B2B và quan hệ giữa họ. Trung tâm là quan hệ hợp đồng mua bán giữa nhà cung cấp (Supplier) và đơn vị thu mua (Buyer). Hàng hóa có thể đi trực tiếp giữa hai bên hoặc qua bên trung gian (Intermediary); hàng được đơn vị vận tải (Logistics partner) chuyển đi, còn tiền hàng được chuyển qua ngân hàng. Cơ quan quản lý (Regulator) và đơn vị kiểm định độc lập (Independent inspector) không mua bán, nhưng cung cấp thông tin mà hai bên dựa vào để tin nhau.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{image/chapter4/business-context-vi.png}
+    \caption{Các bên tham gia giao dịch nông sản B2B}
+    \label{fig:business-context}
+\end{figure}
+
+Bảng~\ref{tab:business-participants} mô tả đại diện thực tế và vai trò nghiệp vụ của từng bên. Nhà cung cấp có quy mô rất khác nhau, từ nông hộ nhỏ đến doanh nghiệp nông nghiệp; phần lớn nông hộ nhỏ không bán trực tiếp cho đơn vị thu mua mà thông qua bên trung gian. Đơn vị vận tải, đơn vị kiểm định và ngân hàng là các bên cung cấp dịch vụ, chỉ tham gia ở những khâu cụ thể của giao dịch.
+\nocite{worldbank2016vietnam}
+
+{
+\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{6.6cm}|}
+        \hline
+        \textbf{Bên tham gia} & \textbf{Đại diện thực tế} & \textbf{Vai trò nghiệp vụ} \\
+        \hline
+        Nhà cung cấp & Nông hộ, hộ kinh doanh, HTX, doanh nghiệp nông nghiệp & Sản xuất, chuẩn bị và bán lô hàng; chịu trách nhiệm về nguồn gốc, số lượng và chất lượng đã cam kết \\
+        \hline
+        Đơn vị thu mua & Doanh nghiệp chế biến, doanh nghiệp xuất khẩu, hệ thống bán lẻ, thương nhân phân phối & Xác định nhu cầu, mua hàng theo phẩm cấp đã thỏa thuận, nghiệm thu và thanh toán \\
+        \hline
+        Bên trung gian & Thương lái, vựa, HTX làm đầu mối gom hàng & Gom hàng từ nhiều nhà cung cấp nhỏ, kết nối và bán lại cho đơn vị thu mua \\
+        \hline
+        Đơn vị vận tải & Nhà xe, công ty vận tải & Nhận hàng tại điểm lấy, vận chuyển, bảo quản trên đường và bàn giao tại điểm giao \\
+        \hline
+        Đơn vị kiểm định độc lập & Tổ chức giám định chất lượng & Kiểm tra lô hàng và cấp chứng thư khi các bên yêu cầu \\
+        \hline
+        Ngân hàng & Ngân hàng, kênh thanh toán & Chuyển tiền hàng từ đơn vị thu mua sang nhà cung cấp \\
+        \hline
+        Cơ quan quản lý & Cơ quan nhà nước về trồng trọt & Cấp mã số vùng trồng (production unit code) và quản lý các điều kiện sản xuất, xuất khẩu \\
+        \hline
+    \end{tabular}
+    \caption{Đại diện thực tế và vai trò nghiệp vụ của các bên tham gia}
+    \label{tab:business-participants}
+\end{table}
+}
+
+\subsubsection{Quy trình nghiệp vụ hiện tại}
+\label{sec:as-is-process}
+
+Hình~\ref{fig:as-is-process} mô tả quy trình một giao dịch nông sản B2B hiện nay, từ khi hai bên có nguồn cung và nhu cầu đến khi nhà cung cấp nhận được tiền. Quy trình gồm sáu bước; phần lớn việc phối hợp giữa các bên diễn ra qua điện thoại, tin nhắn và giấy tờ rời rạc. Dưới đây, mỗi bước được mô tả theo trình tự: ai thực hiện, thực hiện ra sao và thông tin bị đứt gãy ở đâu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/chapter4/as-is-process-vi.png}
+    \caption{Quy trình nghiệp vụ hiện tại của giao dịch nông sản B2B}
+    \label{fig:as-is-process}
+\end{figure}
+
+\paragraph{Bước 1. Chuẩn bị nguồn cung và xác định nhu cầu}
+Nhà cung cấp chuẩn bị lô hàng theo mùa vụ dựa trên sản lượng dự kiến; đơn vị thu mua xác định nhu cầu về mặt hàng, khối lượng, phẩm cấp và thời điểm nhận hàng. Thông tin về vùng trồng, mã số vùng trồng và chứng nhận chất lượng nằm rải rác trong giấy tờ của nhà cung cấp và chưa được chuẩn hóa theo từng lô, nên bên mua khó kiểm chứng trước khi đặt hàng.
+
+\paragraph{Bước 2. Tìm nguồn và kết nối hai bên}
+Hai bên thường gặp nhau qua bên trung gian hoặc qua quan hệ quen biết. Mỗi tầng trung gian gom hàng từ nhiều nguồn, nên thông tin nguồn gốc mất dần khi hàng đi qua chuỗi. Khi không có nơi ghi nhận tập trung số lượng còn lại của một lô, cùng một lô hàng có thể được chào bán cho nhiều bên mua.
+\nocite{worldbank2016vietnam}
+
+\paragraph{Bước 3. Thương lượng và chốt đơn hàng}
+Hai bên thống nhất giá, số lượng và thời gian giao hàng, thường qua điện thoại hoặc tin nhắn. Các điều khoản chi tiết như quy cách đóng gói, điều kiện bảo quản, tiêu chí nghiệm thu và lịch thanh toán thường không được ghi nhận đầy đủ trong một hồ sơ thống nhất, nên khó đối chiếu khi phát sinh tranh chấp ở các bước sau.
+
+\paragraph{Bước 4. Bàn giao và vận chuyển}
+Nhà cung cấp bàn giao hàng cho đơn vị vận tải, do một trong hai bên thuê và thương lượng cước phí. Trên đường đi, nông sản có thể gặp sự cố như chậm tiến độ, hỏng xe, hỏng hệ thống làm lạnh hoặc hư hỏng bao bì. Nếu sự cố không được ghi nhận và thông báo kịp thời, bên nhận hàng bị động và khó xác định trách nhiệm khi nghiệm thu.
+
+\paragraph{Bước 5. Nhận hàng và nghiệm thu}
+Đơn vị thu mua nhận hàng tại điểm giao và kiểm tra khối lượng, quy cách và chất lượng; khi cần, các bên thuê đơn vị kiểm định độc lập. Đây là khâu có rủi ro thương mại lớn nhất, vì hàng có thể hao hụt trọng lượng tự nhiên, dập nát khi bốc xếp hoặc không đồng đều chất lượng so với cam kết. Nếu hàng không đạt yêu cầu, hai bên phải thương lượng cách xử lý sai lệch; khi thiếu tiêu chí đã thỏa thuận và bằng chứng tại điểm giao, việc thương lượng này dễ trở thành tranh chấp.
+
+\paragraph{Bước 6. Đối soát và thanh toán}
+Đơn vị thu mua đối soát (Settlement) số tiền phải trả dựa trên kết quả nghiệm thu, lập lệnh thanh toán và chuyển tiền qua ngân hàng; nhà cung cấp xác nhận khi nhận được tiền. Số tiền thực tế hiếm khi bằng số lượng ký kết nhân đơn giá, vì phụ thuộc vào khối lượng thực nhận, các khoản giảm trừ chất lượng, chi phí vận chuyển phát sinh và chiết khấu. Khi không có cách tính đối soát được hai bên cùng thống nhất, tranh chấp về số tiền phải thanh toán rất dễ xảy ra.
+
+Như vậy, thông tin đứt gãy ở cả năm điểm: nguồn gốc và chủ thể khó kiểm chứng; nguồn cung không được chuẩn hóa theo lô và có thể bị chào bán trùng; cách kết nối và hình thành giá phụ thuộc vào một kênh trung gian; các bước sau khi chốt đơn diễn ra rời rạc, không có hồ sơ chung; giao nhận, nghiệm thu và đối soát dễ phát sinh tranh chấp. Các điểm đứt gãy này là cơ sở để nhóm xác định vấn đề cần giải quyết ở mục tiếp theo.
+
+\subsubsection{Quy tắc nghiệp vụ, pháp lý và đạo đức}
+\label{sec:business-rules-legal-ethics}
+
+Dù diễn ra qua kênh nào, một giao dịch nông sản B2B đều phải tuân theo một số quy tắc nghiệp vụ chung:
+\begin{itemize}
+    \item Hàng hóa phải truy xuất được về chủ thể chịu trách nhiệm và vùng trồng.
+    \item Một lô hàng không được cam kết đồng thời cho nhiều bên mua vượt quá số lượng thực có.
+    \item Giá và số lượng đã thống nhất không được một bên đơn phương thay đổi.
+    \item Việc nghiệm thu căn cứ vào tiêu chí đã thỏa thuận; nhận hàng tại điểm giao chưa đồng nghĩa với chấp nhận chất lượng.
+    \item Số tiền thanh toán dựa trên khối lượng được chấp nhận và các khoản điều chỉnh được hai bên đồng thuận.
+\end{itemize}
+
+Về pháp lý, quan hệ mua bán giữa các thương nhân, bao gồm hợp đồng mua bán hàng hóa, chịu sự điều chỉnh của Luật Thương mại năm 2005. Nghị định 98/2018/NĐ-CP quy định chính sách khuyến khích liên kết trong sản xuất và tiêu thụ sản phẩm nông nghiệp. Luật Trồng trọt năm 2018 quy định mã số vùng trồng, được cấp cho vùng trồng một loại cây xác định và là điều kiện để xuất khẩu sang các thị trường có yêu cầu. Luật Giao dịch điện tử năm 2023, có hiệu lực từ ngày 01/7/2024, công nhận giá trị pháp lý của thông điệp dữ liệu và hợp đồng điện tử, tạo cơ sở để các bên ghi nhận thỏa thuận ở dạng điện tử.
+\nocite{quochoi2005luat}
+\nocite{chinhphu2018nghidinh}
+\nocite{quochoi2018luat}
+\nocite{quochoi2023luat}
+
+Về đạo đức, nông hộ nhỏ thường ở thế yếu khi đàm phán với bên mua có quy mô lớn hơn. Các nguyên tắc của FAO về sản xuất theo hợp đồng nhấn mạnh tính minh bạch và yêu cầu điều khoản được ghi nhận rõ ràng, để quan hệ hợp đồng không thiên lệch về một bên. Bên cạnh đó, giao dịch sử dụng dữ liệu cá nhân của nông hộ và người đại diện, như danh tính, vị trí vùng trồng và tài khoản nhận tiền, cùng dữ liệu kinh doanh như giá và khối lượng. Việc thu thập và xử lý dữ liệu cá nhân phải tuân theo Luật Bảo vệ dữ liệu cá nhân năm 2025, có hiệu lực từ ngày 01/01/2026.
+\nocite{worldbank2016vietnam}
+\nocite{pultrone2012guiding}
+\nocite{quochoi2025luat}
