@@ -32,7 +32,7 @@ Paths are relative to `content/<vi|en>/`. Both versions use the same file names.
 | | 3.2 | Similar/related works from software, tools and systems | |
 | | 3.3 Summary | The gaps in related works and the position of this project | |
 | **4. Proposed system** | 4.1 Business context | Domain, business processes and rules; organization and policies, including legal and ethical issues | `4_Proposed_System/` |
-| | 4.2 System description | Overview and user groups; research problems; challenges | |
+| | 4.2 System description | Overview (purpose, objectives, positioning and scope, function groups); system users and their roles; business flow (each step with the parties involved). Research problems and challenges are not written here (decided by the writer); place them in 1.2/Chapter 3 and 4.4/Chapter 7 | |
 | | 4.3 Requirements | Functional, non-functional and data requirements, analyzed per user group | |
 | | 4.4 Summary | | |
 | **5. Analysis and design** | 5.1 Analysis | Business process models (activity diagrams); interaction models (use cases with tabular descriptions) | `5_Analysis_Design/` |
