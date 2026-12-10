@@ -69,6 +69,25 @@ Parties and concepts of agricultural trade as it operates outside the platform.
 | Sản xuất theo hợp đồng | Contract farming | |
 | Tổn thất thực phẩm | Food loss | |
 
+## System functions (Section 4.2)
+
+| Vietnamese | English |
+|---|---|
+| Xác minh chủ thể | Party verification |
+| Quản lý nguồn cung | Supply management |
+| Kết nối giao dịch | Trade matching |
+| Điều phối vận hành | Operations coordination |
+| Trợ lý AI | AI assistant |
+| Dữ liệu thị trường thời gian thực | Real-time market data |
+| Liên lạc và thông báo | Messaging and notifications |
+| Vụ việc | Case |
+| Danh mục dùng chung | Shared catalog |
+| Quy tắc vận hành | Operating rules |
+| Thông báo chung | Announcement |
+| Danh bạ đơn vị vận tải | Logistics partner directory |
+| Đối tác kiểm tra thực tế | On-site inspection partner |
+| Xác lập giao dịch | Transaction establishment |
+
 ## AI architecture
 
 Source: `farmora_docs/AI Architecture/`. In the Vietnamese version the English term follows in parentheses at first use.
