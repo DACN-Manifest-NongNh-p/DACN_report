@@ -1,10 +1,40 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Significance}
 
 \subsubsection{Practical significance}
-% TODO
+Farmora aims to improve connection and coordination among the parties in the fresh agricultural supply chain. Instead of searching for and exchanging information separately, suppliers and buyers can post, search and follow supply and demand information on one platform. Gathering the information gives the parties more basis to find suitable sources of goods, determine fulfillment capability and coordinate delivery. The value that Farmora aims to bring to each group is summarized in Table~\ref{tab:practical-value}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4cm}|p{11cm}|}
+        \hline
+        \textbf{Group} & \textbf{Intended value} \\
+        \hline
+        Farmers and producers & Wider access to buyers, finding outlets for produce, and taking a more active role in selling through pre-orders, price offers or auctions \\
+        \hline
+        Buyers and businesses & Finding and choosing sources of goods that fit requirements on product type, quantity, quality, location and time of receipt \\
+        \hline
+        Carriers & Access to information about the volume to transport, pickup location, delivery location and delivery time in order to coordinate fulfillment \\
+        \hline
+        Agricultural market & Better connection of supply with demand across regions, helping to limit local surpluses while other regions still have unmet demand \\
+        \hline
+    \end{tabular}
+    \caption{Practical value that Farmora aims to bring to each group}
+    \label{tab:practical-value}
+\end{table}
+
+Besides connecting supply with current demand, Farmora also aims to help detect early the batches at risk of slow consumption or of finding no outlet within the permitted shelf life. When a risk is detected, the system can help coordinators look for replacement buyers, propose redirecting goods to regions with demand, or connect with processing facilities and produce-rescue activities. This approach gives the parties more time to handle the goods before their quality deteriorates seriously.
+
+Overall, the core practical value of Farmora lies in helping the parties connect and coordinate supply on the basis of centralized information. The ability to allocate sources of goods and recognize risk also contributes to using produce more efficiently and to limiting unsold stock and post-harvest loss. These are values expected from the solution, not results that have been verified in practice.
 
 \subsubsection{Scientific significance}
-% TODO
+From an academic and technical point of view, the project studies and applies methods of analysis, modeling and software-system construction to the problem of coordinating the fresh agricultural supply chain. The main contents are:
+\begin{itemize}
+    \item applying requirements analysis and specification techniques and business-process modeling to represent connection, allocation and coordination activities in the agricultural supply chain, taking time into account;
+    \item studying the design of a multi-sided platform in which suppliers, buyers, coordinators and carriers all take part in using information and coordinating supply activities;
+    \item studying how data on supply, demand and the characteristics of each batch can support matching, evaluation and allocation of sources of goods, instead of considering each purchase transaction independently;
+    \item surveying the applicability of AI and machine learning to analyzing the supply--demand situation, recognizing risk and proposing coordination plans, and studying the use of LLMs to support interaction with the system. Results provided by AI serve as a reference; the final business decision remains with humans.
+\end{itemize}
+Through the analysis, design and implementation of Farmora, the project helps clarify how software-engineering methods and data technologies can be applied to a real problem involving many parties, many supply sources and demands, and constraints on quantity, location and shelf life.

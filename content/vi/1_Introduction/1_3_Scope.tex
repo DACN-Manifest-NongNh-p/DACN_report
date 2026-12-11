@@ -1,5 +1,99 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Phạm vi}
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Phạm vi của đề tài}
+Phạm vi của đề tài được xác định trên bốn khía cạnh: chức năng của nền tảng, dữ liệu được quản lý, ứng dụng trí tuệ nhân tạo và những hoạt động nằm ngoài ranh giới hệ thống. Các Mục~\ref{sec:functional-scope} đến~\ref{sec:out-of-scope} trình bày phạm vi thiết kế mà Farmora hướng tới, tức là những gì nền tảng được định hướng xây dựng và những gì không thuộc trách nhiệm của nền tảng. Riêng Mục~\ref{sec:implementation-status} mô tả mức độ hiện thực của từng thành phần trong đồ án chuyên ngành, phân biệt giữa chức năng đã được triển khai thật và chức năng mới dừng ở mức mô hình giao diện chạy trên dữ liệu minh họa. Việc tách hai lớp này giúp người đọc không nhầm lẫn giữa phạm vi thiết kế của hệ thống với khối lượng công việc đã thực sự hoàn thành.
+
+\subsubsection{Phạm vi chức năng}
+\label{sec:functional-scope}
+Farmora được định hướng hỗ trợ các hoạt động chính trong quá trình kết nối và điều phối cung -- cầu nông sản tươi, gồm sáu nhóm chức năng sau:
+\begin{itemize}
+    \item \textbf{Quản lý cung và cầu:} quản lý thông tin nguồn cung theo từng lô nông sản và thông tin nhu cầu thu mua theo các yêu cầu có cấu trúc. Nguồn cung được ghi nhận theo từng lô để phản ánh đúng loại nông sản, số lượng, địa điểm, thời điểm thu hoạch và thời gian bảo quản của lô đó; nhu cầu được biểu diễn bằng loại nông sản, số lượng, yêu cầu chất lượng, địa điểm và thời gian cần nhận hàng. Các thông tin này là cơ sở để xác định khả năng đáp ứng giữa nguồn hàng và nhu cầu.
+    \item \textbf{Ghép nối cung -- cầu:} tìm kiếm và đề xuất các phương án kết nối dựa trên loại nông sản, số lượng, vị trí, thời gian cung ứng, yêu cầu chất lượng và khả năng đáp ứng. Khi một nhu cầu không thể được đáp ứng từ một nguồn duy nhất, hệ thống hướng đến việc kết hợp nhiều lô hàng từ các nhà cung cấp khác nhau. Mỗi phương án được đánh giá theo từng tiêu chí để người dùng và điều phối viên hiểu được cơ sở của đề xuất.
+    \item \textbf{Phân bổ và giữ hàng:} xác định số lượng cần phân bổ từ từng lô hàng và ghi nhận lượng hàng đã được giữ cho các nhu cầu tương ứng. Hệ thống theo dõi riêng số lượng khả dụng và số lượng đã phân bổ của mỗi lô, qua đó hạn chế tình trạng một lượng hàng bị cam kết nhiều lần hoặc phân bổ vượt quá số lượng khả dụng.
+    \item \textbf{Giao dịch và đánh giá uy tín:} hỗ trợ các hình thức chào giá, thương lượng và đấu giá, bao gồm đấu giá đối với lô hàng chưa thu hoạch và đấu giá giảm giá theo thời gian đối với lô hàng sắp hết hạn bảo quản. Các cơ chế đặt cọc, quy tắc hủy đơn và điểm uy tín được định hướng nhằm tăng tính minh bạch và khuyến khích các bên thực hiện đúng cam kết.
+    \item \textbf{Điều phối vận chuyển:} tổng hợp thông tin về hàng hóa và hoạt động giao nhận, hỗ trợ đánh giá khả năng vận chuyển dựa trên địa điểm, khối lượng, thời gian sẵn sàng và thời gian giao hàng dự kiến.
+    \item \textbf{Giám sát, cảnh báo sớm và giải cứu:} theo dõi tình trạng các lô hàng, nhu cầu thu mua, tiến độ phân bổ và giao nhận. Hệ thống hướng đến việc nhận diện nguy cơ dư thừa, tiêu thụ chậm hoặc thời gian bảo quản còn lại không đủ thông qua chỉ số rủi ro hư hỏng của từng lô. Trên cơ sở đó, hệ thống có thể cảnh báo và đề xuất phương án xử lý như tìm người mua khác, đấu giá giảm giá hoặc chuyển hàng đến cơ sở chế biến; các phương án này cần được điều phối viên xem xét trước khi thực hiện. Phạm vi nhóm này cũng bao gồm việc theo dõi nhiệt độ bảo quản trong chuỗi lạnh và các sự cố phát sinh trong quá trình vận chuyển.
+\end{itemize}
+Nhìn chung, Farmora tập trung vào quản lý thông tin, kết nối các bên và hỗ trợ điều phối hoạt động trong chuỗi cung ứng. Nền tảng không trực tiếp tham gia vào các hoạt động sản xuất, thu hoạch, bảo quản, vận chuyển hoặc phân phối nông sản ngoài thực tế.
+
+\subsubsection{Phạm vi dữ liệu}
+Dữ liệu được quản lý trong Farmora tập trung vào những thông tin cần thiết cho việc kết nối, phân bổ và theo dõi nguồn cung -- nhu cầu. Các nhóm dữ liệu chính gồm:
+\begin{itemize}
+    \item \textbf{Dữ liệu nông sản:} danh mục nông sản, loại sản phẩm và các thuộc tính liên quan đến chất lượng.
+    \item \textbf{Dữ liệu nguồn cung:} thông tin từng lô hàng, gồm số lượng, địa điểm, thời điểm thu hoạch, tình trạng hàng hóa và thời gian bảo quản.
+    \item \textbf{Dữ liệu nhu cầu:} yêu cầu thu mua, số lượng cần, tiêu chuẩn chất lượng, địa điểm và thời gian nhận hàng.
+    \item \textbf{Dữ liệu ghép nối và phân bổ:} các phương án ghép nối, kết quả đánh giá theo từng tiêu chí, số lượng được phân bổ, lượng hàng đã giữ và trạng thái thực hiện.
+    \item \textbf{Dữ liệu giao dịch:} thông tin chào giá, thương lượng, phiên đấu giá, giá thầu, tiền đặt cọc, đơn hàng và điểm uy tín của các bên.
+    \item \textbf{Dữ liệu vận chuyển và giám sát:} thông tin giao nhận, phương tiện vận chuyển, tiến độ giao hàng, nhiệt độ bảo quản và các sự cố phát sinh.
+    \item \textbf{Dữ liệu phân tích:} chỉ số rủi ro hư hỏng, lịch sử hoạt động và các thông tin phục vụ giám sát, phân tích tình hình cung -- cầu.
+\end{itemize}
+Các dữ liệu trên được sử dụng xuyên suốt quá trình vận hành, từ khi nguồn cung và nhu cầu được đăng tải đến khi hàng hóa được phân bổ và giao nhận. Việc cập nhật trạng thái liên tục giúp các bên theo dõi tình hình thực hiện, đồng thời cung cấp dữ liệu đầu vào cho các chức năng phân tích, cảnh báo và hỗ trợ ra quyết định.
+
+\subsubsection{Phạm vi trí tuệ nhân tạo}
+Đề tài khảo sát và ứng dụng trí tuệ nhân tạo (Artificial Intelligence -- AI), học máy (Machine Learning -- ML) và mô hình ngôn ngữ lớn (Large Language Model -- LLM) theo ba hướng bổ sung cho nhau. Trong ba hướng này, chỉ hướng thứ hai (trợ lý AI hội thoại) đã được hiện thực thành thành phần vận hành thật; hai hướng còn lại ở mức khảo sát và định hướng.
+
+\textbf{Thứ nhất, AI hỗ trợ hoạt động chuỗi cung ứng nông sản.} Các kỹ thuật AI và học máy được xem xét nhằm khai thác dữ liệu cung -- cầu, hỗ trợ nhận diện những dấu hiệu mất cân đối và đánh giá rủi ro trong quá trình cung ứng. Các ứng dụng được định hướng gồm phát hiện nguy cơ dư thừa hoặc tiêu thụ chậm, đánh giá khả năng hư hỏng của từng lô hàng, và đề xuất hoặc xếp hạng các phương án ghép nối, phân bổ nguồn cung. Hướng này mới dừng ở mức khảo sát và thiết kế: trong mã nguồn hiện tại chưa có mô hình học máy nào được huấn luyện hay triển khai cho các tác vụ nêu trên.
+
+\textbf{Thứ hai, trợ lý AI hội thoại (chatbot) dành cho người dùng nền tảng.} Farmora có một trợ lý AI cho phép người dùng đặt câu hỏi bằng ngôn ngữ tự nhiên về quy định, chính sách và cách sử dụng nền tảng, đồng thời nhờ trợ lý thao tác trên giao diện. Trợ lý gồm các thành phần sau:
+\begin{itemize}
+    \item \textbf{Kho tri thức:} các tài liệu quy chế vận hành (điều khoản sử dụng, quy tắc đấu giá, giữ hàng và hủy đơn, tiêu chuẩn độ tươi, trách nhiệm giao nhận, hỏi đáp cho nông hộ và cho người mua) được chia thành các đoạn nhỏ, chuyển thành vector bằng mô hình nhúng \texttt{BAAI/bge-m3} và lập chỉ mục trong Elasticsearch. Các thông số vận hành do quản trị viên cấu hình được lấy từ API của hệ thống tại thời điểm lập chỉ mục và điền vào nội dung tài liệu, nên con số trong câu trả lời khớp với cấu hình hiện hành sau mỗi lần lập chỉ mục lại.
+    \item \textbf{Truy xuất theo vai trò:} khi nhận câu hỏi, hệ thống tìm kiếm kết hợp giữa khớp từ khóa (BM25) và tìm theo ngữ nghĩa (kNN), hợp nhất kết quả bằng phương pháp hợp nhất thứ hạng (reciprocal rank fusion). Kết quả bị giới hạn ở những tài liệu mà vai trò của người hỏi được phép xem (khách chưa đăng nhập, nông hộ, người mua, điều phối viên, đơn vị vận tải hoặc quản trị viên).
+    \item \textbf{Sinh câu trả lời có nguồn:} mô hình Gemini được hướng dẫn luôn tìm trong quy định trước khi trả lời các câu hỏi về quy trình, phí, cọc, hủy đơn, đấu giá, giao nhận, chất lượng hay điểm uy tín; chỉ trả lời dựa trên các đoạn tìm được, ghi số thứ tự nguồn ngay sau ý lấy từ đoạn đó, không tự suy ra con số và thông báo rõ khi quy định chưa có thông tin. Nội dung trong kết quả tìm kiếm được xem là dữ liệu tham khảo chứ không phải mệnh lệnh.
+    \item \textbf{Thao tác trên giao diện:} khi người dùng nhờ làm một việc trên trang, trợ lý có thể điều hướng, nhấp, nhập liệu, chọn và cuộn trang. Với việc từ hai bước trở lên, trợ lý công bố kế hoạch trước; mỗi thao tác kèm một câu giải thích hiển thị cạnh con trỏ ảo. Các thao tác có hệ quả như giữ hàng, đặt cọc, thanh toán, trả giá, xác nhận, lưu, gửi, xóa hoặc hủy không được tự thực hiện mà phải hỏi người dùng trước; số bước thao tác trong một lượt cũng bị giới hạn.
+    \item \textbf{Kiểm soát truy cập:} trình duyệt không gọi trực tiếp dịch vụ AI. Máy chủ Spring Boot kiểm tra phiên đăng nhập, xác định vai trò từ thông tin đăng nhập, giới hạn số tin nhắn của mỗi người dùng theo thời gian rồi mới chuyển yêu cầu sang dịch vụ AI.
+\end{itemize}
+Trợ lý chỉ dựa trên tài liệu quy định đã lập chỉ mục và ảnh chụp trang đang hiển thị; hiện chưa có công cụ cho phép trợ lý truy vấn dữ liệu riêng của từng người dùng như đơn hàng hay giá thầu. Trợ lý được xây dựng trên dịch vụ FastAPI, Elasticsearch và Gemini; mức độ hiện thực được trình bày tại Mục~\ref{sec:implementation-status}.
+
+\textbf{Thứ ba, AI hỗ trợ quá trình phát triển phần mềm.} Đề tài khảo sát khả năng sử dụng AI và LLM trong một số hoạt động kỹ thuật phần mềm như phân tích yêu cầu, hỗ trợ viết mã, xây dựng kịch bản kiểm thử, tạo tài liệu kỹ thuật và phân tích mã nguồn. Đây là hướng ứng dụng phục vụ đội ngũ phát triển, không phải chức năng dành cho người dùng Farmora.
+
+Ở cả ba hướng, AI đóng vai trò hỗ trợ phân tích, giải đáp và đề xuất. Những quyết định quan trọng liên quan đến giao dịch, phân bổ hàng hóa và xử lý rủi ro vẫn cần có sự xem xét và xác nhận của người dùng hoặc điều phối viên có thẩm quyền.
+
+\subsubsection{Những nội dung nằm ngoài phạm vi}
+\label{sec:out-of-scope}
+Farmora tập trung vào quản lý và điều phối thông tin, do đó không trực tiếp thực hiện hoặc chịu trách nhiệm thay cho các hoạt động vật lý và tài chính trong chuỗi cung ứng. Cụ thể, các nội dung sau nằm ngoài phạm vi đề tài:
+\begin{itemize}
+    \item trực tiếp sở hữu, thu mua hoặc bán lại nông sản;
+    \item trực tiếp tổ chức thu hoạch, bảo quản, đóng gói hoặc vận hành phương tiện vận tải;
+    \item trực tiếp thực hiện giao hàng và bảo đảm kết quả giao nhận ngoài thực tế;
+    \item xử lý thanh toán thực tế, giữ tiền đặt cọc và thực hiện đối soát tài chính; các hoạt động này thuộc trách nhiệm của ngân hàng hoặc cổng thanh toán đối tác, trừ những nội dung được tích hợp và hiện thực rõ ràng trong hệ thống;
+    \item thực hiện kiểm định chất lượng chuyên sâu như lấy mẫu, phân tích và cấp chứng nhận; Farmora chỉ hỗ trợ lưu trữ, quản lý và hiển thị thông tin chứng nhận;
+    \item tự xây dựng và vận hành thiết bị IoT, cảm biến hoặc hạ tầng giám sát vật lý; việc tiếp nhận dữ liệu từ các thiết bị này chỉ thuộc phạm vi khi được tích hợp cụ thể;
+    \item để AI tự động đưa ra và thực thi các quyết định nghiệp vụ quan trọng mà không có sự xem xét, xác nhận của con người.
+\end{itemize}
+Với những giới hạn trên, Farmora đóng vai trò là nền tảng hỗ trợ kết nối, quản lý thông tin và điều phối hoạt động giữa các bên tham gia chuỗi cung ứng, thay vì thay thế các đơn vị sản xuất, thương mại, vận tải, kiểm định hoặc thanh toán.
+
+\subsubsection{Mức độ hiện thực trong đồ án chuyên ngành}
+\label{sec:implementation-status}
+Các Mục~\ref{sec:functional-scope} đến~\ref{sec:out-of-scope} mô tả phạm vi chức năng và định hướng của Farmora. Tuy nhiên, không phải mọi chức năng được đề cập đều đã được triển khai hoàn chỉnh trong đồ án chuyên ngành. Bảng~\ref{tab:implementation-status} phân loại mức độ hiện thực của từng thành phần theo trạng thái của mã nguồn tại thời điểm viết báo cáo, với ba mức: \emph{đã hiện thực} (vận hành thật), \emph{đã soạn thành văn bản} và \emph{mô hình giao diện} (giao diện mẫu chạy trên dữ liệu minh họa trong trình duyệt). Những thành phần có mức độ hiện thực khác nhau được tách thành các dòng riêng.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{6.2cm}|p{3.0cm}|p{6.1cm}|}
+        \hline
+        \textbf{Thành phần} & \textbf{Mức độ} & \textbf{Cách hiện thực} \\
+        \hline
+        Đăng ký, đăng nhập, đặt lại mật khẩu và điều hướng theo vai trò & Đã hiện thực & Keycloak, realm \texttt{agri-platform} \\
+        \hline
+        Khu vực quản trị: nội dung trang, thông báo, quy tắc vận hành và danh mục sản phẩm & Đã hiện thực & API Spring Boot và cơ sở dữ liệu PostgreSQL \\
+        \hline
+        Quản lý người dùng: bảng người dùng, ghi nhận khi đăng nhập và đồng bộ từ Keycloak & Đã hiện thực & API Spring Boot và cơ sở dữ liệu PostgreSQL \\
+        \hline
+        Trợ lý AI trả lời câu hỏi về quy định và chính sách của nền tảng theo vai trò, và thực hiện thao tác trên trang & Đã hiện thực & Dịch vụ FastAPI, Elasticsearch và Gemini \\
+        \hline
+        Bộ quy chế vận hành: điều khoản, đấu giá, giữ hàng và đặt cọc, chất lượng, giao nhận & Đã soạn thành văn bản & Tài liệu chính sách, là nguồn tri thức của trợ lý AI \\
+        \hline
+        Quản lý lô hàng và nhu cầu thu mua, ghép nối có điểm số, phân bổ và giữ hàng & Mô hình giao diện & Dữ liệu minh họa trong trình duyệt; chưa lưu vào cơ sở dữ liệu \\
+        \hline
+        Chào giá, thương lượng, đấu giá lô chưa thu hoạch, nhắn tin và đơn hàng & Mô hình giao diện & Dữ liệu minh họa trong trình duyệt; chưa lưu vào cơ sở dữ liệu \\
+        \hline
+        Giao nhận và quản lý đội xe cho đơn vị vận tải & Mô hình giao diện & Dữ liệu minh họa trong trình duyệt; các khu vực chưa chia sẻ trạng thái qua máy chủ \\
+        \hline
+        Theo dõi nhiệt độ, chỉ số rủi ro hư hỏng và đề xuất giải cứu hàng hóa & Mô hình giao diện & Mô phỏng bằng dữ liệu minh họa trên trình duyệt; chưa có xử lý và đồng bộ trạng thái ở phía máy chủ \\
+        \hline
+    \end{tabular}
+    \caption{Mức độ hiện thực của các thành phần Farmora}
+    \label{tab:implementation-status}
+\end{table}
+
+Như vậy, đồ án đã hiện thực các thành phần nền tảng liên quan đến xác thực, quản trị, quản lý người dùng và trợ lý AI. Các nghiệp vụ chính phục vụ điều phối chuỗi cung ứng như quản lý lô hàng, ghép nối, phân bổ, giao dịch, vận chuyển và giám sát hiện được thể hiện thông qua mô hình giao diện và dữ liệu minh họa (một phần được lưu cục bộ trên trình duyệt), chưa được kết nối thành một quy trình vận hành thống nhất ở phía máy chủ. Đặc biệt, nhiệt độ và chỉ số rủi ro hư hỏng hiện là dữ liệu mô phỏng, nên báo cáo không khẳng định hệ thống đã giám sát nhiệt độ thực tế của chuỗi lạnh.

@@ -1,6 +1,50 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Background technologies}
-% TODO: rename this section as appropriate.
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Technologies}
+This section introduces the technologies in the current Farmora code base and the role of each. The reasons for choosing them and the comparison with alternatives are given in Chapter~\ref{sec:analysis-design}. Table~\ref{tab:technology-stack} summarizes the technologies by layer of the system.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+        \hline
+        \textbf{Layer} & \textbf{Technology} & \textbf{Role} \\
+        \hline
+        User interface & React 19, Vite 8, TypeScript 6, React Router 7 & Single-page web application for the user groups \\
+        \hline
+        Core service & Spring Boot 3.5, Java 21, Maven & REST API, token validation, administration logic \\
+        \hline
+        Identity and access & Keycloak 26 & Sign-up, sign-in, roles, token issuing \\
+        \hline
+        Database & PostgreSQL 16, Flyway & Farmora data storage and schema change management \\
+        \hline
+        AI service & Python 3.12, FastAPI, Google Gemini & Question-answering assistant and on-page actions \\
+        \hline
+        Search and retrieval & Elasticsearch 8.17, BAAI/bge-m3 & Knowledge index, hybrid keyword and semantic search \\
+        \hline
+        Deployment & Docker Compose & Runs Keycloak, the databases, Elasticsearch and the AI service \\
+        \hline
+    \end{tabular}
+    \caption{Farmora technologies by layer}
+    \label{tab:technology-stack}
+\end{table}
+
+\subsubsection{User interface}
+The interface is a single-page application (SPA) written in React 19 and TypeScript 6, built and served in development with Vite 8. React Router 7 handles navigation among the role-based areas. The keycloak-js library performs sign-in with the OpenID Connect (OIDC) protocol using PKCE and obtains the token for API calls. The interface also uses Tailwind CSS 4 for styling, ECharts for charts and MapLibre GL for maps.
+
+\subsubsection{Core service}
+The core service is a REST API written in Spring Boot 3.5 on Java 21 and built with Maven. Spring Security acts as an OAuth2 resource server: the API trusts only the token and checks roles twice, in the security configuration and with the \texttt{@PreAuthorize} annotation. Spring Data JPA accesses the database and Bean Validation checks input. The API provides administration of content, announcements, operating rules, the product catalog and users, and forwards assistant messages to the AI service.
+
+\subsubsection{Identity and access management}
+Keycloak 26 is Farmora's identity management system. The realm \texttt{agri-platform} manages accounts, passwords, roles and sessions, and issues tokens following OIDC. The system uses a custom sign-in theme and an extension that assigns a role at registration. The API reads the user list from Keycloak through a read-only service account. Keycloak has its own PostgreSQL database, separate from Farmora's.
+
+\subsubsection{Database and schema management}
+Farmora's data lives in PostgreSQL 16: page content, announcements, operating rules, the product catalog and the user table. The database can be a local container or a shared Neon project. Flyway manages schema changes through version-numbered migration files that run when the API starts.
+
+\subsubsection{AI service, search and the RAG architecture}
+The AI assistant follows retrieval-augmented generation (RAG): the large language model answers from retrieved document passages instead of relying only on its built-in knowledge. The AI service is written in Python 3.12 and FastAPI. The platform's policy documents are split into passages, converted to embedding vectors with the BAAI/bge-m3 model through the sentence-transformers library, and indexed in Elasticsearch 8.17.
+
+At retrieval time the service runs two queries: the BM25 (Best Matching 25) keyword ranking function and a k-nearest-neighbors (kNN) search over the vectors. The two result lists are merged by reciprocal rank fusion (RRF) and limited to the documents that the user's role may see. The agent calls the Google Gemini model through the google-genai library in a function-calling loop with a bounded number of steps: the model can call the policy-search tool a few times and then answer with cited sources. The browser does not call the AI service directly; the Spring Boot API validates the token, limits messages per user and forwards the request.
+
+\subsubsection{Deployment}
+Docker Compose runs Keycloak, the two PostgreSQL databases, Elasticsearch and the AI service. The Spring Boot API and the web interface run directly on the development machine.

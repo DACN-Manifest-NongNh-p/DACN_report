@@ -1,6 +1,46 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Motivation}
-% Why: the context and the real-world problems that motivate this project.
-% TODO
+
+\subsubsection{Context of the fresh agricultural supply chain}
+The fresh agricultural supply chain faces many challenges in procurement, storage and distribution. Harvest volumes usually depend on the season and are concentrated in different production regions, while consumption demand is spread across many areas and changes over time. In addition, fresh produce has a relatively short shelf life, so delays in procurement and transportation can affect product quality. These factors make it complex to balance supply and demand and require coordination among the parties in the supply chain.
+
+\subsubsection{Problems in coordinating agricultural supply and demand}
+Given the characteristics of the fresh agricultural supply chain, coordinating supply and demand raises five problems that need to be considered.
+
+First, supply and demand are imbalanced in space and time. Agricultural supply is usually concentrated in production regions, while consumption demand is spread across many different areas. The differences in where and when supply and demand arise lead to surpluses in some areas and, at the same time, shortages in others. This requires allocating supply to match consumption demand at specific locations and times.
+
+Second, information is fragmented among the parties in the supply chain. Information on output, consumption demand and the condition of goods is usually stored and managed separately, which makes it difficult to consolidate, cross-check and update data. In addition, managing supply only by aggregate quantity does not fully reflect the characteristics of each batch, including the harvest time, remaining shelf life and quality status. As a result, accurately assessing supply capability and selecting suitable sources of goods remains limited.
+
+Third, there is a risk of quality degradation and post-harvest loss. Fresh produce has a limited shelf life, so product quality is easily affected during storage and transportation. When procurement and distribution are not carried out in time, goods may deteriorate or no longer meet consumption requirements. Therefore, circulation time and storage capability are factors that need to be considered when coordinating supply.
+
+Fourth, matching and allocating supply is a complex problem. Fulfilling a single demand may require combining several supply sources, especially when each source can provide only a limited quantity. The allocation depends not only on the product type and the quantity required but also on geographic location, fulfillment time, remaining shelf life and the supply capability of each source. Considering these factors together increases the complexity of selecting and allocating goods.
+
+Fifth, forecasting and proactive coordination are limited. Coordination usually focuses on resolving surpluses or shortages after they have occurred, instead of monitoring supply--demand fluctuations to identify the risk of imbalance early. The lack of timely detection and warning can reduce the effectiveness of resource allocation and increase the risk of loss in the supply chain.
+
+\subsubsection{Limitations of conventional approaches}
+Today's agricultural trading platforms already support many activities in the supply chain, from connecting sellers and buyers to exchanging information and carrying out transactions. For example, India's eNAM (National Agriculture Market) provides an electronic trading platform with auctions, price and quality information and online payment, together with functions for registering supply, advance demand and logistics support.
+\nocite{enam2023advance}
+ProducePay, in turn, has developed a marketplace model that connects producers with buyers and allows them to exchange information on products, volumes and supply locations and to track delivery.
+\nocite{producepay2023b2b}
+At the smallholder scale, a study of a marketplace that connects farm households directly with consumers likewise focuses on the factors that keep the platform operating.
+\nocite{prado2024exploring}
+These examples show that digital platforms in agriculture have extended their scope beyond merely listing products and taking orders.
+
+Besides commercial platforms, some studies also discuss the role of data and decision-support tools in the agricultural supply chain. They emphasize the link between supply-chain visibility, data resources and analytical capability in improving operational performance, as well as the potential of real-time data and decision-support systems for coordinating fresh-produce logistics.
+\nocite{kamble2020achieving}
+\nocite{villalobos2019research}
+Exploiting data therefore serves not only information exchange but also operational decisions.
+
+However, within the platforms and studies considered, there is not enough basis to identify a unified mechanism that addresses, at the same time, the matching and allocation of several batches from several supply sources to meet one or more demands. When a demand must be fulfilled from several sources of goods, an allocation plan needs to consider together the available quantity, location, supply time and remaining shelf life of each batch, especially for fresh produce.
+\nocite{irman2025development}
+\nocite{patel2024adaptive}
+This is the basis for Farmora to focus on connecting supply--demand data, supporting multi-source allocation, managing allocation status and monitoring the risk of imbalance during supply.
+
+\subsubsection{Proposed direction}
+To address the above problems, the project proposes building Farmora, a platform for connecting and coordinating agricultural supply and demand among farm households, cooperatives, buyers and distributors. On the platform, suppliers can post information about their produce batches, including product type, quantity, location, harvest time and condition of the goods. In the opposite direction, buyers can post demands with specific requirements on product type, quantity, location and the time at which goods are needed. Gathering this information in one system allows the parties to search, monitor and connect suitable supply with demand.
+
+The focus of Farmora is not only to connect sellers with buyers but also to support the allocation of supply to different demands. When a demand cannot be fully met from a single source, the system aims to propose a plan that combines several batches from different supply sources. The matching process considers factors such as product type, quantity, geographic location, supply time and remaining shelf life. In addition, the platform supports monitoring the status of batches and demands, helping the parties recognize surpluses, shortages or the risk that goods will not be sold in time.
+
+For transactions, Farmora provides price-offer, negotiation and auction mechanisms for produce that has not yet been harvested, giving farm households more opportunities to find buyers before the harvest season. The deposit and stock-holding functions are intended to limit the situation in which one batch is committed to several parties, while the reputation mechanism helps the parties refer to each other's transaction history. Farmora acts as an intermediary platform for connection; it does not directly own produce, resell goods or hold users' money. These mechanisms reflect the design direction of the project; the functional scope that has actually been implemented is presented in Section~\ref{sec:implementation-status}.

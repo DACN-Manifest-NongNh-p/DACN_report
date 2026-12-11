@@ -1,6 +1,107 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Related research}
-% Existing similar/related works from reviewed papers and articles.
-% TODO
+This section surveys the reviewed scientific works and compares them under a common set of criteria, from which the research gaps are drawn.
+
+\subsubsection{Comparison criteria}
+\label{sec:comparison-criteria}
+The works are compared along two directions: digital platforms for market connectivity, and data-driven approaches for supply--demand visibility, data processing and operational support. The criteria are organized into four groups: market connectivity, supply--demand visibility, data processing and operational support. Table~\ref{tab:comparison-criteria} lists the ten criteria and the scoring guideline.
+
+\begin{longtable}{|p{3cm}|p{3.6cm}|p{8.3cm}|}
+    \hline
+    \textbf{Group} & \textbf{Criterion} & \textbf{Scoring guideline} \\
+    \hline
+    \endhead
+    Market connectivity & Seller--buyer connection & 0: not mentioned; 1: conceptual connection; 2: platform or intermediary mechanism; 3: clearly defined connection mechanism \\
+    \hline
+    & Demand posting & 0: not mentioned; 1: demand discussed conceptually; 2: buyer requirements recorded; 3: structured demand creation and management \\
+    \hline
+    Supply--demand visibility & Supply visibility & 0: not mentioned; 1: supply mentioned; 2: supply collected, managed or displayed; 3: systematic supply monitoring \\
+    \hline
+    & Demand visibility & 0: not mentioned; 1: demand or market information mentioned; 2: demand collected and managed; 3: systematic demand monitoring \\
+    \hline
+    & Aggregate supply--demand view & 0: not mentioned; 1: supply and demand discussed separately; 2: supply and demand compared or coordinated; 3: aggregated system-wide supply--demand state \\
+    \hline
+    Data processing & Real-time update & 0: not mentioned; 1: timely information mentioned; 2: high-frequency or near-real-time update; 3: clearly described real-time or near-real-time mechanism \\
+    \hline
+    & Data analytics & 0: not mentioned; 1: data use mentioned; 2: analysis applied; 3: systematic analytics supporting operations or decisions \\
+    \hline
+    & Forecasting & 0: not mentioned; 1: forecasting mentioned conceptually; 2: forecasting method or model applied; 3: clearly described forecasting integrated into operations or decision making \\
+    \hline
+    Operational support & Supply--demand matching & 0: not mentioned; 1: coordination mentioned; 2: supply--demand connection mechanism; 3: active multi-criteria matching \\
+    \hline
+    & Decision support & 0: not mentioned; 1: decision support mentioned; 2: information, analysis or recommendation provided; 3: clearly described mechanism that turns data or analysis into decision options or recommendations \\
+    \hline
+    \caption{Comparison criteria and scoring guideline}
+    \label{tab:comparison-criteria}\\
+\end{longtable}
+
+Each criterion is scored on a four-level scale from 0 to 3. To avoid inferring functionality from indirectly related content, the evaluation relies only on what each work or system explicitly describes. The four levels are interpreted as follows:
+\begin{itemize}
+    \item \textbf{0 -- Not addressed:} the criterion is not mentioned, or the available information gives insufficient evidence;
+    \item \textbf{1 -- Conceptual:} the relevant aspect is mentioned but no concrete mechanism is described;
+    \item \textbf{2 -- Partially addressed:} a mechanism related to the criterion is provided but it does not fully satisfy the project's definition;
+    \item \textbf{3 -- Clearly addressed:} a clearly described mechanism satisfies the criterion.
+\end{itemize}
+
+\subsubsection{Reviewed scientific works}
+Four works are reviewed.
+
+\paragraph{Kamble, Gunasekaran and Gawankar (2020): data-driven agriculture supply chain.} The authors review 84 scientific works on the application of data in agricultural supply chains and analyze three forms of data analytics: descriptive analytics, which describes and evaluates the current state of the supply chain; predictive analytics, which uses historical data to predict future trends or states; and prescriptive analytics, which uses analytical results to support the choice of suitable actions. The study stresses the role of supply-chain visibility and data in improving analytical capability and decision support. For this project, the study gives a basis for the chain data, state visibility, analytics, decision support; in Farmora, supply and demand data from many sellers and buyers can be aggregated into a market supply--demand state rather than serving only individual transactions.
+\nocite{kamble2020achieving}
+
+\paragraph{Villalobos et al. (2019): research directions for real-time data.} The study \emph{Research directions in technology development to support real-time decisions of fresh produce logistics} establishes a research agenda on applying information technology and real-time data to support decisions in the fresh-produce supply chain. It analyzes the role of data collected from information technologies and sensors in operational decisions, and finds that timely updated data supports more timely decisions and improves coordination between production and demand. The study gives a basis for maintaining the current supply--demand state rather than relying only on historical transaction data. The gap is that it focuses on technology and decision making in fresh-produce logistics, while Farmora targets a digital platform that connects sellers and buyers and coordinates supply and demand using real-time data.
+\nocite{villalobos2019research}
+
+\paragraph{Glaros et al. (2023): digital technologies in local agri-food systems.} The study examines the role of digital technologies and e-commerce platforms in local agri-food systems, analyzing platforms that connect farmers, farmers' markets, food hubs and other actors. It finds that digital platforms can increase direct connectivity between producers and buyers, but market fragmentation and limited interoperability among platforms remain challenges. This indicates that digitizing transactions does not necessarily provide shared supply--demand visibility, because data may remain fragmented among actors and platforms. The gap is that the study does not go deeply into mechanisms for real-time supply--demand aggregation and coordination between sellers and buyers.
+% TODO: the full citation of Glaros et al. (2023) is not in the team's reference list (S3/S4); add \nocite once it is verified.
+
+\paragraph{Prado et al. (2024): digital marketplace for smallholder farmers.} The authors conduct a case study of an agricultural digital marketplace for smallholder farmers in Brazil, focused on connecting producers directly with buyers. The study analyzes the platform and the factors that affect the marketplace's sustainability, including stakeholder needs, customer relationships, management capabilities and resources, and concludes that an agricultural marketplace must create value for both the supply and the demand side to operate in the long term. The limitation is that it focuses on marketplace success and sustainability rather than real-time supply--demand synchronization, imbalance detection or supply coordination. The study gives a basis for the multi-sided platform model; Farmora extends it with real-time data and mechanisms for connecting, analyzing and coordinating supply and demand.
+\nocite{prado2024exploring}
+
+\subsubsection{Comparison of the reviewed works}
+Table~\ref{tab:research-comparison} compares the four works under the criteria of Table~\ref{tab:comparison-criteria}. The scores summarize the evaluation on the 0--3 scale; the detailed evidence for each score is retained from the reviewed works.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{4cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.2cm}|}
+        \hline
+        \textbf{No.} & \textbf{Criterion} & \textbf{Kamble et al. (2020)} & \textbf{Villalobos et al. (2019)} & \textbf{Glaros et al. (2023)} & \textbf{Prado et al. (2024)} \\
+        \hline
+        1 & Seller--buyer connection & 0 & 0 & 3 & 3 \\
+        \hline
+        2 & Demand posting & 0 & 0 & 0 & 0 \\
+        \hline
+        3 & Supply visibility & 3 & 3 & 2 & 2 \\
+        \hline
+        4 & Demand visibility & 1 & 1 & 0 & 1 \\
+        \hline
+        5 & Aggregate supply--demand view & 1 & 1 & 0 & 1 \\
+        \hline
+        6 & Real-time update & 0 & 3 & 0 & 0 \\
+        \hline
+        7 & Data analytics & 3 & 3 & 0 & 0 \\
+        \hline
+        8 & Forecasting & 3 & 0 & 0 & 0 \\
+        \hline
+        9 & Supply--demand matching & 0 & 1 & 2 & 2 \\
+        \hline
+        10 & Decision support & 3 & 3 & 0 & 1 \\
+        \hline
+        & \textbf{Total} & \textbf{14/30} & \textbf{15/30} & \textbf{7/30} & \textbf{10/30} \\
+        \hline
+    \end{tabular}
+    \caption{Comparison of the reviewed scientific works}
+    \label{tab:research-comparison}
+\end{table}
+
+\subsubsection{Research gaps}
+The works focus on different aspects of agricultural supply-chain systems. Kamble et al. focus on data analytics and decision-making capability; Villalobos et al. on real-time data and decision making in fresh-produce logistics; Glaros et al. on digital platforms and actor connectivity; and Prado et al. on marketplace models and the factors that affect platform sustainability. Within the reviewed works, the main gap is the lack of an integrated approach that combines market connectivity, supply--demand visibility, real-time data, analytics and forecasting, and supply--demand matching in a single coordination platform. Five gaps follow:
+\begin{enumerate}
+    \item \textbf{Lack of structured demand posting.} All four works score 0 on demand posting. In contrast, Farmora defines demand as an independent data entity with attributes such as product type, quantity and required time.
+    \item \textbf{Lack of an aggregated supply--demand view at the market level.} The studies discuss supply, demand or supply--demand coordination, but do not establish a mechanism that aggregates the system-wide state to identify supply, demand and the difference between them. This criterion helps distinguish a conventional marketplace from a platform oriented toward supply--demand coordination.
+    \item \textbf{Limited integration of real-time data with market connectivity.} Villalobos et al. clearly focus on real-time data, while Glaros et al. and Prado et al. lean toward platforms and market connectivity. Within the reviewed works, however, a mechanism that combines real-time data with a platform for supply--demand connection and coordination is not clearly shown.
+    \item \textbf{Lack of active multi-criteria supply--demand matching.} Glaros et al. and Prado et al. provide mechanisms for connecting participants but do not clearly show active matching on conditions such as product type, quantity, time and location. Farmora therefore aims at more than search or marketplace functionality.
+    \item \textbf{Lack of an integrated data-to-coordination process.} The reviewed directions mainly address individual layers of the problem: platform connectivity, supply-chain visibility, real-time data, analytics and forecasting, or decision support. Farmora aims to connect these layers into one supply--demand coordination process.
+\end{enumerate}

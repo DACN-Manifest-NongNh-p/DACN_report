@@ -1,6 +1,67 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Objectives}
-% What: what this project aims to achieve.
-% TODO
+
+\subsubsection{General objective}
+The general objective of this project is to build an agricultural supply-chain platform that connects and coordinates the fragmented supply and demand of fresh agricultural products, while providing data-driven support throughout matching, allocation, logistics coordination, monitoring and early risk detection.
+
+\subsubsection{Specific objectives}
+The specific objectives fall into eight groups, covering activities from managing supply and demand information, matching and allocating supply, to logistics coordination, monitoring and decision support. The extent to which each group has been implemented is given in Section~\ref{sec:implementation-status}.
+
+\textbf{Supply and demand management.} Build a centralized system for managing information on the supply of and demand for fresh agricultural products, in which the system aims to:
+\begin{itemize}
+    \item manage supply at the batch level, including product type, quantity, location, harvest time, quality and expected shelf life;
+    \item manage purchasing demand with specific information on product type, quantity, quality requirements, receiving location and desired receiving time;
+    \item support updating and tracking supply and demand information during operation, providing the data foundation for matching, allocation and coordination.
+\end{itemize}
+
+\textbf{Supply--demand matching and recommendation.} Build a mechanism that supports finding and recommending ways to connect supply with purchasing demand based on criteria describing the goods and the supply conditions: product type, quality, quantity, geographic location, harvest time, required delivery time, remaining shelf life and delivery capability.
+
+When a demand cannot be fulfilled by a single source, the system aims to combine batches from different suppliers. Each matching option carries a score and an explanation per criterion, so that users and coordinators can understand the basis of the recommendation.
+
+The system also aims to handle options differently according to their suitability and risk. Options that meet safe conditions may be held automatically under configurable thresholds; exceptions such as a low score, a large order, an export order, a batch with a reported problem or an unverified supplier are referred to a coordinator for review.
+
+\textbf{Allocation and reservation.} Build a mechanism that allocates quantities from supply batches to each purchasing demand, in which the system aims to:
+\begin{itemize}
+    \item determine the quantity to take from each batch, including when a demand is fulfilled by several batches from different suppliers;
+    \item support reserving the allocated quantities while a transaction is confirmed and carried out;
+    \item track the available and the allocated quantity of each batch separately, to limit the risk that the same quantity is committed to several buyers or allocated beyond actual output.
+\end{itemize}
+
+\textbf{Trading mechanisms and trust.} Build trading mechanisms suited to agricultural purchasing, while increasing transparency and trust among the parties:
+\begin{itemize}
+    \item offers and negotiation: a supplier can offer one batch to several buyers, and the two sides discuss and agree on terms such as price and quantity in one thread; when an offer is accepted, the system records it and reserves the corresponding quantity to avoid duplicate commitments;
+    \item auctions: support auctions of unharvested batches so that farmers can find buyers and secure outlets before the harvest, and time-based price-decay auctions for batches close to the end of their shelf life;
+    \item deposits and reputation: support deposits, cancellation rules and a reputation score to encourage parties to honor their commitments;
+    \item information protection: control access to sensitive information, such as the exact location of a growing area, which is released only when a transaction reaches a suitable confirmed status.
+\end{itemize}
+For payment, holding of deposits and disbursement, the system uses the services of a partner bank or payment gateway. Farmora only connects parties and supports transactions; it does not directly hold users' money.
+
+\textbf{Logistics coordination.} Build functions that support coordinating delivery and receiving after supply is allocated to a purchasing demand. The system aims to consolidate and link goods information with the corresponding logistics information, and to support evaluating delivery feasibility based on pickup location, delivery location, quantity, readiness time, receiving window and expected transport duration.
+
+In this way, the parties can follow the relationship between the allocation plan and the delivery plan, and coordinate proactively when changes or incidents occur. Farmora supports planning and coordinating logistics information; it does not directly operate vehicles or provide transport services.
+
+\textbf{Monitoring and early warning.} Build mechanisms that monitor supply, demand and delivery in order to detect early the risks that may affect goods quality and the ability to meet demand. The system aims to:
+\begin{itemize}
+    \item monitor the remaining quantity of each batch, harvest time, remaining shelf life, allocation status, consumption and delivery progress;
+    \item identify the risk of oversupply in an area, delayed consumption, or goods that may not be consumed before the end of their shelf life;
+    \item build a spoilage-risk index based on explainable rules that consider remaining shelf life and the likelihood of finding a buyer for the batch;
+    \item send warnings to coordinators when risk signs are detected, so that they can intervene before goods stagnate or seriously degrade;
+    \item propose handling options for high-risk batches, such as finding another buyer nearby, running a price-decay auction, or transferring the batch to a processing facility or a charity channel; a coordinator must review and approve these options before they are carried out;
+    \item support monitoring temperature during storage and cold transport, and recording incidents that occur on the way.
+\end{itemize}
+
+\textbf{AI-supported decision making.} Research and apply suitable artificial intelligence (AI) and machine-learning techniques to exploit supply--demand data and support coordination and risk management. The intended applications include analyzing supply--demand conditions, identifying the risk of imbalance, recommending and ranking matching and allocation options, and detecting early the batches at risk of surplus or delayed consumption.
+
+The project also aims to build an AI assistant that answers questions about platform rules and policies according to the user's role and helps users carry out actions on the interface. AI provides information and recommends options; the final decision remains with the user or the authorized coordinator.
+
+\textbf{Software engineering objectives.} Apply software engineering principles and processes throughout the analysis, design, implementation and evaluation of the system:
+\begin{itemize}
+    \item analyze and specify requirements, and identify the user groups and business processes of the platform;
+    \item model business processes and design a system architecture suited to operational requirements;
+    \item design the database and the application programming interface (API) for managing, exchanging and processing data;
+    \item build the user interface, implement the functions and integrate the system components;
+    \item test and evaluate the system to check its correctness, its ability to meet requirements and its stability;
+    \item investigate and evaluate how AI and large language model (LLM) techniques can support some activities of the software development process.
+\end{itemize}

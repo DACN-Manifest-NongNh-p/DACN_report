@@ -1,6 +1,107 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Các công trình nghiên cứu liên quan}
-% Các công trình tương tự/liên quan từ bài báo, tài liệu khoa học đã khảo sát.
-% TODO
+Mục này khảo sát các công trình khoa học đã được rà soát và so sánh chúng theo một bộ tiêu chí chung, từ đó rút ra khoảng trống nghiên cứu.
+
+\subsubsection{Tiêu chí đối sánh}
+\label{sec:comparison-criteria}
+Các công trình được so sánh theo hai hướng: nền tảng số kết nối thị trường, và các phương pháp dựa trên dữ liệu để quan sát cung -- cầu, xử lý dữ liệu và hỗ trợ vận hành. Các tiêu chí được tổ chức thành bốn nhóm: kết nối thị trường, khả năng quan sát cung -- cầu, xử lý dữ liệu và hỗ trợ vận hành. Bảng~\ref{tab:comparison-criteria} liệt kê mười tiêu chí và hướng dẫn chấm điểm.
+
+\begin{longtable}{|p{3cm}|p{3.6cm}|p{8.3cm}|}
+    \hline
+    \textbf{Nhóm} & \textbf{Tiêu chí} & \textbf{Hướng dẫn chấm điểm} \\
+    \hline
+    \endhead
+    Kết nối thị trường & Kết nối người bán -- người mua & 0: không đề cập; 1: kết nối ở mức khái niệm; 2: có cơ chế nền tảng hoặc trung gian; 3: cơ chế kết nối được xác định rõ \\
+    \hline
+    & Đăng tải nhu cầu & 0: không đề cập; 1: nhu cầu được bàn ở mức khái niệm; 2: yêu cầu của người mua được ghi nhận; 3: tạo và quản lý nhu cầu có cấu trúc \\
+    \hline
+    Khả năng quan sát cung -- cầu & Quan sát nguồn cung & 0: không đề cập; 1: có nhắc đến nguồn cung; 2: nguồn cung được thu thập, quản lý hoặc hiển thị; 3: giám sát nguồn cung có hệ thống \\
+    \hline
+    & Quan sát nhu cầu & 0: không đề cập; 1: có nhắc đến thông tin nhu cầu hoặc thị trường; 2: nhu cầu được thu thập, quản lý; 3: giám sát nhu cầu có hệ thống \\
+    \hline
+    & Cái nhìn cung -- cầu tổng hợp & 0: không đề cập; 1: cung và cầu được bàn riêng; 2: cung và cầu được so sánh, phối hợp; 3: trạng thái cung -- cầu tổng hợp trên toàn hệ thống \\
+    \hline
+    Xử lý dữ liệu & Cập nhật thời gian thực & 0: không đề cập; 1: nhắc đến thông tin kịp thời; 2: cập nhật tần suất cao hoặc gần thời gian thực; 3: cơ chế thời gian thực hoặc gần thời gian thực được mô tả rõ \\
+    \hline
+    & Phân tích dữ liệu & 0: không đề cập; 1: có nhắc đến việc dùng dữ liệu; 2: có áp dụng phân tích; 3: phân tích có hệ thống hỗ trợ vận hành hoặc quyết định \\
+    \hline
+    & Dự báo & 0: không đề cập; 1: dự báo ở mức khái niệm; 2: có phương pháp hoặc mô hình dự báo; 3: dự báo được mô tả rõ và tích hợp vào vận hành hoặc ra quyết định \\
+    \hline
+    Hỗ trợ vận hành & Ghép nối cung -- cầu & 0: không đề cập; 1: có nhắc đến phối hợp; 2: có cơ chế kết nối cung -- cầu; 3: ghép nối đa tiêu chí chủ động \\
+    \hline
+    & Hỗ trợ ra quyết định & 0: không đề cập; 1: có nhắc đến hỗ trợ quyết định; 2: cung cấp thông tin, phân tích hoặc đề xuất; 3: cơ chế biến dữ liệu hoặc phân tích thành các lựa chọn hoặc đề xuất quyết định được mô tả rõ \\
+    \hline
+    \caption{Tiêu chí đối sánh và hướng dẫn chấm điểm}
+    \label{tab:comparison-criteria}\\
+\end{longtable}
+
+Điểm của mỗi tiêu chí theo thang bốn mức từ 0 đến 3. Để tránh suy diễn chức năng từ nội dung chỉ liên quan gián tiếp, việc chấm điểm chỉ dựa trên những gì mỗi công trình hoặc hệ thống mô tả rõ ràng. Bốn mức được hiểu như sau:
+\begin{itemize}
+    \item \textbf{0 -- Không đáp ứng:} không đề cập tiêu chí, hoặc thông tin có được không đủ bằng chứng;
+    \item \textbf{1 -- Ở mức khái niệm:} nhắc đến khía cạnh liên quan nhưng không mô tả cơ chế cụ thể;
+    \item \textbf{2 -- Đáp ứng một phần:} có cơ chế liên quan đến tiêu chí nhưng chưa thỏa mãn đầy đủ định nghĩa của đề tài;
+    \item \textbf{3 -- Đáp ứng rõ ràng:} có cơ chế được mô tả rõ và thỏa mãn tiêu chí.
+\end{itemize}
+
+\subsubsection{Các công trình khoa học được khảo sát}
+Bốn công trình sau được khảo sát.
+
+\paragraph{Kamble, Gunasekaran và Gawankar (2020): chuỗi cung ứng nông nghiệp dựa trên dữ liệu.} Nhóm tác giả tổng quan 84 công trình khoa học về việc ứng dụng dữ liệu trong chuỗi cung ứng nông nghiệp và phân tích ba dạng phân tích dữ liệu: phân tích mô tả, mô tả và đánh giá trạng thái hiện tại của chuỗi cung ứng; phân tích dự báo, dùng dữ liệu lịch sử để dự đoán xu hướng hoặc trạng thái tương lai; và phân tích đề xuất, dùng kết quả phân tích để hỗ trợ chọn hành động phù hợp. Nghiên cứu nhấn mạnh vai trò của khả năng quan sát chuỗi cung ứng và dữ liệu trong việc nâng cao năng lực phân tích và hỗ trợ quyết định. Đối với đề tài, nghiên cứu cung cấp cơ sở cho chuỗi dữ liệu, quan sát trạng thái, phân tích, hỗ trợ quyết định; trong Farmora, dữ liệu cung và cầu từ nhiều người bán và người mua có thể được tổng hợp thành trạng thái cung -- cầu của thị trường thay vì chỉ phục vụ từng giao dịch riêng lẻ.
+\nocite{kamble2020achieving}
+
+\paragraph{Villalobos và cộng sự (2019): hướng nghiên cứu về dữ liệu thời gian thực.} Nghiên cứu \emph{Research directions in technology development to support real-time decisions of fresh produce logistics} xây dựng một chương trình nghiên cứu về việc dùng công nghệ thông tin và dữ liệu thời gian thực để hỗ trợ ra quyết định trong chuỗi cung ứng nông sản tươi. Nghiên cứu phân tích vai trò của dữ liệu thu từ công nghệ thông tin và cảm biến trong các quyết định vận hành, và cho thấy dữ liệu được cập nhật kịp thời giúp ra quyết định đúng thời điểm hơn và cải thiện phối hợp giữa sản xuất và nhu cầu. Nghiên cứu là cơ sở cho việc duy trì trạng thái cung -- cầu hiện tại thay vì chỉ dựa vào dữ liệu giao dịch lịch sử. Khoảng trống là nghiên cứu tập trung vào công nghệ và ra quyết định trong hậu cần nông sản tươi, trong khi Farmora hướng tới một nền tảng số kết nối người bán và người mua và điều phối cung -- cầu dựa trên dữ liệu thời gian thực.
+\nocite{villalobos2019research}
+
+\paragraph{Glaros và cộng sự (2023): công nghệ số trong hệ thống nông -- thực phẩm địa phương.} Nghiên cứu xem xét vai trò của công nghệ số và nền tảng thương mại điện tử trong các hệ thống nông -- thực phẩm địa phương, phân tích các nền tảng kết nối nông dân, chợ nông sản, trung tâm thực phẩm và các bên khác. Kết quả cho thấy nền tảng số có thể tăng kết nối trực tiếp giữa người sản xuất và người mua, nhưng sự phân mảnh thị trường và khả năng liên thông hạn chế giữa các nền tảng vẫn là thách thức. Điều này cho thấy số hóa giao dịch chưa chắc tạo ra khả năng quan sát cung -- cầu dùng chung, vì dữ liệu vẫn có thể phân tán giữa các bên và nền tảng. Khoảng trống là nghiên cứu chưa đi sâu vào cơ chế tổng hợp và điều phối cung -- cầu thời gian thực giữa người bán và người mua.
+% TODO: trích dẫn đầy đủ của Glaros và cộng sự (2023) chưa có trong danh sách tham khảo của nhóm (S3/S4); thêm \nocite sau khi được xác minh.
+
+\paragraph{Prado và cộng sự (2024): chợ số cho nông hộ nhỏ.} Nhóm tác giả thực hiện nghiên cứu tình huống về một chợ nông sản số dành cho nông hộ nhỏ tại Brazil, tập trung vào việc kết nối trực tiếp người sản xuất với người mua. Nghiên cứu phân tích nền tảng và các yếu tố ảnh hưởng đến khả năng duy trì chợ, gồm nhu cầu của các bên liên quan, quan hệ khách hàng, năng lực quản lý và nguồn lực, và kết luận rằng một chợ nông sản cần tạo giá trị cho cả phía cung và phía cầu để hoạt động lâu dài. Hạn chế là nghiên cứu tập trung vào thành công và tính bền vững của chợ, chưa đi sâu vào đồng bộ cung -- cầu thời gian thực, phát hiện mất cân bằng hay điều phối nguồn hàng. Nghiên cứu là cơ sở cho mô hình nền tảng nhiều bên; Farmora mở rộng hướng này bằng dữ liệu thời gian thực và cơ chế kết nối, phân tích, điều phối cung -- cầu.
+\nocite{prado2024exploring}
+
+\subsubsection{Đối sánh các công trình khoa học}
+Bảng~\ref{tab:research-comparison} đối sánh bốn công trình theo các tiêu chí ở Bảng~\ref{tab:comparison-criteria}. Điểm số tóm tắt kết quả đánh giá theo thang 0--3; bằng chứng chi tiết cho từng điểm được giữ lại từ các công trình đã rà soát.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{4cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.2cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tiêu chí} & \textbf{Kamble và cs. (2020)} & \textbf{Villalobos và cs. (2019)} & \textbf{Glaros và cs. (2023)} & \textbf{Prado và cs. (2024)} \\
+        \hline
+        1 & Kết nối người bán -- người mua & 0 & 0 & 3 & 3 \\
+        \hline
+        2 & Đăng tải nhu cầu & 0 & 0 & 0 & 0 \\
+        \hline
+        3 & Quan sát nguồn cung & 3 & 3 & 2 & 2 \\
+        \hline
+        4 & Quan sát nhu cầu & 1 & 1 & 0 & 1 \\
+        \hline
+        5 & Cái nhìn cung -- cầu tổng hợp & 1 & 1 & 0 & 1 \\
+        \hline
+        6 & Cập nhật thời gian thực & 0 & 3 & 0 & 0 \\
+        \hline
+        7 & Phân tích dữ liệu & 3 & 3 & 0 & 0 \\
+        \hline
+        8 & Dự báo & 3 & 0 & 0 & 0 \\
+        \hline
+        9 & Ghép nối cung -- cầu & 0 & 1 & 2 & 2 \\
+        \hline
+        10 & Hỗ trợ ra quyết định & 3 & 3 & 0 & 1 \\
+        \hline
+        & \textbf{Tổng} & \textbf{14/30} & \textbf{15/30} & \textbf{7/30} & \textbf{10/30} \\
+        \hline
+    \end{tabular}
+    \caption{Đối sánh các công trình khoa học}
+    \label{tab:research-comparison}
+\end{table}
+
+\subsubsection{Khoảng trống nghiên cứu}
+Các công trình tập trung vào những khía cạnh khác nhau của hệ thống chuỗi cung ứng nông sản. Kamble và cộng sự tập trung vào phân tích dữ liệu và khả năng ra quyết định; Villalobos và cộng sự vào dữ liệu thời gian thực và ra quyết định trong hậu cần nông sản tươi; Glaros và cộng sự vào nền tảng số và kết nối giữa các bên; Prado và cộng sự vào mô hình chợ và các yếu tố ảnh hưởng đến tính bền vững của nền tảng. Trong phạm vi các công trình đã rà soát, khoảng trống chính là chưa có cách tiếp cận tích hợp đồng thời kết nối thị trường, khả năng quan sát cung -- cầu, dữ liệu thời gian thực, phân tích và dự báo, và ghép nối cung -- cầu trong một nền tảng điều phối duy nhất. Cụ thể có năm khoảng trống:
+\begin{enumerate}
+    \item \textbf{Thiếu đăng tải nhu cầu có cấu trúc.} Cả bốn công trình đều nhận 0 điểm ở tiêu chí đăng tải nhu cầu. Ngược lại, Farmora định nghĩa nhu cầu là một thực thể dữ liệu độc lập với các thuộc tính như loại nông sản, số lượng và thời gian cần hàng.
+    \item \textbf{Thiếu cái nhìn cung -- cầu tổng hợp ở cấp thị trường.} Các nghiên cứu bàn về cung, cầu hoặc phối hợp cung -- cầu nhưng không thiết lập cơ chế tổng hợp trạng thái cung -- cầu toàn hệ thống để xác định cung, cầu và chênh lệch giữa hai bên. Tiêu chí này giúp phân biệt sàn giao dịch thông thường với nền tảng hướng tới điều phối cung -- cầu.
+    \item \textbf{Tích hợp hạn chế giữa dữ liệu thời gian thực và kết nối thị trường.} Villalobos và cộng sự tập trung rõ vào dữ liệu thời gian thực, trong khi Glaros và cộng sự, Prado và cộng sự nghiêng về nền tảng và kết nối thị trường. Tuy nhiên trong các công trình đã rà soát, cơ chế kết hợp dữ liệu thời gian thực với nền tảng kết nối và điều phối cung -- cầu chưa được thể hiện rõ.
+    \item \textbf{Thiếu ghép nối cung -- cầu chủ động theo nhiều tiêu chí.} Glaros và cộng sự, Prado và cộng sự có cơ chế kết nối các bên nhưng chưa thể hiện rõ việc ghép nối chủ động theo các điều kiện như loại nông sản, số lượng, thời gian và vị trí. Farmora vì vậy hướng tới nhiều hơn chức năng tìm kiếm hay sàn giao dịch.
+    \item \textbf{Thiếu quy trình tích hợp từ dữ liệu đến điều phối.} Các hướng nghiên cứu được rà soát chủ yếu giải quyết từng lớp riêng của bài toán: kết nối nền tảng, quan sát chuỗi cung ứng, dữ liệu thời gian thực, phân tích và dự báo, hoặc hỗ trợ quyết định. Farmora hướng tới kết nối các lớp này thành một quy trình điều phối cung -- cầu thống nhất.
+\end{enumerate}

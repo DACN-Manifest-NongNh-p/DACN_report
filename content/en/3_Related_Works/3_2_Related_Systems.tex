@@ -1,6 +1,65 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Related systems and tools}
-% Existing similar/related works from software, tools and systems.
-% TODO
+This section surveys the agricultural marketplace and digital supply-chain systems related to Farmora. The selected systems are eNAM, ProducePay, and Postmart together with Voso, representing different approaches to agricultural market connectivity, supply--demand visibility and digital commerce.
+
+\subsubsection{Existing systems}
+
+\paragraph{eNAM (National Agriculture Market).} eNAM is an electronic agricultural market platform in India that connects and integrates agricultural markets and supports information sharing and trading between sellers and buyers. It combines market information with trading activity. Notably, it provides an Advance Demand function that lets buyers or traders publish expected demand by commodity, quantity, location and time, together with Advance Supply information, so that participants can observe expected demand and supply before trading. Its value is to extend the conventional marketplace model, which represents only the products currently available, to represent both expected demand and expected supply, improving market visibility. The limitation is that its main focus remains market integration and trading; the functions reviewed do not demonstrate a comprehensive real-time supply--demand state for detecting imbalances and supporting coordination. eNAM is an important reference for demand posting and supply--demand information management; Farmora extends this direction toward data aggregation, imbalance detection and coordination decision support.
+\nocite{enam2023advance}
+
+\paragraph{ProducePay.} ProducePay is a digital platform for the fresh-produce industry that connects growers and buyers and provides services for sourcing, trading and supply-chain visibility. It offers a marketplace and a Storefront through which growers present available commodities and interact with potential buyers; it provides product availability and grower information, supports buyer--seller communication, and gives real-time visibility into produce quality, shipment status, location and other supply-chain information. Its value is better access to trading partners and more transparency through centralized supply-chain information. The limitation is that, although it offers substantial visibility and demand--supply alignment, its main focus remains commercial sourcing, trading and supply-chain visibility; the functions reviewed do not demonstrate a market-wide analytical layer that aggregates total supply, total demand, unmet demand or surplus across several participants. ProducePay is close to Farmora in seller--buyer connectivity and real-time data sharing; Farmora focuses further on supply--demand coordination, including aggregation, matching, allocation and imbalance analysis.
+\nocite{producepay2023b2b}
+
+\paragraph{Postmart and Voso.} Postmart and Voso are Vietnamese e-commerce platforms used to help agricultural producers bring products online, expand distribution channels and connect with consumers. They digitize agricultural sales through marketplace models, allowing producers to publish products, promote goods and trade online, with functions for product listing, search, purchasing and market expansion; Postmart has also supported the digitization of agricultural product information and the connection of producers with broader markets. Their value is to help producers reach customers beyond local markets and add a digital distribution channel. The limitation is that their focus is e-commerce and product consumption rather than shared supply--demand visibility across many sellers and buyers or analytical coordination of the market-wide supply--demand state. These platforms are references for building an agricultural marketplace in Vietnam; Farmora goes beyond transaction-oriented e-commerce toward data-driven supply--demand coordination, in which information from many participants is aggregated to identify imbalances and support suitable actions.
+% TODO: no verifiable citation for Postmart and Voso exists in the team's reference list (S3/S4); add \nocite once it is verified.
+
+\subsubsection{Comparison criteria}
+The systems are evaluated under the same ten criteria and scale as Table~\ref{tab:comparison-criteria}, so that the research works and the existing systems are compared in one framework. The scoring convention is the same as in Section~\ref{sec:comparison-criteria}: score 3 when the system directly provides or clearly demonstrates the function; score 2 when it provides a related function that does not fully satisfy the criterion; score 1 when the criterion is only mentioned, proposed or discussed conceptually without a clearly demonstrated function; and score 0 when the available information gives insufficient evidence. No function is inferred from indirectly related information.
+
+\subsubsection{Comparison of the existing systems}
+Table~\ref{tab:system-comparison} compares the three systems under these criteria.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{5.3cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
+        \hline
+        \textbf{No.} & \textbf{Criterion} & \textbf{eNAM} & \textbf{ProducePay} & \textbf{Postmart and Voso} \\
+        \hline
+        1 & Seller--buyer connection & 3 & 3 & 3 \\
+        \hline
+        2 & Demand posting & 3 & 2 & 0 \\
+        \hline
+        3 & Supply visibility & 3 & 3 & 2 \\
+        \hline
+        4 & Demand visibility & 3 & 2 & 0 \\
+        \hline
+        5 & Aggregate supply--demand view & 2 & 2 & 0 \\
+        \hline
+        6 & Real-time update & 2 & 3 & 0 \\
+        \hline
+        7 & Data analytics & 1 & 2 & 0 \\
+        \hline
+        8 & Forecasting & 1 & 1 & 0 \\
+        \hline
+        9 & Supply--demand matching & 2 & 3 & 2 \\
+        \hline
+        10 & Decision support & 2 & 2 & 0 \\
+        \hline
+        & \textbf{Total} & \textbf{22/30} & \textbf{23/30} & \textbf{9/30} \\
+        \hline
+    \end{tabular}
+    \caption{Comparison of the existing systems}
+    \label{tab:system-comparison}
+\end{table}
+
+\subsubsection{Gaps in the existing systems}
+The comparison shows that the existing systems address different parts of the agricultural supply-chain problem. eNAM represents demand and expected supply through Advance Demand and Advance Supply; ProducePay combines marketplace functions with supply-chain visibility and real-time information; Postmart and Voso mainly digitize agricultural sales, product distribution and market access. Within the reviewed systems, five gaps remain:
+\begin{enumerate}
+    \item \textbf{Lack of a unified supply--demand state.} The systems provide mechanisms for managing supply, demand or transactions, but the functions reviewed do not demonstrate a unified mechanism that aggregates total supply, total demand, fulfilled demand and the remaining surplus or shortage across several participants. Farmora therefore focuses on maintaining an integrated supply--demand state that is continuously updated and used as the basis for matching, allocation and coordination.
+    \item \textbf{Demand posting is not fully integrated with supply--demand coordination.} eNAM provides Advance Demand and ProducePay has mechanisms related to demand--supply alignment, but the reviewed systems do not clearly demonstrate an end-to-end process covering demand posting, demand aggregation, multi-source supply matching, supply--demand gap identification and coordination. Farmora aims to integrate these steps into a single coordination process.
+    \item \textbf{Real-time data is not directly combined with market-wide imbalance analysis.} ProducePay gives real-time visibility into produce quality, shipment status and location, but this visibility mainly serves supply-chain and shipment management rather than maintaining a market-wide state of total supply, total demand and imbalance. Farmora aims to connect continuously updated operational data with supply--demand imbalance analysis.
+    \item \textbf{Supply--demand matching is not fully treated as a multi-factor coordination problem.} Existing marketplaces provide mechanisms for connecting sellers and buyers, and ProducePay offers demand--supply alignment, but the reviewed systems do not clearly demonstrate a unified matching mechanism that considers together product type and quality, available and required quantity, supply and demand locations, harvest and required time, remaining shelf life, and delivery capability. Farmora treats matching as a multi-factor coordination problem rather than only a marketplace search function.
+    \item \textbf{Analytics, forecasting and coordination are not fully integrated.} The systems show different capabilities, including market connectivity, demand posting, visibility, real-time tracking and sourcing, but these are not clearly integrated into one process running from supply and demand registration, data aggregation, real-time update, analysis, imbalance detection, matching and allocation or coordination to monitoring. Farmora positions itself around this integrated coordination process, with AI-supported analysis and recommendations serving as decision support rather than fully autonomous decision making.
+\end{enumerate}

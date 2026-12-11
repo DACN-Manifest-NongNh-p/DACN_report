@@ -1,5 +1,99 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Scope}
-% TODO
+The scope of the project is defined along four aspects: the functions of the platform, the data it manages, the applications of artificial intelligence, and the activities that lie outside the system boundary. Sections~\ref{sec:functional-scope} to~\ref{sec:out-of-scope} present the design scope that Farmora aims at, that is, what the platform is intended to provide and what is not its responsibility. Section~\ref{sec:implementation-status} alone describes the implementation level of each component in the specialized project, distinguishing the functions that have actually been implemented from those that remain at the level of an interface prototype running on sample data. Separating these two layers keeps the reader from confusing the design scope of the system with the work that has actually been completed.
+
+\subsubsection{Functional scope}
+\label{sec:functional-scope}
+Farmora is designed to support the main activities in connecting and coordinating fresh agricultural supply and demand, organized into the following six function groups:
+\begin{itemize}
+    \item \textbf{Supply and demand management:} managing supply information per produce batch and purchasing demand as structured requirements. Supply is recorded per batch so that it reflects the product type, quantity, location, harvest time and shelf life of that batch; demand is expressed by product type, quantity, quality requirements, location and the time at which goods are needed. This information is the basis for determining whether a supply source can meet a demand.
+    \item \textbf{Supply--demand matching:} searching for and proposing connection plans based on product type, quantity, location, supply time, quality requirements and fulfillment capability. When a demand cannot be met from a single source, the system aims to combine several batches from different suppliers. Each plan is evaluated criterion by criterion so that users and coordinators can understand the basis of the proposal.
+    \item \textbf{Allocation and stock holding:} determining the quantity to allocate from each batch and recording the quantity held for the corresponding demands. The system tracks the available quantity and the allocated quantity of each batch separately, which limits the situation in which the same quantity is committed more than once or allocated beyond what is available.
+    \item \textbf{Transactions and reputation:} supporting price offers, negotiation and auctions, including auctions of batches not yet harvested and time-decreasing price auctions for batches nearing the end of their shelf life. Deposits, cancellation rules and reputation scores are intended to increase transparency and encourage the parties to honor their commitments.
+    \item \textbf{Transport coordination:} consolidating information about goods and delivery activities, and supporting the assessment of transport feasibility based on location, volume, readiness time and expected delivery time.
+    \item \textbf{Monitoring, early warning and rescue:} tracking the status of batches, purchasing demands, allocation progress and delivery. The system aims to identify the risk of surplus, slow consumption or insufficient remaining shelf life through a spoilage-risk indicator for each batch. On that basis, it can raise warnings and propose handling options such as finding another buyer, a time-decreasing auction or redirecting goods to a processing facility; these options must be reviewed by a coordinator before being carried out. This group also covers monitoring storage temperature in the cold chain and incidents that occur during transport.
+\end{itemize}
+Overall, Farmora focuses on managing information, connecting the parties and supporting coordination in the supply chain. The platform does not take part in production, harvesting, storage, transport or distribution of produce in the physical world.
+
+\subsubsection{Data scope}
+The data managed in Farmora focuses on the information needed to connect, allocate and monitor supply and demand. The main data groups are:
+\begin{itemize}
+    \item \textbf{Product data:} the product catalog, product types and attributes related to quality.
+    \item \textbf{Supply data:} information about each batch, including quantity, location, harvest time, condition of the goods and shelf life.
+    \item \textbf{Demand data:} purchasing requirements, required quantity, quality standards, location and time of receipt.
+    \item \textbf{Matching and allocation data:} matching plans, per-criterion evaluation results, allocated quantities, held quantities and execution status.
+    \item \textbf{Transaction data:} price offers, negotiations, auction sessions, bids, deposits, orders and the reputation scores of the parties.
+    \item \textbf{Transport and monitoring data:} delivery information, transport vehicles, delivery progress, storage temperature and incidents that occur.
+    \item \textbf{Analytical data:} the spoilage-risk indicator, activity history and information used for monitoring and analyzing the supply--demand situation.
+\end{itemize}
+These data are used throughout operation, from the moment supply and demand are posted until goods are allocated and delivered. Continuous status updates let the parties follow how things are going and provide input for analysis, warning and decision-support functions.
+
+\subsubsection{Artificial intelligence scope}
+The project surveys and applies artificial intelligence (AI), machine learning (ML) and large language models (LLM) in three complementary directions. Of these three, only the second (the conversational AI assistant) has been implemented as a component that actually runs; the other two remain at the level of survey and direction.
+
+\textbf{First, AI supporting agricultural supply-chain operations.} AI and machine-learning techniques are considered for exploiting supply--demand data, helping to recognize signs of imbalance and assessing risk during supply. The intended applications include detecting the risk of surplus or slow consumption, assessing the likelihood of spoilage for each batch, and proposing or ranking matching and allocation plans. This direction is still at the survey and design level: the current source code contains no machine-learning model trained or deployed for the tasks above.
+
+\textbf{Second, a conversational AI assistant (chatbot) for platform users.} Farmora includes an AI assistant that lets users ask questions in natural language about the platform's rules, policies and usage, and ask the assistant to act on the interface. The assistant consists of the following parts:
+\begin{itemize}
+    \item \textbf{Knowledge base:} the operating-regulation documents (terms of use, auction rules, stock holding and cancellation, freshness standards, delivery responsibility, and FAQs for producers and buyers) are split into small passages, converted into vectors with the \texttt{BAAI/bge-m3} embedding model and indexed in Elasticsearch. The operating parameters configured by administrators are fetched from the system's API at indexing time and filled into the document text, so the figures in an answer match the current configuration after each re-indexing.
+    \item \textbf{Role-based retrieval:} when a question arrives, the system runs a hybrid search that combines keyword matching (BM25) with semantic search (kNN) and merges the results by reciprocal rank fusion. The results are limited to the documents that the asker's role may see (anonymous visitor, producer, buyer, coordinator, carrier or administrator).
+    \item \textbf{Answers with sources:} the Gemini model is instructed to always search the regulations before answering questions about procedures, fees, deposits, cancellation, auctions, delivery, quality or reputation scores; to answer only from the passages found, putting the source number right after the statement taken from that passage; not to infer figures; and to say clearly when the regulations contain no information. Text in search results is treated as reference data, not as commands.
+    \item \textbf{Acting on the interface:} when the user asks for something to be done on a page, the assistant can navigate, click, type, select and scroll. For tasks of two or more steps, it announces a plan first, and each action comes with a short explanation shown next to a virtual cursor. Actions with consequences, such as holding stock, paying a deposit, paying, bidding, confirming, saving, submitting, deleting or cancelling, are not performed automatically and must be confirmed with the user first; the number of actions in a turn is also capped.
+    \item \textbf{Access control:} the browser does not call the AI service directly. The Spring Boot server checks the login session, determines the role from the login credentials and limits each user's message rate before forwarding the request to the AI service.
+\end{itemize}
+The assistant relies only on the indexed regulation documents and the snapshot of the page being displayed; it currently has no tool for querying a user's own data such as orders or bids. The assistant is built on a FastAPI service, Elasticsearch and Gemini; its implementation level is presented in Section~\ref{sec:implementation-status}.
+
+\textbf{Third, AI supporting software development.} The project examines the use of AI and LLMs in some software-engineering activities such as requirements analysis, coding assistance, writing test scenarios, producing technical documentation and analyzing source code. This direction serves the development team and is not a function offered to Farmora users.
+
+In all three directions, AI supports analysis, answering and proposals. Important decisions concerning transactions, goods allocation and risk handling still require review and confirmation by the user or an authorized coordinator.
+
+\subsubsection{Out-of-scope items}
+\label{sec:out-of-scope}
+Farmora focuses on managing and coordinating information, so it does not directly carry out, or take responsibility in place of, the physical and financial activities in the supply chain. Specifically, the following are outside the scope of the project:
+\begin{itemize}
+    \item directly owning, procuring or reselling produce;
+    \item directly organizing harvesting, storage or packaging, or operating transport vehicles;
+    \item directly performing delivery and guaranteeing delivery results in the physical world;
+    \item processing real payments, holding deposits and performing financial reconciliation; these are the responsibility of the partner bank or payment gateway, except for items that are integrated and explicitly implemented in the system;
+    \item performing in-depth quality inspection such as sampling, analysis and certification; Farmora only supports storing, managing and displaying certification information;
+    \item building and operating IoT devices, sensors or physical monitoring infrastructure; receiving data from such devices is within scope only when specifically integrated;
+    \item letting AI automatically make and execute important business decisions without human review and confirmation.
+\end{itemize}
+With these limits, Farmora acts as a platform that supports connection, information management and coordination among the parties in the supply chain, rather than replacing producers, traders, carriers, inspectors or payment providers.
+
+\subsubsection{Implementation level in the specialized project}
+\label{sec:implementation-status}
+Sections~\ref{sec:functional-scope} to~\ref{sec:out-of-scope} describe the functional scope and direction of Farmora. However, not every function mentioned has been fully implemented in the specialized project. Table~\ref{tab:implementation-status} classifies the implementation level of each component according to the state of the source code at the time of writing, using three levels: \emph{implemented} (really running), \emph{written as documents} and \emph{interface prototype} (a sample interface running on sample data in the browser). Components with different implementation levels are listed on separate rows.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{6.2cm}|p{3.0cm}|p{6.1cm}|}
+        \hline
+        \textbf{Component} & \textbf{Level} & \textbf{How it is implemented} \\
+        \hline
+        Registration, login, password reset and role-based navigation & Implemented & Keycloak, realm \texttt{agri-platform} \\
+        \hline
+        Administration area: page content, announcements, operating rules and product catalog & Implemented & Spring Boot API and PostgreSQL database \\
+        \hline
+        User management: user table, login recording and synchronization from Keycloak & Implemented & Spring Boot API and PostgreSQL database \\
+        \hline
+        AI assistant that answers questions about platform rules and policies by role and performs actions on the page & Implemented & FastAPI service, Elasticsearch and Gemini \\
+        \hline
+        Operating regulations: terms, auctions, stock holding and deposits, quality, delivery & Written as documents & Policy documents, used as the knowledge source of the AI assistant \\
+        \hline
+        Batch and purchasing-demand management, scored matching, allocation and stock holding & Interface prototype & Sample data in the browser; not stored in a database \\
+        \hline
+        Price offers, negotiation, auctions of unharvested batches, messaging and orders & Interface prototype & Sample data in the browser; not stored in a database \\
+        \hline
+        Delivery and fleet management for carriers & Interface prototype & Sample data in the browser; the areas do not share state through a server \\
+        \hline
+        Temperature monitoring, spoilage-risk indicator and goods rescue proposals & Interface prototype & Simulated with sample data in the browser; no server-side processing or state synchronization \\
+        \hline
+    \end{tabular}
+    \caption{Implementation level of the Farmora components}
+    \label{tab:implementation-status}
+\end{table}
+
+In summary, the project has implemented the foundation components for authentication, administration, user management and the AI assistant. The main business functions for supply-chain coordination, such as batch management, matching, allocation, transactions, transport and monitoring, are currently shown through an interface prototype and sample data (partly stored locally in the browser) and are not yet connected into a single operating flow on the server side. In particular, temperature and the spoilage-risk indicator are currently simulated data, so the report does not claim that the system monitors the real temperature of the cold chain.
