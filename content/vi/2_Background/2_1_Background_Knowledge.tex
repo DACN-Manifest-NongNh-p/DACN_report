@@ -1,6 +1,37 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Kiến thức nền tảng}
-% TODO: đặt lại tên mục cho phù hợp.
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Kiến thức nền}
+Mục này trình bày các khái niệm mà việc phân tích, thiết kế và hiện thực Farmora dựa vào. Các quy tắc nghiệp vụ nêu ở đây là quy tắc mà nền tảng đề xuất áp dụng; chúng được dùng làm cơ sở cho các chương sau, không phải kết quả đã đo được.
+
+\subsubsection{Nền tảng nhiều bên}
+Một nền tảng nhiều bên (multi-sided platform) là nền tảng trong đó nhiều nhóm tham gia cùng tương tác và cùng tạo giá trị thông qua dữ liệu dùng chung. Với Farmora, các nhóm này gồm nhà cung cấp, đơn vị thu mua, đơn vị vận tải và điều phối viên. Khác với sàn giao dịch thông thường, nơi người mua tự tìm kiếm và nền tảng chủ yếu đóng vai trò trung gian giao dịch, nền tảng nhiều bên điều phối chủ động dựa trên dữ liệu cung, cầu và vận chuyển được tổng hợp ở cùng một nơi. Nền tảng hướng tới cân đối một hệ thống cung -- cầu có yếu tố thời gian, thay vì chỉ khớp từng giao dịch riêng lẻ.
+
+\subsubsection{Quản lý nông sản tươi theo lô và theo thời gian}
+Nông sản tươi chịu tác động mạnh của thời gian: chất lượng suy giảm theo thời gian lưu giữ, và thời gian bảo quản còn lại quyết định lô hàng còn dùng được hay không. Vì vậy, nguồn cung được quản lý theo từng lô hàng (Batch) thay vì theo tổng sản lượng của nông hộ hoặc vùng trồng. Mỗi lô có các thuộc tính riêng: thời điểm thu hoạch, vị trí vùng trồng hoặc điểm tập kết, sản lượng, phân loại chất lượng, thời gian bảo quản dự kiến và trạng thái khả dụng. Quản lý ở cấp lô cho phép theo dõi chính xác trạng thái nguồn cung và hỗ trợ các quyết định phân bổ theo thời gian.
+
+Khi nhiều lô cùng đáp ứng một nhu cầu, nền tảng ưu tiên lô có thời gian bảo quản còn lại ngắn hơn, với điều kiện các tiêu chí bắt buộc khác vẫn được thỏa mãn. Quy tắc ưu tiên thời gian bảo quản này giải tỏa trước những lô có nguy cơ suy giảm chất lượng cao hơn, nhờ đó giảm nguy cơ tồn đọng và thất thoát.
+
+\subsubsection{Ghép nối, phân bổ và vòng điều phối phản hồi}
+Ghép nối cung -- cầu trong Farmora là bài toán đa tiêu chí. Mỗi phương án cung ứng được đánh giá đồng thời theo loại nông sản, sản lượng, khoảng cách địa lý, thời điểm thu hoạch và thời điểm cần hàng, thời gian bảo quản còn lại, và khả năng đáp ứng của phương án vận chuyển. Khi một nguồn không đủ cho một nhu cầu, hệ thống có thể kết hợp nhiều lô từ các nguồn khác nhau.
+
+Sau khi một phương án được xác nhận, lượng nông sản tương ứng chuyển sang trạng thái giữ hàng (Reserved) trong một khoảng thời gian xác định. Lượng đang được giữ không được phân bổ tiếp cho nhu cầu khác khi việc giữ hàng còn hiệu lực. Quy tắc này nhằm tránh phân bổ vượt sản lượng thực tế khi một lô được nhiều bên cùng yêu cầu.
+
+Các quy tắc trên tạo thành chu trình điều phối khép kín gồm sáu giai đoạn: tiếp nhận nguồn cung, tiếp nhận nhu cầu, ghép nối và đề xuất, phân bổ và giữ hàng, điều phối vận chuyển, và giám sát cùng cảnh báo sớm. Điểm đặc trưng của chu trình là kết quả giám sát có thể quay lại quá trình ghép nối và phân bổ khi điều kiện cung -- cầu thay đổi, tạo thành một vòng phản hồi. Khi phát hiện nguy cơ dư thừa hoặc lô hàng khó tiêu thụ kịp thời, người điều phối có thể tìm nhu cầu thay thế, ghép nối lại, điều chuyển nguồn hàng hoặc kích hoạt phương án giải cứu.
+
+\subsubsection{Cơ chế giao dịch, uy tín và rủi ro hư hỏng}
+Ngoài ghép nối tự động, nền tảng đề xuất một số cơ chế giao dịch gắn với đặc thù nông sản tươi. Chào giá và thương lượng cho phép nhà cung cấp chào một lô cho nhiều người mua cùng lúc; người chấp nhận trước được giữ lượng hàng. Đấu giá lô chưa thu hoạch cho phép người mua cạnh tranh để đảm bảo nguồn hàng, còn đấu giá giảm giá theo thời gian dành cho lô sắp hết hạn bảo quản. Đặt cọc và giữ hàng có thời hạn nhằm tránh bán trùng; mỗi bên có điểm uy tín giảm khi hủy đơn hoặc vi phạm cam kết, và điểm thấp dẫn đến hạn chế quyền sử dụng.
+
+Chỉ số rủi ro hư hỏng là điểm do hệ thống tính cho từng lô chưa bán, dựa trên thời gian bảo quản đã trôi qua, thời gian vận chuyển so với thời hạn còn lại và khả năng tìm được người mua. Chỉ số này chia lô thành các mức an toàn, cảnh báo và khẩn cấp; ở mức khẩn cấp, hệ thống đề xuất giải cứu và điều phối viên duyệt phương án. Chỉ số được tính theo quy tắc minh bạch, không phải mô hình học máy. Các quy tắc này nằm trong bộ quy chế vận hành của nền tảng và là quy tắc đề xuất, không phải kết quả đã đo được.
+
+\subsubsection{Phân tích ảnh hưởng của thay đổi}
+Phân tích ảnh hưởng của thay đổi (Change Impact Analysis -- CIA) là quá trình xác định, đánh giá và dự báo các thành phần có thể bị ảnh hưởng khi yêu cầu, thiết kế, kiến trúc hoặc mã nguồn của hệ thống thay đổi. Mục đích là xác định phạm vi ảnh hưởng trước khi triển khai, từ đó giảm nguy cơ phát sinh lỗi và giúp kiểm thử hồi quy tập trung hơn. CIA được xem xét theo hai hướng: phân tích truy vết (Traceability Impact Analysis), xét mối liên hệ giữa yêu cầu nghiệp vụ, thiết kế, thành phần phần mềm và ca kiểm thử; và phân tích phụ thuộc (Dependency Impact Analysis), xét quan hệ phụ thuộc giữa các thành phần như mô-đun, lớp, hàm, API hoặc dữ liệu.
+
+Với Farmora, CIA áp dụng cho ba loại thay đổi tiêu biểu. Khi quy tắc nghiệp vụ thay đổi, chẳng hạn quy tắc ưu tiên thời gian bảo quản hoặc thời hạn giữ hàng, các thành phần ghép nối, phân bổ và thông báo có thể bị ảnh hưởng. Khi API của dịch vụ bên thứ ba thay đổi, CIA xác định các mô-đun phụ thuộc. Khi cấu trúc dữ liệu của lô hàng được mở rộng, CIA đánh giá ảnh hưởng đến cơ sở dữ liệu, API, thuật toán ghép nối và hiệu năng.
+
+\subsubsection{AI và LLM trong kỹ thuật phần mềm}
+AI và LLM cho kỹ thuật phần mềm (AI/LLM for Software Engineering) là việc dùng các kỹ thuật AI và LLM để hỗ trợ các hoạt động trong vòng đời phát triển phần mềm (Software Development Life Cycle -- SDLC), từ phân tích yêu cầu, phát triển, kiểm thử, tài liệu hóa đến bảo trì. Trong đề tài cần phân biệt hai hướng ứng dụng AI: AI phục vụ nghiệp vụ chuỗi cung ứng, giải quyết trực tiếp các bài toán như đánh giá nguy cơ hư hỏng và xếp hạng phương án điều phối; và AI/LLM phục vụ kỹ thuật phần mềm, hỗ trợ đội phát triển xây dựng, kiểm thử, tài liệu hóa và bảo trì nền tảng.
+
+Ở hướng thứ hai, có ba ứng dụng được xem xét. Thứ nhất là sinh kịch bản kiểm thử: các luồng phân bổ và giữ hàng dễ phát sinh lỗi xử lý đồng thời và nhất quán dữ liệu khi nhiều bên cùng thao tác trên một nguồn cung, và LLM có thể hỗ trợ sinh ca kiểm thử biên, trường hợp đặc biệt, yêu cầu đồng thời và tình huống tranh chấp. Thứ hai là truy vấn dữ liệu bằng ngôn ngữ tự nhiên: điều phối viên đặt câu hỏi và LLM chuyển thành truy vấn có cấu trúc. Thứ ba là tạo và duy trì tài liệu kỹ thuật như tài liệu API và đặc tả OpenAPI, cùng phân tích mã nguồn để phát hiện sớm vấn đề về chất lượng, bảo mật hoặc hiệu năng.
+
+AI và LLM trong đề tài không thay thế quyết định nghiệp vụ của con người. Chúng đóng vai trò hỗ trợ phân tích và đề xuất, còn người điều phối chịu trách nhiệm đánh giá và chọn phương án cuối cùng. Cách tiếp cận này phù hợp với hướng xây dựng nền tảng hỗ trợ quyết định với con người tham gia vào vòng quyết định (human-in-the-loop).

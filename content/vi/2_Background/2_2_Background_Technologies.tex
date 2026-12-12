@@ -1,6 +1,50 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Công nghệ nền tảng}
-% TODO: đặt lại tên mục cho phù hợp.
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Công nghệ sử dụng}
+Mục này giới thiệu các công nghệ có trong mã nguồn hiện tại của Farmora và vai trò của từng công nghệ. Lý do lựa chọn và so sánh với các phương án khác được trình bày tại Chương~\ref{sec:analysis-design}. Bảng~\ref{tab:technology-stack} tóm tắt các công nghệ theo từng lớp của hệ thống.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+        \hline
+        \textbf{Lớp} & \textbf{Công nghệ} & \textbf{Vai trò} \\
+        \hline
+        Giao diện người dùng & React 19, Vite 8, TypeScript 6, React Router 7 & Ứng dụng web một trang cho các nhóm người dùng \\
+        \hline
+        Dịch vụ lõi & Spring Boot 3.5, Java 21, Maven & API REST, kiểm tra token, nghiệp vụ quản trị \\
+        \hline
+        Định danh và phân quyền & Keycloak 26 & Đăng ký, đăng nhập, vai trò, cấp token \\
+        \hline
+        Cơ sở dữ liệu & PostgreSQL 16, Flyway & Lưu dữ liệu của Farmora và quản lý thay đổi lược đồ \\
+        \hline
+        Dịch vụ AI & Python 3.12, FastAPI, Google Gemini & Trợ lý hỏi đáp và thao tác trên trang \\
+        \hline
+        Tìm kiếm và truy xuất & Elasticsearch 8.17, BAAI/bge-m3 & Chỉ mục tri thức, tìm kiếm lai từ khóa và ngữ nghĩa \\
+        \hline
+        Triển khai & Docker Compose & Chạy Keycloak, cơ sở dữ liệu, Elasticsearch và dịch vụ AI \\
+        \hline
+    \end{tabular}
+    \caption{Công nghệ của Farmora theo từng lớp}
+    \label{tab:technology-stack}
+\end{table}
+
+\subsubsection{Giao diện người dùng}
+Giao diện là ứng dụng web một trang (Single-Page Application -- SPA) viết bằng React 19 và TypeScript 6, được xây dựng và chạy phát triển bằng Vite 8. React Router 7 đảm nhiệm điều hướng giữa các khu vực theo vai trò. Thư viện keycloak-js thực hiện đăng nhập theo giao thức OpenID Connect (OIDC) với cơ chế PKCE và lấy token để gọi API. Giao diện còn dùng Tailwind CSS 4 để tạo kiểu, ECharts để vẽ biểu đồ và MapLibre GL để hiển thị bản đồ.
+
+\subsubsection{Dịch vụ lõi}
+Dịch vụ lõi là một API REST viết bằng Spring Boot 3.5 trên Java 21 và được xây dựng bằng Maven. Spring Security đóng vai trò máy chủ tài nguyên OAuth2: API chỉ tin vào token và kiểm tra vai trò hai lần, ở cấu hình bảo mật và ở chú thích \texttt{@PreAuthorize}. Spring Data JPA truy cập cơ sở dữ liệu, còn Bean Validation kiểm tra dữ liệu đầu vào. API cung cấp các chức năng quản trị nội dung, thông báo, quy tắc vận hành, danh mục sản phẩm và người dùng, đồng thời chuyển tiếp tin nhắn của trợ lý đến dịch vụ AI.
+
+\subsubsection{Định danh và phân quyền}
+Keycloak 26 là hệ thống quản lý định danh của Farmora. Realm \texttt{agri-platform} quản lý tài khoản, mật khẩu, vai trò và phiên đăng nhập, và cấp token theo chuẩn OIDC. Hệ thống dùng giao diện đăng nhập riêng và một tiện ích mở rộng gán vai trò khi đăng ký. API đọc danh sách người dùng từ Keycloak qua tài khoản dịch vụ chỉ đọc. Keycloak có cơ sở dữ liệu PostgreSQL riêng, tách biệt với cơ sở dữ liệu của Farmora.
+
+\subsubsection{Cơ sở dữ liệu và quản lý lược đồ}
+Dữ liệu của Farmora nằm trong PostgreSQL 16: nội dung trang, thông báo, quy tắc vận hành, danh mục sản phẩm và bảng người dùng. Cơ sở dữ liệu có thể là container cục bộ hoặc một dự án Neon dùng chung. Flyway quản lý các thay đổi lược đồ bằng các tệp di trú đánh số phiên bản, được chạy khi API khởi động.
+
+\subsubsection{Dịch vụ AI, tìm kiếm và kiến trúc RAG}
+Trợ lý AI được xây dựng theo hướng sinh câu trả lời tăng cường bằng truy xuất (Retrieval-Augmented Generation -- RAG): mô hình ngôn ngữ lớn trả lời dựa trên các đoạn tài liệu truy xuất được thay vì chỉ dựa vào kiến thức sẵn có. Dịch vụ AI viết bằng Python 3.12 và FastAPI. Tài liệu chính sách của nền tảng được chia thành các đoạn, chuyển thành vector nhúng bằng mô hình BAAI/bge-m3 qua thư viện sentence-transformers và lập chỉ mục trong Elasticsearch 8.17.
+
+Khi truy xuất, dịch vụ chạy hai truy vấn: hàm xếp hạng từ khóa BM25 (Best Matching 25) và tìm k láng giềng gần nhất (k-Nearest Neighbors -- kNN) trên vector. Hai danh sách kết quả được gộp bằng phương pháp gộp thứ hạng nghịch đảo (Reciprocal Rank Fusion -- RRF) và được giới hạn theo các tài liệu mà vai trò của người dùng được xem. Tác tử gọi mô hình Google Gemini qua thư viện google-genai theo vòng lặp gọi hàm có giới hạn số bước: mô hình có thể gọi công cụ tìm kiếm chính sách một vài lần rồi trả lời kèm nguồn trích dẫn. Dịch vụ AI không được trình duyệt gọi trực tiếp; API Spring Boot kiểm tra token, giới hạn số tin nhắn mỗi người dùng và chuyển tiếp yêu cầu.
+
+\subsubsection{Triển khai}
+Docker Compose chạy Keycloak, hai cơ sở dữ liệu PostgreSQL, Elasticsearch và dịch vụ AI. Spring Boot API và giao diện web được chạy trực tiếp trên máy phát triển.

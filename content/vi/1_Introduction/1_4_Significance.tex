@@ -1,10 +1,40 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Ý nghĩa}
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Ý nghĩa của đề tài}
 
 \subsubsection{Ý nghĩa thực tiễn}
-% TODO
+Farmora hướng đến việc cải thiện khả năng kết nối và phối hợp giữa các bên tham gia chuỗi cung ứng nông sản tươi. Thay vì phải tìm kiếm và trao đổi thông tin riêng lẻ, nhà cung cấp và đơn vị thu mua có thể đăng tải, tìm kiếm và theo dõi thông tin nguồn cung, nhu cầu trên cùng một nền tảng. Việc tập trung thông tin giúp các bên có thêm cơ sở để tìm nguồn hàng phù hợp, xác định khả năng đáp ứng và phối hợp giao nhận. Giá trị mà Farmora hướng tới đối với từng nhóm đối tượng được tổng hợp trong Bảng~\ref{tab:practical-value}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4cm}|p{11cm}|}
+        \hline
+        \textbf{Đối tượng} & \textbf{Giá trị hướng tới} \\
+        \hline
+        Nông dân, nhà sản xuất & Mở rộng khả năng tiếp cận người mua, tìm kiếm đầu ra cho nông sản và chủ động hơn trong việc tiêu thụ thông qua các hình thức đặt trước, chào giá hoặc đấu giá \\
+        \hline
+        Đơn vị thu mua, doanh nghiệp & Tìm kiếm và lựa chọn nguồn hàng phù hợp với yêu cầu về loại nông sản, số lượng, chất lượng, địa điểm và thời gian nhận hàng \\
+        \hline
+        Đơn vị vận tải & Tiếp cận thông tin về lượng hàng cần vận chuyển, địa điểm lấy hàng, địa điểm giao hàng và thời gian giao nhận để phối hợp thực hiện \\
+        \hline
+        Thị trường nông sản & Tăng khả năng kết nối nguồn cung với nhu cầu giữa các khu vực, góp phần hạn chế tình trạng dư thừa cục bộ trong khi những khu vực khác vẫn có nhu cầu chưa được đáp ứng \\
+        \hline
+    \end{tabular}
+    \caption{Giá trị thực tiễn mà Farmora hướng tới theo từng nhóm đối tượng}
+    \label{tab:practical-value}
+\end{table}
+
+Bên cạnh việc kết nối nguồn cung với nhu cầu hiện tại, Farmora còn hướng đến hỗ trợ phát hiện sớm những lô hàng có nguy cơ tiêu thụ chậm hoặc không tìm được đầu ra trong thời gian bảo quản cho phép. Khi phát hiện rủi ro, hệ thống có thể hỗ trợ điều phối viên tìm kiếm người mua thay thế, đề xuất chuyển nguồn hàng đến khu vực có nhu cầu hoặc kết nối với các cơ sở chế biến và hoạt động giải cứu nông sản. Cách tiếp cận này giúp các bên có thêm thời gian để xử lý hàng hóa trước khi chất lượng suy giảm nghiêm trọng.
+
+Nhìn chung, giá trị thực tiễn cốt lõi của Farmora nằm ở việc hỗ trợ các bên kết nối và phối hợp cung ứng dựa trên thông tin được tập trung. Khả năng phân bổ nguồn hàng và nhận diện rủi ro còn góp phần nâng cao hiệu quả sử dụng nông sản, hạn chế tình trạng tồn đọng và thất thoát sau thu hoạch. Đây là những giá trị kỳ vọng từ giải pháp, chưa phải kết quả đã được kiểm chứng ngoài thực tế.
 
 \subsubsection{Ý nghĩa khoa học}
-% TODO
+Về mặt học thuật và kỹ thuật, đề tài tập trung nghiên cứu và vận dụng các phương pháp phân tích, mô hình hóa và xây dựng hệ thống phần mềm vào bài toán điều phối chuỗi cung ứng nông sản tươi. Các nội dung chính gồm:
+\begin{itemize}
+    \item vận dụng kỹ thuật phân tích và đặc tả yêu cầu, mô hình hóa quy trình nghiệp vụ để biểu diễn các hoạt động kết nối, phân bổ và điều phối trong chuỗi cung ứng nông sản có xét đến yếu tố thời gian;
+    \item nghiên cứu thiết kế nền tảng đa bên, trong đó nhà cung cấp, đơn vị thu mua, điều phối viên và đơn vị vận tải cùng tham gia khai thác thông tin và phối hợp xử lý các hoạt động cung ứng;
+    \item nghiên cứu cách sử dụng dữ liệu về nguồn cung, nhu cầu và đặc điểm từng lô hàng để hỗ trợ ghép nối, đánh giá và phân bổ nguồn hàng, thay vì chỉ xem xét từng giao dịch mua bán độc lập;
+    \item khảo sát khả năng ứng dụng AI và học máy trong phân tích tình hình cung -- cầu, nhận diện rủi ro và đề xuất phương án điều phối; đồng thời nghiên cứu ứng dụng LLM trong việc hỗ trợ tương tác với hệ thống. Các kết quả do AI cung cấp đóng vai trò tham khảo, quyết định nghiệp vụ cuối cùng vẫn thuộc về con người.
+\end{itemize}
+Thông qua quá trình phân tích, thiết kế và hiện thực Farmora, đề tài góp phần làm rõ cách vận dụng các phương pháp kỹ thuật phần mềm và công nghệ dữ liệu vào một bài toán thực tế có nhiều bên tham gia, nhiều nguồn cung và nhu cầu, cùng các ràng buộc về số lượng, địa điểm và thời gian bảo quản.

@@ -1,6 +1,46 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Động cơ của đề tài}
-% Why: lý do, bối cảnh và vấn đề thực tiễn dẫn tới đề tài.
-% TODO
+
+\subsubsection{Bối cảnh chuỗi cung ứng nông sản tươi}
+Chuỗi cung ứng nông sản tươi phải đối mặt với nhiều thách thức trong quá trình thu mua, bảo quản và phân phối. Sản lượng thu hoạch thường phụ thuộc vào mùa vụ và tập trung tại các vùng sản xuất khác nhau, trong khi nhu cầu tiêu thụ phân bố ở nhiều khu vực và thay đổi theo từng thời điểm. Bên cạnh đó, nông sản tươi có thời gian bảo quản tương đối ngắn nên việc chậm trễ trong thu mua và vận chuyển có thể ảnh hưởng đến chất lượng sản phẩm. Những yếu tố này khiến việc cân đối nguồn cung và nhu cầu tiêu thụ trở nên phức tạp, đòi hỏi sự phối hợp giữa các bên tham gia trong chuỗi cung ứng.
+
+\subsubsection{Những vấn đề trong điều phối cung -- cầu nông sản}
+Từ những đặc điểm của chuỗi cung ứng nông sản tươi, hoạt động điều phối cung -- cầu đặt ra năm vấn đề cần được xem xét.
+
+Thứ nhất, sự mất cân đối cung -- cầu theo không gian và thời gian. Nguồn cung nông sản thường tập trung tại các vùng sản xuất, trong khi nhu cầu tiêu thụ phân bố ở nhiều khu vực khác nhau. Sự khác biệt về địa điểm và thời điểm phát sinh cung -- cầu dẫn đến tình trạng dư thừa tại một số khu vực, đồng thời thiếu hụt tại những khu vực khác. Điều này đặt ra yêu cầu phân bổ nguồn cung phù hợp với nhu cầu tiêu thụ theo từng địa điểm và thời điểm cụ thể.
+
+Thứ hai, sự phân tán thông tin giữa các bên tham gia chuỗi cung ứng. Thông tin về sản lượng, nhu cầu tiêu thụ và tình trạng hàng hóa thường được lưu trữ và quản lý riêng lẻ, gây khó khăn cho việc tổng hợp, đối chiếu và cập nhật dữ liệu. Bên cạnh đó, việc quản lý nguồn cung chỉ dựa trên tổng số lượng chưa phản ánh đầy đủ đặc điểm của từng lô hàng, bao gồm thời điểm thu hoạch, thời gian bảo quản còn lại và tình trạng chất lượng. Do đó, việc đánh giá chính xác khả năng cung ứng và lựa chọn nguồn hàng phù hợp còn gặp nhiều hạn chế.
+
+Thứ ba, rủi ro suy giảm chất lượng và thất thoát sau thu hoạch. Nông sản tươi có thời gian bảo quản giới hạn, khiến chất lượng sản phẩm dễ bị ảnh hưởng trong quá trình lưu trữ và vận chuyển. Khi hoạt động thu mua và phân phối không được thực hiện kịp thời, hàng hóa có thể suy giảm chất lượng hoặc không còn đáp ứng yêu cầu tiêu thụ. Vì vậy, thời gian lưu thông và khả năng bảo quản là những yếu tố cần được xem xét trong quá trình điều phối nguồn cung.
+
+Thứ tư, độ phức tạp trong bài toán kết nối và phân bổ nguồn cung. Việc đáp ứng một nhu cầu tiêu thụ có thể đòi hỏi sự kết hợp từ nhiều nguồn cung khác nhau, đặc biệt khi mỗi nguồn chỉ có khả năng cung cấp một lượng hàng nhất định. Quá trình phân bổ không chỉ phụ thuộc vào loại nông sản và số lượng cần cung ứng mà còn phải xét đến vị trí địa lý, thời gian đáp ứng, thời gian bảo quản còn lại và khả năng cung cấp của từng nguồn. Việc xem xét đồng thời các yếu tố này làm gia tăng độ phức tạp của quá trình lựa chọn và phân bổ hàng hóa.
+
+Thứ năm, hạn chế trong khả năng dự báo và điều phối chủ động. Hoạt động điều phối thường tập trung giải quyết các tình trạng dư thừa hoặc thiếu hụt sau khi chúng đã phát sinh, thay vì dựa trên việc theo dõi biến động cung -- cầu để nhận diện sớm nguy cơ mất cân đối. Việc thiếu khả năng phát hiện và cảnh báo kịp thời có thể làm giảm hiệu quả phân bổ nguồn lực, đồng thời gia tăng nguy cơ thất thoát trong chuỗi cung ứng.
+
+\subsubsection{Hạn chế của các cách tiếp cận truyền thống}
+Các nền tảng giao dịch nông sản hiện nay đã hỗ trợ nhiều hoạt động trong chuỗi cung ứng, từ kết nối người bán và người mua đến trao đổi thông tin và thực hiện giao dịch. Chẳng hạn, eNAM (National Agriculture Market) của Ấn Độ cung cấp nền tảng giao dịch điện tử, đấu giá, thông tin giá và chất lượng, thanh toán trực tuyến, cùng các chức năng đăng ký nguồn cung, nhu cầu trước và hỗ trợ logistics.
+\nocite{enam2023advance}
+Trong khi đó, ProducePay phát triển mô hình marketplace kết nối nhà sản xuất với người mua, cho phép trao đổi thông tin về sản phẩm, sản lượng, địa điểm cung ứng và theo dõi quá trình giao hàng.
+\nocite{producepay2023b2b}
+Ở quy mô nông hộ nhỏ, một nghiên cứu về marketplace kết nối trực tiếp nông hộ với người tiêu dùng cũng tập trung vào các yếu tố duy trì hoạt động của nền tảng.
+\nocite{prado2024exploring}
+Những ví dụ này cho thấy các nền tảng số trong lĩnh vực nông nghiệp đã mở rộng phạm vi hoạt động vượt ra ngoài chức năng đăng bán và đặt hàng đơn thuần.
+
+Bên cạnh các nền tảng thương mại, một số nghiên cứu cũng đề cập đến vai trò của dữ liệu và công cụ hỗ trợ ra quyết định trong chuỗi cung ứng nông sản. Các nghiên cứu này nhấn mạnh mối liên hệ giữa khả năng quan sát thông tin chuỗi cung ứng, nguồn lực dữ liệu và năng lực phân tích trong việc cải thiện hiệu quả hoạt động, cũng như tiềm năng sử dụng dữ liệu thời gian thực và các hệ thống hỗ trợ quyết định trong điều phối logistics nông sản tươi.
+\nocite{kamble2020achieving}
+\nocite{villalobos2019research}
+Việc khai thác dữ liệu vì vậy không chỉ phục vụ trao đổi thông tin mà còn có ý nghĩa trong việc hỗ trợ các quyết định vận hành.
+
+Tuy nhiên, trong phạm vi các nền tảng và nghiên cứu được xem xét, chưa có đủ cơ sở để xác định một cơ chế thống nhất giải quyết đồng thời việc ghép nối và phân bổ nhiều lô hàng từ nhiều nguồn cung để đáp ứng một hoặc nhiều nhu cầu. Khi một nhu cầu cần được đáp ứng từ nhiều nguồn hàng, phương án phân bổ cần xét đồng thời số lượng khả dụng, vị trí, thời gian cung ứng và thời gian bảo quản còn lại của từng lô hàng, đặc biệt đối với nông sản tươi.
+\nocite{irman2025development}
+\nocite{patel2024adaptive}
+Đây là cơ sở để Farmora tập trung vào việc kết nối dữ liệu cung -- cầu, hỗ trợ phân bổ nhiều nguồn hàng, quản lý trạng thái phân bổ và theo dõi nguy cơ mất cân đối trong quá trình cung ứng.
+
+\subsubsection{Hướng tiếp cận đề xuất}
+Để giải quyết những vấn đề trên, đề tài đề xuất xây dựng Farmora -- nền tảng kết nối và điều phối cung -- cầu nông sản giữa nông hộ, hợp tác xã, nhà thu mua và các đơn vị phân phối. Trên nền tảng, bên cung cấp có thể đăng thông tin về các lô nông sản, bao gồm loại nông sản, sản lượng, địa điểm, thời điểm thu hoạch và tình trạng hàng hóa. Ở chiều ngược lại, bên thu mua có thể đăng nhu cầu với các yêu cầu cụ thể về loại nông sản, số lượng, địa điểm và thời gian cần nhận hàng. Việc tập trung các thông tin này trên cùng một hệ thống tạo điều kiện để các bên tìm kiếm, theo dõi và kết nối nguồn cung với nhu cầu phù hợp.
+
+Điểm trọng tâm của Farmora không chỉ nằm ở việc kết nối người bán với người mua, mà còn ở khả năng hỗ trợ phân bổ nguồn cung cho các nhu cầu khác nhau. Khi một nhu cầu không thể được đáp ứng hoàn toàn từ một nguồn hàng, hệ thống hướng đến việc đề xuất phương án kết hợp nhiều lô hàng từ các nguồn cung khác nhau. Quá trình ghép nối xem xét các yếu tố như loại nông sản, sản lượng, vị trí địa lý, thời gian cung ứng và thời gian bảo quản còn lại. Bên cạnh đó, nền tảng hỗ trợ theo dõi tình trạng các lô hàng và nhu cầu, qua đó giúp các bên nhận biết tình trạng dư thừa, thiếu hụt hoặc nguy cơ hàng hóa không được tiêu thụ kịp thời.
+
+Đối với hoạt động giao dịch, Farmora cung cấp các cơ chế chào giá, thương lượng và đấu giá đối với các lô nông sản chưa thu hoạch, giúp nông hộ có thêm cơ hội tìm kiếm người mua trước mùa thu hoạch. Các chức năng đặt cọc và giữ hàng được định hướng nhằm hạn chế tình trạng một lô hàng được cam kết với nhiều bên, trong khi cơ chế đánh giá uy tín hỗ trợ các bên tham khảo lịch sử thực hiện giao dịch. Farmora đóng vai trò nền tảng trung gian kết nối, không trực tiếp sở hữu nông sản, mua bán lại hàng hóa hoặc nắm giữ tiền của người dùng. Các cơ chế trên thể hiện định hướng thiết kế của đề tài; phạm vi chức năng đã được hiện thực hóa được trình bày tại Mục~\ref{sec:implementation-status}.

@@ -1,6 +1,37 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Background knowledge}
-% TODO: rename this section as appropriate.
-% TODO
+This section presents the concepts on which the analysis, design and implementation of Farmora rely. The business rules stated here are the rules that the proposed platform applies; they serve as the basis for the following chapters and are not measured results.
+
+\subsubsection{Multi-sided platforms}
+A multi-sided platform is a platform in which several groups take part, interact and create value together through shared data. In Farmora these groups are suppliers, buyers, logistics providers and coordinators. Unlike a conventional marketplace, where buyers search for themselves and the platform mainly acts as a transaction intermediary, a multi-sided platform coordinates actively based on supply, demand and transport data aggregated in one place. The platform aims to balance a time-sensitive supply--demand system rather than only match individual transactions.
+
+\subsubsection{Batch-level and time-aware management of fresh produce}
+Fresh produce is strongly affected by time: quality declines as storage time passes, and the remaining shelf life determines whether a batch is still usable. Supply is therefore managed per batch rather than as the total output of a farm household or a growing area. Each batch has its own attributes: harvest time, growing-area location or collection point, quantity, quality grade, expected shelf life and availability status. Batch-level management makes it possible to track the state of supply precisely and supports time-based allocation decisions.
+
+When several batches satisfy a demand, the platform prefers the batch with the shorter remaining shelf life, provided the other mandatory criteria are met. This shelf-life prioritization rule clears the batches at higher risk of quality degradation first, which reduces stagnation and loss.
+
+\subsubsection{Matching, allocation and the coordination feedback loop}
+Supply--demand matching in Farmora is a multi-criteria problem. Each supply option is evaluated together on product type, quantity, geographic distance, harvest time and required time, remaining shelf life, and the capability of the transport option. When one source cannot fulfill a demand, the system can combine batches from different sources.
+
+Once an option is confirmed, the corresponding quantity moves to the Reserved state for a defined period. A reserved quantity is not allocated to another demand while the reservation is valid. This rule prevents allocation beyond the real quantity when several parties request the same batch.
+
+These rules form a closed coordination cycle of six stages: supply ingestion, demand ingestion, matching and recommendation, allocation and reservation, logistics coordination, and monitoring with early warning. A defining property of the cycle is that monitoring results can return to matching and allocation when supply--demand conditions change, forming a feedback loop. When a surplus or a batch that is hard to consume in time is detected, the coordinator can look for substitute demand, re-match, redirect supply or trigger a rescue option.
+
+\subsubsection{Trading mechanisms, reputation and spoilage risk}
+Besides automatic matching, the platform proposes trading mechanisms tied to the nature of fresh produce. Offers and negotiation let a supplier offer one batch to several buyers at once; the first to accept secures the quantity. Auctions of unharvested batches let buyers compete to secure supply, while time-based price-decay auctions are meant for batches close to the end of their shelf life. Deposits and time-limited holds prevent double selling; each party has a reputation score that falls when orders are cancelled or commitments are broken, and a low score leads to restrictions on using the platform.
+
+The spoilage-risk index is a score the system computes for each unsold batch from the shelf life already elapsed, the transport time compared with the remaining shelf life, and the likelihood of finding a buyer. It places batches at a safe, warning or urgent level; at the urgent level the system proposes rescue and a coordinator approves the option. The index is computed by transparent rules, not by a machine-learning model. These rules are part of the platform's operating rules and are proposed rules, not measured results.
+
+\subsubsection{Change impact analysis}
+Change impact analysis (CIA) is the process of identifying, assessing and predicting the components that may be affected when the requirements, design, architecture or source code of a system change. Its purpose is to determine the scope of a change before it is deployed, which reduces the risk of introducing defects and makes regression testing more focused. CIA is considered in two directions: traceability impact analysis, which examines the links among business requirements, design, software components and test cases; and dependency impact analysis, which examines dependencies among components such as modules, classes, functions, APIs or data.
+
+For Farmora, CIA applies to three typical kinds of change. When a business rule changes, such as the shelf-life prioritization rule or the reservation period, the matching, allocation and notification components may be affected. When the API of a third-party service changes, CIA identifies the dependent modules. When the batch data structure is extended, CIA assesses the effect on the database, the API, the matching algorithm and performance.
+
+\subsubsection{AI and LLMs in software engineering}
+AI/LLM for software engineering is the use of AI and LLM techniques to support activities across the software development life cycle (SDLC), from requirements analysis, development and testing to documentation and maintenance. Two directions of AI use must be distinguished in this project: AI for supply-chain operations, which directly addresses problems such as spoilage-risk assessment and ranking of coordination options; and AI/LLM for software engineering, which helps the development team build, test, document and maintain the platform.
+
+Three applications are considered in the second direction. The first is test-scenario generation: allocation and reservation flows are prone to concurrency and data-consistency defects when several parties act on one supply, and an LLM can help generate boundary tests, edge cases, concurrent requests and race-condition scenarios. The second is natural-language data querying: a coordinator asks a question and the LLM translates it into a structured query. The third is creating and maintaining technical documentation such as API documentation and OpenAPI specifications, together with source-code analysis to detect quality, security or performance issues early.
+
+AI and LLMs in this project do not replace human business decisions. They support analysis and recommendation, while the coordinator evaluates and chooses the final option. This approach fits a decision-support platform with a human in the loop.

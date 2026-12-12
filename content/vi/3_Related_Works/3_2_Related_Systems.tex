@@ -1,6 +1,65 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Các hệ thống và phần mềm liên quan}
-% Các công trình tương tự/liên quan từ phần mềm, công cụ, hệ thống hiện có.
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Các hệ thống và công cụ liên quan}
+Mục này khảo sát các hệ thống chợ nông sản và chuỗi cung ứng số có liên quan đến Farmora. Các hệ thống được chọn là eNAM, ProducePay, và Postmart cùng Voso, đại diện cho các hướng tiếp cận khác nhau về kết nối thị trường nông sản, khả năng quan sát cung -- cầu và thương mại số.
+
+\subsubsection{Các hệ thống hiện có}
+
+\paragraph{eNAM (National Agriculture Market).} eNAM là nền tảng chợ nông sản điện tử của Ấn Độ, kết nối và tích hợp các chợ nông sản, hỗ trợ chia sẻ thông tin và giao dịch giữa người bán và người mua. eNAM kết hợp thông tin thị trường với hoạt động giao dịch; đáng chú ý là chức năng Advance Demand cho phép người mua hoặc thương lái công bố trước nhu cầu dự kiến theo mặt hàng, số lượng, địa điểm và thời gian, cùng thông tin Advance Supply cho phép các bên quan sát cung và cầu dự kiến trước khi giao dịch. Giá trị của hệ thống là mở rộng mô hình chợ truyền thống, vốn chỉ biểu diễn hàng đang có, sang biểu diễn cả nhu cầu và nguồn cung dự kiến, nên tăng khả năng quan sát thị trường. Hạn chế là trọng tâm vẫn là tích hợp thị trường và giao dịch; các chức năng được khảo sát chưa cho thấy trạng thái cung -- cầu thời gian thực toàn diện để phát hiện mất cân đối và hỗ trợ điều phối. eNAM là tham chiếu quan trọng cho việc đăng tải nhu cầu và quản lý thông tin cung -- cầu; Farmora mở rộng hướng này sang tổng hợp dữ liệu, phát hiện mất cân đối cung -- cầu và hỗ trợ quyết định điều phối.
+\nocite{enam2023advance}
+
+\paragraph{ProducePay.} ProducePay là nền tảng số cho ngành nông sản tươi, kết nối nhà trồng và người mua, và cung cấp các dịch vụ về tìm nguồn hàng, giao dịch và khả năng quan sát chuỗi cung ứng. Nền tảng có chợ và Storefront để nhà trồng giới thiệu hàng sẵn có và tương tác với người mua tiềm năng; cung cấp thông tin về hàng sẵn có và nhà trồng, hỗ trợ trao đổi giữa người mua và người bán, đồng thời cho phép quan sát theo thời gian thực chất lượng nông sản, trạng thái lô vận chuyển, vị trí và các thông tin chuỗi cung ứng khác. Giá trị của hệ thống là tăng khả năng tiếp cận đối tác giao dịch và tính minh bạch nhờ thông tin tập trung. Hạn chế là dù có khả năng quan sát và phối hợp cung -- cầu đáng kể, trọng tâm của ProducePay vẫn là tìm nguồn hàng thương mại, giao dịch và quan sát chuỗi cung ứng; các chức năng được khảo sát chưa cho thấy một lớp phân tích toàn thị trường tổng hợp tổng cung, tổng cầu, nhu cầu chưa được đáp ứng hoặc lượng dư giữa nhiều bên. ProducePay gần với Farmora ở kết nối người bán -- người mua và chia sẻ dữ liệu thời gian thực; Farmora tập trung thêm vào điều phối cung -- cầu, gồm tổng hợp, ghép nối, phân bổ và phân tích mất cân đối.
+\nocite{producepay2023b2b}
+
+\paragraph{Postmart và Voso.} Postmart và Voso là các nền tảng thương mại điện tử của Việt Nam, được dùng để hỗ trợ người sản xuất nông sản đưa sản phẩm lên mạng, mở rộng kênh phân phối và kết nối với người tiêu dùng. Các nền tảng số hóa việc bán nông sản theo mô hình chợ, cho phép người sản xuất đăng sản phẩm, quảng bá và giao dịch trực tuyến, với các chức năng đăng sản phẩm, tìm kiếm, mua hàng và mở rộng thị trường; Postmart còn hỗ trợ số hóa thông tin nông sản và kết nối người sản xuất với thị trường rộng hơn. Giá trị là giúp người sản xuất tiếp cận khách hàng ngoài thị trường địa phương và có thêm một kênh phân phối số. Hạn chế là trọng tâm là thương mại điện tử và tiêu thụ sản phẩm, chưa phải khả năng quan sát cung -- cầu dùng chung giữa nhiều người bán và người mua hay điều phối trạng thái cung -- cầu toàn thị trường. Các nền tảng này là tham chiếu cho việc xây dựng chợ nông sản tại Việt Nam; Farmora vượt ra ngoài thương mại điện tử hướng giao dịch để hướng tới điều phối cung -- cầu dựa trên dữ liệu, trong đó thông tin từ nhiều bên được tổng hợp để nhận ra mất cân đối và hỗ trợ hành động phù hợp.
+% TODO: chưa có trích dẫn xác minh được cho Postmart và Voso trong danh sách tham khảo của nhóm (S3/S4); thêm \nocite sau khi được xác minh.
+
+\subsubsection{Tiêu chí đối sánh}
+Các hệ thống được đánh giá theo cùng mười tiêu chí và thang điểm ở Bảng~\ref{tab:comparison-criteria}, để các công trình khoa học và các hệ thống hiện có được so sánh trong cùng một khung. Quy ước chấm điểm giống Mục~\ref{sec:comparison-criteria}: điểm 3 khi hệ thống trực tiếp cung cấp hoặc thể hiện rõ chức năng tương ứng; điểm 2 khi có chức năng liên quan nhưng chưa thỏa mãn đầy đủ tiêu chí; điểm 1 khi tiêu chí chỉ được nhắc đến, đề xuất hoặc bàn ở mức khái niệm mà chưa thể hiện rõ chức năng cụ thể; điểm 0 khi thông tin có được không đủ bằng chứng. Không suy diễn chức năng từ thông tin chỉ liên quan gián tiếp.
+
+\subsubsection{Đối sánh các hệ thống hiện có}
+Bảng~\ref{tab:system-comparison} đối sánh ba hệ thống theo các tiêu chí trên.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{5.3cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tiêu chí} & \textbf{eNAM} & \textbf{ProducePay} & \textbf{Postmart và Voso} \\
+        \hline
+        1 & Kết nối người bán -- người mua & 3 & 3 & 3 \\
+        \hline
+        2 & Đăng tải nhu cầu & 3 & 2 & 0 \\
+        \hline
+        3 & Quan sát nguồn cung & 3 & 3 & 2 \\
+        \hline
+        4 & Quan sát nhu cầu & 3 & 2 & 0 \\
+        \hline
+        5 & Cái nhìn cung -- cầu tổng hợp & 2 & 2 & 0 \\
+        \hline
+        6 & Cập nhật thời gian thực & 2 & 3 & 0 \\
+        \hline
+        7 & Phân tích dữ liệu & 1 & 2 & 0 \\
+        \hline
+        8 & Dự báo & 1 & 1 & 0 \\
+        \hline
+        9 & Ghép nối cung -- cầu & 2 & 3 & 2 \\
+        \hline
+        10 & Hỗ trợ ra quyết định & 2 & 2 & 0 \\
+        \hline
+        & \textbf{Tổng} & \textbf{22/30} & \textbf{23/30} & \textbf{9/30} \\
+        \hline
+    \end{tabular}
+    \caption{Đối sánh các hệ thống hiện có}
+    \label{tab:system-comparison}
+\end{table}
+
+\subsubsection{Khoảng trống từ các hệ thống hiện có}
+Kết quả đối sánh cho thấy các hệ thống hiện có giải quyết những phần khác nhau của bài toán chuỗi cung ứng nông sản. eNAM biểu diễn nhu cầu và nguồn cung dự kiến qua Advance Demand và Advance Supply; ProducePay kết hợp chức năng chợ với khả năng quan sát chuỗi cung ứng và thông tin thời gian thực; Postmart và Voso chủ yếu số hóa việc bán hàng, phân phối sản phẩm và tiếp cận thị trường. Trong phạm vi các hệ thống đã khảo sát, vẫn còn năm khoảng trống:
+\begin{enumerate}
+    \item \textbf{Thiếu trạng thái cung -- cầu hợp nhất.} Các hệ thống có cơ chế quản lý cung, cầu hoặc giao dịch, nhưng các chức năng được khảo sát chưa cho thấy cơ chế thống nhất để tổng hợp tổng cung, tổng cầu, lượng cầu đã đáp ứng và lượng dư hoặc thiếu còn lại giữa nhiều bên. Farmora vì vậy tập trung duy trì một trạng thái cung -- cầu hợp nhất, được cập nhật liên tục và làm cơ sở cho ghép nối, phân bổ và điều phối.
+    \item \textbf{Đăng tải nhu cầu chưa được tích hợp đầy đủ với điều phối cung -- cầu.} eNAM có Advance Demand và ProducePay có cơ chế liên quan đến phối hợp cung -- cầu, nhưng trong các hệ thống đã khảo sát chưa thể hiện rõ một quy trình đầu cuối gồm đăng tải nhu cầu, tổng hợp nhu cầu, ghép nối nhiều nguồn cung, xác định chênh lệch cung -- cầu và điều phối. Farmora hướng tới tích hợp các bước này thành một quy trình điều phối duy nhất.
+    \item \textbf{Dữ liệu thời gian thực chưa gắn trực tiếp với phân tích mất cân đối toàn thị trường.} ProducePay cho phép quan sát theo thời gian thực chất lượng nông sản, trạng thái vận chuyển và vị trí, nhưng khả năng này chủ yếu phục vụ quản lý chuỗi cung ứng và lô vận chuyển, chưa dùng để duy trì trạng thái tổng cung, tổng cầu và mất cân đối cung -- cầu toàn thị trường. Farmora hướng tới nối dữ liệu vận hành được cập nhật liên tục với phân tích mất cân đối cung -- cầu.
+    \item \textbf{Ghép nối cung -- cầu chưa được xem là bài toán điều phối đa yếu tố.} Các chợ hiện có cung cấp cơ chế kết nối người bán và người mua, và ProducePay có phối hợp cung -- cầu, nhưng các hệ thống khảo sát chưa thể hiện rõ một cơ chế ghép nối thống nhất xét đồng thời loại nông sản và chất lượng, số lượng có và cần, vị trí cung và cầu, thời điểm thu hoạch và thời điểm cần hàng, thời gian bảo quản còn lại, và khả năng giao hàng. Farmora xem ghép nối cung -- cầu là bài toán điều phối đa yếu tố chứ không chỉ là chức năng tìm kiếm của chợ.
+    \item \textbf{Phân tích, dự báo và điều phối chưa được tích hợp đầy đủ.} Các hệ thống cho thấy những khả năng khác nhau gồm kết nối thị trường, đăng tải nhu cầu, quan sát, theo dõi thời gian thực và tìm nguồn hàng, nhưng chưa tích hợp rõ ràng thành một quy trình liền mạch từ đăng ký cung và cầu, tổng hợp dữ liệu, cập nhật thời gian thực, phân tích, phát hiện mất cân đối, ghép nối, phân bổ và điều phối đến giám sát. Farmora định vị quanh quy trình điều phối cung -- cầu tích hợp này, trong đó phân tích và đề xuất do AI hỗ trợ đóng vai trò hỗ trợ quyết định chứ không phải ra quyết định hoàn toàn tự động.
+\end{enumerate}
