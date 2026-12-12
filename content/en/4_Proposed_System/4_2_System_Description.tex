@@ -1,14 +1,184 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora_docs/README.md (sections 1.2, 1.3, 2, 3, 4, 5); farmora_docs/analysis/ (actor table of each BRD);
+%          agri-supply-demand-platform/README.md; docs/system, docs/supplier, docs/buyer, docs/coordinator, docs/admin,
+%          docs/auth; ai/README.md.
 \subsection{System description}
+\label{sec:system-description}
+
+From the breaks in the current process, the team proposes Farmora, a digital platform that places the whole lifecycle of a B2B agricultural trade on a single source of data. This section presents an overview of the system, its users and the business flow on the platform.
 
 \subsubsection{System overview}
-% An overall view of the proposed system, its purposes and its user groups.
-% TODO
+\label{sec:system-overview}
 
-\subsubsection{Research problems}
-% TODO
+Farmora is a platform that coordinates supply and demand and manages the lifecycle of B2B agricultural trades, from the moment the parties are verified until the payment has been settled and made. The platform connects verified suppliers and buyers; digitizes supply along the chain of production area, production plan and supply lot; offers three trading mechanisms that all lead to one transaction with a common structure; and keeps a record of the steps after the trade is closed, namely contract, transport, acceptance, settlement and payment.
 
-\subsubsection{Challenges and difficulties}
-% TODO
+The system pursues five business objectives:
+\begin{itemize}
+    \item \textbf{Standardized and verified parties and origin:} every published lot can be traced back to its production plan, production area and verified supplier.
+    \item \textbf{No double commitment of a lot:} each lot has a single quantity counter, made up of the available, reserved and in-transaction quantities, shared by all three trading mechanisms.
+    \item \textbf{Diverse ways to match supply and demand:} buyer-led procurement, supplier-led auctions and agricultural order matching in sessions are supported at the same time.
+    \item \textbf{Transparent contract and transport execution:} eight groups of commercial terms are standardized on the Term Sheet and the contract; the transportation plan, the journey, and evidence of incidents and acceptance are recorded.
+    \item \textbf{Closed-loop settlement and traceability:} the settlement amount is calculated from the quantity actually accepted and the adjustments both sides agreed on, and payment obligations are tracked until they are fulfilled.
+\end{itemize}
+
+Farmora is positioned as a platform that coordinates information, processes and transaction records. It does not take over the physical or financial operations of specialized parties: it does not buy and sell produce like a trader, does not dispatch or GPS-track vehicles, does not inspect quality on site, and does not hold or transfer money. Table~\ref{tab:system-scope} summarizes the scope of the system in each area.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+        \hline
+        \textbf{Area} & \textbf{In scope} & \textbf{Out of scope} \\
+        \hline
+        Parties and supply & Receive documents and help the coordinator verify parties, production areas and production unit codes; manage production plans, lots, quality evidence and available quantities & Does not own growing areas; does not buy and sell produce like a trader \\
+        \hline
+        Trading and price formation & Post demands, submit proposals and give advisory scores; run auctions; match orders in sessions; standardize results into transactions & Does not impose price ceilings or floors; scores are advisory only, and the buyer chooses the supplier \\
+        \hline
+        Terms and contract & Generate the term sheet from the transaction, keeping the agreed price and quantity; manage negotiation versions; generate the contract and record both sides' confirmation and amendments & No legal advice; no digital signature integration \\
+        \hline
+        Transport & Record the transportation plan agreed by both sides; a reference directory of logistics partners; a log of the journey and of incidents with evidence & No vehicle booking or driver assignment; no GPS tracking \\
+        \hline
+        Delivery and acceptance & Inherit acceptance criteria from the contract; record the quantity received, the acceptance result, discrepancies and evidence & No on-site inspection or quality certification; no automatic quality grading; no ruling on compensation \\
+        \hline
+        Settlement and payment & Calculate the settlement amount and agreed adjustments; track payment obligations by installment; record payment declarations and confirmations of receipt & Does not handle money flows or hold escrow; no payment gateway or bank integration; no e-invoicing \\
+        \hline
+    \end{tabular}
+    \caption{Scope of the Farmora system}
+    \label{tab:system-scope}
+\end{table}
+}
+
+Figure~\ref{fig:functional-overview} brings together the nine main function groups of Farmora, including groups that directly serve the trading process and shared groups that serve all users.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/chapter4/functional-overview-en.png}
+    \caption{Overview of Farmora's function groups}
+    \label{fig:functional-overview}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Party verification:} the supplier submits identity documents and declares production areas and production unit codes; the buyer submits business and representative documents; the coordinator reviews them and decides on verification.
+    \item \textbf{Supply management:} the supplier plans production on verified areas and creates supply lots with quality attributes, evidence and version history; the buyer browses the lots currently on offer.
+    \item \textbf{Trade matching:} buyer-led procurement, supplier-led auctions and order matching in sessions; the result of each mechanism is confirmed by both sides to become a transaction.
+    \item \textbf{Contract and transport:} draft and negotiate the term sheet and confirm the contract; plan transport; track the journey and record incidents.
+    \item \textbf{Acceptance and settlement:} record delivery and the acceptance result; handle discrepancies; prepare the settlement and track payments.
+    \item \textbf{Operations coordination:} the coordinator monitors matching sessions and ongoing transactions, handles cases as they arise and manages the logistics partner directory.
+    \item \textbf{AI assistant:} answers users' questions about the platform's processes and policies, looks up the asker's own transaction data, and limits its answers according to the user's role.
+    \item \textbf{Real-time market data:} pushes to users the clearing prices and volumes after each session, the time left in an auction and the status of their own orders, without reloading the page.
+    \item \textbf{Messaging and notifications:} messages between the parties and with the coordinator; notifications and deadline reminders for pending steps; settings for how users receive notifications.
+\end{itemize}
+
+\subsubsection{System users}
+\label{sec:system-users}
+
+Table~\ref{tab:user-roles} summarizes the four user roles that have an account on Farmora.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{8.6cm}|}
+        \hline
+        \textbf{Role} & \textbf{Real-world parties} & \textbf{Main responsibilities} \\
+        \hline
+        Supplier & Farm households, household businesses, cooperatives, agricultural firms & Complete verification of identity and production areas; plan production; create supply lots; sell through proposals, auctions or sell orders; fill in commercial terms and confirm the contract; create or confirm the transportation plan, update the journey and incidents; respond to acceptance discrepancies; confirm the settlement and confirm receipt of funds \\
+        \hline
+        Buyer & Processors, exporters, retail chains, traders & Complete verification of the business profile and representative; find lots; buy through demands, bids or buy orders; review the term sheet and confirm the contract; create or confirm the transportation plan; receive goods and record the acceptance result; confirm the settlement and declare payments with supporting documents \\
+        \hline
+        Coordinator & Farmora operations staff & Decide on the verification of suppliers, production areas and buyers; monitor matching sessions and transactions; manage the logistics partner directory; help handle exceptions and disputes from contract to payment \\
+        \hline
+        Admin & Farmora system administrators & Manage internal accounts and permissions; manage shared catalogs; configure operating rules; manage site content and announcements \\
+        \hline
+    \end{tabular}
+    \caption{User roles of Farmora}
+    \label{tab:user-roles}
+\end{table}
+}
+
+Besides these four roles, trades also involve parties that have no account on the system. Logistics partners carry out transport outside the platform and appear only as entries in the directory managed by the coordinator. Independent inspectors are hired by the buyer when an inspection is needed, and users upload the inspection certificate as acceptance evidence. Banks transfer money outside the system; Farmora only records the payment declarations and documents that users provide.
+
+\subsubsection{Business flow}
+\label{sec:business-flow}
+
+Figure~\ref{fig:business-phases} presents Farmora's business flow in five stages. In the first stage, buyer verification runs in parallel with the supplier's chain of steps; in the second stage, the three trading mechanisms all lead to one transaction.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image/chapter4/business-phases-en.png}
+    \caption{Farmora's business flow in five stages}
+    \label{fig:business-phases}
+\end{figure}
+
+Each stage below is presented through its goal and its steps; each step gives its main content and the parties involved.
+
+\textbf{Stage 1 -- Parties and supply.} This stage ensures that every participant has been verified and that every source of goods can be traced back to its production area.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \item \textbf{Supplier verification.} The supplier submits identity documents and declares its production areas; the coordinator checks the documents and, when needed, proposes an on-site check of the production area. Only verified suppliers and production areas can be used to create supply.\newline
+    \textit{Parties involved:} supplier, coordinator, on-site inspection partner (when needed).
+
+    \item \textbf{Buyer verification.} The buyer declares the legal information of the business and its representative; the coordinator verifies the legal status of the business and then the authority of the representative. Only when both pass can the buyer make purchase commitments.\newline
+    \textit{Parties involved:} buyer, coordinator.
+
+    \item \textbf{Production planning.} The supplier records a seasonal cultivation plan on a verified area, covering the crop variety, area, harvest time and expected yield. The plan is the traceability link between the growing area and the lots sold later.\newline
+    \textit{Parties involved:} supplier.
+
+    \item \textbf{Supply lot creation.} From a production plan, the supplier creates a lot with its quantity, quality and delivery conditions, and publishes it to buyers. The lot's quantity is tracked so that the same goods are not committed to more than one party.\newline
+    \textit{Parties involved:} supplier, buyer.
+\end{enumerate}
+
+\textbf{Stage 2 -- Trade matching.} Buyers and sellers meet through one of three mechanisms, depending on the goods and the need; all three mechanisms end in a transaction with a common structure.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{4}
+    \item \textbf{Buyer-led procurement.} The buyer posts a demand and suppliers send proposals; the buyer evaluates them, negotiates and chooses one or more suppliers. This mechanism suits a large quantity or specific requirements on specifications and delivery schedule.\newline
+    \textit{Parties involved:} buyer, supplier.
+
+    \item \textbf{Supplier-led auction.} The supplier opens an auction on a lot and buyers place increasing bids; when the auction ends, the supplier chooses the buyer. This mechanism suits goods of special quality, early-season produce or scarce supply.\newline
+    \textit{Parties involved:} supplier, buyer.
+
+    \item \textbf{Agricultural order matching.} Buyers place buy orders and suppliers place sell orders; the system matches the orders in sessions during the day at a common clearing price. This mechanism suits produce standardized by type, quality grade and delivery zone.\newline
+    \textit{Parties involved:} buyer, supplier, coordinator (session monitoring).
+
+    \item \textbf{Transaction establishment.} Whatever the mechanism, a result becomes a transaction only when it is confirmed within the set deadline. The transaction records the agreed lot, counterparties, unit price and quantity, and is the starting point for the steps that follow.\newline
+    \textit{Parties involved:} supplier, buyer.
+\end{enumerate}
+
+\textbf{Stage 3 -- Terms and contract.} This stage turns the closed transaction into a binding commitment between the two sides.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{8}
+    \item \textbf{Term sheet and contract.} The term sheet is generated from the transaction; the supplier adds execution terms such as packaging, transport, acceptance and payment, and the buyer confirms them or asks for changes. The contract takes effect when both sides confirm it.\newline
+    \textit{Parties involved:} supplier, buyer, coordinator (for exceptions).
+\end{enumerate}
+
+\textbf{Stage 4 -- Transport and acceptance.} The goods are moved from the seller to the buyer and checked against the agreed criteria.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{9}
+    \item \textbf{Transportation planning.} The side responsible for transport under the contract plans each shipment, and the other side reviews and confirms the plan. When a vehicle must be hired, the two sides look up the logistics partner directory and contact the partner outside the platform.\newline
+    \textit{Parties involved:} supplier, buyer, logistics partner, coordinator (directory management).
+
+    \item \textbf{Transportation tracking and incident management.} The parties update the milestones of the shipment from departure until the vehicle reaches the delivery point. When an incident occurs, they report it with evidence and agree on how to resolve it.\newline
+    \textit{Parties involved:} supplier, buyer, logistics partner, coordinator (for incidents).
+
+    \item \textbf{Delivery and acceptance.} The buyer receives the goods, records the quantity delivered and checks it against the acceptance criteria in the contract, then accepts all, accepts part or rejects. When there is a discrepancy, both sides negotiate how to handle it, such as a price reduction, an additional delivery or a return.\newline
+    \textit{Parties involved:} buyer, supplier, independent inspector (when hired), coordinator (for disputes).
+\end{enumerate}
+
+\textbf{Stage 5 -- Settlement and payment.} The final value of the transaction is agreed and payment is tracked until it is complete.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{12}
+    \item \textbf{Settlement and payment tracking.} The settlement amount is computed from the accepted quantity, the unit price and the agreed adjustments, and is then confirmed by both sides. The buyer transfers money outside the platform and declares it with supporting documents, and the supplier confirms receipt; the transaction is complete when all amounts have been paid.\newline
+    \textit{Parties involved:} buyer, supplier, bank, coordinator (for disputes).
+\end{enumerate}

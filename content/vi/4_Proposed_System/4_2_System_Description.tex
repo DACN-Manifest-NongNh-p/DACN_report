@@ -1,14 +1,184 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Nguồn: farmora_docs/README.md (mục 1.2, 1.3, 2, 3, 4, 5); farmora_docs/analysis/ (bảng tác nhân của từng BRD);
+%        agri-supply-demand-platform/README.md; docs/system, docs/supplier, docs/buyer, docs/coordinator, docs/admin,
+%        docs/auth; ai/README.md.
 \subsection{Mô tả hệ thống}
+\label{sec:system-description}
+
+Từ những điểm đứt gãy của quy trình hiện tại, nhóm đề xuất Farmora, một nền tảng số đặt toàn bộ vòng đời giao dịch nông sản B2B trên cùng một nguồn dữ liệu. Mục này trình bày tổng quan về hệ thống, những người dùng của hệ thống và luồng nghiệp vụ trên nền tảng.
 
 \subsubsection{Tổng quan về hệ thống}
-% Cái nhìn tổng quan về hệ thống đề xuất, mục đích và các nhóm người dùng.
-% TODO
+\label{sec:system-overview}
 
-\subsubsection{Các vấn đề nghiên cứu}
-% TODO
+Farmora là nền tảng điều phối cung -- cầu và quản lý vòng đời giao dịch nông sản B2B, từ khi các bên được xác minh đến khi tiền hàng được đối soát và thanh toán xong. Nền tảng kết nối các nhà cung cấp (Supplier) và đơn vị thu mua (Buyer) đã được xác minh; số hóa nguồn cung theo chuỗi vùng sản xuất, kế hoạch sản xuất và lô hàng cung ứng (Supply Lot); cung cấp ba cơ chế giao dịch cùng dẫn về một giao dịch (transaction) có cấu trúc thống nhất; và lưu vết các bước sau khi chốt giao dịch, gồm hợp đồng, vận chuyển, nghiệm thu, đối soát và thanh toán.
 
-\subsubsection{Các thách thức và khó khăn cần được giải quyết}
-% TODO
+Hệ thống hướng đến năm mục tiêu nghiệp vụ:
+\begin{itemize}
+    \item \textbf{Chuẩn hóa và xác thực chủ thể, nguồn gốc:} mọi lô hàng được công bố đều truy ngược được về kế hoạch sản xuất, vùng sản xuất và nhà cung cấp đã được xác minh.
+    \item \textbf{Chống cam kết trùng một lô hàng:} mỗi lô hàng có một bộ đếm số lượng duy nhất, gồm phần khả dụng, phần đang giữ chỗ và phần đã vào giao dịch, dùng chung cho cả ba cơ chế giao dịch.
+    \item \textbf{Đa dạng hóa cách kết nối cung -- cầu:} hỗ trợ đồng thời thu mua do đơn vị thu mua khởi xướng, đấu giá do nhà cung cấp tổ chức và khớp lệnh nông sản theo phiên.
+    \item \textbf{Minh bạch việc thực hiện hợp đồng và vận chuyển:} chuẩn hóa tám nhóm điều khoản thương mại trên bảng điều khoản giao dịch (Term Sheet) và hợp đồng; lưu kế hoạch vận chuyển, hành trình, bằng chứng sự cố và nghiệm thu.
+    \item \textbf{Khép kín đối soát và truy vết:} tính giá trị đối soát từ khối lượng thực tế được nghiệm thu cùng các khoản điều chỉnh đã thống nhất, và theo dõi nghĩa vụ thanh toán đến khi hoàn tất.
+\end{itemize}
+
+Farmora được định vị là nền tảng điều phối thông tin, quy trình và hồ sơ giao dịch. Nền tảng không làm thay phần vận hành vật lý hay tài chính của các bên chuyên trách: không mua bán nông sản như một thương lái, không điều xe hay theo dõi xe bằng GPS, không kiểm định chất lượng tại hiện trường, và không giữ hay chuyển tiền. Bảng~\ref{tab:system-scope} tóm tắt phạm vi của hệ thống theo từng lĩnh vực.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+        \hline
+        \textbf{Lĩnh vực} & \textbf{Trong phạm vi} & \textbf{Ngoài phạm vi} \\
+        \hline
+        Chủ thể và nguồn cung & Tiếp nhận hồ sơ, hỗ trợ điều phối viên xác minh chủ thể, vùng sản xuất và mã số vùng trồng; quản lý kế hoạch sản xuất, lô hàng, bằng chứng chất lượng và số lượng khả dụng & Không sở hữu vùng trồng; không mua bán nông sản như một thương lái \\
+        \hline
+        Giao dịch và hình thành giá & Đăng nhu cầu thu mua, nộp đề xuất và chấm điểm tham khảo; tổ chức đấu giá; khớp lệnh theo phiên; chuẩn hóa kết quả thành giao dịch & Không áp đặt giá trần, giá sàn; điểm chấm chỉ để tham khảo, quyền chọn nhà cung cấp thuộc về đơn vị thu mua \\
+        \hline
+        Điều khoản và hợp đồng & Sinh bảng điều khoản từ giao dịch, giữ nguyên giá và số lượng đã chốt; quản lý các phiên bản thương lượng; sinh hợp đồng, ghi nhận xác nhận của hai bên và phụ lục sửa đổi & Không tư vấn pháp lý; không tích hợp chữ ký số \\
+        \hline
+        Vận chuyển & Ghi nhận kế hoạch vận chuyển do hai bên thống nhất; danh bạ đơn vị vận tải để tham khảo; nhật ký hành trình và sự cố kèm bằng chứng & Không đặt xe, không phân công tài xế; không theo dõi GPS \\
+        \hline
+        Giao nhận và nghiệm thu & Kế thừa tiêu chí nghiệm thu từ hợp đồng; ghi nhận khối lượng thực nhận, kết quả nghiệm thu, sai lệch và bằng chứng & Không kiểm định tại hiện trường hay cấp chứng nhận chất lượng; không chấm chất lượng tự động; không phán quyết mức bồi thường \\
+        \hline
+        Đối soát và thanh toán & Tính giá trị đối soát và các khoản điều chỉnh đã thống nhất; theo dõi nghĩa vụ thanh toán theo đợt; lưu khai báo thanh toán và xác nhận đã nhận tiền & Không xử lý dòng tiền, không giữ tiền ký quỹ; không tích hợp cổng thanh toán hay ngân hàng; không phát hành hóa đơn điện tử \\
+        \hline
+    \end{tabular}
+    \caption{Phạm vi của hệ thống Farmora}
+    \label{tab:system-scope}
+\end{table}
+}
+
+Hình~\ref{fig:functional-overview} tổng hợp chín nhóm chức năng chính của Farmora, gồm các nhóm phục vụ trực tiếp quy trình giao dịch và các nhóm chức năng dùng chung cho mọi người dùng.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/chapter4/functional-overview-vi.png}
+    \caption{Tổng quan các nhóm chức năng của Farmora}
+    \label{fig:functional-overview}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Xác minh chủ thể:} nhà cung cấp nộp hồ sơ danh tính, khai báo vùng sản xuất và mã số vùng trồng; đơn vị thu mua nộp hồ sơ doanh nghiệp và người đại diện; điều phối viên xem xét và ra quyết định xác minh.
+    \item \textbf{Quản lý nguồn cung:} nhà cung cấp lập kế hoạch sản xuất trên vùng đã xác minh và tạo lô hàng cung ứng kèm chỉ tiêu chất lượng, bằng chứng và lịch sử phiên bản; đơn vị thu mua tra cứu các lô hàng đang được chào bán.
+    \item \textbf{Kết nối giao dịch:} thu mua theo nhu cầu, đấu giá do nhà cung cấp tổ chức và khớp lệnh theo phiên; kết quả của mỗi cơ chế được hai bên xác nhận để trở thành giao dịch.
+    \item \textbf{Hợp đồng và vận chuyển:} lập và thương lượng bảng điều khoản, xác nhận hợp đồng; lập kế hoạch vận chuyển; theo dõi hành trình và ghi nhận sự cố.
+    \item \textbf{Nghiệm thu và đối soát:} ghi nhận giao nhận và kết quả nghiệm thu; xử lý sai lệch; lập bản đối soát và theo dõi các khoản thanh toán.
+    \item \textbf{Điều phối vận hành:} điều phối viên giám sát các phiên khớp lệnh và các giao dịch đang thực hiện, xử lý vụ việc phát sinh và quản lý danh bạ đơn vị vận tải.
+    \item \textbf{Trợ lý AI:} trả lời câu hỏi của người dùng về quy trình và chính sách của nền tảng, tra cứu dữ liệu giao dịch của chính người hỏi, và giới hạn câu trả lời theo vai trò của người dùng.
+    \item \textbf{Dữ liệu thị trường thời gian thực:} đẩy tới người dùng giá khớp và khối lượng sau mỗi phiên, thời gian còn lại của phiên đấu giá và trạng thái lệnh của chính người dùng mà không cần tải lại trang.
+    \item \textbf{Liên lạc và thông báo:} nhắn tin giữa các bên và với điều phối viên; thông báo và nhắc hạn cho các bước cần xử lý; cho phép người dùng cài đặt cách nhận thông báo.
+\end{itemize}
+
+\subsubsection{Người dùng hệ thống}
+\label{sec:system-users}
+
+Bảng~\ref{tab:user-roles} tóm tắt bốn vai trò người dùng có tài khoản trên Farmora.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{8.6cm}|}
+        \hline
+        \textbf{Vai trò} & \textbf{Đối tượng thực tế} & \textbf{Trách nhiệm chính} \\
+        \hline
+        Nhà cung cấp (Supplier) & Nông hộ, hộ kinh doanh, hợp tác xã, doanh nghiệp nông nghiệp & Hoàn tất xác minh danh tính và vùng sản xuất; lập kế hoạch sản xuất; khai báo lô hàng; bán qua đề xuất cung ứng, đấu giá hoặc lệnh bán; điền điều khoản thương mại và xác nhận hợp đồng; lập hoặc xác nhận kế hoạch vận chuyển, cập nhật hành trình và sự cố; phản hồi sai lệch nghiệm thu; xác nhận đối soát và xác nhận đã nhận tiền \\
+        \hline
+        Đơn vị thu mua (Buyer) & Doanh nghiệp chế biến, doanh nghiệp xuất khẩu, hệ thống bán lẻ, thương nhân & Hoàn tất xác minh hồ sơ doanh nghiệp và người đại diện; tìm lô hàng; mua qua nhu cầu thu mua, giá đặt hoặc lệnh mua; xem xét bảng điều khoản và xác nhận hợp đồng; lập hoặc xác nhận kế hoạch vận chuyển; nhận hàng và ghi nhận kết quả nghiệm thu; xác nhận đối soát và khai báo thanh toán kèm chứng từ \\
+        \hline
+        Điều phối viên (Coordinator) & Nhân sự vận hành của Farmora & Ra quyết định xác minh nhà cung cấp, vùng sản xuất và đơn vị thu mua; giám sát phiên khớp lệnh và các giao dịch; quản lý danh bạ đơn vị vận tải; hỗ trợ xử lý ngoại lệ và tranh chấp từ hợp đồng đến thanh toán \\
+        \hline
+        Quản trị viên (Admin) & Nhân sự quản trị hệ thống của Farmora & Quản lý tài khoản nội bộ và phân quyền; quản lý danh mục dùng chung; cấu hình các quy tắc vận hành; quản lý nội dung trang và thông báo chung \\
+        \hline
+    \end{tabular}
+    \caption{Các vai trò người dùng của Farmora}
+    \label{tab:user-roles}
+\end{table}
+}
+
+Ngoài bốn vai trò trên, giao dịch còn có sự tham gia của các bên không có tài khoản trên hệ thống. Đơn vị vận tải (Logistics partner) thực hiện việc vận chuyển bên ngoài nền tảng và chỉ xuất hiện như một mục trong danh bạ do điều phối viên quản lý. Đơn vị kiểm định độc lập (Independent inspector) được đơn vị thu mua thuê khi cần giám định, và chứng thư giám định được người dùng tải lên làm bằng chứng nghiệm thu. Ngân hàng thực hiện việc chuyển tiền ngoài hệ thống; Farmora chỉ lưu khai báo thanh toán và chứng từ do người dùng cung cấp.
+
+\subsubsection{Luồng nghiệp vụ}
+\label{sec:business-flow}
+
+Hình~\ref{fig:business-phases} trình bày luồng nghiệp vụ của Farmora theo năm giai đoạn. Ở giai đoạn đầu, việc xác minh đơn vị thu mua diễn ra song song với chuỗi bước của nhà cung cấp; ở giai đoạn thứ hai, ba cơ chế giao dịch cùng dẫn về một giao dịch.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image/chapter4/business-phases-vi.png}
+    \caption{Luồng nghiệp vụ của Farmora theo năm giai đoạn}
+    \label{fig:business-phases}
+\end{figure}
+
+Mỗi giai đoạn dưới đây được trình bày qua mục tiêu và các bước của nó; mỗi bước gồm nội dung chính và các bên liên quan.
+
+\textbf{Giai đoạn 1 -- Xác lập chủ thể và nguồn cung.} Giai đoạn này bảo đảm mọi bên tham gia đều đã được xác minh và mọi nguồn hàng đều truy được về vùng sản xuất.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \item \textbf{Xác minh nhà cung cấp.} Nhà cung cấp nộp hồ sơ danh tính và khai báo vùng sản xuất; điều phối viên đối chiếu hồ sơ và, khi cần, đề xuất kiểm tra thực tế tại vùng sản xuất. Chỉ nhà cung cấp và vùng sản xuất đã được xác minh mới được dùng để tạo nguồn cung.\newline
+    \textit{Các bên liên quan:} nhà cung cấp, điều phối viên, đối tác kiểm tra thực tế (khi cần).
+
+    \item \textbf{Xác minh đơn vị thu mua.} Đơn vị thu mua khai báo thông tin pháp lý của doanh nghiệp và người đại diện; điều phối viên xác minh tư cách pháp nhân rồi đến quyền đại diện. Khi cả hai đạt yêu cầu, đơn vị thu mua mới được cam kết mua hàng.\newline
+    \textit{Các bên liên quan:} đơn vị thu mua, điều phối viên.
+
+    \item \textbf{Lập kế hoạch sản xuất.} Nhà cung cấp ghi nhận kế hoạch canh tác theo mùa vụ trên một vùng đã được xác minh, gồm giống cây trồng, diện tích, thời gian thu hoạch và sản lượng dự kiến. Kế hoạch là cầu nối truy xuất giữa vùng trồng và lô hàng được bán sau này.\newline
+    \textit{Các bên liên quan:} nhà cung cấp.
+
+    \item \textbf{Khai báo lô hàng cung ứng.} Từ kế hoạch sản xuất, nhà cung cấp tạo lô hàng với khối lượng, chất lượng và điều kiện giao hàng, rồi công bố cho đơn vị thu mua. Số lượng của lô được theo dõi để cùng một phần hàng không bị cam kết cho nhiều bên.\newline
+    \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua.
+\end{enumerate}
+
+\textbf{Giai đoạn 2 -- Kết nối giao dịch.} Bên mua và bên bán gặp nhau qua một trong ba cơ chế, tùy theo loại hàng và nhu cầu; cả ba cơ chế đều kết thúc bằng một giao dịch có cấu trúc thống nhất.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{4}
+    \item \textbf{Thu mua do đơn vị thu mua khởi xướng.} Đơn vị thu mua đăng nhu cầu, các nhà cung cấp gửi đề xuất; đơn vị thu mua đánh giá, thương lượng và chọn một hoặc nhiều nhà cung cấp. Cơ chế này phù hợp khi cần số lượng lớn hoặc có yêu cầu riêng về quy cách và lịch giao.\newline
+    \textit{Các bên liên quan:} đơn vị thu mua, nhà cung cấp.
+
+    \item \textbf{Đấu giá do nhà cung cấp tổ chức.} Nhà cung cấp mở phiên đấu giá trên một lô hàng, các đơn vị thu mua trả giá tăng dần; khi phiên kết thúc, nhà cung cấp chọn bên mua. Cơ chế này phù hợp với hàng chất lượng đặc biệt, hàng đầu mùa hoặc nguồn cung khan hiếm.\newline
+    \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua.
+
+    \item \textbf{Khớp lệnh nông sản theo phiên.} Đơn vị thu mua đặt lệnh mua, nhà cung cấp đặt lệnh bán; hệ thống khớp các lệnh theo từng phiên trong ngày với một giá khớp chung. Cơ chế này phù hợp với nông sản đã chuẩn hóa theo loại, hạng chất lượng và vùng giao nhận.\newline
+    \textit{Các bên liên quan:} đơn vị thu mua, nhà cung cấp, điều phối viên (giám sát phiên).
+
+    \item \textbf{Xác lập giao dịch.} Kết quả của cơ chế nào cũng chỉ trở thành giao dịch khi được xác nhận trong thời hạn quy định. Giao dịch ghi lại lô hàng, đối tác, đơn giá và số lượng đã chốt, làm điểm xuất phát cho các bước sau.\newline
+    \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua.
+\end{enumerate}
+
+\textbf{Giai đoạn 3 -- Điều khoản và hợp đồng.} Giai đoạn này chuyển giao dịch đã chốt thành cam kết có hiệu lực giữa hai bên.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{8}
+    \item \textbf{Điều khoản giao dịch và hợp đồng.} Bảng điều khoản được sinh từ giao dịch; nhà cung cấp bổ sung các điều khoản thực hiện như đóng gói, vận chuyển, nghiệm thu và thanh toán, đơn vị thu mua xác nhận hoặc yêu cầu chỉnh sửa. Hợp đồng có hiệu lực khi cả hai bên cùng xác nhận.\newline
+    \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua, điều phối viên (khi có ngoại lệ).
+\end{enumerate}
+
+\textbf{Giai đoạn 4 -- Vận chuyển và nghiệm thu.} Hàng được đưa từ bên bán đến bên mua và được kiểm tra theo tiêu chí đã thỏa thuận.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{9}
+    \item \textbf{Lập kế hoạch vận chuyển.} Bên chịu trách nhiệm vận chuyển theo hợp đồng lập kế hoạch cho từng chuyến hàng, bên còn lại xem xét và xác nhận. Khi cần thuê xe, hai bên tra cứu danh bạ đơn vị vận tải và tự liên hệ bên ngoài nền tảng.\newline
+    \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua, đơn vị vận tải, điều phối viên (quản lý danh bạ).
+
+    \item \textbf{Theo dõi vận chuyển và xử lý sự cố.} Các bên cập nhật các mốc của chuyến hàng từ khi khởi hành đến khi xe đến điểm giao. Khi có sự cố, các bên báo cáo kèm bằng chứng và thống nhất cách khắc phục.\newline
+    \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua, đơn vị vận tải, điều phối viên (khi có sự cố).
+
+    \item \textbf{Giao nhận và nghiệm thu.} Đơn vị thu mua nhận hàng, ghi khối lượng thực giao và đối chiếu với tiêu chí nghiệm thu trong hợp đồng, rồi chấp nhận toàn bộ, chấp nhận một phần hoặc từ chối. Khi có sai lệch, hai bên thương lượng cách xử lý như giảm giá, giao bổ sung hoặc trả hàng.\newline
+    \textit{Các bên liên quan:} đơn vị thu mua, nhà cung cấp, đơn vị kiểm định độc lập (khi được thuê), điều phối viên (khi có tranh chấp).
+\end{enumerate}
+
+\textbf{Giai đoạn 5 -- Đối soát và thanh toán.} Giá trị cuối cùng của giao dịch được chốt và việc thanh toán được theo dõi đến khi hoàn tất.
+
+\begin{enumerate}
+    \renewcommand{\labelenumi}{\alph{enumi})}
+    \setcounter{enumi}{12}
+    \item \textbf{Đối soát và theo dõi thanh toán.} Giá trị đối soát được tính từ khối lượng được nghiệm thu, đơn giá và các khoản điều chỉnh đã thỏa thuận, rồi được hai bên xác nhận. Đơn vị thu mua chuyển tiền bên ngoài nền tảng và khai báo kèm chứng từ, nhà cung cấp xác nhận đã nhận tiền; giao dịch hoàn tất khi mọi khoản đã được trả.\newline
+    \textit{Các bên liên quan:} đơn vị thu mua, nhà cung cấp, ngân hàng, điều phối viên (khi có tranh chấp).
+\end{enumerate}
