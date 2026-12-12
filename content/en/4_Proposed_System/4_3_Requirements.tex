@@ -1,14 +1,349 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: S1 docs/analysis (FR, NFR of B0--B8), docs/srd/01 (SRD-01), docs/data-specification (M01--M15);
+%          S2 docs/admin, ai/README.md.
+% TODO: NFR target values proposed by the writer, not in S1, to be confirmed by the team:
+%       NFR-01, NFR-06, NFR-07, NFR-08, NFR-10, NFR-11, NFR-14, NFR-15, NFR-18, NFR-19, NFR-20.
+%       NFR-02 (lots), NFR-05 (5 minutes is the example given in NFR-B3.3-02).
 \subsection{Requirements}
-% Requirement analysis is also included for each user group.
+\label{sec:requirements}
 
 \subsubsection{Functional requirements}
-% TODO
+\label{sec:functional-requirements}
+
+\paragraph{Party verification}
+This group ensures that only verified parties take part in trading. Table~\ref{tab:fr-xm} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-01 & Allow the supplier to register as one of four types, submit identity documents and declare its production areas with their production unit codes, if any. & Supplier \\
+        \hline
+        FR-02 & Allow the buyer to submit the legal records of the business and its representative with supporting documents. & Buyer \\
+        \hline
+        FR-03 & Allow the coordinator to review pending submissions, request more information, approve or reject them, and order an on-site check of a production area when needed. & Coordinator \\
+        \hline
+        FR-04 & Allow only verified suppliers to offer goods from verified production areas, and only verified buyers to make purchase commitments. & Supplier, buyer \\
+        \hline
+        FR-05 & Require the supplier and the buyer to resubmit for verification when they change key information of a verified record. & Supplier, buyer, coordinator \\
+        \hline
+        FR-06 & Allow the supplier and the buyer to follow the status and history of their verification records. & Supplier, buyer \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: party verification}
+    \label{tab:fr-xm}
+\end{table}
+}
+
+\paragraph{Supply management}
+This group digitizes supply into lots that can be traced back to their production areas. Table~\ref{tab:fr-nc} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-07 & Allow the supplier to create seasonal production plans on verified production areas. & Supplier \\
+        \hline
+        FR-08 & Allow the supplier to create a lot from a production plan, declare its quantity, quality attributes, evidence and delivery conditions, and publish it. & Supplier \\
+        \hline
+        FR-09 & Allow the supplier to update a published lot; each update is saved as a new version. & Supplier \\
+        \hline
+        FR-10 & Allow the supplier to follow the available, reserved and committed quantities of each lot, shared by all three trading mechanisms. & Supplier \\
+        \hline
+        FR-11 & Allow the buyer to search and filter the lots on offer. & Buyer \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: supply management}
+    \label{tab:fr-nc}
+\end{table}
+}
+
+\paragraph{Trade matching}
+This group offers three mechanisms for buyers and sellers to meet, all leading to one transaction. Table~\ref{tab:fr-gd} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-12 & Allow the buyer to post a purchase demand and suppliers to send supply proposals before the deadline. & Supplier, buyer \\
+        \hline
+        FR-13 & Allow the buyer to compare proposals with an advisory ranking score, negotiate and choose one or more suppliers. & Supplier, buyer \\
+        \hline
+        FR-14 & Allow the supplier to open an auction on a lot with set start and end times, and buyers to bid during the auction. & Supplier, buyer \\
+        \hline
+        FR-15 & Allow the supplier to choose and allocate the goods to one or more bids when the auction ends. & Supplier, buyer \\
+        \hline
+        FR-16 & Allow buyers to place buy orders and suppliers to place sell orders from their lots, and to change or cancel them before the order book closes. & Supplier, buyer \\
+        \hline
+        FR-17 & Allow buyers and suppliers to see their match results after each session, with one uniform clearing price for each product group. & Supplier, buyer \\
+        \hline
+        FR-18 & Allow both sides to confirm the result of a trading mechanism within the deadline to create a transaction recording the agreed lot, counterparties, unit price and quantity. & Supplier, buyer \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: trade matching}
+    \label{tab:fr-gd}
+\end{table}
+}
+
+\paragraph{Contract and transport}
+This group turns a closed transaction into a contract and tracks the delivery of the goods to the buyer. Table~\ref{tab:fr-hd} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-19 & Allow the supplier to add execution terms to the term sheet prepared from the transaction, in which the unit price, quantity, lot and counterparties stay unchanged. & Supplier \\
+        \hline
+        FR-20 & Allow the buyer to confirm the term sheet or ask for changes; each submission is saved as a version. & Supplier, buyer \\
+        \hline
+        FR-21 & Allow both sides to confirm the contract created from the agreed term sheet, and to add an amendment when a change is needed. & Supplier, buyer \\
+        \hline
+        FR-22 & Allow the side responsible for transport to plan each shipment and look up the logistics partner directory, and the other side to review and confirm the plan. & Supplier, buyer \\
+        \hline
+        FR-23 & Allow the parties to update the milestones of each shipment and report incidents with evidence. & Supplier, buyer, coordinator \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: contract and transport}
+    \label{tab:fr-hd}
+\end{table}
+}
+
+\paragraph{Acceptance and settlement}
+This group fixes the quantity actually received and the final value of the transaction, and tracks payment. Table~\ref{tab:fr-nt} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-24 & Allow the buyer to record the quantity received and the acceptance result against the criteria in the contract, with evidence. & Buyer \\
+        \hline
+        FR-25 & Allow the supplier to respond to a discrepancy and both sides to agree on how to handle it. & Supplier, buyer, coordinator \\
+        \hline
+        FR-26 & Allow both sides to view and confirm the settlement, whose amount is computed from the accepted quantity, the unit price and the agreed adjustments. & Supplier, buyer \\
+        \hline
+        FR-27 & Allow the buyer to declare each payment installment with supporting documents, the supplier to confirm receipt, and both sides to follow the outstanding amount. & Supplier, buyer \\
+        \hline
+        FR-28 & Allow both sides to receive reminders for payments coming due and to follow overdue payments. & Supplier, buyer \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: acceptance and settlement}
+    \label{tab:fr-nt}
+\end{table}
+}
+
+\paragraph{Operations coordination}
+This group serves Farmora's staff in monitoring the platform and managing shared settings. Table~\ref{tab:fr-dp} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-29 & Allow the coordinator to monitor matching sessions and handle sessions that fail. & Coordinator \\
+        \hline
+        FR-30 & Allow the coordinator to follow ongoing transactions and to receive and handle cases and disputes. & Coordinator \\
+        \hline
+        FR-31 & Allow the coordinator to manage the logistics partner directory. & Coordinator \\
+        \hline
+        FR-32 & Allow the admin to manage internal accounts and permissions. & Admin \\
+        \hline
+        FR-33 & Allow the admin to manage the shared catalog and configure the operating rules. & Admin \\
+        \hline
+        FR-34 & Allow the admin to manage page content and announcements. & Admin \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: operations coordination}
+    \label{tab:fr-dp}
+\end{table}
+}
+
+\paragraph{AI assistant}
+This group helps users find information about the platform and about their own trades through questions and answers. Table~\ref{tab:fr-ai} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-35 & Allow users to ask about the platform's processes, rules and policies. & All users \\
+        \hline
+        FR-36 & Allow users to ask about their own trading data, within the permissions of their role. & All users \\
+        \hline
+        FR-37 & Allow users to see the sources cited in an answer. & All users \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: AI assistant}
+    \label{tab:fr-ai}
+\end{table}
+}
+
+\paragraph{Real-time market data}
+This group delivers changes to users as soon as they happen, without reloading the page. Table~\ref{tab:fr-tt} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-38 & Allow users to view the market board with the clearing price and matched quantity of each product, updated right after each matching session. & All users \\
+        \hline
+        FR-39 & Allow auction participants to follow the time remaining, and the supplier to follow new bids, without reloading the page. & Supplier, buyer \\
+        \hline
+        FR-40 & Allow suppliers and buyers to follow the status of their orders, transactions and shipments, updated as soon as it changes. & Supplier, buyer \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: real-time market data}
+    \label{tab:fr-tt}
+\end{table}
+}
+
+\paragraph{Messaging and notifications}
+This group helps the parties communicate and not miss the steps they need to act on. Table~\ref{tab:fr-tb} lists its requirements.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+        FR-41 & Allow the parties to a transaction to message each other and the coordinator. & Supplier, buyer, coordinator \\
+        \hline
+        FR-42 & Allow users to receive notifications when there is something to act on and reminders of deadlines. & All users \\
+        \hline
+        FR-43 & Allow users to choose how they receive notifications. & All users \\
+        \hline
+    \end{tabular}
+    \caption{Functional requirements: messaging and notifications}
+    \label{tab:fr-tb}
+\end{table}
+}
 
 \subsubsection{Non-functional requirements}
-% TODO
+\label{sec:non-functional-requirements}
+
+The non-functional requirements apply to the whole system and are divided into seven quality groups: performance, reliability, data integrity, security, accountability, usability and compatibility. Each requirement states the value to be reached so that it can be checked during testing (Table~\ref{tab:nfr}).
+
+{\renewcommand{\arraystretch}{1.3}
+\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{10.6cm}|}
+    \hline
+    \textbf{Group} & \textbf{Code} & \textbf{Description} \\
+    \hline
+    \endhead
+    Performance & NFR-01 & 95\% of requests to view and update data (opening a list page, saving a form) are answered within 2 seconds with 200 concurrent users. \\
+    \cline{2-3}
+     & NFR-02 & Searching lots and the logistics partner directory with several combined filters returns results within 2 seconds. \\
+    \cline{2-3}
+     & NFR-03 & Notifications of receipt, acceptance results and discrepancies reach the supplier within 5 seconds of the buyer recording them. \\
+    \cline{2-3}
+     & NFR-04 & The term sheet is created within 5 seconds after the transaction is confirmed; the contract is created within 5 seconds after the term sheet is confirmed. \\
+    \cline{2-3}
+     & NFR-05 & Each matching session is processed and its result published within 5 minutes after the matching time. \\
+    \cline{2-3}
+     & NFR-06 & Clearing prices, auction time remaining and bids, and the status of orders and transactions appear on the user's screen within 2 seconds of the change, without reloading the page. \\
+    \hline
+    Reliability & NFR-07 & The system is available at least 99.5\% of the time each month, excluding planned maintenance; no maintenance takes place during matching sessions. \\
+    \cline{2-3}
+     & NFR-08 & After a failure, service is restored within 30 minutes with no more than 5 minutes of data lost; the database is backed up at least once a day. \\
+    \cline{2-3}
+     & NFR-09 & All deadlines (submission deadlines, auction end times, order book cut-off, matching times) follow the server clock in UTC+7; 100\% of actions arriving after the closing time, even 1 second late, are rejected or moved to the next session. \\
+    \cline{2-3}
+     & NFR-10 & When the real-time connection drops, the browser reconnects within 10 seconds and receives all the changes it missed. \\
+    \hline
+    Data integrity & NFR-11 & With at least 100 concurrent reservation requests on the same lot, the total reserved quantity does not exceed the available quantity (0 cases of excess). \\
+    \cline{2-3}
+     & NFR-12 & No bid is recorded after the end of an auction; a matching session result is recorded in full or not at all; re-running a session with the same data gives exactly the same result. \\
+    \cline{2-3}
+     & NFR-13 & All amounts are computed with exact decimals to the dong; settlement and outstanding amounts differ by 0 dong from a manual calculation. \\
+    \hline
+    Security & NFR-14 & Passwords have at least 8 characters and are stored hashed; an account is temporarily locked after 5 consecutive failed logins; a session expires after 30 minutes of inactivity. \\
+    \cline{2-3}
+     & NFR-15 & All data between the browser and the server is sent over HTTPS (TLS 1.2 or higher). \\
+    \cline{2-3}
+     & NFR-16 & Access is granted by role: 100\% of unauthorized attempts to reach verification records, proposed prices, order limit prices, contracts, evidence and payment documents are denied in role-based testing, also through the AI assistant. \\
+    \hline
+    Accountability & NFR-17 & 100\% of status-changing actions record who performed them and when; verification history, orders, bids, match results, term sheet versions, shipment logs and evidence cannot be changed or deleted. \\
+    \hline
+    Usability & NFR-18 & The main actions (submitting records, creating lots, bidding, placing orders, updating shipments, acceptance, taking evidence photos) can be completed on phones with screens from 360 pixels wide. \\
+    \cline{2-3}
+     & NFR-19 & A new user completes creating a lot or placing an order within 5 minutes without direct guidance. \\
+    \hline
+    Compatibility & NFR-20 & The interface works correctly on the two latest versions of Chrome, Edge, Firefox and Safari, on both computers and phones. \\
+    \hline
+    \caption{Non-functional requirements of Farmora}
+    \label{tab:nfr}
+\end{longtable}
+}
 
 \subsubsection{Data requirements}
-% TODO
+\label{sec:data-requirements}
+
+Farmora's data is divided into six groups that match the function groups. Table~\ref{tab:data-groups} gives the main data and the specific requirements of each group.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6cm}|>{\raggedright\arraybackslash}p{6cm}|}
+        \hline
+        \textbf{Data group} & \textbf{Main data} & \textbf{Specific requirements} \\
+        \hline
+        Parties & Accounts, suppliers, production areas, buyers, verification records and history & Each production area has a unique identifier; identity documents are personal data, visible only to their owner and the coordinator \\
+        \hline
+        Supply & Production plans, lots, quality attributes, evidence, lot versions & Plan codes and lot codes are unique; the quantity of a lot always equals the available part plus the reserved and committed parts \\
+        \hline
+        Trading & Purchase demands, supply proposals, auctions, bids, orders, matching sessions, match results, transactions & The history of orders, bids and match results can only be added to, not changed or deleted; a transaction keeps the values agreed at the moment of confirmation \\
+        \hline
+        Contract and transport & Term sheets and their versions, contracts, amendments, transportation plans, logistics partner directory, shipment logs, incidents & Submitted versions and active contracts are not changed; shipment logs can only be added to \\
+        \hline
+        Acceptance and settlement & Acceptance criteria, delivery records, acceptance results, discrepancies, settlements, adjustments, payment obligations, payment declarations and documents & Amounts use exact decimal numbers; payment documents are confidential data of the transaction \\
+        \hline
+        Catalog and configuration & Crop types and varieties, quality attributes and standards, quality grades, units of measure, delivery zones, system configuration & The common source that lets every lot, order and transaction describe goods in the same way; only the admin can change it \\
+        \hline
+    \end{tabular}
+    \caption{Farmora's data groups}
+    \label{tab:data-groups}
+\end{table}
+}
+
+Besides the requirements of each group, all data on Farmora follows these common rules:
+\begin{itemize}
+    \item \textbf{Traceability:} every transaction can be traced back to its lot, production plan, production area and verified supplier.
+    \item \textbf{Versioning:} lots and term sheets are stored by version, so that it is always known which content the other side agreed to.
+    \item \textbf{No deletion of history:} confirmed records can only be added to, never changed or deleted.
+    \item \textbf{Evidence tied to each step:} photos, videos and documents are attached to the step that produced them; photos and documents are limited to 20~MB per file and videos to 50~MB; evidence is kept long enough to be checked in case of dispute.
+    \item \textbf{Data permissions:} each role can read and write only the data it is responsible for.
+\end{itemize}

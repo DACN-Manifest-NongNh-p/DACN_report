@@ -1,14 +1,349 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: S1 docs/analysis (FR, NFR of B0--B8), docs/srd/01 (SRD-01), docs/data-specification (M01--M15);
+%          S2 docs/admin, ai/README.md.
+% TODO: NFR target values proposed by the writer, not in S1, to be confirmed by the team:
+%       NFR-01, NFR-06, NFR-07, NFR-08, NFR-10, NFR-11, NFR-14, NFR-15, NFR-18, NFR-19, NFR-20.
+%       NFR-02 (lots), NFR-05 (5 minutes is the example given in NFR-B3.3-02).
 \subsection{Yêu cầu}
-% Bao gồm phân tích yêu cầu cho từng nhóm người dùng.
+\label{sec:requirements}
 
 \subsubsection{Yêu cầu chức năng}
-% TODO
+\label{sec:functional-requirements}
+
+\paragraph{Xác minh chủ thể}
+Nhóm này bảo đảm chỉ những bên đã được xác minh mới tham gia giao dịch. Bảng~\ref{tab:fr-xm} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-01 & Cho phép nhà cung cấp đăng ký theo một trong bốn loại hình, nộp giấy tờ danh tính và khai báo vùng sản xuất kèm mã số vùng trồng nếu có. & Nhà cung cấp \\
+        \hline
+        FR-02 & Cho phép đơn vị thu mua nộp hồ sơ pháp lý của doanh nghiệp và người đại diện kèm tài liệu chứng minh. & Đơn vị thu mua \\
+        \hline
+        FR-03 & Cho phép điều phối viên xem xét các hồ sơ chờ xác minh, yêu cầu bổ sung, chấp thuận hoặc từ chối, và chỉ định kiểm tra thực tế tại vùng sản xuất khi cần. & Điều phối viên \\
+        \hline
+        FR-04 & Chỉ cho phép nhà cung cấp đã được xác minh chào bán hàng từ vùng sản xuất đã được xác minh, và chỉ cho phép đơn vị thu mua đã được xác minh tạo cam kết mua. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-05 & Yêu cầu nhà cung cấp và đơn vị thu mua gửi xác minh lại khi sửa thông tin quan trọng của hồ sơ đã được xác minh. & Nhà cung cấp, đơn vị thu mua, điều phối viên \\
+        \hline
+        FR-06 & Cho phép nhà cung cấp và đơn vị thu mua theo dõi trạng thái và lịch sử xác minh hồ sơ của mình. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm xác minh chủ thể}
+    \label{tab:fr-xm}
+\end{table}
+}
+
+\paragraph{Quản lý nguồn cung}
+Nhóm này số hóa nguồn cung thành các lô hàng truy xuất được về vùng sản xuất. Bảng~\ref{tab:fr-nc} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-07 & Cho phép nhà cung cấp lập kế hoạch sản xuất theo mùa vụ trên vùng sản xuất đã được xác minh. & Nhà cung cấp \\
+        \hline
+        FR-08 & Cho phép nhà cung cấp tạo lô hàng từ kế hoạch sản xuất, khai báo khối lượng, chỉ tiêu chất lượng, bằng chứng và điều kiện giao hàng, rồi công bố lô hàng. & Nhà cung cấp \\
+        \hline
+        FR-09 & Cho phép nhà cung cấp cập nhật lô hàng đã công bố; mỗi lần cập nhật được lưu thành một phiên bản mới. & Nhà cung cấp \\
+        \hline
+        FR-10 & Cho phép nhà cung cấp theo dõi số lượng khả dụng, đang giữ chỗ và đã vào giao dịch của từng lô hàng, dùng chung cho cả ba cơ chế giao dịch. & Nhà cung cấp \\
+        \hline
+        FR-11 & Cho phép đơn vị thu mua tìm kiếm và lọc các lô hàng đang được chào bán. & Đơn vị thu mua \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm quản lý nguồn cung}
+    \label{tab:fr-nc}
+\end{table}
+}
+
+\paragraph{Kết nối giao dịch}
+Nhóm này cung cấp ba cơ chế để bên mua và bên bán gặp nhau, cùng dẫn về một giao dịch. Bảng~\ref{tab:fr-gd} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-12 & Cho phép đơn vị thu mua đăng nhu cầu thu mua và nhà cung cấp gửi đề xuất cung ứng trước thời hạn. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-13 & Cho phép đơn vị thu mua so sánh các đề xuất cùng điểm xếp hạng tham khảo, thương lượng và chọn một hoặc nhiều nhà cung cấp. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-14 & Cho phép nhà cung cấp mở phiên đấu giá trên một lô hàng với thời gian bắt đầu và kết thúc định trước, và đơn vị thu mua trả giá trong thời gian phiên. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-15 & Cho phép nhà cung cấp chọn và phân bổ hàng cho một hoặc nhiều giá đặt khi phiên đấu giá kết thúc. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-16 & Cho phép đơn vị thu mua đặt lệnh mua và nhà cung cấp đặt lệnh bán từ lô hàng, sửa hoặc hủy lệnh trước giờ chốt sổ lệnh. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-17 & Cho phép đơn vị thu mua và nhà cung cấp xem kết quả khớp lệnh của mình sau mỗi phiên, với một giá khớp thống nhất cho từng nhóm hàng. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-18 & Cho phép hai bên xác nhận kết quả của cơ chế giao dịch trong thời hạn để tạo giao dịch, ghi lại lô hàng, đối tác, đơn giá và số lượng đã chốt. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm kết nối giao dịch}
+    \label{tab:fr-gd}
+\end{table}
+}
+
+\paragraph{Hợp đồng và vận chuyển}
+Nhóm này chuyển giao dịch đã chốt thành hợp đồng và theo dõi việc đưa hàng tới bên mua. Bảng~\ref{tab:fr-hd} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-19 & Cho phép nhà cung cấp bổ sung điều khoản thực hiện vào bảng điều khoản được tạo sẵn từ giao dịch, trong đó đơn giá, số lượng, lô hàng và đối tác được giữ nguyên. & Nhà cung cấp \\
+        \hline
+        FR-20 & Cho phép đơn vị thu mua xác nhận hoặc yêu cầu chỉnh sửa bảng điều khoản; mỗi lần gửi được lưu thành một phiên bản. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-21 & Cho phép hai bên xác nhận hợp đồng được tạo từ bảng điều khoản đã thống nhất, và lập phụ lục khi cần sửa đổi. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-22 & Cho phép bên chịu trách nhiệm vận chuyển lập kế hoạch cho từng chuyến hàng và tra cứu danh bạ đơn vị vận tải, và cho phép bên còn lại xem xét, xác nhận kế hoạch. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-23 & Cho phép các bên cập nhật mốc hành trình của chuyến hàng và báo cáo sự cố kèm bằng chứng. & Nhà cung cấp, đơn vị thu mua, điều phối viên \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm hợp đồng và vận chuyển}
+    \label{tab:fr-hd}
+\end{table}
+}
+
+\paragraph{Nghiệm thu và đối soát}
+Nhóm này chốt khối lượng thực nhận, giá trị cuối cùng của giao dịch và theo dõi việc thanh toán. Bảng~\ref{tab:fr-nt} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-24 & Cho phép đơn vị thu mua ghi nhận khối lượng thực nhận và kết quả nghiệm thu theo tiêu chí trong hợp đồng, kèm bằng chứng. & Đơn vị thu mua \\
+        \hline
+        FR-25 & Cho phép nhà cung cấp phản hồi khi có sai lệch và hai bên thống nhất phương án xử lý. & Nhà cung cấp, đơn vị thu mua, điều phối viên \\
+        \hline
+        FR-26 & Cho phép hai bên xem và xác nhận bản đối soát, có giá trị tính từ khối lượng được nghiệm thu, đơn giá và các khoản điều chỉnh đã thống nhất. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-27 & Cho phép đơn vị thu mua khai báo từng đợt thanh toán kèm chứng từ, nhà cung cấp xác nhận đã nhận tiền, và hai bên theo dõi số tiền còn lại. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-28 & Cho phép hai bên nhận nhắc hạn các khoản thanh toán sắp đến hạn và theo dõi các khoản quá hạn. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm nghiệm thu và đối soát}
+    \label{tab:fr-nt}
+\end{table}
+}
+
+\paragraph{Điều phối vận hành}
+Nhóm này phục vụ nhân sự của Farmora trong việc giám sát nền tảng và quản lý các thiết lập dùng chung. Bảng~\ref{tab:fr-dp} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-29 & Cho phép điều phối viên giám sát các phiên khớp lệnh và xử lý khi phiên gặp sự cố. & Điều phối viên \\
+        \hline
+        FR-30 & Cho phép điều phối viên theo dõi các giao dịch đang thực hiện, tiếp nhận và xử lý vụ việc, tranh chấp. & Điều phối viên \\
+        \hline
+        FR-31 & Cho phép điều phối viên quản lý danh bạ đơn vị vận tải. & Điều phối viên \\
+        \hline
+        FR-32 & Cho phép quản trị viên quản lý tài khoản nội bộ và phân quyền. & Quản trị viên \\
+        \hline
+        FR-33 & Cho phép quản trị viên quản lý danh mục dùng chung và cấu hình các quy tắc vận hành. & Quản trị viên \\
+        \hline
+        FR-34 & Cho phép quản trị viên quản lý nội dung trang và thông báo chung. & Quản trị viên \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm điều phối vận hành}
+    \label{tab:fr-dp}
+\end{table}
+}
+
+\paragraph{Trợ lý AI}
+Nhóm này giúp người dùng tìm thông tin về nền tảng và về giao dịch của chính mình bằng hỏi đáp. Bảng~\ref{tab:fr-ai} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-35 & Cho phép người dùng hỏi về quy trình, quy định và chính sách của nền tảng. & Mọi người dùng \\
+        \hline
+        FR-36 & Cho phép người dùng hỏi về dữ liệu giao dịch của chính mình, trong phạm vi quyền của vai trò. & Mọi người dùng \\
+        \hline
+        FR-37 & Cho phép người dùng xem nguồn được trích dẫn trong câu trả lời. & Mọi người dùng \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm Trợ lý AI}
+    \label{tab:fr-ai}
+\end{table}
+}
+
+\paragraph{Dữ liệu thị trường thời gian thực}
+Nhóm này đưa các thay đổi tới người dùng ngay khi chúng xảy ra, không cần tải lại trang. Bảng~\ref{tab:fr-tt} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-38 & Cho phép người dùng xem bảng giá thị trường gồm giá khớp và khối lượng khớp của từng mặt hàng, cập nhật ngay sau mỗi phiên khớp lệnh. & Mọi người dùng \\
+        \hline
+        FR-39 & Cho phép các bên tham gia phiên đấu giá theo dõi thời gian còn lại, và nhà cung cấp theo dõi các giá đặt mới, mà không cần tải lại trang. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+        FR-40 & Cho phép nhà cung cấp và đơn vị thu mua theo dõi trạng thái lệnh, giao dịch và chuyến hàng của mình, cập nhật ngay khi có thay đổi. & Nhà cung cấp, đơn vị thu mua \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm dữ liệu thị trường thời gian thực}
+    \label{tab:fr-tt}
+\end{table}
+}
+
+\paragraph{Liên lạc và thông báo}
+Nhóm này giúp các bên trao đổi và không bỏ lỡ các bước cần xử lý. Bảng~\ref{tab:fr-tb} liệt kê các yêu cầu của nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Mô tả} & \textbf{Các bên liên quan} \\
+        \hline
+        FR-41 & Cho phép các bên của giao dịch nhắn tin với nhau và với điều phối viên. & Nhà cung cấp, đơn vị thu mua, điều phối viên \\
+        \hline
+        FR-42 & Cho phép người dùng nhận thông báo khi có việc cần xử lý và nhắc hạn các bước. & Mọi người dùng \\
+        \hline
+        FR-43 & Cho phép người dùng cài đặt cách nhận thông báo. & Mọi người dùng \\
+        \hline
+    \end{tabular}
+    \caption{Yêu cầu chức năng nhóm liên lạc và thông báo}
+    \label{tab:fr-tb}
+\end{table}
+}
 
 \subsubsection{Yêu cầu phi chức năng}
-% TODO
+\label{sec:non-functional-requirements}
+
+Yêu cầu phi chức năng áp dụng cho toàn hệ thống và được chia thành bảy nhóm chất lượng: hiệu năng, độ tin cậy, toàn vẹn dữ liệu, bảo mật, khả năng truy vết, khả năng sử dụng và tính tương thích. Mỗi yêu cầu nêu kèm giá trị cần đạt để có thể kiểm tra khi kiểm thử (Bảng~\ref{tab:nfr}).
+
+{\renewcommand{\arraystretch}{1.3}
+\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{10.6cm}|}
+    \hline
+    \textbf{Nhóm} & \textbf{Mã} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    Hiệu năng & NFR-01 & 95\% yêu cầu xem và cập nhật dữ liệu (mở trang danh sách, lưu biểu mẫu) được phản hồi trong không quá 2 giây khi có 200 người dùng truy cập đồng thời. \\
+    \cline{2-3}
+     & NFR-02 & Tra cứu lô hàng và danh bạ đơn vị vận tải với nhiều bộ lọc kết hợp trả kết quả trong không quá 2 giây. \\
+    \cline{2-3}
+     & NFR-03 & Thông báo nhận hàng, kết quả nghiệm thu và sai lệch đến nhà cung cấp trong không quá 5 giây kể từ khi đơn vị thu mua ghi nhận. \\
+    \cline{2-3}
+     & NFR-04 & Bảng điều khoản được tạo trong không quá 5 giây sau khi giao dịch được xác nhận; hợp đồng được tạo trong không quá 5 giây sau khi bảng điều khoản được xác nhận. \\
+    \cline{2-3}
+     & NFR-05 & Mỗi phiên khớp lệnh xử lý xong và công bố kết quả trong không quá 5 phút sau giờ khớp. \\
+    \cline{2-3}
+     & NFR-06 & Giá khớp, thời gian còn lại và giá đặt của phiên đấu giá, trạng thái lệnh và giao dịch hiển thị trên màn hình người dùng trong không quá 2 giây kể từ khi thay đổi, không cần tải lại trang. \\
+    \hline
+    Độ tin cậy & NFR-07 & Hệ thống sẵn sàng ít nhất 99,5\% thời gian mỗi tháng, không tính thời gian bảo trì có kế hoạch; không bảo trì trong khung giờ diễn ra các phiên khớp lệnh. \\
+    \cline{2-3}
+     & NFR-08 & Khi có sự cố, dịch vụ được khôi phục trong không quá 30 phút và mất không quá 5 phút dữ liệu; cơ sở dữ liệu được sao lưu ít nhất mỗi ngày một lần. \\
+    \cline{2-3}
+     & NFR-09 & Mọi mốc thời gian (thời hạn nhận hồ sơ, giờ đóng phiên đấu giá, giờ chốt sổ lệnh, giờ khớp lệnh) tính theo đồng hồ máy chủ, múi giờ UTC+7; 100\% thao tác đến sau thời điểm đóng, dù chỉ trễ 1 giây, bị từ chối hoặc chuyển sang phiên sau. \\
+    \cline{2-3}
+     & NFR-10 & Khi kết nối nhận dữ liệu thời gian thực bị ngắt, trình duyệt tự nối lại trong không quá 10 giây và nhận đủ các thay đổi đã bỏ lỡ. \\
+    \hline
+    Toàn vẹn dữ liệu & NFR-11 & Khi có ít nhất 100 yêu cầu giữ chỗ đồng thời trên cùng một lô hàng, tổng số lượng giữ chỗ không vượt số lượng khả dụng (0 trường hợp vượt). \\
+    \cline{2-3}
+     & NFR-12 & Không có giá đặt nào được ghi nhận sau giờ kết thúc phiên đấu giá; kết quả phiên khớp lệnh được ghi trọn vẹn hoặc không ghi phần nào; chạy lại một phiên với cùng dữ liệu cho kết quả giống hệt. \\
+    \cline{2-3}
+     & NFR-13 & Mọi số tiền được tính bằng số thập phân chính xác đến đơn vị đồng; giá trị đối soát và số tiền còn lại sai lệch 0 đồng so với tính tay. \\
+    \hline
+    Bảo mật & NFR-14 & Mật khẩu dài ít nhất 8 ký tự và được lưu ở dạng băm; tài khoản bị khóa tạm thời sau 5 lần đăng nhập sai liên tiếp; phiên đăng nhập hết hạn sau 30 phút không hoạt động. \\
+    \cline{2-3}
+     & NFR-15 & Toàn bộ dữ liệu giữa trình duyệt và máy chủ được truyền qua HTTPS (TLS 1.2 trở lên). \\
+    \cline{2-3}
+     & NFR-16 & Quyền truy cập cấp theo vai trò: 100\% lần truy cập trái quyền vào hồ sơ xác minh, giá đề xuất, giá giới hạn trong lệnh, hợp đồng, bằng chứng và chứng từ thanh toán bị từ chối khi kiểm thử theo từng vai trò, kể cả khi hỏi qua trợ lý AI. \\
+    \hline
+    Khả năng truy vết & NFR-17 & 100\% thao tác thay đổi trạng thái được ghi lại người thực hiện và thời điểm; lịch sử xác minh, lệnh, giá đặt, kết quả khớp, phiên bản điều khoản, nhật ký hành trình và bằng chứng không sửa hay xóa được. \\
+    \hline
+    Khả năng sử dụng & NFR-18 & Các thao tác chính (khai báo hồ sơ, tạo lô hàng, trả giá, đặt lệnh, cập nhật hành trình, nghiệm thu, chụp ảnh bằng chứng) hoàn thành được trên điện thoại có màn hình rộng từ 360 điểm ảnh. \\
+    \cline{2-3}
+     & NFR-19 & Người dùng mới hoàn thành việc tạo một lô hàng hoặc đặt một lệnh trong không quá 5 phút mà không cần hướng dẫn trực tiếp. \\
+    \hline
+    Tính tương thích & NFR-20 & Giao diện hoạt động đúng trên hai phiên bản mới nhất của Chrome, Edge, Firefox và Safari, trên cả máy tính và điện thoại. \\
+    \hline
+    \caption{Yêu cầu phi chức năng của Farmora}
+    \label{tab:nfr}
+\end{longtable}
+}
 
 \subsubsection{Yêu cầu dữ liệu}
-% TODO
+\label{sec:data-requirements}
+
+Dữ liệu của Farmora được chia thành sáu nhóm, tương ứng với các nhóm chức năng. Bảng~\ref{tab:data-groups} nêu dữ liệu chính và yêu cầu đặc trưng của từng nhóm.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6cm}|>{\raggedright\arraybackslash}p{6cm}|}
+        \hline
+        \textbf{Nhóm dữ liệu} & \textbf{Dữ liệu chính} & \textbf{Yêu cầu đặc trưng} \\
+        \hline
+        Chủ thể & Tài khoản, nhà cung cấp, vùng sản xuất, đơn vị thu mua, hồ sơ và lịch sử xác minh & Mỗi vùng sản xuất có mã định danh duy nhất; giấy tờ định danh là dữ liệu cá nhân, chỉ chủ hồ sơ và điều phối viên được xem \\
+        \hline
+        Nguồn cung & Kế hoạch sản xuất, lô hàng, chỉ tiêu chất lượng, bằng chứng, phiên bản lô hàng & Mã kế hoạch và mã lô hàng là duy nhất; số lượng của lô luôn bằng phần khả dụng cộng phần giữ chỗ và phần đã vào giao dịch \\
+        \hline
+        Giao dịch & Nhu cầu thu mua, đề xuất cung ứng, phiên đấu giá, giá đặt, lệnh, phiên khớp lệnh, kết quả khớp, giao dịch & Lịch sử lệnh, giá đặt và kết quả khớp chỉ được thêm, không sửa hay xóa; giao dịch lưu lại các giá trị đã chốt tại thời điểm xác nhận \\
+        \hline
+        Hợp đồng và vận chuyển & Bảng điều khoản và các phiên bản, hợp đồng, phụ lục, kế hoạch vận chuyển, danh bạ đơn vị vận tải, nhật ký hành trình, sự cố & Phiên bản đã gửi và hợp đồng đang hiệu lực không bị sửa; nhật ký hành trình chỉ được thêm mới \\
+        \hline
+        Nghiệm thu và đối soát & Tiêu chí nghiệm thu, biên bản giao nhận, kết quả nghiệm thu, sai lệch, bản đối soát, khoản điều chỉnh, nghĩa vụ thanh toán, khai báo thanh toán và chứng từ & Số tiền dùng số thập phân chính xác; chứng từ thanh toán là dữ liệu mật của giao dịch \\
+        \hline
+        Danh mục và cấu hình & Loại và giống cây trồng, chỉ tiêu và tiêu chuẩn chất lượng, hạng chất lượng, đơn vị đo, vùng giao nhận, cấu hình hệ thống & Là nguồn chung để mọi lô hàng, lệnh và giao dịch mô tả hàng hóa theo cùng một cách; chỉ quản trị viên được thay đổi \\
+        \hline
+    \end{tabular}
+    \caption{Các nhóm dữ liệu của Farmora}
+    \label{tab:data-groups}
+\end{table}
+}
+
+Ngoài yêu cầu riêng của từng nhóm, mọi dữ liệu trên Farmora tuân theo các quy tắc chung sau:
+\begin{itemize}
+    \item \textbf{Truy xuất nguồn gốc:} mỗi giao dịch truy ngược được về lô hàng, kế hoạch sản xuất, vùng sản xuất và nhà cung cấp đã được xác minh.
+    \item \textbf{Lưu theo phiên bản:} lô hàng và bảng điều khoản được lưu theo phiên bản, để luôn biết bên kia đã đồng ý với nội dung nào.
+    \item \textbf{Không xóa lịch sử:} các bản ghi đã xác nhận chỉ được bổ sung, không bị sửa hay xóa.
+    \item \textbf{Bằng chứng gắn với từng bước:} ảnh, video và tài liệu được gắn với bước tạo ra chúng; ảnh và tài liệu tối đa 20~MB mỗi tệp, video tối đa 50~MB; bằng chứng được lưu đủ lâu để đối chiếu khi có tranh chấp.
+    \item \textbf{Phân quyền dữ liệu:} mỗi vai trò chỉ được đọc và ghi phần dữ liệu thuộc trách nhiệm của mình.
+\end{itemize}
