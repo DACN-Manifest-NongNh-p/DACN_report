@@ -24,14 +24,15 @@ Today's agricultural trading platforms already support many activities in the su
 \nocite{enam2023advance}
 ProducePay, in turn, has developed a marketplace model that connects producers with buyers and allows them to exchange information on products, volumes and supply locations and to track delivery.
 \nocite{producepay2023b2b}
-At the smallholder scale, a study of a marketplace that connects farm households directly with consumers likewise focuses on the factors that keep the platform operating.
-\nocite{prado2024exploring}
 These examples show that digital platforms in agriculture have extended their scope beyond merely listing products and taking orders.
 
 Besides commercial platforms, some studies also discuss the role of data and decision-support tools in the agricultural supply chain. They emphasize the link between supply-chain visibility, data resources and analytical capability in improving operational performance, as well as the potential of real-time data and decision-support systems for coordinating fresh-produce logistics.
 \nocite{kamble2020achieving}
 \nocite{villalobos2019research}
 Exploiting data therefore serves not only information exchange but also operational decisions.
+
+On trading mechanisms, one study proposes multi-attribute double-auction mechanisms for trading in perishable supply chains.
+\nocite{cheng2016truthful}
 
 However, within the platforms and studies considered, there is not enough basis to identify a unified mechanism that addresses, at the same time, the matching and allocation of several batches from several supply sources to meet one or more demands. When a demand must be fulfilled from several sources of goods, an allocation plan needs to consider together the available quantity, location, supply time and remaining shelf life of each batch, especially for fresh produce.
 \nocite{irman2025development}
@@ -43,4 +44,5 @@ To address the above problems, the project proposes building Farmora, a platform
 
 The focus of Farmora is not only to connect sellers with buyers but also to support the allocation of supply to different demands. When a demand cannot be fully met from a single source, the system aims to propose a plan that combines several batches from different supply sources. The matching process considers factors such as product type, quantity, geographic location, supply time and remaining shelf life. In addition, the platform supports monitoring the status of batches and demands, helping the parties recognize surpluses, shortages or the risk that goods will not be sold in time.
 
-For transactions, Farmora provides price-offer, negotiation and auction mechanisms for produce that has not yet been harvested, giving farm households more opportunities to find buyers before the harvest season. The deposit and stock-holding functions are intended to limit the situation in which one batch is committed to several parties, while the reputation mechanism helps the parties refer to each other's transaction history. Farmora acts as an intermediary platform for connection; it does not directly own produce, resell goods or hold users' money. These mechanisms reflect the design direction of the project; the functional scope that has actually been implemented is presented in Section~\ref{sec:implementation-status}.
+For transactions, Farmora provides three mechanisms. Session-based order matching is the main channel: buyers and suppliers place orders and the system matches them in each session at one uniform clearing price. Buyer-led procurement lets a buyer post a demand, suppliers submit proposals, and the buyer selects the suitable supplier. Supplier-led auction lets a supplier open an auction for a lot and choose the buyer. All three mechanisms share one quantity counter per lot (available, reserved, in transaction) to limit the situation in which one lot is committed to several parties, and all create a transaction only after both sides confirm. Farmora acts as an intermediary platform for connection; it does not directly own produce, resell goods or process payments. These mechanisms reflect the design direction of the project; the functional scope that has actually been implemented is presented in Section~\ref{sec:implementation-status}.
+% TODO: S1 v1.2 has no deposit, reputation score, price-decay auction or auction of unharvested lots; S2 (docs/policy, AI code) still describes them. Wait for the team to agree before reintroducing them.

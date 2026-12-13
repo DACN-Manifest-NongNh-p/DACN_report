@@ -29,14 +29,16 @@ Hệ thống cũng hướng đến cơ chế xử lý khác nhau tùy theo mức
     \item theo dõi riêng số lượng khả dụng và số lượng đã phân bổ của từng lô, hạn chế tình trạng một lượng hàng được cam kết với nhiều người mua hoặc phân bổ vượt quá sản lượng thực tế.
 \end{itemize}
 
-\textbf{Cơ chế giao dịch và độ tin cậy.} Xây dựng các cơ chế hỗ trợ giao dịch phù hợp với đặc điểm của hoạt động thu mua nông sản, đồng thời tăng tính minh bạch và độ tin cậy giữa các bên tham gia, gồm:
+\textbf{Cơ chế giao dịch.} Xây dựng ba cơ chế giao dịch phù hợp với đặc điểm của hoạt động thu mua nông sản, đồng thời tăng tính minh bạch giữa các bên tham gia, gồm:
 \begin{itemize}
-    \item chào giá và thương lượng: cho phép nhà cung cấp chào bán một lô hàng cho nhiều người mua, đồng thời hỗ trợ hai bên trao đổi và thống nhất các điều khoản như giá cả, khối lượng trong cùng một luồng thảo luận; khi một đề nghị được chấp nhận, hệ thống ghi nhận và giữ lượng hàng tương ứng để tránh cam kết trùng lặp;
-    \item đấu giá: hỗ trợ đấu giá đối với các lô hàng chưa thu hoạch để nông hộ tìm người mua và xác định đầu ra trước mùa thu hoạch, và đấu giá giảm giá theo thời gian đối với các lô hàng sắp hết thời hạn bảo quản;
-    \item đặt cọc và đánh giá uy tín: hỗ trợ cơ chế đặt cọc, quy tắc hủy đơn và điểm uy tín nhằm khuyến khích các bên thực hiện đúng cam kết;
+    \item khớp lệnh theo phiên (kênh chính): người mua và nhà cung cấp đặt lệnh, hệ thống khớp theo các phiên định kỳ với mức giá khớp thống nhất, theo thứ tự ưu tiên giá và thời gian, cho phép khớp một phần và chuyển lệnh chưa khớp sang phiên sau;
+    \item thu mua do bên mua khởi xướng: người mua đăng nhu cầu, các nhà cung cấp gửi đề xuất, người mua đánh giá và chọn một hoặc nhiều nhà cung cấp, thương lượng điều khoản rồi trao thầu; nhà cung cấp xác nhận kết quả; điểm đánh giá đề xuất chỉ mang tính tham khảo;
+    \item đấu giá do nhà cung cấp tổ chức: nhà cung cấp mở đấu giá tăng dần cho một lô hàng, chọn bên thắng (mức giá cao nhất không mặc nhiên thắng) và phân bổ số lượng cho một hoặc nhiều người mua; người mua xác nhận phần được phân bổ;
+    \item giữ hàng và xác nhận hai bên: cả ba cơ chế dùng chung một bộ đếm số lượng của mỗi lô (khả dụng, đã giữ, đang trong giao dịch) để tránh cam kết trùng lặp; giao dịch chỉ hình thành sau khi hai bên xác nhận, rồi chuyển sang điều khoản, hợp đồng và theo dõi thực hiện;
     \item bảo vệ thông tin: kiểm soát quyền truy cập đối với thông tin nhạy cảm, chẳng hạn vị trí chính xác của vùng trồng, chỉ cung cấp khi giao dịch đạt đến trạng thái xác nhận phù hợp.
 \end{itemize}
-Đối với thanh toán, giữ tiền đặt cọc và giải ngân, hệ thống sử dụng dịch vụ của ngân hàng hoặc cổng thanh toán đối tác. Farmora chỉ đóng vai trò kết nối và hỗ trợ giao dịch, không trực tiếp nắm giữ tiền của người dùng.
+Farmora không xử lý thanh toán, đặt cọc hay ký quỹ; hệ thống chỉ theo dõi tình trạng thanh toán và không trực tiếp nắm giữ tiền của người dùng.
+% TODO: S1 v1.2 không có đặt cọc, điểm uy tín, đấu giá giảm giá, đấu giá lô chưa thu hoạch, cổng thanh toán đối tác; S2 (docs/policy, mã AI) còn mô tả. Chờ nhóm thống nhất.
 
 \textbf{Điều phối vận chuyển.} Xây dựng các chức năng hỗ trợ điều phối hoạt động giao nhận sau khi nguồn cung được phân bổ cho nhu cầu thu mua. Hệ thống hướng đến việc tổng hợp và liên kết thông tin hàng hóa với thông tin vận chuyển tương ứng, đồng thời hỗ trợ đánh giá khả năng thực hiện giao hàng dựa trên địa điểm lấy hàng, địa điểm giao hàng, khối lượng, thời điểm hàng sẵn sàng, khung giờ nhận hàng và thời gian vận chuyển dự kiến.
 
@@ -48,7 +50,7 @@ Thông qua đó, các bên tham gia có thể theo dõi mối liên hệ giữa 
     \item nhận diện nguy cơ dư thừa nguồn cung tại một khu vực, tiêu thụ chậm hoặc hàng hóa có khả năng không được tiêu thụ trước khi hết thời hạn bảo quản;
     \item xây dựng chỉ số rủi ro hư hỏng dựa trên các quy tắc có thể giải thích, xét đến thời gian bảo quản còn lại và khả năng tìm được người mua cho lô hàng;
     \item gửi cảnh báo đến điều phối viên khi phát hiện dấu hiệu rủi ro, tạo điều kiện để can thiệp trước khi hàng hóa bị tồn đọng hoặc suy giảm chất lượng nghiêm trọng;
-    \item đề xuất phương án xử lý đối với lô hàng có nguy cơ cao, chẳng hạn tìm người mua khác ở khu vực lân cận, tổ chức đấu giá giảm giá, chuyển đến cơ sở chế biến hoặc kênh từ thiện; các phương án này cần được điều phối viên xem xét và phê duyệt trước khi thực hiện;
+    \item đề xuất phương án xử lý đối với lô hàng có nguy cơ cao, chẳng hạn tìm người mua khác ở khu vực lân cận, chuyển đến cơ sở chế biến hoặc kênh từ thiện; các phương án này cần được điều phối viên xem xét và phê duyệt trước khi thực hiện;
     \item hỗ trợ theo dõi nhiệt độ trong quá trình bảo quản và vận chuyển lạnh, cũng như ghi nhận các sự cố phát sinh trên đường giao hàng.
 \end{itemize}
 

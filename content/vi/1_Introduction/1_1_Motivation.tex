@@ -24,14 +24,15 @@ Các nền tảng giao dịch nông sản hiện nay đã hỗ trợ nhiều ho�
 \nocite{enam2023advance}
 Trong khi đó, ProducePay phát triển mô hình marketplace kết nối nhà sản xuất với người mua, cho phép trao đổi thông tin về sản phẩm, sản lượng, địa điểm cung ứng và theo dõi quá trình giao hàng.
 \nocite{producepay2023b2b}
-Ở quy mô nông hộ nhỏ, một nghiên cứu về marketplace kết nối trực tiếp nông hộ với người tiêu dùng cũng tập trung vào các yếu tố duy trì hoạt động của nền tảng.
-\nocite{prado2024exploring}
 Những ví dụ này cho thấy các nền tảng số trong lĩnh vực nông nghiệp đã mở rộng phạm vi hoạt động vượt ra ngoài chức năng đăng bán và đặt hàng đơn thuần.
 
 Bên cạnh các nền tảng thương mại, một số nghiên cứu cũng đề cập đến vai trò của dữ liệu và công cụ hỗ trợ ra quyết định trong chuỗi cung ứng nông sản. Các nghiên cứu này nhấn mạnh mối liên hệ giữa khả năng quan sát thông tin chuỗi cung ứng, nguồn lực dữ liệu và năng lực phân tích trong việc cải thiện hiệu quả hoạt động, cũng như tiềm năng sử dụng dữ liệu thời gian thực và các hệ thống hỗ trợ quyết định trong điều phối logistics nông sản tươi.
 \nocite{kamble2020achieving}
 \nocite{villalobos2019research}
 Việc khai thác dữ liệu vì vậy không chỉ phục vụ trao đổi thông tin mà còn có ý nghĩa trong việc hỗ trợ các quyết định vận hành.
+
+Về cơ chế giao dịch, một nghiên cứu đề xuất các cơ chế đấu giá hai phía nhiều thuộc tính cho giao dịch trong chuỗi cung ứng hàng dễ hư hỏng.
+\nocite{cheng2016truthful}
 
 Tuy nhiên, trong phạm vi các nền tảng và nghiên cứu được xem xét, chưa có đủ cơ sở để xác định một cơ chế thống nhất giải quyết đồng thời việc ghép nối và phân bổ nhiều lô hàng từ nhiều nguồn cung để đáp ứng một hoặc nhiều nhu cầu. Khi một nhu cầu cần được đáp ứng từ nhiều nguồn hàng, phương án phân bổ cần xét đồng thời số lượng khả dụng, vị trí, thời gian cung ứng và thời gian bảo quản còn lại của từng lô hàng, đặc biệt đối với nông sản tươi.
 \nocite{irman2025development}
@@ -43,4 +44,5 @@ Tuy nhiên, trong phạm vi các nền tảng và nghiên cứu được xem xé
 
 Điểm trọng tâm của Farmora không chỉ nằm ở việc kết nối người bán với người mua, mà còn ở khả năng hỗ trợ phân bổ nguồn cung cho các nhu cầu khác nhau. Khi một nhu cầu không thể được đáp ứng hoàn toàn từ một nguồn hàng, hệ thống hướng đến việc đề xuất phương án kết hợp nhiều lô hàng từ các nguồn cung khác nhau. Quá trình ghép nối xem xét các yếu tố như loại nông sản, sản lượng, vị trí địa lý, thời gian cung ứng và thời gian bảo quản còn lại. Bên cạnh đó, nền tảng hỗ trợ theo dõi tình trạng các lô hàng và nhu cầu, qua đó giúp các bên nhận biết tình trạng dư thừa, thiếu hụt hoặc nguy cơ hàng hóa không được tiêu thụ kịp thời.
 
-Đối với hoạt động giao dịch, Farmora cung cấp các cơ chế chào giá, thương lượng và đấu giá đối với các lô nông sản chưa thu hoạch, giúp nông hộ có thêm cơ hội tìm kiếm người mua trước mùa thu hoạch. Các chức năng đặt cọc và giữ hàng được định hướng nhằm hạn chế tình trạng một lô hàng được cam kết với nhiều bên, trong khi cơ chế đánh giá uy tín hỗ trợ các bên tham khảo lịch sử thực hiện giao dịch. Farmora đóng vai trò nền tảng trung gian kết nối, không trực tiếp sở hữu nông sản, mua bán lại hàng hóa hoặc nắm giữ tiền của người dùng. Các cơ chế trên thể hiện định hướng thiết kế của đề tài; phạm vi chức năng đã được hiện thực hóa được trình bày tại Mục~\ref{sec:implementation-status}.
+Đối với hoạt động giao dịch, Farmora cung cấp ba cơ chế. Khớp lệnh theo phiên là kênh chính: người mua và nhà cung cấp đặt lệnh, hệ thống khớp theo từng phiên với một mức giá khớp thống nhất. Thu mua do bên mua khởi xướng cho phép người mua đăng nhu cầu, nhà cung cấp gửi đề xuất và người mua chọn nhà cung cấp phù hợp. Đấu giá do nhà cung cấp tổ chức cho phép nhà cung cấp mở đấu giá cho một lô hàng và chọn bên mua. Cả ba cơ chế dùng chung một bộ đếm số lượng của mỗi lô hàng (khả dụng, đã giữ, đang trong giao dịch) nhằm hạn chế tình trạng một lô hàng được cam kết với nhiều bên, và đều chỉ tạo giao dịch sau khi hai bên xác nhận. Farmora đóng vai trò nền tảng trung gian kết nối, không trực tiếp sở hữu nông sản, mua bán lại hàng hóa và không xử lý thanh toán.
+% TODO: S1 v1.2 không có đặt cọc, điểm uy tín, đấu giá giảm giá, đấu giá lô chưa thu hoạch; S2 (docs/policy, mã AI) còn mô tả các nội dung này. Chờ nhóm thống nhất trước khi đưa lại vào báo cáo. Các cơ chế trên thể hiện định hướng thiết kế của đề tài; phạm vi chức năng đã được hiện thực hóa được trình bày tại Mục~\ref{sec:implementation-status}.

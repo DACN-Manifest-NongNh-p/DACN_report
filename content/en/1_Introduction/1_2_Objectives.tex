@@ -29,14 +29,16 @@ The system also aims to handle options differently according to their suitabilit
     \item track the available and the allocated quantity of each batch separately, to limit the risk that the same quantity is committed to several buyers or allocated beyond actual output.
 \end{itemize}
 
-\textbf{Trading mechanisms and trust.} Build trading mechanisms suited to agricultural purchasing, while increasing transparency and trust among the parties:
+\textbf{Trading mechanisms.} Build three trading mechanisms suited to agricultural purchasing, while increasing transparency among the parties:
 \begin{itemize}
-    \item offers and negotiation: a supplier can offer one batch to several buyers, and the two sides discuss and agree on terms such as price and quantity in one thread; when an offer is accepted, the system records it and reserves the corresponding quantity to avoid duplicate commitments;
-    \item auctions: support auctions of unharvested batches so that farmers can find buyers and secure outlets before the harvest, and time-based price-decay auctions for batches close to the end of their shelf life;
-    \item deposits and reputation: support deposits, cancellation rules and a reputation score to encourage parties to honor their commitments;
+    \item session-based order matching (main channel): buyers and suppliers place orders and the system matches them in periodic sessions at one uniform clearing price, with price--time priority, partial fills and carry-forward of unmatched orders to later sessions;
+    \item buyer-led procurement: a buyer posts a demand, suppliers submit proposals, and the buyer evaluates and selects one or more suppliers, negotiates terms and awards; the supplier confirms the result; the proposal score is advisory only;
+    \item supplier-led auction: a supplier opens an ascending auction for a lot and chooses the winner (the highest price does not automatically win) and allocates quantities to one or more buyers; buyers confirm the allocated part;
+    \item reservation and two-sided confirmation: all three mechanisms share one quantity counter per lot (available, reserved, in transaction) to avoid double commitment; a transaction is created only after both sides confirm, then moves on to terms, contract and fulfillment tracking;
     \item information protection: control access to sensitive information, such as the exact location of a growing area, which is released only when a transaction reaches a suitable confirmed status.
 \end{itemize}
-For payment, holding of deposits and disbursement, the system uses the services of a partner bank or payment gateway. Farmora only connects parties and supports transactions; it does not directly hold users' money.
+Farmora does not process payments, deposits or escrow; the system only tracks payment status and does not directly hold users' money.
+% TODO: S1 v1.2 has no deposit, reputation score, price-decay auction, auction of unharvested lots or partner payment gateway; S2 (docs/policy, AI code) still describes them. Wait for the team to agree.
 
 \textbf{Logistics coordination.} Build functions that support coordinating delivery and receiving after supply is allocated to a purchasing demand. The system aims to consolidate and link goods information with the corresponding logistics information, and to support evaluating delivery feasibility based on pickup location, delivery location, quantity, readiness time, receiving window and expected transport duration.
 
@@ -48,7 +50,7 @@ In this way, the parties can follow the relationship between the allocation plan
     \item identify the risk of oversupply in an area, delayed consumption, or goods that may not be consumed before the end of their shelf life;
     \item build a spoilage-risk index based on explainable rules that consider remaining shelf life and the likelihood of finding a buyer for the batch;
     \item send warnings to coordinators when risk signs are detected, so that they can intervene before goods stagnate or seriously degrade;
-    \item propose handling options for high-risk batches, such as finding another buyer nearby, running a price-decay auction, or transferring the batch to a processing facility or a charity channel; a coordinator must review and approve these options before they are carried out;
+    \item propose handling options for high-risk batches, such as finding another buyer nearby or transferring the batch to a processing facility or a charity channel; a coordinator must review and approve these options before they are carried out;
     \item support monitoring temperature during storage and cold transport, and recording incidents that occur on the way.
 \end{itemize}
 
