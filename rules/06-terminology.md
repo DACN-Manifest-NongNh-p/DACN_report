@@ -148,6 +148,17 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Bộ cân bằng tải | Load balancer |
 | Kênh phát--nhận | Publish--subscribe (Pub/Sub) channel |
 
+## Analysis and design (Chapter 5)
+
+| Vietnamese | English |
+|---|---|
+| Lược đồ hoạt động | Activity diagram |
+| Lược đồ use case | Use case diagram |
+| Đặc tả use case | Use case specification |
+| Tác nhân (trong lược đồ use case) | Actor |
+| Khách (người chưa đăng nhập) | Guest |
+| Bên phụ trách vận chuyển | Party in charge of transport |
+
 ## Adding terms
 
 - Add a term here **before** using it in the report, in the same pull request.

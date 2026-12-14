@@ -73,7 +73,7 @@ image/, references.bib     → shared by both versions
 - Every new file in `content/` starts with `% !TEX root = <relative path to main_vi.tex or main_en.tex>`.
 - Language-dependent text in the frame goes into `lang/vi.tex` **and** `lang/en.tex` as `\Lbl...` macros, never hard-coded in `common/`.
 - Unnumbered front parts (declaration, ...) use `\clearpage` → `\phantomsection` → `\section*{...}` → `\addcontentsline{toc}{section}{...}`.
-- Appendices start with `\AppendixSection{<title>}` + `\label{app:...}`; they are numbered automatically in the order of the `\input` lines in `common/body.tex`, and their figures/tables are numbered `PL<n>.<k>` / `A<n>.<k>`.
-- Figure, table and equation numbers are `chapter.section.number`, reset at every `\subsection`.
+- Appendices start with `\AppendixSection{<title>}` + `\label{app:...}`; they are numbered automatically in the order of the `\input` lines in `common/body.tex`, and their equations are numbered `PL<n>.<k>` / `A<n>.<k>`.
+- Figures and tables are numbered 1, 2, 3, ... in one sequence across the whole report, appendices included. Equation numbers are `chapter.section.number`, reset at every `\subsection`.
 - Code listings use `minted` (`-shell-escape` is set in `.latexmkrc`). Font encoding is `T5` in both versions.
 - Only `build/main_vi.pdf` and `build/main_en.pdf` are tracked in git.
