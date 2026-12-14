@@ -1,6 +1,118 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Related research}
-% Existing similar/related works from reviewed papers and articles.
-% TODO
+This section surveys the reviewed scientific works and compares them under a common set of criteria, from which the research gaps are drawn.
+
+\subsubsection{Comparison criteria}
+\label{sec:comparison-criteria}
+The scientific works and software systems are compared on fourteen criteria in four groups tied to Farmora's business scope: trading mechanisms, connection, matching and allocation, reservation and coordination, and data and decisions. Table~\ref{tab:comparison-criteria} lists the criteria. The comparison relies only on what each work or system describes; the project does not assume that every work or system must provide all of these functions.
+
+\begin{longtable}{|p{3cm}|p{5.6cm}|p{7.2cm}|}
+    \hline
+    \textbf{Group} & \textbf{Criterion} & \textbf{Aspect considered} \\
+    \hline
+    \endhead
+    Trading mechanisms & A1. Buyer-led procurement & The buyer posts a demand, suppliers submit proposals, the buyer evaluates and selects \\
+    \hline
+     & A2. Supplier-led auction & The supplier opens an auction for a lot and buyers place bids; the score only reflects whether the function exists, while the form and the way the winner is chosen are compared separately in Table~\ref{tab:auction-variants} \\
+    \hline
+     & A3. Session-based order matching & Buy and sell orders are matched in periodic sessions \\
+    \hline
+    Connection, matching and allocation & B1. Seller--buyer connection & A platform or intermediary connects sellers with buyers \\
+    \hline
+     & B2. Multi-attribute matching & Matching supply with demand on several attributes such as product type, quantity, location, time and quality \\
+    \hline
+     & B3. Allocating one demand from multiple lots or suppliers & One demand is fulfilled from several lots or suppliers \\
+    \hline
+     & B4. Lot-based supply management & Supply is managed per lot with its own quantity and status \\
+    \hline
+    Reservation and coordination & C1. Reservation and prevention of double commitment & Reserved quantity cannot be committed again to another party \\
+    \hline
+     & C2. Post-agreement transaction coordination & After agreement: terms, contract, delivery and fulfillment tracking \\
+    \hline
+     & C3. Change handling & Handling of cancellations, adjustments or incidents during fulfillment \\
+    \hline
+    Data and decisions & D1. Aggregated supply--demand view & Total supply and demand state is aggregated \\
+    \hline
+     & D2. Real-time data update & Data are updated in real time or near real time \\
+    \hline
+     & D3. Data analytics and forecasting & Data analytics or forecasting is applied \\
+    \hline
+     & D4. Decision support & Information, analysis or recommendations are provided to support decisions \\
+    \hline
+    \caption{Comparison criteria}
+    \label{tab:comparison-criteria}\\
+\end{longtable}
+
+The scoring convention applies to both scientific works and software systems:
+\begin{itemize}
+    \item \textbf{1:} the relevant aspect is mentioned without a concrete mechanism; \textbf{2:} a related mechanism exists but does not fully satisfy the definition of the criterion; \textbf{3:} a mechanism is clearly described and satisfies the criterion;
+    \item \textbf{``--'':} the source does not mention the criterion or provides insufficient information. The cell is not scored and is not treated as 0;
+    \item \textbf{0:} used only when the source explicitly states that the function is not supported.
+\end{itemize}
+The report does not sum scores. Each column states only the number of criteria scoring 2 or above out of the criteria that have a score. The table of scientific works lists only the criteria on which at least one work is scored.
+
+
+\subsubsection{Reviewed scientific works}
+Six works are reviewed.
+
+\paragraph{Kamble, Gunasekaran and Gawankar (2020): data-driven agriculture supply chain.} The authors review 84 scientific works on the application of data in agricultural supply chains and analyze three forms of data analytics: descriptive analytics, which describes and evaluates the current state of the supply chain; predictive analytics, which uses historical data to predict future trends or states; and prescriptive analytics, which uses analytical results to support the choice of suitable actions. The study stresses the role of supply-chain visibility and data in improving analytical capability and decision support. For this project, the study gives a basis for the chain data, state visibility, analytics, decision support; in Farmora, supply and demand data from many sellers and buyers can be aggregated into a market supply--demand state rather than serving only individual transactions.
+\nocite{kamble2020achieving}
+
+\paragraph{Villalobos et al. (2019): research directions for real-time data.} The study \emph{Research directions in technology development to support real-time decisions of fresh produce logistics} establishes a research agenda on applying information technology and real-time data to support decisions in the fresh-produce supply chain. It analyzes the role of data collected from information technologies and sensors in operational decisions, and finds that timely updated data supports more timely decisions and improves coordination between production and demand. The study gives a basis for maintaining the current supply--demand state rather than relying only on historical transaction data. The gap is that it focuses on technology and decision making in fresh-produce logistics, while Farmora targets a digital platform that connects sellers and buyers and coordinates supply and demand using real-time data.
+\nocite{villalobos2019research}
+
+\paragraph{Glaros et al. (2023): digital technologies in local agri-food systems.} The study examines the role of digital technologies and e-commerce platforms in local agri-food systems, analyzing platforms that connect farmers, farmers' markets, food hubs and other actors. It finds that digital platforms can increase direct connectivity between producers and buyers, but market fragmentation and limited interoperability among platforms remain challenges. This indicates that digitizing transactions does not necessarily provide shared supply--demand visibility, because data may remain fragmented among actors and platforms. The gap is that the study does not go deeply into mechanisms for real-time supply--demand aggregation and coordination between sellers and buyers.
+\nocite{glaros2023digital}
+
+\paragraph{Cheng, Xu and Huang (2016): multi-attribute double auctions for perishable goods.} The study \emph{Truthful multi-unit multi-attribute double auctions for perishable supply chain trading} proposes multi-attribute double-auction mechanisms for trading in perishable supply chains. In the model there are multiple suppliers, multiple buyers and a market intermediary; suppliers offer one or more units of an item, buyers bid to purchase multiple units, and when bidding ends the intermediary determines the transactions from the bids accumulated over time. Non-price attributes are modelled as hard or soft constraints for matching suppliers with buyers. The authors first build a mechanism in which each supplier offers a single unit, and then extend it to the case in which each supplier offers multiple units. According to the abstract, the mechanisms are incentive compatible, individually rational, budget balanced and computationally efficient, and a computational study shows high allocation efficiency. The study also states that research on double auctions for perishable goods is limited. In the model the intermediary collects payments from buyers and pays suppliers, unlike Farmora, which does not process payments. This is a double auction, not an ascending auction run by the supplier as in Farmora, so the study is a reference for multi-attribute matching, not evidence for the supplier-led auction criterion. The gap is that the study focuses on mechanism design and does not mention lot management, reservation or combination with other trading mechanisms.
+\nocite{cheng2016truthful}
+
+\paragraph{Irman et al. (2025): supplier selection for an agro-hub network.} The study builds a mixed-integer linear programming model to reduce the total operating cost of an agro-hub supply chain, optimizing supplier selection, procurement quantities and the allocation of products across multiple suppliers, commodities and distribution channels, with a complementary heuristic. The model is applied to the agro-hub network in Banten Province, Indonesia. According to the abstract, the study aims at cost-optimal operational planning and does not address trading mechanisms between parties or reservation.
+\nocite{irman2025development}
+
+\paragraph{Patel et al. (2024): adaptive sequential decisions for perishable food.} The study proposes an adaptive sequential optimization approach for procuring, storing and distributing perishable food to multi-unit restaurant chains at the regional level, under hyperconnected logistics. The authors develop three mixed-integer linear programming models, including one that selects suppliers by shelf life and an integrated model combining procurement and distribution under total shelf-life constraints; numerical experiments with realistic data examine the effects of price, shelf life and demand. The study focuses on the decisions of one supply chain, not on a multi-party trading platform.
+\nocite{patel2024adaptive}
+
+\subsubsection{Comparison of the reviewed works}
+Table~\ref{tab:research-comparison} compares the six works on the criteria of Table~\ref{tab:comparison-criteria}, based on the content presented in Section~3.1.2.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{3.6cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|}
+        \hline
+        \textbf{Code} & \textbf{Criterion} & \textbf{Kamble et al. (2020)} & \textbf{Villalobos et al. (2019)} & \textbf{Glaros et al. (2023)} & \textbf{Cheng et al. (2016)} & \textbf{Irman et al. (2025)} & \textbf{Patel et al. (2024)} \\
+        \hline
+        B1 & Seller--buyer connection & – & – & 3 & – & – & – \\
+        \hline
+        B2 & Multi-attribute matching & – & – & – & 3 & – & – \\
+        \hline
+        B3 & Allocating one demand from multiple lots or suppliers & – & – & – & – & 2 & – \\
+        \hline
+        D1 & Aggregated supply--demand view & 1 & 1 & – & – & – & – \\
+        \hline
+        D2 & Real-time data update & – & 3 & – & – & – & – \\
+        \hline
+        D3 & Data analytics and forecasting & 3 & 3 & – & – & – & – \\
+        \hline
+        D4 & Decision support & 3 & 3 & – & – & 2 & 2 \\
+        \hline
+        & \textbf{Criteria scoring 2 or above / criteria with a score} & \textbf{2/3} & \textbf{3/4} & \textbf{1/1} & \textbf{1/1} & \textbf{2/2} & \textbf{1/1} \\
+        \hline
+    \end{tabular}
+    \caption{Comparison of the reviewed scientific works}
+    \label{tab:research-comparison}
+\end{table}
+
+The criteria not in the table (A1--A3, B4, C1--C3) are not mentioned by any of the six works.
+
+\subsubsection{Research gaps}
+The works focus on different aspects: Kamble et al. on data analytics and decision support; Villalobos et al. on real-time data in fresh-produce logistics; Glaros et al. on digital technologies and e-commerce platforms in local agri-food systems; Cheng et al. on multi-attribute double-auction mechanisms for perishable goods; Irman et al. on an optimization model for supplier selection and allocation in an agro-hub network; and Patel et al. on adaptive sequential decisions for procurement, storage and distribution of perishable food. The conclusions below apply only to the six works surveyed and do not claim that the research field as a whole has no work on these issues. Within that scope, three gaps remain:
+\begin{enumerate}
+    \item \textbf{Trading mechanisms are not fully described.} Cheng et al. study double auctions, the problem is cleared once over bids accumulated over time, but the study does not describe periodic sessions; no work describes buyer-led procurement or supplier-led auctions. Farmora organizes these three mechanisms on one platform.
+    \item \textbf{Multi-lot allocation tied to reservation is not described.} Cheng et al. propose multi-attribute matching at the mechanism-design level; Irman et al. model the choice of suppliers, procurement quantities and allocation across several suppliers, commodities and distribution channels. The abstracts of these works do not describe lot-level supply management, reservation to prevent double commitment, or tying allocation to trading mechanisms. Farmora uses one shared quantity counter per lot for these.
+    \item \textbf{Data, decisions and trading mechanisms are studied separately.} Kamble et al. and Villalobos et al. address data analytics and decision support; Cheng et al. address trading mechanisms; Irman et al. and Patel et al. address optimization models supporting procurement and distribution decisions. Among the six works, these directions are not connected. Farmora aims to connect supply--demand data to trading and allocation mechanisms.
+\end{enumerate}
+% TODO: Cheng, Irman and Patel have so far been read at abstract level only (full text not read); read the full text before scoring further. Add works on supplier-led auctions, procurement and session-based order matching from approved sources.

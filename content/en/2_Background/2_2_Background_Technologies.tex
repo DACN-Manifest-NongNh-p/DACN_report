@@ -1,6 +1,53 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Background technologies}
-% TODO: rename this section as appropriate.
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Technologies}
+This section introduces the technologies and platforms used in the current version of Farmora and describes their roles in the system architecture. The technologies are grouped by functional layer, from the user interface and the business-logic service to data storage and the services that support AI. The analysis of the reasons for choosing them and the comparison with alternatives are given in Chapter~\ref{sec:analysis-design}. Table~\ref{tab:technology-stack} summarizes the main technologies used in the system.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+        \hline
+        \textbf{Layer} & \textbf{Technology} & \textbf{Role} \\
+        \hline
+        User interface & React 19, Vite 8, TypeScript 6, React Router 7 & Builds the single-page web application and organizes the interface and navigation among functional areas by user role \\
+        \hline
+        Backend & Spring Boot 3.5, Java 21, Maven & Provides the REST API, handles token authentication and the system administration logic \\
+        \hline
+        Identity and access & Keycloak 26 & Manages accounts, sign-up, sign-in and user roles, and issues authentication tokens \\
+        \hline
+        Database & PostgreSQL 16, Flyway & Stores business data and manages the versions of changes to the database structure \\
+        \hline
+        AI service & Python 3.12, FastAPI, Google Gemini & Builds the API of the AI assistant, handles user questions and supports operations on the interface \\
+        \hline
+        Search and retrieval & Elasticsearch 8.17, BAAI/bge-m3 & Indexes knowledge documents and runs combined keyword and semantic search to retrieve relevant content \\
+        \hline
+        Deployment & Docker Compose & Starts and connects the infrastructure services, including Keycloak, the databases, Elasticsearch and the AI service \\
+        \hline
+    \end{tabular}
+    \caption{Farmora technologies by layer}
+    \label{tab:technology-stack}
+\end{table}
+
+\subsubsection{User interface}
+Farmora uses a single-page application (SPA) developed with React 19 and TypeScript 6, with Vite 8 as the build tool and development server. React Router 7 is used to navigate among the functional areas according to the user's role. The keycloak-js library integrates Keycloak into the interface, performs sign-in through the OpenID Connect (OIDC) protocol combined with PKCE, and provides the token used to authenticate requests sent to the API. In addition, Tailwind CSS 4 is used to build the interface, ECharts to display charts and MapLibre GL to display maps.
+
+\subsubsection{Backend}
+Farmora's backend is built as a REST API with Spring Boot 3.5 and Java 21, using Maven to manage libraries and the build process. Spring Security is configured so that the API acts as an OAuth2 resource server, receiving and validating the token before a request is processed. For the administration APIs, access rights are checked both in the security configuration and at each method through the \texttt{@PreAuthorize} annotation. Spring Data JPA is used to access the database, while Bean Validation checks the input data. The API provides administration of content, announcements, operating rules, the product catalog and users; it also receives requests and forwards them to the AI service for processing.
+\subsubsection{Identity and access management}
+Keycloak 26 is used to manage identity and authenticate users in Farmora. The realm \texttt{agri-platform} manages accounts, passwords, roles and sessions, and issues tokens following the OpenID Connect (OIDC) standard. The system uses a custom sign-in theme and an extension that automatically assigns a role to users at registration. The backend queries the user list from Keycloak through a service account with read-only rights. Keycloak's data is stored in a separate PostgreSQL database, independent of the database that holds Farmora's data.
+
+\subsubsection{Database and database-structure management}
+Farmora uses PostgreSQL 16 to store data, including page content, announcements, operating rules, the product catalog and user information. Depending on the environment, the database can run in a local container or be deployed on a shared Neon project. Flyway manages changes to the database structure through version-numbered migration files. These files are executed when the backend starts, so that the database structure is updated in line with the source-code version.
+
+\subsubsection{AI service, search and the RAG architecture}
+Farmora's AI assistant uses the retrieval-augmented generation (RAG) architecture. With this approach, the large language model generates answers based on the content of the retrieved documents, instead of using only the knowledge built into the model.
+
+The AI service is developed with Python 3.12 and FastAPI. The platform's operating-policy documents are split into small passages and then converted into embedding vectors with the BAAI/bge-m3 model through the sentence-transformers library. These vectors, together with the document content, are indexed in Elasticsearch 8.17 to support search.
+
+When a user asks a question, the service performs two retrieval methods at the same time: keyword search with BM25 (Best Matching 25) and nearest-vector search with k-Nearest Neighbors (kNN). The results of the two methods are combined with Reciprocal Rank Fusion (RRF) and then filtered by the scope of documents that the user's role is allowed to access.
+
+Next, the orchestration component calls the Google Gemini model through the google-genai library, using a function-calling mechanism with a bounded number of steps. The model can use the policy-search tool to gather more information before generating an answer with reference sources. The browser does not call the AI service directly. Instead, the Spring Boot backend receives the request, validates the token, limits the number of messages per user and then forwards the request to the AI service.
+
+\subsubsection{Deployment}
+Docker Compose is used to start Farmora's supporting components, including Keycloak, the two PostgreSQL databases, Elasticsearch and the AI service. In the development environment, the Spring Boot backend and the web interface run directly on the machine, not in containers.

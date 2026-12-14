@@ -1,6 +1,53 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Công nghệ nền tảng}
-% TODO: đặt lại tên mục cho phù hợp.
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Công nghệ sử dụng}
+Mục này giới thiệu các công nghệ và nền tảng được sử dụng trong phiên bản Farmora hiện tại, đồng thời mô tả vai trò của chúng trong kiến trúc hệ thống. Các công nghệ được phân nhóm theo từng lớp chức năng, từ giao diện người dùng, dịch vụ xử lý nghiệp vụ đến lưu trữ dữ liệu và các dịch vụ hỗ trợ AI. Việc phân tích lý do lựa chọn và so sánh với các phương án khác được trình bày tại Chương~\ref{sec:analysis-design}. Bảng~\ref{tab:technology-stack} tổng hợp các công nghệ chính đang được sử dụng trong hệ thống.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+        \hline
+        \textbf{Lớp} & \textbf{Công nghệ} & \textbf{Vai trò} \\
+        \hline
+        Giao diện người dùng & React 19, Vite 8, TypeScript 6, React Router 7 & Xây dựng ứng dụng web một trang, tổ chức giao diện và điều hướng giữa các khu vực chức năng theo vai trò người dùng \\
+        \hline
+        Dịch vụ phía máy chủ (Backend) & Spring Boot 3.5, Java 21, Maven & Cung cấp REST API, xử lý xác thực token và các nghiệp vụ quản trị hệ thống \\
+        \hline
+        Định danh và phân quyền & Keycloak 26 & Quản lý tài khoản, đăng ký, đăng nhập, vai trò người dùng và cấp token xác thực \\
+        \hline
+        Cơ sở dữ liệu & PostgreSQL 16, Flyway & Lưu trữ dữ liệu nghiệp vụ và quản lý các phiên bản thay đổi cấu trúc cơ sở dữ liệu \\
+        \hline
+        Dịch vụ AI & Python 3.12, FastAPI, Google Gemini & Xây dựng API cho trợ lý AI, xử lý câu hỏi của người dùng và hỗ trợ các thao tác trên giao diện \\
+        \hline
+        Tìm kiếm và truy xuất & Elasticsearch 8.17, BAAI/bge-m3 & Lập chỉ mục tài liệu tri thức và thực hiện tìm kiếm kết hợp giữa từ khóa và ngữ nghĩa để truy xuất nội dung liên quan \\
+        \hline
+        Triển khai & Docker Compose & Khởi chạy và kết nối các dịch vụ hạ tầng, bao gồm Keycloak, cơ sở dữ liệu, Elasticsearch và dịch vụ AI \\
+        \hline
+    \end{tabular}
+    \caption{Công nghệ của Farmora theo từng lớp}
+    \label{tab:technology-stack}
+\end{table}
+
+\subsubsection{Giao diện người dùng}
+Farmora sử dụng ứng dụng web một trang (Single-Page Application -- SPA), được phát triển bằng React 19 và TypeScript 6, với Vite 8 làm công cụ xây dựng và phục vụ môi trường phát triển. React Router 7 được sử dụng để điều hướng giữa các khu vực chức năng theo vai trò người dùng. Thư viện keycloak-js tích hợp Keycloak vào giao diện, thực hiện đăng nhập thông qua giao thức OpenID Connect (OIDC) kết hợp với PKCE và cung cấp token để xác thực các yêu cầu gửi đến API. Ngoài ra, Tailwind CSS 4 được sử dụng để xây dựng giao diện, ECharts phục vụ hiển thị biểu đồ và MapLibre GL dùng để hiển thị bản đồ.
+
+\subsubsection{Dịch vụ phía máy chủ (Backend)}
+Backend của Farmora được xây dựng dưới dạng REST API bằng Spring Boot 3.5 và Java 21, sử dụng Maven để quản lý thư viện và quá trình xây dựng. Spring Security được cấu hình để API hoạt động như một máy chủ tài nguyên OAuth2 (OAuth2 Resource Server), tiếp nhận và xác thực token trước khi xử lý yêu cầu. Đối với các API quản trị, quyền truy cập được kiểm tra ở cả cấu hình bảo mật và tại từng phương thức thông qua chú thích \texttt{@PreAuthorize}. Spring Data JPA được sử dụng để truy cập cơ sở dữ liệu, trong khi Bean Validation đảm nhiệm việc kiểm tra dữ liệu đầu vào. API cung cấp các chức năng quản trị nội dung, thông báo, quy tắc vận hành, danh mục sản phẩm và người dùng; đồng thời tiếp nhận và chuyển tiếp yêu cầu đến dịch vụ AI để xử lý.
+\subsubsection{Định danh và phân quyền}
+Keycloak 26 được sử dụng để quản lý định danh và xác thực người dùng trong Farmora. Realm \texttt{agri-platform} quản lý tài khoản, mật khẩu, vai trò và phiên đăng nhập, đồng thời cấp token theo chuẩn OpenID Connect (OIDC). Hệ thống sử dụng giao diện đăng nhập riêng và một tiện ích mở rộng để tự động gán vai trò cho người dùng khi đăng ký. Backend truy vấn danh sách người dùng từ Keycloak thông qua tài khoản dịch vụ chỉ có quyền đọc. Dữ liệu của Keycloak được lưu trong một cơ sở dữ liệu PostgreSQL riêng, tách biệt với cơ sở dữ liệu lưu trữ dữ liệu của Farmora.
+
+\subsubsection{Cơ sở dữ liệu và quản lý cấu trúc dữ liệu}
+Farmora sử dụng PostgreSQL 16 để lưu trữ dữ liệu, bao gồm nội dung trang, thông báo, quy tắc vận hành, danh mục sản phẩm và thông tin người dùng. Tùy theo môi trường, cơ sở dữ liệu có thể chạy trong container cục bộ hoặc được triển khai trên một dự án Neon dùng chung. Flyway quản lý các thay đổi trong cấu trúc cơ sở dữ liệu thông qua các tệp migration được đánh số phiên bản. Các tệp này được thực thi khi Backend khởi động, giúp cấu trúc cơ sở dữ liệu được cập nhật theo phiên bản mã nguồn.
+
+\subsubsection{Dịch vụ AI, tìm kiếm và kiến trúc RAG}
+Trợ lý AI của Farmora sử dụng kiến trúc sinh câu trả lời tăng cường bằng truy xuất (Retrieval-Augmented Generation -- RAG). Với cách tiếp cận này, mô hình ngôn ngữ lớn tạo câu trả lời dựa trên nội dung tài liệu được truy xuất, thay vì chỉ sử dụng kiến thức có sẵn trong mô hình.
+
+Dịch vụ AI được phát triển bằng Python 3.12 và FastAPI. Các tài liệu về chính sách vận hành của nền tảng được chia thành những đoạn nhỏ, sau đó chuyển thành vector biểu diễn bằng mô hình BAAI/bge-m3 thông qua thư viện sentence-transformers. Các vector này cùng nội dung tài liệu được lập chỉ mục trong Elasticsearch 8.17 để phục vụ tìm kiếm.
+
+Khi người dùng đặt câu hỏi, dịch vụ thực hiện đồng thời hai phương thức truy xuất: tìm kiếm theo từ khóa bằng BM25 (Best Matching 25) và tìm kiếm các vector gần nhất bằng k-Nearest Neighbors (kNN). Kết quả từ hai phương thức được kết hợp bằng Reciprocal Rank Fusion (RRF), sau đó lọc theo phạm vi tài liệu mà vai trò của người dùng được phép truy cập.
+
+Tiếp đó, thành phần điều phối gọi mô hình Google Gemini thông qua thư viện google-genai, theo cơ chế gọi hàm với số bước được giới hạn. Mô hình có thể sử dụng công cụ tìm kiếm chính sách để bổ sung thông tin trước khi tạo câu trả lời kèm nguồn tham chiếu. Trình duyệt không gọi trực tiếp dịch vụ AI. Thay vào đó, Backend Spring Boot tiếp nhận yêu cầu, xác thực token, giới hạn số tin nhắn theo từng người dùng rồi chuyển tiếp yêu cầu đến dịch vụ AI.
+
+\subsubsection{Triển khai}
+Docker Compose được sử dụng để khởi chạy các thành phần phụ trợ của Farmora, bao gồm Keycloak, hai cơ sở dữ liệu PostgreSQL, Elasticsearch và dịch vụ AI. Trong môi trường phát triển, Backend Spring Boot và giao diện web được chạy trực tiếp trên máy tính, không chạy trong container.

@@ -1,6 +1,70 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Background knowledge}
-% TODO: rename this section as appropriate.
-% TODO
+This section presents the knowledge on which the analysis, design and implementation of Farmora rely, in two groups. The first group concerns the business problem: multi-sided platforms, lot-level and time-aware management of fresh produce, matching and allocation of supply, the trading mechanisms, and spoilage-risk assessment. The second group concerns software engineering: change impact analysis and the use of AI and LLMs in software development. In each subsection, the general concept comes first, followed by how Farmora applies it. Business rules that the project proposes are explicitly identified as proposed rules; they are the basis for the following chapters and have not yet been verified in practice.
+
+\subsubsection{Multi-sided platforms}
+A multi-sided platform connects two or more distinct groups of users, where the value each group receives depends on the participation of the other groups. Shared data and rules let the groups interact on the same infrastructure instead of working separately. The level of support a platform provides varies, from only connecting buyers with sellers to additionally supporting information, delivery and coordination.
+
+Farmora applies this model to the fresh agricultural supply chain with four participating groups: suppliers, buyers, logistics providers and coordinators. Supply, demand and transport information are aggregated in one place, so the platform can support balancing supply and demand over time rather than only matching individual transactions.
+\nocite{rochet2003platform}
+\nocite{hagiu2015multi}
+\nocite{kamble2020achieving}
+
+\subsubsection{Lot-level and time-aware management of fresh produce}
+Fresh produce deteriorates in quality as storage time increases, so the remaining shelf life is an important factor when considering whether a lot can still be sold. Farmora therefore manages supply per Supply Lot instead of only recording the total output of a farm household or a growing area. Each lot is managed with its own information: harvest time, growing-area location or collection point, quantity, quality grade, expected shelf life and availability status. As a result, the state of each lot is tracked separately and can be taken into account during supply allocation.
+
+The expected shelf life is the period during which the lot can be stored under specified conditions, while the remaining shelf life is the period estimated at the moment allocation is considered. The second quantity changes with storage time and the expected transport time, and it is used as the basis for the allocation priority order.
+
+When several lots satisfy the same demand, Farmora proposes to give priority to the lots with a shorter remaining shelf life, provided the other mandatory criteria are still met. This allocation approach limits the risk of produce staying unsold for too long and reduces the risk of quality degradation before it is sold.
+\nocite{nahmias1982perishable}
+\nocite{patel2024adaptive}
+
+\subsubsection{Matching, allocation and the coordination feedback loop}
+Supply--demand matching in Farmora is a multi-criteria problem. Each supply option is evaluated together on product type, quantity, geographic distance, harvest time and required time, remaining shelf life, and the capability of the transport option. When one source cannot fulfill a demand, the system can combine lots from different sources.
+
+Once an option is confirmed, the corresponding quantity moves to the reserved (Reserved) state for a defined period. While the reservation is valid, this quantity is not allocated to another demand. The reservation rule prevents allocation beyond the real quantity when several parties request the same lot.
+
+These activities belong to a coordination cycle of six stages: supply ingestion, demand ingestion, matching and recommendation, allocation and reservation, logistics coordination, and monitoring with early warning. The cycle is called closed because the last stage does not stop at observation: monitoring results return as input to matching and allocation in the next round when supply--demand conditions change. For example, when a surplus or a lot that is hard to consume in time is detected, the coordinator can look for substitute demand, re-match, redirect supply or trigger a rescue option. This feedback loop lets allocation be adjusted to the actual situation instead of being performed once.
+\nocite{villalobos2019research}
+
+\subsubsection{Trading mechanisms}
+Besides automatic matching, Farmora proposes three trading mechanisms suited to fresh produce:
+\begin{itemize}
+    \item \textbf{Session-based order matching (main channel):} buyers place buy orders and suppliers place sell orders. The system matches orders in periodic sessions (08:00, 11:00 and 14:00), and stops accepting orders 10 minutes before each session. Within a session, orders are matched at one uniform clearing price in price priority and then time priority; an order may be partially filled, and the unmatched part is carried forward to the next session depending on the order's validity type (day or good-till-cancelled).
+    \item \textbf{Buyer-led procurement:} a buyer posts a demand and suppliers submit proposals that meet it. The buyer evaluates the proposals, selects one or more suppliers, negotiates terms and awards; the supplier confirms the result. The system may score the proposals, but the score is advisory only and the choice belongs to the buyer. This mechanism is not called a reverse auction.
+    \item \textbf{Supplier-led auction:} a supplier opens an ascending auction for a lot and buyers raise their bids. The supplier chooses the winner, so the highest price does not automatically win; the supplier may allocate quantities to one or more buyers and each buyer confirms the allocated part.
+\end{itemize}
+All three mechanisms share one quantity counter per lot, consisting of the available, reserved and in-transaction quantities, so one quantity cannot be committed through several mechanisms at the same time. In all three, a transaction is created only after both sides confirm, then moves on to terms, contract, delivery and payment tracking. Farmora does not process payments, deposits or escrow, and the coordinator does not decide the outcome of normal transactions.
+
+These trading mechanisms are rules proposed by the project and are used as the basis for building Farmora's operating regulations.
+% TODO: price-decay (Dutch) auction, auction of unharvested lots, deposits and reputation scores were removed from this section because S1 v1.2 has none; keeping them as background requires an approved S3/S4 source. The nocite for resnick2000reputation was removed; re-check the reference list.
+
+\subsubsection{Spoilage-risk index}
+The spoilage-risk index is proposed by Farmora to assess the risk that a lot of produce is not sold in time before the end of its shelf life. The index is computed for each unsold lot and is based on three factors: the proportion of shelf life already used, the expected transport time compared with the remaining shelf life, and the likelihood of finding a buyer. These factors reflect how urgent it is to find an outlet for the lot and to distribute it.
+
+Depending on the index value, each lot is placed at one of three levels: safe, warning or urgent. At the safe level, the lot has no significant risk and continues to be monitored. At the warning level, the system sends a notification so that the parties can proactively look for a way to sell it. At the urgent level, Farmora proposes rescue options such as finding a substitute buyer, redirecting the produce to an area with demand, or switching to another use. A coordinator reviews and decides on a suitable option before it is carried out.
+
+The index is computed by rules and assessment thresholds proposed by the project, instead of a machine-learning model. This approach allows the factors that affect the risk score and the basis for classifying each lot to be explained, checked and adjusted. This is an intended business rule of Farmora, not a result verified in real operation.
+
+\subsubsection{Change impact analysis}
+The previous subsections present knowledge related to Farmora's business problem. In addition, developing and maintaining the system requires considering the changes that may occur in requirements, business rules and technical components. Change impact analysis is therefore one of the pieces of knowledge used in this project.
+
+Change impact analysis (CIA) is the process of identifying and assessing the components that may be affected when a requirement, design, architecture or part of the source code is changed. Analyzing the scope of impact in advance helps identify the parts that need updating, limits the defects introduced and allows suitable regression test cases to be selected. CIA can be carried out in two directions. Traceability impact analysis examines the links among business requirements, design, software components and test cases to identify the content related to a change. Dependency impact analysis focuses on the dependencies among technical components such as modules, classes, functions, APIs and data.
+\nocite{lehnert2011taxonomy}
+
+In Farmora, CIA is used to determine the scope of impact in three typical cases of change. First, when a business rule changes, such as the rule prioritizing lots by remaining shelf life or the holding period, the components related to matching, allocation and notification must be reviewed. Second, when the API of a third-party service changes, the modules that use that API must be identified so that they can be updated and tested accordingly. Third, when the data structure of the lot is extended, the impact on the database, APIs, the matching algorithm and system performance must be assessed.
+
+\subsubsection{AI and LLMs in software engineering}
+In this project, AI is considered in two different directions. The first is AI for supply-chain operations, used to support problems such as spoilage-risk assessment and ranking of coordination options. The second is AI and LLMs for software engineering (AI/LLM for Software Engineering), that is, applying AI and LLM techniques to the development, operation and maintenance of software. The two directions serve different purposes and are presented in the corresponding parts of the report.
+
+For the second direction, the project considers the following applications:
+\begin{itemize}
+    \item \textbf{Test-scenario generation:} allocation and reservation flows may suffer from concurrency errors and data inconsistency when several parties act on one supply. An LLM can help generate boundary tests, edge cases and scenarios in which several requests affect the same lot.
+    \item \textbf{Conversational assistant:} an LLM is used to build a chatbot that lets users ask questions in natural language and receive answers based on the platform's business documents. The chatbot can provide information suited to the role of each user group and also support some interface operations through natural-language requests.
+    \item \textbf{Natural-language data querying:} users can ask questions about the data in the system instead of writing queries themselves. An LLM helps translate the request into a structured query that the system processes and returns the result for. This application focuses on data exploitation, unlike the chatbot that answers policy and usage questions.
+    \item \textbf{Technical documentation and source-code analysis:} AI can help create and update technical documentation such as API documentation and OpenAPI specifications, and analyze source code to detect potential quality, security and performance issues.
+\end{itemize}
+These applications are considered at different levels in the project; the actual scope of use is presented in the design, implementation and testing chapters. AI and LLMs play a supporting role in providing information, analysis and recommendations, and do not replace the user's responsibility for evaluation and decision. For important business decisions, the authorized person remains the party that reviews and confirms the final option. This approach fits a decision-support model with a human in the loop.
+\nocite{hou2024large}

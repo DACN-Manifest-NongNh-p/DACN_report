@@ -1,6 +1,110 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\subsection{Các hệ thống và phần mềm liên quan}
-% Các công trình tương tự/liên quan từ phần mềm, công cụ, hệ thống hiện có.
-% TODO
+% Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
+\subsection{Các hệ thống và công cụ liên quan}
+Mục này khảo sát các hệ thống chợ nông sản và chuỗi cung ứng số có liên quan đến Farmora. Các hệ thống được chọn là eNAM, ProducePay, cùng bốn nền tảng có đấu giá hoặc đặt giá là Agribazaar Tradefloor, Agrigrader, My Grain Exchange và Royal FloraHolland, đại diện cho các hướng tiếp cận khác nhau về kết nối thị trường nông sản, giao dịch và quan sát cung -- cầu.
+
+\subsubsection{Các hệ thống hiện có}
+
+\paragraph{eNAM (National Agriculture Market).} eNAM là nền tảng chợ nông sản điện tử của Ấn Độ, kết nối và tích hợp các chợ nông sản, hỗ trợ chia sẻ thông tin và giao dịch giữa người bán và người mua. eNAM kết hợp thông tin thị trường với hoạt động giao dịch; đáng chú ý là chức năng Advance Demand cho phép người mua hoặc thương lái công bố trước nhu cầu dự kiến theo mặt hàng, số lượng, địa điểm và thời gian, cùng thông tin Advance Supply cho phép các bên quan sát cung và cầu dự kiến trước khi giao dịch. Giá trị của hệ thống là mở rộng mô hình chợ truyền thống, vốn chỉ biểu diễn hàng đang có, sang biểu diễn cả nhu cầu và nguồn cung dự kiến, nên tăng khả năng quan sát thị trường. Hạn chế là trọng tâm vẫn là tích hợp thị trường và giao dịch; các chức năng được khảo sát chưa cho thấy trạng thái cung -- cầu thời gian thực toàn diện để phát hiện mất cân đối và hỗ trợ điều phối. eNAM là tham chiếu quan trọng cho việc đăng tải nhu cầu và quản lý thông tin cung -- cầu; Farmora mở rộng hướng này sang tổng hợp dữ liệu, phát hiện mất cân đối cung -- cầu và hỗ trợ quyết định điều phối.
+\nocite{enam2023advance}
+
+\paragraph{ProducePay.} ProducePay là nền tảng số cho ngành nông sản tươi, kết nối nhà trồng và người mua, và cung cấp các dịch vụ về tìm nguồn hàng, giao dịch và khả năng quan sát chuỗi cung ứng. Nền tảng có chợ và Storefront để nhà trồng giới thiệu hàng sẵn có và tương tác với người mua tiềm năng; cung cấp thông tin về hàng sẵn có và nhà trồng, hỗ trợ trao đổi giữa người mua và người bán, đồng thời cho phép quan sát theo thời gian thực chất lượng nông sản, trạng thái lô vận chuyển, vị trí và các thông tin chuỗi cung ứng khác. Giá trị của hệ thống là tăng khả năng tiếp cận đối tác giao dịch và tính minh bạch nhờ thông tin tập trung. Hạn chế là dù có khả năng quan sát và phối hợp cung -- cầu đáng kể, trọng tâm của ProducePay vẫn là tìm nguồn hàng thương mại, giao dịch và quan sát chuỗi cung ứng; các chức năng được khảo sát chưa cho thấy một lớp phân tích toàn thị trường tổng hợp tổng cung, tổng cầu, nhu cầu chưa được đáp ứng hoặc lượng dư giữa nhiều bên. ProducePay gần với Farmora ở kết nối người bán -- người mua và chia sẻ dữ liệu thời gian thực; Farmora tập trung thêm vào điều phối cung -- cầu, gồm tổng hợp, ghép nối, phân bổ và phân tích mất cân đối.
+\nocite{producepay2023b2b}
+
+\paragraph{Agribazaar Tradefloor.} Agribazaar Tradefloor là nền tảng đấu giá hàng nông sản do StarAgri (Ấn Độ) vận hành, dành cho bên bán là tổ chức và các thương nhân. Theo trang giới thiệu của nền tảng, bên bán đăng hàng nông sản, bên mua trong mạng lưới của nền tảng đặt giá, và nền tảng thu phí cùng tiền đặt cọc, xác định giá thầu thắng, rồi quản lý thanh toán và giải ngân qua ví Agripay; tiền được chuyển cho bên bán sau khi hàng được giao. Việc giải ngân sau giao hàng chỉ là một khía cạnh của giao dịch sau khi chốt; trang không mô tả việc điều phối toàn bộ quá trình này. Trang này không mô tả cách xác định giá thầu thắng, số lượng hay lô hàng, và không đề cập logistics hay phân tích dữ liệu. Nền tảng có thêm một chợ mua bán riêng, nơi hai bên nêu loại nông sản, chất lượng, số lượng và địa điểm giao hàng, với tối đa ba vòng thương lượng. Khác với Farmora, nền tảng này tham gia thu tiền đặt cọc và giải ngân.
+\nocite{staragri2026tradefloor}
+
+\paragraph{Agrigrader.} Agrigrader (Agrigrader Global Solutions Pvt Ltd, Ấn Độ) tự mô tả là nền tảng giúp người dùng tiếp thị sản phẩm, không mua bán nông sản và không phải môi giới. Trang chủ giới thiệu Live Commodity Auction, trong đó bên mua đặt giá cạnh tranh theo thời gian thực và bên bán gửi giá chào tốt nhất, cùng các bước tạo chào giá hoặc giá đặt với số lượng và giá. Trang chủ không mô tả cách chọn bên thắng, ghép nối hay các chức năng khác.
+\nocite{agrigrader2024auction}
+
+\paragraph{My Grain Exchange.} My Grain Exchange (MGX) là chợ ngũ cốc trực tuyến của Canada. Theo trang chủ hiện tại, nông hộ đăng ngũ cốc, bên mua đã được xác minh danh tính đặt giá, và bên bán chấp nhận, trả giá lại hoặc từ chối từng giá đặt, không có nghĩa vụ phải bán. Khi hai bên cùng chấp nhận, giao dịch được xác nhận và hai bên tự thỏa thuận hợp đồng, giao hàng và thanh toán, MGX không tham gia thêm. Đây cũng là hệ thống mà bên bán chọn bên mua, gần với đấu giá do bên bán tổ chức của Farmora, nhưng trang chủ không mô tả việc quản lý số lượng theo lô hay phân bổ cho nhiều bên mua. Trang chủ cũng nêu rằng hợp đồng và chi tiết giao hàng được xác nhận tại một nơi, với đội ngũ MGX hỗ trợ khi cần, nhưng không rõ đây là chức năng của nền tảng hay chỉ là thỏa thuận giữa hai bên, nên không tính điểm C2.
+\nocite{mygrainexchange2026marketplace}
+
+\paragraph{Royal FloraHolland.} Royal FloraHolland là hợp tác xã ngành hoa và cây cảnh (Hà Lan) vận hành đấu giá tại đồng hồ đấu giá. Theo trang chính thức của đơn vị, việc đấu giá đang chuyển dần sang nền tảng Floriday, và người mua dùng hai ứng dụng: RFH Pre-Auction để chuẩn bị, trong đó người mua xem danh sách hàng chào bán trên đồng hồ của ngày kế tiếp và đánh dấu các lô quan tâm, và RFH Auction để mua tại đồng hồ. Hệ thống mua từ xa cũ (KOA) sẽ ngừng từ giữa tháng 1 năm 2027. Trang này không mô tả cách xác định giá, bên thắng hay số lượng mua, và không đề cập ghép nối, giữ hàng hay phân tích dữ liệu. Hệ thống mua từ xa cũ (KOA) và RFH Auction cùng hoạt động trong giai đoạn chuyển tiếp, nên việc chuyển sang Floriday chưa hoàn tất.
+\nocite{royalfloraholland2026floriday}
+% TODO: Royal FloraHolland: trang đã đọc không nói đồng hồ đấu giá giảm hay tăng giá; nếu nguồn chính thức xác nhận là đấu giá giảm dần thì nêu rõ khác biệt với đấu giá tăng dần của Farmora.
+% TODO: Fromyfarm và Agrodity chưa đưa vào: Fromyfarm chỉ có mô tả chung trên App Store, Agrodity trả 402 khi truy cập.
+
+\subsubsection{Tiêu chí đối sánh}
+Các hệ thống được đánh giá theo cùng mười bốn tiêu chí ở Bảng~\ref{tab:comparison-criteria} và theo quy ước ở Mục~\ref{sec:comparison-criteria}. Với hệ thống phần mềm, điểm phản ánh chức năng được cung cấp: 1 khi chức năng được nhắc đến nhưng không mô tả cơ chế, 2 khi có chức năng và cơ chế được mô tả một phần, 3 khi mô tả rõ và đúng phạm vi tiêu chí. Ô ``--'' nghĩa là không đề cập hoặc không đủ thông tin và không được xem là 0. Các hệ thống được chọn thuộc hai nhóm: nền tảng có đấu giá hoặc đặt giá (Agribazaar Tradefloor, Agrigrader, My Grain Exchange, Royal FloraHolland) và nền tảng kết nối cung -- cầu, quan sát chuỗi cung ứng (eNAM, ProducePay). Mỗi hệ thống được thiết kế cho một bài toán riêng nên chỉ được đối chiếu ở những khía cạnh mà nguồn mô tả; một chức năng không được mô tả không có nghĩa hệ thống kém hơn. Cột Farmora (thiết kế) lấy từ thiết kế nghiệp vụ của đề tài và chỉ làm điểm tham chiếu, không dùng để xếp hạng. Điểm 3 ở cột này phản ánh mức độ được mô tả trong thiết kế nghiệp vụ, không phải kết quả đánh giá chức năng đã hiện thực (xem Mục~\ref{sec:implementation-status}); D2--D4 chưa được đánh giá nên tỷ lệ 11/11 chỉ tính trên 11 tiêu chí có điểm.
+
+\subsubsection{Đối sánh các hệ thống hiện có}
+Bảng~\ref{tab:system-comparison} đối sánh sáu hệ thống với thiết kế của Farmora theo các tiêu chí trên.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{3.3cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|}
+        \hline
+        \textbf{Mã} & \textbf{Tiêu chí} & \textbf{eNAM} & \textbf{Produce-Pay} & \textbf{Agribazaar Tradefloor} & \textbf{Agri-grader} & \textbf{My Grain Exchange} & \textbf{Royal Flora-Holland} & \textbf{Farmora (thiết kế)} \\
+        \hline
+        A1 & Thu mua do bên mua khởi xướng & – & – & – & – & – & – & 3 \\
+        \hline
+        A2 & Đấu giá do bên bán tổ chức & 1 & – & 2 & 1 & 2 & 2 & 3 \\
+        \hline
+        A3 & Khớp lệnh theo phiên & – & – & – & – & – & – & 3 \\
+        \hline
+        B1 & Kết nối bên bán -- bên mua & 3 & 3 & 2 & 2 & 2 & 2 & 3 \\
+        \hline
+        B2 & Ghép nối theo nhiều thuộc tính & – & – & – & – & – & – & 3 \\
+        \hline
+        B3 & Phân bổ một nhu cầu từ nhiều lô hoặc nhiều nhà cung cấp & – & – & – & – & – & – & 3 \\
+        \hline
+        B4 & Quản lý nguồn cung theo lô & – & – & – & – & – & 1 & 3 \\
+        \hline
+        C1 & Giữ hàng, chống cam kết trùng & – & – & – & – & – & – & 3 \\
+        \hline
+        C2 & Điều phối giao dịch sau khi chốt & 1 & – & 1 & – & – & – & 3 \\
+        \hline
+        C3 & Xử lý thay đổi & – & – & – & – & – & – & 2 \\
+        \hline
+        D1 & Cái nhìn cung -- cầu tổng hợp & 1 & – & – & – & – & – & 2 \\
+        \hline
+        D2 & Cập nhật dữ liệu theo thời gian thực & 2 & 3 & – & – & – & – & – \\
+        \hline
+        D3 & Phân tích dữ liệu và dự báo & 1 & – & – & – & – & – & – \\
+        \hline
+        D4 & Hỗ trợ ra quyết định & 2 & 2 & – & – & – & – & – \\
+        \hline
+        & \textbf{Số tiêu chí đạt từ 2 trở lên / số tiêu chí có điểm} & \textbf{3/7} & \textbf{3/3} & \textbf{2/3} & \textbf{1/2} & \textbf{2/2} & \textbf{2/3} & \textbf{11/11} \\
+        \hline
+    \end{tabular}
+    \caption{Đối sánh các hệ thống hiện có và thiết kế của Farmora}
+    \label{tab:system-comparison}
+\end{table}
+
+Vì mức điểm A2 không phân biệt hình thức đấu giá, Bảng~\ref{tab:auction-variants} so sánh riêng hình thức và cách chọn bên thắng theo nội dung từng nguồn.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.3cm}|p{5.9cm}|p{6.1cm}|}
+        \hline
+        \textbf{Hệ thống} & \textbf{Hình thức nêu trong nguồn} & \textbf{Cách chọn bên thắng hoặc kết quả} \\
+        \hline
+        eNAM & Đấu giá (chỉ được nhắc đến) & Không được mô tả \\
+        \hline
+        Agribazaar Tradefloor & Bên bán đăng hàng, bên mua trong mạng lưới đặt giá & Nền tảng xác định giá thầu thắng; phương pháp không được mô tả \\
+        \hline
+        Agrigrader & Live Commodity Auction: bên mua đặt giá, bên bán gửi giá chào & Không được mô tả \\
+        \hline
+        My Grain Exchange & Bên mua đặt giá cho ngũ cốc do nông hộ đăng & Bên bán chấp nhận, trả giá lại hoặc từ chối từng giá đặt \\
+        \hline
+        Royal FloraHolland & Đấu giá tại đồng hồ đấu giá trên Floriday; bên mua xem trước danh sách hàng của ngày kế tiếp và đánh dấu lô quan tâm & Cách xác định giá và bên thắng, cũng như đồng hồ giảm hay tăng giá, không được mô tả trên trang đã đọc \\
+        \hline
+        Farmora (thiết kế) & Đấu giá tăng dần do nhà cung cấp tổ chức & Nhà cung cấp chọn người thắng, giá cao nhất không mặc nhiên thắng; phân bổ số lượng cho một hoặc nhiều bên mua và bên mua xác nhận \\
+        \hline
+    \end{tabular}
+    \caption{Hình thức đấu giá và cách chọn bên thắng}
+    \label{tab:auction-variants}
+\end{table}
+
+\subsubsection{Khoảng trống từ các hệ thống hiện có}
+Các hệ thống hiện có giải quyết những phần khác nhau của bài toán: eNAM biểu diễn nhu cầu và nguồn cung dự kiến qua Advance Demand và Advance Supply; ProducePay kết hợp chức năng chợ với quan sát chuỗi cung ứng và thông tin thời gian thực; Agribazaar Tradefloor, Agrigrader, My Grain Exchange và Royal FloraHolland tập trung vào đấu giá hoặc đặt giá. Mỗi hệ thống giải quyết một bài toán riêng, nên các khoảng trống dưới đây nằm ở việc kết hợp các chức năng trên một nền tảng, không phải ở sự thiếu sót của từng hệ thống. Trong nội dung đã rà soát, có bốn khoảng trống:
+\begin{enumerate}
+    \item \textbf{Cơ chế giao dịch chưa được mô tả đầy đủ.} eNAM có nhắc đến đấu giá và Advance Demand; Agribazaar Tradefloor, Agrigrader, My Grain Exchange và Royal FloraHolland có đấu giá hoặc đặt giá trên hàng do bên bán đăng, nhưng các nguồn không mô tả cơ chế thu mua có đề xuất của nhà cung cấp hay khớp lệnh theo phiên. Agribazaar Tradefloor còn thu tiền đặt cọc và giải ngân qua ví Agripay, trong khi Farmora không xử lý thanh toán. Farmora tổ chức ba cơ chế (khớp lệnh theo phiên là kênh chính) trên cùng một nền tảng.
+    \item \textbf{Ghép nối đa thuộc tính và phân bổ nhiều lô chưa được mô tả rõ.} ProducePay có thông tin về hàng sẵn có, nhưng các nguồn không mô tả việc ghép theo nhiều thuộc tính hay phân bổ một nhu cầu từ nhiều lô, nhiều nhà cung cấp. Farmora xem đây là một phần của bài toán điều phối.
+    \item \textbf{Giữ hàng chống cam kết trùng không được đề cập.} Không có hệ thống nào được mô tả một bộ đếm số lượng dùng chung cho nhiều cơ chế giao dịch. Farmora dùng một bộ đếm chung (khả dụng, đã giữ, đang trong giao dịch) cho mỗi lô hàng.
+    \item \textbf{Dữ liệu cung -- cầu chưa được tổng hợp để hỗ trợ quyết định.} ProducePay cho phép quan sát chất lượng, trạng thái vận chuyển và vị trí, nhưng chủ yếu phục vụ lô hàng và chuỗi cung ứng; các nguồn không mô tả trạng thái tổng cung, tổng cầu toàn thị trường. Farmora hướng tới duy trì cái nhìn tổng hợp này, và phân tích hỗ trợ quyết định bằng AI mới ở mức định hướng.
+\end{enumerate}
