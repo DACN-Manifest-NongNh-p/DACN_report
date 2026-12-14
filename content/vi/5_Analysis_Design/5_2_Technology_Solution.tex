@@ -1,15 +1,196 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425) – Front-end, Back-end; Trần Nguyễn Phú Nghĩa (2312284) – Thuật toán, công nghệ và mô hình AI
 \subsection{Giải pháp công nghệ}
-% Technology stack. Mỗi giải pháp công nghệ được lựa chọn theo các tiêu chí cụ thể
-% sau khi so sánh với các lựa chọn khác.
 
 \subsubsection{Front-end}
-% TODO
+% Nguồn: S2 farmora-frontend (package.json, vite.config.ts, ruleFe.md, src/lib/keycloak.ts, src/styles/tokens.css).
+
+Giao diện Farmora là một ứng dụng web một trang phục vụ bốn vai trò: nhà cung cấp, đơn vị thu mua, điều phối viên và quản trị viên. Người dùng có thể là nông hộ dùng điện thoại hoặc nhân viên doanh nghiệp dùng máy tính. Bảng~\ref{tab:frontend-technologies} liệt kê các công nghệ nhóm chọn cho tầng giao diện.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+        \hline
+        \textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò trong Farmora} \\
+        \hline
+        Thư viện giao diện & React 19.2 & Dựng giao diện từ các thành phần dùng chung cho bốn khu vực theo vai trò \\
+        \hline
+        Ngôn ngữ & TypeScript 6 & Khai báo kiểu cho dữ liệu nhận về và gửi lên API \\
+        \hline
+        Công cụ dựng & Vite 8 & Chạy máy chủ phát triển và đóng gói bản phát hành \\
+        \hline
+        Điều hướng & React Router 7 & Tách đường dẫn theo vai trò, đưa người dùng về đúng khu vực sau khi đăng nhập \\
+        \hline
+        Đăng nhập & keycloak-js 26 & Đăng nhập theo OIDC với PKCE, gắn token vào mỗi yêu cầu gửi tới API \\
+        \hline
+        Định kiểu & CSS với bộ design token & Giữ màu, chữ, khoảng cách và màu trạng thái thống nhất trên mọi màn hình \\
+        \hline
+        Biểu đồ & ECharts 6 & Vẽ biểu đồ giá thị trường cho đơn vị thu mua \\
+        \hline
+        Biểu tượng & lucide-react & Cung cấp bộ biểu tượng dùng chung cho giao diện \\
+        \hline
+    \end{tabular}
+    \caption{Công nghệ được chọn cho tầng giao diện}
+    \label{tab:frontend-technologies}
+\end{table}
+}
+
+\paragraph{Tiêu chí lựa chọn}
+
+Nhóm chọn công nghệ giao diện dựa trên các tiêu chí sau:
+\begin{itemize}
+    \item \textbf{Tái sử dụng giữa các vai trò}: bốn khu vực dùng chung nhiều thành phần như bảng, thẻ thông tin, nhãn trạng thái và biểu mẫu.
+    \item \textbf{Tích hợp với Keycloak}: đăng nhập theo OIDC với PKCE, giao diện không giữ mật khẩu của người dùng.
+    \item \textbf{Gọn nhẹ}: vừa đủ cho quy mô đồ án, không kèm nhiều thành phần không dùng đến.
+    \item \textbf{Kiểu tĩnh}: khai báo kiểu cho dữ liệu trao đổi với API để phát hiện lỗi sớm.
+    \item \textbf{Mức quen thuộc của nhóm}: nhóm đã quen React.
+\end{itemize}
+
+\paragraph{So sánh với các phương án khác}
+
+Bảng~\ref{tab:frontend-framework-comparison} so sánh React với Angular và Vue theo các tiêu chí trên.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+        \hline
+        \textbf{Tiêu chí} & \textbf{React} & \textbf{Angular} & \textbf{Vue} \\
+        \hline
+        Tái sử dụng giữa các vai trò & Phù hợp: giao diện ghép từ các thành phần là hàm trả về giao diện & Phù hợp: framework đầy đủ, có sẵn định tuyến và biểu mẫu & Phù hợp: framework dùng dần từng phần \\
+        \hline
+        Tích hợp với Keycloak & Phù hợp: keycloak-js không phụ thuộc framework & Phù hợp, như React & Phù hợp, như React \\
+        \hline
+        Gọn nhẹ & Phù hợp: chỉ lo phần giao diện, tự chọn thư viện điều hướng & Một phần: nhiều thành phần có sẵn và cấu trúc chặt, vượt nhu cầu của đồ án & Phù hợp: gọn, dễ bắt đầu \\
+        \hline
+        Kiểu tĩnh & Phù hợp: Vite có sẵn mẫu React TypeScript & Phù hợp & Phù hợp: Vue được viết bằng TypeScript \\
+        \hline
+        Mức quen thuộc của nhóm & Cao & Thấp & Thấp \\
+        \hline
+    \end{tabular}
+    \caption{So sánh các thư viện và framework giao diện}
+    \label{tab:frontend-framework-comparison}
+\end{table}
+}
+\nocite{react2026quick}
+\nocite{angular2026what}
+\nocite{vue2026introduction}
+\nocite{vue2026using}
+\nocite{keycloak2026javascript}
+\nocite{vite2026getting}
 
 \subsubsection{Back-end}
-% TODO
+% Nguồn: S2 farmora-backend (pom.xml, compose.yml, application.yml, .env.example, db/migration/V1–V5, repository/, service/).
+
+Tầng xử lý nghiệp vụ của Farmora phải giữ đúng số lượng hàng khi nhiều bên cùng thao tác trên một lô, chỉ cho mỗi vai trò làm đúng việc của mình, và chạy được cả trên máy của nhóm lẫn trên môi trường đám mây. Bảng~\ref{tab:backend-technologies} liệt kê các công nghệ nhóm chọn cho tầng này.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+        \hline
+        \textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò trong Farmora} \\
+        \hline
+        Nền tảng API & Java 21, Spring Boot 3.5.6 & Cung cấp API REST cho giao diện và kiểm tra dữ liệu đầu vào \\
+        \hline
+        Bảo mật & Spring Security, OAuth2 Resource Server & Kiểm tra JWT do Keycloak cấp và phân quyền theo vai trò \\
+        \hline
+        Truy cập dữ liệu & Spring Data JPA, NamedParameterJdbcTemplate & Dùng JPA cho thao tác đơn giản; viết SQL trực tiếp cho truy vấn phức tạp và khóa dòng \\
+        \hline
+        Quản lý định danh & Keycloak 26.3 & Đăng ký, đăng nhập, khôi phục mật khẩu và quản lý vai trò người dùng \\
+        \hline
+        Cơ sở dữ liệu & PostgreSQL 16 & Lưu dữ liệu nghiệp vụ; chạy trong container hoặc trên Neon \\
+        \hline
+        Quản lý lược đồ & Flyway & Áp dụng các tệp migration theo thứ tự phiên bản khi API khởi động \\
+        \hline
+        Khởi chạy & Docker Compose & Chạy Keycloak, hai cơ sở dữ liệu và API cùng lúc \\
+        \hline
+    \end{tabular}
+    \caption{Công nghệ được chọn cho tầng xử lý nghiệp vụ}
+    \label{tab:backend-technologies}
+\end{table}
+}
+
+Bộ nhớ đệm, hàng đợi sự kiện và kho lưu trữ đối tượng trong thiết kế kiến trúc chưa được đưa vào giai đoạn này; tệp đính kèm hiện được lưu trên ổ đĩa của máy chủ API.
+
+\paragraph{Tiêu chí lựa chọn}
+
+Nhóm chọn công nghệ cho tầng xử lý nghiệp vụ dựa trên các tiêu chí sau:
+\begin{itemize}
+    \item \textbf{Toàn vẹn dữ liệu}: có giao dịch, khóa dòng và ràng buộc để số lượng của lô luôn khớp khi nhiều bên cùng giữ chỗ.
+    \item \textbf{Phân quyền dựa trên token}: kiểm tra JWT do Keycloak cấp, chỉ tin danh tính và vai trò trong token.
+    \item \textbf{Kiểu tĩnh}: phát hiện sai kiểu dữ liệu ngay khi biên dịch.
+    \item \textbf{Phù hợp với dữ liệu quan hệ}: dữ liệu nghiệp vụ tham chiếu chéo nhiều và có quy tắc duy nhất theo điều kiện.
+    \item \textbf{Triển khai linh hoạt}: chạy được trong container trên máy của nhóm hoặc trên đám mây.
+    \item \textbf{Mức quen thuộc của nhóm}: nhóm đã quen Spring Boot.
+\end{itemize}
+
+\paragraph{So sánh với các phương án khác}
+
+Bảng~\ref{tab:backend-framework-comparison} so sánh Spring Boot với NestJS, Django và FastAPI; Bảng~\ref{tab:database-comparison} so sánh PostgreSQL với MySQL và MongoDB.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+        \hline
+        \textbf{Tiêu chí} & \textbf{Spring Boot} & \textbf{NestJS} & \textbf{Django / FastAPI} \\
+        \hline
+        Toàn vẹn dữ liệu & Phù hợp: khai báo giao dịch bằng chú thích trên tầng dịch vụ & Một phần: tùy thư viện truy cập dữ liệu chọn thêm & Một phần: tùy thư viện truy cập dữ liệu \\
+        \hline
+        Phân quyền dựa trên token & Phù hợp: Resource Server có sẵn, chỉ cần khai báo địa chỉ nhà phát hành token & Một phần: cần thêm thư viện xác thực & Một phần: cần thêm thư viện xác thực \\
+        \hline
+        Kiểu tĩnh & Phù hợp: Java & Phù hợp: TypeScript & Một phần: FastAPI dùng gợi ý kiểu của Python \\
+        \hline
+        Mức quen thuộc của nhóm & Cao & Thấp & Thấp; FastAPI đang dùng cho dịch vụ AI \\
+        \hline
+    \end{tabular}
+    \caption{So sánh các nền tảng xây dựng API}
+    \label{tab:backend-framework-comparison}
+\end{table}
+}
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+        \hline
+        \textbf{Tiêu chí} & \textbf{PostgreSQL} & \textbf{MySQL} & \textbf{MongoDB} \\
+        \hline
+        Phù hợp với dữ liệu quan hệ & Phù hợp: dữ liệu quan hệ, nhiều khóa ngoại & Phù hợp: dữ liệu quan hệ & Kém phù hợp: dữ liệu dạng tài liệu, trong khi dữ liệu Farmora tham chiếu chéo nhiều \\
+        \hline
+        Ràng buộc CHECK & Phù hợp: dùng cho bộ đếm số lượng và các trạng thái & Phù hợp từ phiên bản 8.0.16 & Không xét \\
+        \hline
+        Khóa dòng khi cập nhật & Phù hợp: \texttt{SELECT ... FOR UPDATE} & Phù hợp & Một phần: có giao dịch nhiều tài liệu nhưng chi phí cao hơn, tài liệu khuyến nghị hạn chế dùng \\
+        \hline
+        Chỉ mục duy nhất có điều kiện & Phù hợp: chỉ mục kèm điều kiện \texttt{WHERE} & Kém phù hợp: cú pháp tạo chỉ mục không có điều kiện & Không xét \\
+        \hline
+        Triển khai linh hoạt & Phù hợp: đang chạy được trên Neon & Phù hợp & Phù hợp \\
+        \hline
+    \end{tabular}
+    \caption{So sánh các hệ quản trị cơ sở dữ liệu}
+    \label{tab:database-comparison}
+\end{table}
+}
+\nocite{springboot2026spring}
+\nocite{spring2026declarative}
+\nocite{springsecurity2026oauth}
+\nocite{nestjs2026documentation}
+\nocite{django2026web}
+\nocite{fastapi2026fastapi}
+\nocite{postgresql2026constraints}
+\nocite{postgresql2026explicit}
+\nocite{postgresql2026partial}
+\nocite{mysql2026check}
+\nocite{mysql2026create}
+\nocite{mongodb2026transactions}
 
 \subsubsection{Thuật toán, công nghệ và mô hình AI}
 \label{sec:ai-technologies}

@@ -158,6 +158,7 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Tác nhân (trong lược đồ use case) | Actor |
 | Khách (người chưa đăng nhập) | Guest |
 | Bên phụ trách vận chuyển | Party in charge of transport |
+| Sơ đồ trang (sitemap) | Sitemap |
 
 ## Adding terms
 

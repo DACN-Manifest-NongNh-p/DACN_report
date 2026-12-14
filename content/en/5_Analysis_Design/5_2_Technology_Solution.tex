@@ -1,15 +1,196 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425) – Front-end, Back-end; Trần Nguyễn Phú Nghĩa (2312284) – AI algorithms, technologies and models
 \subsection{Technology solution}
-% Technology stack. Each technology is selected according to explicit criteria
-% after being compared with the alternatives.
 
 \subsubsection{Front-end}
-% TODO
+% Sources: S2 farmora-frontend (package.json, vite.config.ts, ruleFe.md, src/lib/keycloak.ts, src/styles/tokens.css).
+
+The Farmora interface is a single-page web application that serves four roles: suppliers, buyers, coordinators and administrators. Its users range from farming households on mobile phones to company staff on desktop computers. Table~\ref{tab:frontend-technologies} lists the technologies the team chose for the interface layer.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+        \hline
+        \textbf{Component} & \textbf{Technology} & \textbf{Role in Farmora} \\
+        \hline
+        UI library & React 19.2 & Builds the interface from components shared by the four role areas \\
+        \hline
+        Language & TypeScript 6 & Declares types for the data received from and sent to the API \\
+        \hline
+        Build tool & Vite 8 & Runs the development server and bundles the release build \\
+        \hline
+        Routing & React Router 7 & Separates routes by role and sends users to their own area after login \\
+        \hline
+        Login & keycloak-js 26 & Logs in with OIDC and PKCE, and attaches the token to every API request \\
+        \hline
+        Styling & CSS with a set of design tokens & Keeps colours, type, spacing and status colours consistent on every screen \\
+        \hline
+        Charts & ECharts 6 & Draws market price charts for buyers \\
+        \hline
+        Icons & lucide-react & Provides one shared icon set for the interface \\
+        \hline
+    \end{tabular}
+    \caption{Technologies chosen for the interface layer}
+    \label{tab:frontend-technologies}
+\end{table}
+}
+
+\paragraph{Selection criteria}
+
+The team chose the interface technologies against the following criteria:
+\begin{itemize}
+    \item \textbf{Reuse across roles}: the four areas share many components such as tables, information cards, status badges and forms.
+    \item \textbf{Integration with Keycloak}: login uses OIDC with PKCE, and the interface never holds the user's password.
+    \item \textbf{Lightness}: just enough for the size of the project, without many unused parts.
+    \item \textbf{Static typing}: types are declared for the data exchanged with the API so errors are caught early.
+    \item \textbf{Team familiarity}: the team already knows React.
+\end{itemize}
+
+\paragraph{Comparison with alternatives}
+
+Table~\ref{tab:frontend-framework-comparison} compares React with Angular and Vue against these criteria.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+        \hline
+        \textbf{Criterion} & \textbf{React} & \textbf{Angular} & \textbf{Vue} \\
+        \hline
+        Reuse across roles & Fits: the interface is composed of components, functions that return markup & Fits: full framework with built-in routing and forms & Fits: framework that can be adopted step by step \\
+        \hline
+        Integration with Keycloak & Fits: keycloak-js does not depend on a framework & Fits, as React & Fits, as React \\
+        \hline
+        Lightness & Fits: covers only the interface; the routing library is chosen separately & Partly: many built-in parts and a strict structure, beyond what the project needs & Fits: small and easy to start \\
+        \hline
+        Static typing & Fits: Vite ships a React TypeScript template & Fits & Fits: Vue itself is written in TypeScript \\
+        \hline
+        Team familiarity & High & Low & Low \\
+        \hline
+    \end{tabular}
+    \caption{Comparison of UI libraries and frameworks}
+    \label{tab:frontend-framework-comparison}
+\end{table}
+}
+\nocite{react2026quick}
+\nocite{angular2026what}
+\nocite{vue2026introduction}
+\nocite{vue2026using}
+\nocite{keycloak2026javascript}
+\nocite{vite2026getting}
 
 \subsubsection{Back-end}
-% TODO
+% Sources: S2 farmora-backend (pom.xml, compose.yml, application.yml, .env.example, db/migration/V1–V5, repository/, service/).
+
+The business layer of Farmora has to keep quantities correct when several parties act on the same lot at once, let each role do only its own work, and run both on the team's machines and in the cloud. Table~\ref{tab:backend-technologies} lists the technologies the team chose for this layer.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+        \hline
+        \textbf{Component} & \textbf{Technology} & \textbf{Role in Farmora} \\
+        \hline
+        API platform & Java 21, Spring Boot 3.5.6 & Provides the REST API for the interface and validates input data \\
+        \hline
+        Security & Spring Security, OAuth2 Resource Server & Validates JWTs issued by Keycloak and enforces role-based access \\
+        \hline
+        Data access & Spring Data JPA, NamedParameterJdbcTemplate & Uses JPA for simple operations; uses hand-written SQL for complex queries and row locks \\
+        \hline
+        Identity management & Keycloak 26.3 & Handles sign-up, login, password recovery and user roles \\
+        \hline
+        Database & PostgreSQL 16 & Stores business data; runs in a container or on Neon \\
+        \hline
+        Schema management & Flyway & Applies migration files in version order when the API starts \\
+        \hline
+        Start-up & Docker Compose & Runs Keycloak, the two databases and the API together \\
+        \hline
+    \end{tabular}
+    \caption{Technologies chosen for the business layer}
+    \label{tab:backend-technologies}
+\end{table}
+}
+
+The cache, the event queue and the object storage in the architecture design are not part of this phase; attachments are currently stored on the disk of the API server.
+
+\paragraph{Selection criteria}
+
+The team chose the business-layer technologies against the following criteria:
+\begin{itemize}
+    \item \textbf{Data integrity}: transactions, row locks and constraints keep lot quantities correct when several parties reserve at once.
+    \item \textbf{Token-based access control}: JWTs issued by Keycloak are validated, and only the identity and roles in the token are trusted.
+    \item \textbf{Static typing}: data type errors are caught at compile time.
+    \item \textbf{Fit for relational data}: business data has many cross-references and conditional uniqueness rules.
+    \item \textbf{Flexible deployment}: runs in containers on the team's machines or in the cloud.
+    \item \textbf{Team familiarity}: the team already knows Spring Boot.
+\end{itemize}
+
+\paragraph{Comparison with alternatives}
+
+Table~\ref{tab:backend-framework-comparison} compares Spring Boot with NestJS, Django and FastAPI; Table~\ref{tab:database-comparison} compares PostgreSQL with MySQL and MongoDB.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+        \hline
+        \textbf{Criterion} & \textbf{Spring Boot} & \textbf{NestJS} & \textbf{Django / FastAPI} \\
+        \hline
+        Data integrity & Fits: transactions are declared with annotations on the service layer & Partly: depends on the data access library added & Partly: depends on the data access library \\
+        \hline
+        Token-based access control & Fits: built-in Resource Server, configured with the token issuer address only & Partly: needs an extra authentication library & Partly: needs an extra authentication library \\
+        \hline
+        Static typing & Fits: Java & Fits: TypeScript & Partly: FastAPI uses Python type hints \\
+        \hline
+        Team familiarity & High & Low & Low; FastAPI is used for the AI service \\
+        \hline
+    \end{tabular}
+    \caption{Comparison of API platforms}
+    \label{tab:backend-framework-comparison}
+\end{table}
+}
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+        \hline
+        \textbf{Criterion} & \textbf{PostgreSQL} & \textbf{MySQL} & \textbf{MongoDB} \\
+        \hline
+        Fit for relational data & Fits: relational data with many foreign keys & Fits: relational data & Poor fit: document data, while Farmora data has many cross-references \\
+        \hline
+        CHECK constraints & Fits: used for the quantity counters and statuses & Fits from version 8.0.16 & Not considered \\
+        \hline
+        Row locks on update & Fits: \texttt{SELECT ... FOR UPDATE} & Fits & Partly: multi-document transactions exist but cost more, and the documentation advises limiting them \\
+        \hline
+        Conditional unique indexes & Fits: indexes with a \texttt{WHERE} condition & Poor fit: the index syntax has no condition & Not considered \\
+        \hline
+        Flexible deployment & Fits: already runs on Neon & Fits & Fits \\
+        \hline
+    \end{tabular}
+    \caption{Comparison of database management systems}
+    \label{tab:database-comparison}
+\end{table}
+}
+\nocite{springboot2026spring}
+\nocite{spring2026declarative}
+\nocite{springsecurity2026oauth}
+\nocite{nestjs2026documentation}
+\nocite{django2026web}
+\nocite{fastapi2026fastapi}
+\nocite{postgresql2026constraints}
+\nocite{postgresql2026explicit}
+\nocite{postgresql2026partial}
+\nocite{mysql2026check}
+\nocite{mysql2026create}
+\nocite{mongodb2026transactions}
 
 \subsubsection{AI algorithms, technologies and models}
 \label{sec:ai-technologies}
