@@ -183,7 +183,7 @@ This group serves Farmora's staff in monitoring the platform and managing shared
 }
 
 \paragraph{AI assistant}
-This group helps users find information about the platform and about their own trades through questions and answers. Table~\ref{tab:fr-ai} lists its requirements.
+This group helps users find information about the platform and about their own trades through questions and answers, and lets them ask the assistant to act on the page for them. Table~\ref{tab:fr-ai} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
 \begin{table}[H]
@@ -198,6 +198,8 @@ This group helps users find information about the platform and about their own t
         FR-36 & Allow users to ask about their own trading data, within the permissions of their role. & All users \\
         \hline
         FR-37 & Allow users to see the sources cited in an answer. & All users \\
+        \hline
+        FR-38 & Allow users to ask the assistant to carry out actions on the page they are viewing; actions with consequences are carried out only with the user's consent. & All users \\
         \hline
     \end{tabular}
     \caption{Functional requirements: AI assistant}
@@ -216,11 +218,11 @@ This group delivers changes to users as soon as they happen, without reloading t
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
-        FR-38 & Allow users to view the market board with the clearing price and matched quantity of each product, updated right after each matching session. & All users \\
+        FR-39 & Allow users to view the market board with the clearing price and matched quantity of each product, updated right after each matching session. & All users \\
         \hline
-        FR-39 & Allow auction participants to follow the time remaining, and the supplier to follow new bids, without reloading the page. & Supplier, buyer \\
+        FR-40 & Allow auction participants to follow the time remaining, and the supplier to follow new bids, without reloading the page. & Supplier, buyer \\
         \hline
-        FR-40 & Allow suppliers and buyers to follow the status of their orders, transactions and shipments, updated as soon as it changes. & Supplier, buyer \\
+        FR-41 & Allow suppliers and buyers to follow the status of their orders, transactions and shipments, updated as soon as it changes. & Supplier, buyer \\
         \hline
     \end{tabular}
     \caption{Functional requirements: real-time market data}
@@ -239,11 +241,11 @@ This group helps the parties communicate and not miss the steps they need to act
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
-        FR-41 & Allow the parties to a transaction to message each other and the coordinator. & Supplier, buyer, coordinator \\
+        FR-42 & Allow the parties to a transaction to message each other and the coordinator. & Supplier, buyer, coordinator \\
         \hline
-        FR-42 & Allow users to receive notifications when there is something to act on and reminders of deadlines. & All users \\
+        FR-43 & Allow users to receive notifications when there is something to act on and reminders of deadlines. & All users \\
         \hline
-        FR-43 & Allow users to choose how they receive notifications. & All users \\
+        FR-44 & Allow users to choose how they receive notifications. & All users \\
         \hline
     \end{tabular}
     \caption{Functional requirements: messaging and notifications}

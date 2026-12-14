@@ -80,7 +80,7 @@ When to move material to an appendix: `01-structure.md`, "Main body vs. appendic
 
 - `\AppendixSection` prints *Phụ lục n -- Title* / *Appendix n -- Title*, adds it to the contents and numbers it automatically. Never write the number by hand.
 - Add the file to the appendix list in `common/body.tex` (`\input{\ContentDir/Appendix/Appendix_<n>}`). The order of these lines is the numbering order.
-- Inside an appendix, use `\subsection*` / `\subsubsection*` for sub-headings. Figures, tables and equations are numbered automatically as `PL<n>.<k>` (VI) / `A<n>.<k>` (EN).
+- Inside an appendix, use `\subsection*` / `\subsubsection*` for sub-headings. Figures and tables continue the report-wide sequence (1, 2, 3, ...); equations are numbered automatically as `PL<n>.<k>` (VI) / `A<n>.<k>` (EN).
 - Refer to an appendix with `Phụ lục~\ref{app:...}` / `Appendix~\ref{app:...}`.
 
 ## Code

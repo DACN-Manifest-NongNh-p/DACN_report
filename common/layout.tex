@@ -36,31 +36,28 @@
     \endgroup
 }
 
-% ---- Số hiệu hình/bảng/phương trình: chương.mục.số, reset theo từng \subsection ----
+% ---- Số hiệu hình/bảng: đánh số liên tục 1, 2, 3, ... trên toàn báo cáo, kể cả phụ lục ----
+% ---- Số hiệu phương trình: chương.mục.số, reset theo từng \subsection ----
 \makeatletter
-\renewcommand{\thefigure}{\arabic{section}.\arabic{subsection}.\arabic{figure}}
-\renewcommand{\thetable}{\arabic{section}.\arabic{subsection}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
 \renewcommand{\theequation}{\arabic{section}.\arabic{subsection}.\arabic{equation}}
-\@addtoreset{figure}{subsection}
-\@addtoreset{table}{subsection}
 \@addtoreset{equation}{subsection}
 \makeatother
 
 % ---- Appendices ----
 % \AppendixSection{Title} starts a numbered appendix: "Phụ lục n -- Title" / "Appendix n -- Title".
 % A \label right after it gives the appendix number, e.g. Phụ lục~\ref{app:api-specification}.
-% Figures/tables/equations inside are numbered PL<n>.<k> (VI) / A<n>.<k> (EN).
+% Figures and tables keep the report-wide sequence; equations inside are numbered PL<n>.<k> (VI) / A<n>.<k> (EN).
 \newcounter{appendixno}
 \newcommand{\AppendixSection}[1]{%
     \clearpage
     \refstepcounter{appendixno}%
-    \setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}%
+    \setcounter{equation}{0}%
     \section*{\LblAppendix~\theappendixno~--~#1}%
     \addcontentsline{toc}{section}{\LblAppendix~\theappendixno~--~#1}%
 }
 \newcommand{\SetAppendixNumbering}{%
-    \renewcommand{\thefigure}{\LblAppendixShort\theappendixno.\arabic{figure}}%
-    \renewcommand{\thetable}{\LblAppendixShort\theappendixno.\arabic{table}}%
     \renewcommand{\theequation}{\LblAppendixShort\theappendixno.\arabic{equation}}%
 }
 
