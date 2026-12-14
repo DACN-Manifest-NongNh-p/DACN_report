@@ -12,7 +12,7 @@ Từ những điểm đứt gãy của quy trình hiện tại, nhóm đề xu�
 \subsubsection{Tổng quan về hệ thống}
 \label{sec:system-overview}
 
-Farmora là nền tảng điều phối cung -- cầu và quản lý vòng đời giao dịch nông sản B2B, từ khi các bên được xác minh đến khi tiền hàng được đối soát và thanh toán xong. Nền tảng kết nối các nhà cung cấp (Supplier) và đơn vị thu mua (Buyer) đã được xác minh; số hóa nguồn cung theo chuỗi vùng sản xuất, kế hoạch sản xuất và lô hàng cung ứng (Supply Lot); cung cấp ba cơ chế giao dịch cùng dẫn về một giao dịch (transaction) có cấu trúc thống nhất; và lưu vết các bước sau khi chốt giao dịch, gồm hợp đồng, vận chuyển, nghiệm thu, đối soát và thanh toán.
+Farmora là nền tảng điều phối cung -- cầu và quản lý vòng đời giao dịch nông sản B2B, từ khi các bên được xác minh đến khi tiền hàng được đối soát và thanh toán xong. Nền tảng kết nối các nhà cung cấp (Supplier) và đơn vị thu mua (Buyer) đã được xác minh; số hóa nguồn cung theo chuỗi vùng sản xuất, kế hoạch sản xuất và lô hàng cung ứng (Supply Lot); cung cấp ba cơ chế giao dịch cùng dẫn về một giao dịch (transaction) có cấu trúc thống nhất; và lưu vết các bước sau khi chốt giao dịch, gồm hợp đồng, vận chuyển, nghiệm thu, đối soát và thanh toán. Mỗi thay đổi về giá, kết quả giao dịch và tiến độ thực hiện được đưa tới các bên liên quan ngay khi xảy ra.
 
 Hệ thống hướng đến năm mục tiêu nghiệp vụ:
 \begin{itemize}
@@ -45,6 +45,8 @@ Farmora được định vị là nền tảng điều phối thông tin, quy tr
         \hline
         Đối soát và thanh toán & Tính giá trị đối soát và các khoản điều chỉnh đã thống nhất; theo dõi nghĩa vụ thanh toán theo đợt; lưu khai báo thanh toán và xác nhận đã nhận tiền & Không xử lý dòng tiền, không giữ tiền ký quỹ; không tích hợp cổng thanh toán hay ngân hàng; không phát hành hóa đơn điện tử \\
         \hline
+        Cập nhật dữ liệu & Đẩy tới người dùng giá khớp sau mỗi phiên; thời gian còn lại và giá đặt của phiên đấu giá; trạng thái lệnh, giao dịch và chuyến hàng; thông báo nhận hàng và nghiệm thu & Thay đổi cấu hình và nội dung do quản trị viên cập nhật không được đẩy tới các trang đang mở; người dùng thấy ở lần tải trang sau \\
+        \hline
     \end{tabular}
     \caption{Phạm vi của hệ thống Farmora}
     \label{tab:system-scope}
@@ -71,6 +73,34 @@ Hình~\ref{fig:functional-overview} tổng hợp chín nhóm chức năng chính
     \item \textbf{Dữ liệu thị trường thời gian thực:} đẩy tới người dùng giá khớp và khối lượng sau mỗi phiên, thời gian còn lại của phiên đấu giá và trạng thái lệnh của chính người dùng mà không cần tải lại trang.
     \item \textbf{Liên lạc và thông báo:} nhắn tin giữa các bên và với điều phối viên; thông báo và nhắc hạn cho các bước cần xử lý; cho phép người dùng cài đặt cách nhận thông báo.
 \end{itemize}
+
+Yếu tố thời gian thực của Farmora nằm ở cách dữ liệu đến với người dùng: khi một dữ liệu thay đổi, hệ thống chủ động đẩy thay đổi đó tới những người được phép xem, thay vì chờ người dùng tải lại trang. Nhờ vậy, các bên ra quyết định trên cùng một trạng thái mới nhất của thị trường và của giao dịch. Với khớp lệnh, các lệnh được khớp theo phiên chứ không khớp liên tục, nên thời gian thực ở đây có nghĩa là kết quả của mỗi phiên được công bố ngay khi phiên kết thúc. Mỗi người dùng chỉ nhận dữ liệu trong phạm vi được xem: dữ liệu thị trường chung được công bố cho mọi người, còn lệnh, giá đặt và giao dịch chỉ đến với các bên liên quan. Bảng~\ref{tab:realtime-data} liệt kê các dữ liệu được cập nhật theo thời gian thực.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+        \hline
+        \textbf{Dữ liệu} & \textbf{Người nhận} & \textbf{Thời điểm cập nhật} \\
+        \hline
+        Giá khớp và khối lượng khớp của từng mặt hàng & Mọi người dùng & Ngay khi mỗi phiên khớp lệnh kết thúc \\
+        \hline
+        Thời gian còn lại của phiên đấu giá & Nhà cung cấp tổ chức phiên và các đơn vị thu mua tham gia & Liên tục trong suốt phiên \\
+        \hline
+        Giá đặt trong phiên đấu giá & Nhà cung cấp tổ chức phiên & Khi có giá đặt mới hoặc giá đặt được cập nhật \\
+        \hline
+        Trạng thái lệnh và giao dịch & Người đặt lệnh và hai bên của giao dịch & Khi lệnh được khớp, giao dịch được xác nhận hoặc chuyển trạng thái \\
+        \hline
+        Trạng thái chuyến hàng & Hai bên của giao dịch & Khi có mốc tiến độ hoặc sự cố mới \\
+        \hline
+        Thông báo nhận hàng, kết quả nghiệm thu và sai lệch & Nhà cung cấp & Trong vòng 5 giây kể từ khi đơn vị thu mua ghi nhận \\
+        \hline
+    \end{tabular}
+    \caption{Các dữ liệu được cập nhật theo thời gian thực trên Farmora}
+    \label{tab:realtime-data}
+\end{table}
+}
 
 \subsubsection{Người dùng hệ thống}
 \label{sec:system-users}
@@ -140,10 +170,10 @@ Mỗi giai đoạn dưới đây được trình bày qua mục tiêu và các b
     \item \textbf{Thu mua do đơn vị thu mua khởi xướng.} Đơn vị thu mua đăng nhu cầu, các nhà cung cấp gửi đề xuất; đơn vị thu mua đánh giá, thương lượng và chọn một hoặc nhiều nhà cung cấp. Cơ chế này phù hợp khi cần số lượng lớn hoặc có yêu cầu riêng về quy cách và lịch giao.\newline
     \textit{Các bên liên quan:} đơn vị thu mua, nhà cung cấp.
 
-    \item \textbf{Đấu giá do nhà cung cấp tổ chức.} Nhà cung cấp mở phiên đấu giá trên một lô hàng, các đơn vị thu mua trả giá tăng dần; khi phiên kết thúc, nhà cung cấp chọn bên mua. Cơ chế này phù hợp với hàng chất lượng đặc biệt, hàng đầu mùa hoặc nguồn cung khan hiếm.\newline
+    \item \textbf{Đấu giá do nhà cung cấp tổ chức.} Nhà cung cấp mở phiên đấu giá trên một lô hàng, các đơn vị thu mua trả giá tăng dần trong khi thời gian còn lại của phiên được cập nhật trực tiếp; khi phiên kết thúc, nhà cung cấp chọn bên mua. Cơ chế này phù hợp với hàng chất lượng đặc biệt, hàng đầu mùa hoặc nguồn cung khan hiếm.\newline
     \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua.
 
-    \item \textbf{Khớp lệnh nông sản theo phiên.} Đơn vị thu mua đặt lệnh mua, nhà cung cấp đặt lệnh bán; hệ thống khớp các lệnh theo từng phiên trong ngày với một giá khớp chung. Cơ chế này phù hợp với nông sản đã chuẩn hóa theo loại, hạng chất lượng và vùng giao nhận.\newline
+    \item \textbf{Khớp lệnh nông sản theo phiên.} Đơn vị thu mua đặt lệnh mua, nhà cung cấp đặt lệnh bán; hệ thống khớp các lệnh theo từng phiên trong ngày với một giá khớp chung, và kết quả được công bố ngay khi phiên kết thúc. Cơ chế này phù hợp với nông sản đã chuẩn hóa theo loại, hạng chất lượng và vùng giao nhận.\newline
     \textit{Các bên liên quan:} đơn vị thu mua, nhà cung cấp, điều phối viên (giám sát phiên).
 
     \item \textbf{Xác lập giao dịch.} Kết quả của cơ chế nào cũng chỉ trở thành giao dịch khi được xác nhận trong thời hạn quy định. Giao dịch ghi lại lô hàng, đối tác, đơn giá và số lượng đã chốt, làm điểm xuất phát cho các bước sau.\newline
@@ -167,10 +197,10 @@ Mỗi giai đoạn dưới đây được trình bày qua mục tiêu và các b
     \item \textbf{Lập kế hoạch vận chuyển.} Bên chịu trách nhiệm vận chuyển theo hợp đồng lập kế hoạch cho từng chuyến hàng, bên còn lại xem xét và xác nhận. Khi cần thuê xe, hai bên tra cứu danh bạ đơn vị vận tải và tự liên hệ bên ngoài nền tảng.\newline
     \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua, đơn vị vận tải, điều phối viên (quản lý danh bạ).
 
-    \item \textbf{Theo dõi vận chuyển và xử lý sự cố.} Các bên cập nhật các mốc của chuyến hàng từ khi khởi hành đến khi xe đến điểm giao. Khi có sự cố, các bên báo cáo kèm bằng chứng và thống nhất cách khắc phục.\newline
+    \item \textbf{Theo dõi vận chuyển và xử lý sự cố.} Các bên cập nhật các mốc của chuyến hàng từ khi khởi hành đến khi xe đến điểm giao, và mỗi mốc mới hiển thị ngay cho cả hai bên. Khi có sự cố, các bên báo cáo kèm bằng chứng và thống nhất cách khắc phục.\newline
     \textit{Các bên liên quan:} nhà cung cấp, đơn vị thu mua, đơn vị vận tải, điều phối viên (khi có sự cố).
 
-    \item \textbf{Giao nhận và nghiệm thu.} Đơn vị thu mua nhận hàng, ghi khối lượng thực giao và đối chiếu với tiêu chí nghiệm thu trong hợp đồng, rồi chấp nhận toàn bộ, chấp nhận một phần hoặc từ chối. Khi có sai lệch, hai bên thương lượng cách xử lý như giảm giá, giao bổ sung hoặc trả hàng.\newline
+    \item \textbf{Giao nhận và nghiệm thu.} Đơn vị thu mua nhận hàng, ghi khối lượng thực giao và đối chiếu với tiêu chí nghiệm thu trong hợp đồng, rồi chấp nhận toàn bộ, chấp nhận một phần hoặc từ chối; nhà cung cấp được thông báo ngay khi có kết quả. Khi có sai lệch, hai bên thương lượng cách xử lý như giảm giá, giao bổ sung hoặc trả hàng.\newline
     \textit{Các bên liên quan:} đơn vị thu mua, nhà cung cấp, đơn vị kiểm định độc lập (khi được thuê), điều phối viên (khi có tranh chấp).
 \end{enumerate}
 

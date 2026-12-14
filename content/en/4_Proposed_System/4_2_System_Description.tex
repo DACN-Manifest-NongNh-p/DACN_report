@@ -12,7 +12,7 @@ From the breaks in the current process, the team proposes Farmora, a digital pla
 \subsubsection{System overview}
 \label{sec:system-overview}
 
-Farmora is a platform that coordinates supply and demand and manages the lifecycle of B2B agricultural trades, from the moment the parties are verified until the payment has been settled and made. The platform connects verified suppliers and buyers; digitizes supply along the chain of production area, production plan and supply lot; offers three trading mechanisms that all lead to one transaction with a common structure; and keeps a record of the steps after the trade is closed, namely contract, transport, acceptance, settlement and payment.
+Farmora is a platform that coordinates supply and demand and manages the lifecycle of B2B agricultural trades, from the moment the parties are verified until the payment has been settled and made. The platform connects verified suppliers and buyers; digitizes supply along the chain of production area, production plan and supply lot; offers three trading mechanisms that all lead to one transaction with a common structure; and keeps a record of the steps after the trade is closed, namely contract, transport, acceptance, settlement and payment. Each change in prices, trade results and execution progress is delivered to the parties involved as soon as it happens.
 
 The system pursues five business objectives:
 \begin{itemize}
@@ -45,6 +45,8 @@ Farmora is positioned as a platform that coordinates information, processes and 
         \hline
         Settlement and payment & Calculate the settlement amount and agreed adjustments; track payment obligations by installment; record payment declarations and confirmations of receipt & Does not handle money flows or hold escrow; no payment gateway or bank integration; no e-invoicing \\
         \hline
+        Data updates & Push to users the clearing price after each session; the time remaining and bids of auctions; the status of orders, transactions and shipments; notifications of receipt and acceptance & Configuration and content changes made by the admin are not pushed to open pages; users see them on the next page load \\
+        \hline
     \end{tabular}
     \caption{Scope of the Farmora system}
     \label{tab:system-scope}
@@ -71,6 +73,34 @@ Figure~\ref{fig:functional-overview} brings together the nine main function grou
     \item \textbf{Real-time market data:} pushes to users the clearing prices and volumes after each session, the time left in an auction and the status of their own orders, without reloading the page.
     \item \textbf{Messaging and notifications:} messages between the parties and with the coordinator; notifications and deadline reminders for pending steps; settings for how users receive notifications.
 \end{itemize}
+
+Farmora's real-time aspect lies in how data reaches users: when a piece of data changes, the system pushes the change to the people allowed to see it, instead of waiting for them to reload the page. As a result, all parties make decisions on the same latest state of the market and of the trade. In order matching, orders are matched in sessions rather than continuously, so real time here means that the result of each session is published as soon as the session ends. Each user receives only the data within their scope: shared market data is published to everyone, while orders, bids and transactions reach only the parties involved. Table~\ref{tab:realtime-data} lists the data that is updated in real time.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+        \hline
+        \textbf{Data} & \textbf{Recipients} & \textbf{When it is updated} \\
+        \hline
+        Clearing price and matched quantity of each product & All users & As soon as each matching session ends \\
+        \hline
+        Time remaining in an auction & The supplier running the auction and the participating buyers & Continuously throughout the auction \\
+        \hline
+        Bids in an auction & The supplier running the auction & When a bid is placed or updated \\
+        \hline
+        Status of orders and transactions & The order owner and both sides of the transaction & When an order is matched, a transaction is confirmed or its status changes \\
+        \hline
+        Shipment status & Both sides of the transaction & When a new milestone or incident is recorded \\
+        \hline
+        Notifications of receipt, acceptance results and discrepancies & The supplier & Within 5 seconds of the buyer recording them \\
+        \hline
+    \end{tabular}
+    \caption{Data updated in real time on Farmora}
+    \label{tab:realtime-data}
+\end{table}
+}
 
 \subsubsection{System users}
 \label{sec:system-users}
@@ -140,10 +170,10 @@ Each stage below is presented through its goal and its steps; each step gives it
     \item \textbf{Buyer-led procurement.} The buyer posts a demand and suppliers send proposals; the buyer evaluates them, negotiates and chooses one or more suppliers. This mechanism suits a large quantity or specific requirements on specifications and delivery schedule.\newline
     \textit{Parties involved:} buyer, supplier.
 
-    \item \textbf{Supplier-led auction.} The supplier opens an auction on a lot and buyers place increasing bids; when the auction ends, the supplier chooses the buyer. This mechanism suits goods of special quality, early-season produce or scarce supply.\newline
+    \item \textbf{Supplier-led auction.} The supplier opens an auction on a lot and buyers place increasing bids while the time remaining is updated live; when the auction ends, the supplier chooses the buyer. This mechanism suits goods of special quality, early-season produce or scarce supply.\newline
     \textit{Parties involved:} supplier, buyer.
 
-    \item \textbf{Agricultural order matching.} Buyers place buy orders and suppliers place sell orders; the system matches the orders in sessions during the day at a common clearing price. This mechanism suits produce standardized by type, quality grade and delivery zone.\newline
+    \item \textbf{Agricultural order matching.} Buyers place buy orders and suppliers place sell orders; the system matches the orders in sessions during the day at a common clearing price, and the result is published as soon as the session ends. This mechanism suits produce standardized by type, quality grade and delivery zone.\newline
     \textit{Parties involved:} buyer, supplier, coordinator (session monitoring).
 
     \item \textbf{Transaction establishment.} Whatever the mechanism, a result becomes a transaction only when it is confirmed within the set deadline. The transaction records the agreed lot, counterparties, unit price and quantity, and is the starting point for the steps that follow.\newline
@@ -167,10 +197,10 @@ Each stage below is presented through its goal and its steps; each step gives it
     \item \textbf{Transportation planning.} The side responsible for transport under the contract plans each shipment, and the other side reviews and confirms the plan. When a vehicle must be hired, the two sides look up the logistics partner directory and contact the partner outside the platform.\newline
     \textit{Parties involved:} supplier, buyer, logistics partner, coordinator (directory management).
 
-    \item \textbf{Transportation tracking and incident management.} The parties update the milestones of the shipment from departure until the vehicle reaches the delivery point. When an incident occurs, they report it with evidence and agree on how to resolve it.\newline
+    \item \textbf{Transportation tracking and incident management.} The parties update the milestones of the shipment from departure until the vehicle reaches the delivery point, and each new milestone is shown to both sides at once. When an incident occurs, they report it with evidence and agree on how to resolve it.\newline
     \textit{Parties involved:} supplier, buyer, logistics partner, coordinator (for incidents).
 
-    \item \textbf{Delivery and acceptance.} The buyer receives the goods, records the quantity delivered and checks it against the acceptance criteria in the contract, then accepts all, accepts part or rejects. When there is a discrepancy, both sides negotiate how to handle it, such as a price reduction, an additional delivery or a return.\newline
+    \item \textbf{Delivery and acceptance.} The buyer receives the goods, records the quantity delivered and checks it against the acceptance criteria in the contract, then accepts all, accepts part or rejects; the supplier is notified as soon as there is a result. When there is a discrepancy, both sides negotiate how to handle it, such as a price reduction, an additional delivery or a return.\newline
     \textit{Parties involved:} buyer, supplier, independent inspector (when hired), coordinator (for disputes).
 \end{enumerate}
 
