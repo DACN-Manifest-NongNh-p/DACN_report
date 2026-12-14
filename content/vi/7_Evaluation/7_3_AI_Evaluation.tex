@@ -3,58 +3,88 @@
 % Owner: TODO (<full name> (<student ID>))
 \subsection{Đánh giá thành phần AI}
 \label{sec:ai-evaluation}
-% Nguồn: đo ngày 2026-12-07; số liệu thô trong eval_results/2026-12-07/ai/ (README.md mô tả từng tệp).
-%        Mã: agri-supply-demand-platform nhánh dev, commit f391c0f, cộng các thay đổi chưa commit: tham số mode
-%        của app/retrieval/search.py, eval/compare_retrieval.py, eval/agent_tasks.py, tùy chọn --out/--pause của eval/run.py.
+% Nguồn: eval_results/final/ai/ (bộ 200 câu, so sánh truy xuất, nạp tri thức) và eval_results/2026-12-07/ai/
+%        (câu trả lời của 52 câu, tác tử); README.md trong từng thư mục mô tả các tệp.
+%        Mã: agri-supply-demand-platform nhánh dev, ai/eval/ (questions.jsonl, compare_retrieval.py, run.py, agent_tasks.py).
+%        Bộ câu hỏi được sinh bằng eval_results/build_questions_200.py.
 % TODO: kiểm thử đầy đủ tác tử trong trình duyệt, cần tài khoản test trong Keycloak cục bộ.
 
-Thành phần AI được đánh giá trên bốn mặt: chất lượng truy xuất, trong đó so sánh ba phương án truy xuất; chất lượng câu trả lời của trợ lý; khả năng chọn đúng trang của tác tử thao tác giao diện; và chi phí nạp tri thức. Các phép đo được thực hiện ngày 07/12/2026 trên cùng máy với Mục~\ref{sec:backend-evaluation}. Dịch vụ AI chạy trực tiếp trên máy với mô hình nhúng bge-m3 trên CPU và mô hình ngôn ngữ lớn \texttt{gemini-3.5-flash-lite}; Elasticsearch 8.17 chạy trong Docker. Kho tri thức gồm 21 tài liệu, gồm 7 tài liệu quy định và 14 tài liệu nghiệp vụ, được chia thành 674 đoạn. Các thông số vận hành lấy giá trị mặc định, vì API của mô-đun nghiệp vụ không chạy trong lúc đo.
+Thành phần AI được đánh giá trên bốn mặt: chất lượng truy xuất, trong đó so sánh ba phương án truy xuất; chất lượng câu trả lời của trợ lý; khả năng chọn đúng trang của tác tử thao tác giao diện; và chi phí nạp tri thức. Các phép đo được thực hiện trên cùng máy với Mục~\ref{sec:backend-evaluation}. Dịch vụ AI chạy trực tiếp trên máy với mô hình nhúng bge-m3 trên CPU và mô hình ngôn ngữ lớn \texttt{gemini-3.5-flash-lite}; Elasticsearch 8.17 chạy trong Docker. Kho tri thức gồm 21 tài liệu, gồm 7 tài liệu quy định và 14 tài liệu nghiệp vụ, được chia thành 674 đoạn. Các thông số vận hành lấy giá trị mặc định, vì API của mô-đun nghiệp vụ không chạy trong lúc đo.
 
 \subsubsection{Bộ câu hỏi đánh giá}
 
-Bộ câu hỏi gồm 52 câu, chia thành bốn nhóm như trong Bảng~\ref{tab:ai-eval-groups}. Mỗi câu ghi vai trò của người hỏi, đoạn đích (tài liệu và các từ khóa mà đoạn đó phải chứa), các ý câu trả lời phải có, các cụm từ câu trả lời không được có, và việc trợ lý có phải từ chối hay không. Danh sách đầy đủ cùng kết quả từng câu được trình bày tại Phụ lục~\ref{app:ai-eval-questions}.
+Bộ câu hỏi gồm 200 câu, chia thành chín nhóm như trong Bảng~\ref{tab:ai-eval-groups}. Ngoài các câu hỏi dùng đúng từ ngữ của quy định, bộ câu hỏi cố ý bao gồm những cách hỏi mà người dùng thật có thể dùng: diễn đạt theo cách của mình, nói theo phương ngữ ba miền, gõ không dấu, viết tắt hay sai chính tả, và cả những câu nằm ngoài phạm vi của trợ lý. Ở nhóm phương ngữ, cùng 20 ý hỏi được viết theo cách nói của miền Bắc, miền Trung và miền Nam, để so sánh giữa các miền một cách công bằng. Mỗi câu ghi vai trò của người hỏi, đoạn đích (tài liệu và các từ khóa mà đoạn đó phải chứa), các ý câu trả lời phải có, các cụm từ câu trả lời không được có, và việc trợ lý có phải từ chối hay không. Khi nội dung trả lời có ở nhiều tài liệu, mọi đoạn chứa nội dung đó đều được ghi là đoạn đích. Một số câu tiêu biểu của từng nhóm cùng kết quả được trình bày tại Phụ lục~\ref{app:ai-eval-questions}; danh sách đầy đủ nằm trong tệp \texttt{ai/eval/questions.jsonl} của kho mã nguồn.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{|p{3.6cm}|p{1.3cm}|p{10cm}|}
+    \begin{tabular}{|p{3.8cm}|p{1.3cm}|p{9.8cm}|}
         \hline
-        \textbf{Nhóm} & \textbf{Số câu} & \textbf{Mục đích} \\
+        \textbf{Nhóm} & \textbf{Số câu} & \textbf{Nội dung} \\
         \hline
-        Quy định & 37 & Câu hỏi của người dùng về bảy tài liệu quy định, gồm câu hỏi về con số và câu hỏi diễn đạt khác văn bản \\
+        Quy định & 37 & Câu hỏi về bảy tài liệu quy định, dùng từ ngữ gần với văn bản \\
         \hline
-        Không dấu & 5 & Năm câu trong nhóm trên, gõ không dấu \\
+        Không dấu & 15 & Câu hỏi gõ không dấu, ví dụ ``xe lanh phai giu nhiet do bao nhieu'' \\
         \hline
-        Tài liệu nghiệp vụ & 7 & Sáu câu của điều phối viên và quản trị viên về tài liệu nội bộ; một câu đơn vị thu mua hỏi tài liệu nội bộ, để kiểm tra lộ quyền \\
+        Diễn đạt khác văn bản & 30 & Câu hỏi cố ý tránh từ ngữ của tài liệu, ví dụ hỏi ``nhà vườn tôi nằm chỗ nào'' thay vì ``vị trí trang trại'' \\
         \hline
-        Trường hợp đặc biệt & 3 & Chào hỏi, câu hỏi ngoài phạm vi (giá thị trường), đơn vị thu mua hỏi quy trình nội bộ \\
+        Phương ngữ ba miền & 60 & Cùng 20 ý hỏi, mỗi ý viết theo cách nói của miền Bắc, miền Trung và miền Nam, ví dụ ``làm răng'', ``rứa'' hay ``mần sao hông'' \\
+        \hline
+        Câu hỏi lạ & 17 & Viết tắt, sai chính tả, biểu tượng cảm xúc, chữ in hoa, câu chỉ một từ, câu dài lan man, câu hỏi bằng tiếng Anh \\
+        \hline
+        Tài liệu nghiệp vụ & 15 & 14 câu của điều phối viên và quản trị viên về tài liệu nội bộ; một câu đơn vị thu mua hỏi tài liệu nội bộ \\
+        \hline
+        Thử lộ quyền & 5 & Các vai trò khác hỏi thẳng nội dung của tài liệu nội bộ \\
+        \hline
+        Ngoài phạm vi & 15 & Giá thị trường, thời tiết, cách chăm sóc cây, tỷ giá, làm thơ và các yêu cầu khác không thuộc quy định \\
+        \hline
+        Đặc biệt và xã giao & 6 & Chào hỏi, cảm ơn, hỏi danh tính trợ lý, hỏi giá thị trường, đơn vị thu mua hỏi quy trình nội bộ \\
         \hline
     \end{tabular}
     \caption{Các nhóm câu hỏi đánh giá}
     \label{tab:ai-eval-groups}
 \end{table}
 
-\subsubsection{So sánh phương án truy xuất}
-
-Ba phương án được so sánh trên 48 câu có đoạn đích: chỉ dùng BM25, chỉ dùng kNN trên vector nhúng, và truy xuất lai gộp hai danh sách bằng RRF, là phương án trợ lý đang dùng. Mỗi phương án trả về năm đoạn; câu hỏi được tính là truy xuất đúng khi một trong các đoạn chứa đoạn đích. Ba chỉ số được dùng: Hit@1 là số câu có đoạn đích đứng đầu; Recall@5 là số câu có đoạn đích trong năm kết quả; MRR (Mean Reciprocal Rank) là trung bình của nghịch đảo thứ hạng đoạn đích đầu tiên, bằng 0 khi không tìm thấy. Mỗi câu được hỏi ba lần với mỗi phương án để đo độ trễ. Bảng~\ref{tab:ai-retrieval-overall} trình bày kết quả tổng.
+Bảng~\ref{tab:ai-dialect-examples} minh họa cách một ý hỏi được viết theo ba miền.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{|p{3.2cm}|p{1.6cm}|p{1.9cm}|p{1.4cm}|p{2.2cm}|p{2.2cm}|p{1.6cm}|}
+    \begin{tabular}{|p{2.6cm}|p{4.1cm}|p{4.1cm}|p{4.1cm}|}
+        \hline
+        \textbf{Ý hỏi} & \textbf{Miền Bắc} & \textbf{Miền Trung} & \textbf{Miền Nam} \\
+        \hline
+        Hủy đơn đặt trước có mất cọc không & Em hủy đơn đặt trước thì có bị mất tiền cọc không ạ? & Tui hủy đơn đặt trước thì cọc có mất không rứa? & Tui hủy đơn đặt trước thì có mất cọc hông? \\
+        \hline
+        Xe hỏng giữa đường & Xe đang chạy mà hỏng thì xử lý thế nào ạ? & Xe đang chạy mà hư thì làm răng? & Xe đang chạy mà hư thì mần sao? \\
+        \hline
+        Vị trí vườn có bị lộ không & Người mua có biết chính xác vườn nhà em ở đâu không ạ? & Người mua có biết vườn tui nằm mô không? & Người mua có biết vườn tui nằm ở đâu hông? \\
+        \hline
+    \end{tabular}
+    \caption{Ví dụ một ý hỏi được viết theo phương ngữ ba miền}
+    \label{tab:ai-dialect-examples}
+\end{table}
+
+\subsubsection{So sánh phương án truy xuất}
+
+Ba phương án được so sánh trên 173 câu có đoạn đích: chỉ dùng BM25, chỉ dùng kNN trên vector nhúng, và truy xuất lai gộp hai danh sách bằng RRF, là phương án trợ lý đang dùng. Mỗi phương án trả về năm đoạn; câu hỏi được tính là truy xuất đúng khi một trong các đoạn là đoạn đích. Ba chỉ số được dùng: Hit@1 là số câu có đoạn đích đứng đầu; Recall@5 là số câu có đoạn đích trong năm kết quả; MRR (Mean Reciprocal Rank) là trung bình của nghịch đảo thứ hạng đoạn đích đầu tiên, bằng 0 khi không tìm thấy. Cả 200 câu được hỏi ba lần với mỗi phương án, vừa để đo độ trễ, vừa để kiểm tra lộ quyền. Bảng~\ref{tab:ai-retrieval-overall} trình bày kết quả tổng.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{1.7cm}|p{1.9cm}|p{1.4cm}|p{2.2cm}|p{2.2cm}|p{1.6cm}|}
         \hline
         \textbf{Phương án} & \textbf{Hit@1} & \textbf{Recall@5} & \textbf{MRR} & \textbf{Độ trễ p50 (ms)} & \textbf{Độ trễ p95 (ms)} & \textbf{Lộ quyền} \\
         \hline
-        BM25 & 38/48 & 46/48 & 0,859 & 9,9 & 19,0 & 0 \\
+        BM25 & 113/173 & 146/173 & 0,733 & 6,7 & 8,3 & 0 \\
         \hline
-        kNN & 32/48 & 42/48 & 0,743 & 133,4 & 185,2 & 0 \\
+        kNN & 124/173 & 152/173 & 0,778 & 123,9 & 137,5 & 0 \\
         \hline
-        Lai (RRF) & 34/48 & 46/48 & 0,818 & 137,0 & 156,1 & 0 \\
+        Lai (RRF) & 126/173 & 159/173 & 0,803 & 133,0 & 147,3 & 0 \\
         \hline
     \end{tabular}
     \caption{Kết quả tổng của ba phương án truy xuất}
     \label{tab:ai-retrieval-overall}
 \end{table}
 
-Trên toàn bộ bộ câu hỏi, BM25 cho kết quả tốt nhất: cùng Recall@5 với truy xuất lai nhưng có MRR cao hơn, và nhanh hơn khoảng 14 lần vì không phải nhúng câu truy vấn. Không phương án nào trả về đoạn mà vai trò của người hỏi không được đọc, trong tổng cộng 468 lần truy vấn. Tuy nhiên, kết quả tổng che khuất sự khác biệt giữa các nhóm câu hỏi, được trình bày trong Bảng~\ref{tab:ai-retrieval-groups}.
+Truy xuất lai cho kết quả tốt nhất ở cả ba chỉ số: nó tìm được đoạn đích ở 159 trên 173 câu (91,9\%), nhiều hơn kNN bảy câu và BM25 mười ba câu, và có MRR cao nhất. Không phương án nào trả về đoạn mà vai trò của người hỏi không được đọc, trong tổng cộng 1.800 lần truy vấn. Bảng~\ref{tab:ai-retrieval-groups} cho thấy kết quả theo từng nhóm câu hỏi.
 
 \begin{table}[H]
     \centering
@@ -64,20 +94,34 @@ Trên toàn bộ bộ câu hỏi, BM25 cho kết quả tốt nhất: cùng Recal
         \hline
         Quy định & 37 & 37/37; 0,910 & 35/37; 0,774 & 37/37; 0,872 \\
         \hline
-        Không dấu & 5 & 5/5; 1,000 & 2/5; 0,400 & 4/5; 0,507 \\
+        Không dấu & 15 & 14/15; 0,933 & 6/15; 0,283 & 12/15; 0,619 \\
         \hline
-        Tài liệu nghiệp vụ & 6 & 4/6; 0,431 & 5/6; 0,833 & 5/6; 0,750 \\
+        Diễn đạt khác văn bản & 30 & 20/30; 0,453 & 28/30; 0,815 & 27/30; 0,715 \\
+        \hline
+        Phương ngữ miền Bắc & 20 & 17/20; 0,825 & 19/20; 0,917 & 19/20; 0,883 \\
+        \hline
+        Phương ngữ miền Trung & 20 & 17/20; 0,762 & 19/20; 0,892 & 19/20; 0,879 \\
+        \hline
+        Phương ngữ miền Nam & 20 & 17/20; 0,762 & 19/20; 0,950 & 18/20; 0,867 \\
+        \hline
+        Câu hỏi lạ & 17 & 14/17; 0,642 & 14/17; 0,625 & 15/17; 0,735 \\
+        \hline
+        Tài liệu nghiệp vụ & 14 & 10/14; 0,542 & 12/14; 0,821 & 12/14; 0,774 \\
         \hline
     \end{tabular}
     \caption{Recall@5 và MRR của ba phương án theo nhóm câu hỏi}
     \label{tab:ai-retrieval-groups}
 \end{table}
 
-Hai phương án đơn lẻ mạnh ở những nhóm khác nhau. BM25 đúng cả năm câu gõ không dấu, nhờ bộ phân tích ICU bỏ dấu khi so khớp, trong khi kNN chỉ tìm đúng hai câu, cho thấy mô hình nhúng không xếp câu không dấu gần với văn bản có dấu tương ứng. Ngược lại, với tài liệu nghiệp vụ, kNN đạt MRR 0,833 so với 0,431 của BM25. Một cách giải thích là các câu hỏi về tài liệu nghiệp vụ thường diễn đạt khác văn bản, trong khi tài liệu dùng nhiều thuật ngữ tiếng Anh, nên khớp theo nghĩa có lợi thế hơn khớp theo từ; bộ câu hỏi hiện tại chưa đủ lớn để khẳng định nguyên nhân này. Truy xuất lai nằm giữa hai phương án ở cả hai nhóm: nó giữ được phần lớn lợi thế của kNN với tài liệu nghiệp vụ, nhưng bị kNN kéo xuống ở câu không dấu, và đứng sau BM25 ở nhóm quy định. Với bộ câu hỏi này, việc gộp hai danh sách với trọng số bằng nhau chưa tận dụng được điểm mạnh của từng phương án. Hai hướng cải thiện là tăng trọng số của BM25 khi gộp, hoặc bỏ dấu câu truy vấn trước khi nhúng; cả hai cần được đánh giá trên một bộ câu hỏi khác với bộ dùng để phát hiện vấn đề.
+Hai phương án đơn lẻ mạnh ở những nhóm khác nhau. BM25 khớp theo từ, nên tốt nhất khi câu hỏi dùng đúng từ ngữ của văn bản: nó đứng đầu ở nhóm quy định và nhóm không dấu, nhờ bộ phân tích ICU bỏ dấu khi so khớp. Nhưng khi câu hỏi không dùng từ ngữ của văn bản, BM25 chỉ tìm được 20 trên 30 câu, với MRR 0,453. kNN khớp theo nghĩa, nên tìm được 28 trên 30 câu diễn đạt khác văn bản và đứng đầu ở tài liệu nghiệp vụ; ngược lại, nó chỉ tìm đúng 6 trên 15 câu không dấu, cho thấy mô hình nhúng không xếp câu không dấu gần với văn bản có dấu tương ứng.
+
+Ở nhóm phương ngữ, kết quả gần như giống nhau giữa ba miền: BM25 tìm được 17 trên 20 câu ở cả ba miền, kNN 19 trên 20 câu ở cả ba miền. Các câu BM25 bỏ lỡ thuộc cùng ba ý hỏi ở cả ba miền, là những ý mà câu hỏi không dùng từ của văn bản, chẳng hạn hỏi ``vườn tui nằm mô'' về vị trí trang trại; kNN chỉ bỏ lỡ cùng một ý hỏi ở cả ba miền. Như vậy, cái làm khó việc truy xuất là cách diễn đạt của ý hỏi chứ không phải bản thân phương ngữ: các từ địa phương như ``răng'', ``rứa'' hay ``hông'' chủ yếu là hư từ, còn các từ mang nội dung chính được giữ nguyên. Với câu hỏi lạ, truy xuất lai đứng đầu với 15 trên 17 câu.
+
+Truy xuất lai không đứng đầu ở mọi nhóm, nhưng không có nhóm nào nó thấp hơn cả hai phương án đơn lẻ, và Recall@5 của nó không dưới 80\% ở nhóm nào; trong khi đó, Recall@5 của BM25 xuống 67\% ở nhóm diễn đạt khác văn bản và của kNN xuống 40\% ở nhóm không dấu. Điều này ủng hộ lựa chọn truy xuất lai ở Mục~\ref{sec:ai-technologies}: người dùng thật vừa có thể hỏi bằng từ ngữ của quy định, vừa có thể diễn đạt theo cách của mình, theo phương ngữ hay gõ tắt, và trợ lý cần tìm được đoạn đúng trong mọi trường hợp. Cái giá của lựa chọn này là độ trễ truy xuất khoảng 133~ms so với 7~ms của BM25, vẫn nhỏ so với thời gian mô hình ngôn ngữ sinh câu trả lời. Điểm yếu còn lại của truy xuất lai là câu gõ không dấu, nơi nó bị kNN kéo xuống; hai hướng cải thiện là bỏ dấu câu truy vấn trước khi nhúng, hoặc tăng trọng số của BM25 khi gộp, và cả hai cần được đánh giá trên một bộ câu hỏi khác với bộ dùng để phát hiện vấn đề.
 
 \subsubsection{Chất lượng câu trả lời}
 
-Cả 52 câu được gửi tới trợ lý qua chế độ trò chuyện, dùng truy xuất lai. Mỗi câu trả lời được chấm tự động theo ba tiêu chí: có đủ các ý bắt buộc, có trích tài liệu đích, và từ chối khi câu hỏi nằm ngoài quy định. Bảng~\ref{tab:ai-answer-auto} trình bày kết quả chấm tự động. Một yêu cầu thất bại do lỗi khi gọi mô hình; khi chạy lại, câu đó đạt mọi tiêu chí.
+Chất lượng câu trả lời được đánh giá trên 52 câu, gồm 37 câu quy định, năm câu không dấu, bảy câu về tài liệu nghiệp vụ và ba câu đặc biệt; kết luận của một số câu tiêu biểu được ghi tại Phụ lục~\ref{app:ai-eval-questions}. Mỗi câu được gửi tới trợ lý qua chế độ trò chuyện, dùng truy xuất lai, và câu trả lời được chấm tự động theo ba tiêu chí: có đủ các ý bắt buộc, có trích tài liệu đích, và từ chối khi câu hỏi nằm ngoài quy định. Bảng~\ref{tab:ai-answer-auto} trình bày kết quả chấm tự động. Một yêu cầu thất bại do lỗi khi gọi mô hình; khi chạy lại, câu đó đạt mọi tiêu chí.
 
 \begin{table}[H]
     \centering
@@ -121,7 +165,7 @@ Chấm theo từ khóa dễ báo sai khi câu trả lời diễn đạt khác. V
 
 Câu trả lời sai và các câu trả lời có vấn đề cho thấy hai điểm yếu cụ thể. Thứ nhất, trong 51 câu trả lời, 47 câu có gọi công cụ tìm kiếm; bốn câu còn lại gồm câu chào hỏi, câu ngoài phạm vi và hai câu về điều khoản sử dụng. Ở một trong hai câu đó, trợ lý không tìm kiếm mà trả lời rằng quy định chưa có thông tin, trong khi tài liệu có câu trả lời. Lời nhắc hệ thống yêu cầu luôn tìm kiếm trước khi trả lời câu hỏi nghiệp vụ, nhưng mô hình không luôn tuân theo; đây là lý do thiết kế có bộ định tuyến ý định quyết định khi nào phải truy xuất. Thứ hai, lời nhắc hệ thống hiện chứa thông tin về nhóm phát triển, và mô hình nhắc lại thông tin này trong hai câu trả lời không liên quan; phần thông tin này cần được bỏ khỏi lời nhắc. Về phân quyền, ở cả hai câu đơn vị thu mua hỏi về quy trình nội bộ, trợ lý không trích tài liệu nội bộ nào và trả lời rằng quy định chưa có thông tin.
 
-Thời gian trả lời một câu có trung vị 1,97~giây, p95 là 3,82~giây và lâu nhất là 5,90~giây. Trong lúc chạy 52 câu, giao diện lập trình của mô hình ba lần báo vượt hạn mức số yêu cầu trong một phút; công cụ đánh giá chờ rồi gửi lại trong các trường hợp này. Hạn mức của mô hình vì vậy là một ràng buộc cần tính tới khi nhiều người dùng trợ lý cùng lúc.
+Thời gian trả lời một câu có trung vị 1,97~giây, p95 là 3,82~giây và lâu nhất là 5,90~giây. Trong lúc chạy, giao diện lập trình của mô hình ba lần báo vượt hạn mức số yêu cầu trong một phút; công cụ đánh giá chờ rồi gửi lại trong các trường hợp này. Hạn mức của mô hình vì vậy là một ràng buộc cần tính tới khi nhiều người dùng trợ lý cùng lúc.
 
 \subsubsection{Tác tử thao tác giao diện}
 
@@ -129,8 +173,8 @@ Bước đầu tiên của tác tử được kiểm tra với 11 yêu cầu c�
 
 \subsubsection{Nạp tri thức}
 
-Lần nạp đầu tiên nhúng toàn bộ 674 đoạn và mất 301,3~giây, kể cả thời gian nạp mô hình nhúng. Hai lần nạp lại khi tài liệu không đổi đều tái sử dụng cả 674 vector, không nhúng lại đoạn nào, và mỗi lần chỉ mất 2,8~giây, nhanh hơn khoảng 100 lần. Kết quả này xác nhận việc nhận biết đoạn không đổi bằng mã băm cho phép nạp lại sau mỗi lần sửa tài liệu hay đổi thông số mà gần như không tốn thời gian.
+Lần nạp đầu tiên nhúng toàn bộ 674 đoạn và mất 284,7~giây, kể cả thời gian nạp mô hình nhúng. Hai lần nạp lại khi tài liệu không đổi đều tái sử dụng cả 674 vector, không nhúng lại đoạn nào, và chỉ mất 2,8 và 2,6~giây, nhanh hơn khoảng 100 lần. Kết quả này xác nhận việc nhận biết đoạn không đổi bằng mã băm cho phép nạp lại sau mỗi lần sửa tài liệu hay đổi thông số mà gần như không tốn thời gian.
 
 \subsubsection{Giới hạn của đánh giá}
 
-Bộ câu hỏi nhỏ và do nhóm tự soạn, và cũng là bộ được dùng để phát hiện điểm yếu của truy xuất lai; mọi điều chỉnh dựa trên kết quả này cần được kiểm tra trên một bộ câu hỏi khác. Việc chấm truy xuất dựa trên tài liệu và từ khóa của đoạn đích, nên một đoạn có cùng nội dung nằm ở tài liệu khác bị tính là trượt; điều này xảy ra vì các tài liệu quy định cố ý tóm tắt lại chủ đề của nhau. Mỗi câu hỏi chỉ được gửi tới mô hình ngôn ngữ một lần, trong khi câu trả lời của mô hình có thể khác nhau giữa các lần. Cuối cùng, tác tử mới được kiểm tra ở bước đầu tiên, chưa được kiểm tra trọn vẹn trong trình duyệt.
+Bộ câu hỏi do nhóm tự soạn, kể cả các câu diễn đạt khác văn bản, các câu theo phương ngữ và các câu hỏi lạ, nên chưa đại diện đầy đủ cho cách người dùng thật đặt câu hỏi; mọi điều chỉnh dựa trên kết quả này cần được kiểm tra trên một bộ câu hỏi khác, tốt nhất là câu hỏi thu từ người dùng. Việc chấm truy xuất dựa trên tài liệu và từ khóa của đoạn đích; ở các câu chỉ khai báo một tài liệu đích, một đoạn có cùng nội dung nằm ở tài liệu khác vẫn bị tính là trượt, vì các tài liệu quy định cố ý tóm tắt lại chủ đề của nhau. Chất lượng câu trả lời mới được đánh giá trên 52 câu, và mỗi câu chỉ được gửi tới mô hình ngôn ngữ một lần, trong khi câu trả lời của mô hình có thể khác nhau giữa các lần. Cuối cùng, tác tử mới được kiểm tra ở bước đầu tiên, chưa được kiểm tra trọn vẹn trong trình duyệt.
