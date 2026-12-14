@@ -5,9 +5,10 @@
 \label{sec:frontend-evaluation}
 % Nguồn: đo ngày 2026-12-07 trên agri-supply-demand-platform, nhánh dev, commit f391c0f.
 %        Số liệu thô: eval_results/2026-12-07/ (lint.log, build.log, lh-home-*.json, lh-desk-*.json).
+%        Kiểm thử đơn vị: eval_results/final/tests/vitest.txt.
 % TODO: Lighthouse cho các trang theo vai trò và checklist chức năng chạy tay, cần tài khoản test trong Keycloak cục bộ.
 
-Phía front-end được đánh giá trên hai mặt: chất lượng mã nguồn cùng bản dựng (build), và hiệu năng cùng khả năng truy cập của trang khi chạy trong trình duyệt. Các phép đo dùng cùng máy và cùng phiên bản mã nguồn như Mục~\ref{sec:backend-evaluation}, với Node.js 22.18.0, Google Chrome 158 và Lighthouse 12.8.2.
+Phía front-end được đánh giá trên ba mặt: chất lượng mã nguồn cùng bản dựng (build), kiểm thử đơn vị, và hiệu năng cùng khả năng truy cập của trang khi chạy trong trình duyệt. Các phép đo dùng cùng máy và cùng phiên bản mã nguồn như Mục~\ref{sec:backend-evaluation}, với Node.js 22.18.0, Google Chrome 158 và Lighthouse 12.8.2.
 
 \subsubsection{Chất lượng mã nguồn và bản dựng}
 
@@ -42,6 +43,29 @@ Mã nguồn front-end gồm 219 tệp TypeScript với 32.388 dòng. Công cụ 
 
 Bốn gói JavaScript vượt ngưỡng 500~kB mà Vite dùng để cảnh báo. Tệp định tuyến của ứng dụng nhập trực tiếp màn hình của mọi khu vực; chỉ các trang chi tiết giao hàng và chuyến xe, bản đồ tuyến đường, biểu đồ thị trường và thư viện đọc tệp Excel được tải khi cần. Vì vậy, ngay khi mở trang đầu, trình duyệt đã tải ba gói \texttt{index}, \texttt{routes} và \texttt{format}, tổng cộng khoảng 2072~kB, tức 574~kB sau nén, kể cả khi người dùng chỉ xem trang chủ. Đây là cơ hội cải thiện rõ ràng nhất: tách mỗi khu vực theo vai trò thành một gói riêng, chỉ được tải khi người dùng mở khu vực đó.
 
+\subsubsection{Kiểm thử đơn vị}
+
+Front-end được kiểm thử đơn vị bằng Vitest, với môi trường trình duyệt giả lập happy-dom, chạy bằng lệnh \texttt{npm test}. Kiểm thử tập trung vào hai phần logic gây hậu quả lớn nhất nếu sai: chốt an toàn của tác tử thao tác giao diện, quyết định nút nào phải chờ người dùng đồng ý trước khi bấm; và điều hướng theo vai trò, quyết định người dùng được đưa vào khu vực nào sau khi đăng nhập. Bảng~\ref{tab:fe-tests} tóm tắt các ca kiểm thử; cả 46 ca đều đạt.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.2cm}|p{1.3cm}|p{7.4cm}|p{1.6cm}|}
+        \hline
+        \textbf{Tệp kiểm thử} & \textbf{Số ca} & \textbf{Nội dung} & \textbf{Kết quả} \\
+        \hline
+        \texttt{runner.test.ts} & 37 & 17 động từ tiếng Việt và 7 động từ tiếng Anh phải chờ người dùng đồng ý; 6 nút vô hại không phải chờ; không phân biệt chữ hoa; động từ phải đứng đầu nhãn và là một từ trọn vẹn; nhãn \texttt{aria-label}, phần tử \texttt{role=button}, nút gửi biểu mẫu, phần tử đánh dấu \texttt{data-agent-confirm}; liên kết không bị chặn & 37/37 đạt \\
+        \hline
+        \texttt{keycloak.test.ts} & 9 & Năm vai trò được đưa tới đúng khu vực; người chưa đăng nhập và người không có vai trò của Farmora không có khu vực; thứ tự ưu tiên khi có nhiều vai trò; vai trò được đọc từ token & 9/9 đạt \\
+        \hline
+        \textbf{Tổng} & \textbf{46} & & \textbf{46/46 đạt} \\
+        \hline
+    \end{tabular}
+    \caption{Kết quả kiểm thử đơn vị phía front-end}
+    \label{tab:fe-tests}
+\end{table}
+
+Ở lần chạy đầu tiên, ba ca kiểm thử không đạt: các nút ``Giữ hàng'', ``Xoá lô hàng'' và ``Huỷ đơn'' không bị chặn, nghĩa là tác tử có thể bấm chúng mà không hỏi người dùng. Nguyên nhân là biểu thức nhận diện động từ dùng một kiểu ranh giới từ chỉ hiểu chữ cái không dấu, nên không nhận ra những động từ kết thúc bằng một chữ có dấu như ``giữ'', ``xoá'' hay ``huỷ''; các cách viết ``xóa'' và ``hủy'' kết thúc bằng chữ không dấu nên vẫn được nhận ra. Đây là một lỗi an toàn thực sự, vì giữ hàng là thao tác ràng buộc cả nông hộ lẫn đơn vị thu mua. Biểu thức đã được sửa để kiểm tra ranh giới từ theo Unicode; sau khi sửa, cả 46 ca đều đạt, trong đó một ca được bổ sung để bảo đảm động từ vẫn phải là một từ trọn vẹn.
+
 \subsubsection{Hiệu năng và khả năng truy cập}
 
 Lighthouse được chạy trên bản dựng phát hành, phục vụ bằng \texttt{vite preview}, với trang chủ công khai. Mỗi cấu hình được chạy ba lần: cấu hình di động mô phỏng mạng và bộ xử lý chậm, và cấu hình máy tính để bàn. Kết quả của ba lần chạy gần như trùng nhau; Bảng~\ref{tab:fe-lighthouse} trình bày điểm và các chỉ số chính, gồm thời điểm hiển thị nội dung đầu tiên (First Contentful Paint -- FCP), thời điểm hiển thị phần tử lớn nhất (Largest Contentful Paint -- LCP), tổng thời gian luồng chính bị chặn (Total Blocking Time -- TBT) và độ dịch chuyển bố cục (Cumulative Layout Shift -- CLS).
@@ -67,4 +91,4 @@ Trên máy tính, trang chủ hiển thị phần tử lớn nhất sau 1,7~giâ
 
 \subsubsection{Giới hạn của đánh giá}
 
-Front-end hiện chưa có kiểm thử đơn vị, nên chất lượng mã nguồn mới được bảo đảm bằng kiểm tra kiểu của TypeScript và ESLint. Các khu vực theo vai trò, gồm nhà cung cấp, đơn vị thu mua, điều phối viên và đơn vị vận tải, đang chạy trên dữ liệu mẫu trong trình duyệt; vì vậy kết quả ở mục này đánh giá giao diện và bản dựng, chưa đánh giá luồng nghiệp vụ thật. Lighthouse mới được chạy trên trang chủ công khai, vì các trang theo vai trò cần đăng nhập.
+Kiểm thử đơn vị mới bao phủ hai phần logic quan trọng là chốt an toàn của tác tử và điều hướng theo vai trò; các thành phần giao diện chưa có kiểm thử. Các khu vực theo vai trò, gồm nhà cung cấp, đơn vị thu mua, điều phối viên và đơn vị vận tải, đang chạy trên dữ liệu mẫu trong trình duyệt; vì vậy kết quả ở mục này đánh giá giao diện và bản dựng, chưa đánh giá luồng nghiệp vụ thật. Lighthouse mới được chạy trên trang chủ công khai, vì các trang theo vai trò cần đăng nhập.

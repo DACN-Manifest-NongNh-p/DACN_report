@@ -5,6 +5,7 @@
 \label{sec:backend-evaluation}
 % Nguồn: đo ngày 2026-12-07 trên agri-supply-demand-platform, nhánh dev, commit f391c0f.
 %        Số liệu thô: eval_results/2026-12-07/ (mvn-test.log, api-fresh.log, latency-public.json).
+%        Kiểm thử và độ phủ: eval_results/final/tests/ (coverage-summary.txt, jacoco-after-44-tests.csv).
 % TODO: đo thời gian phản hồi của các API cần đăng nhập (/api/me, /api/admin/users) sau khi nạp tài khoản test
 %       vào Keycloak cục bộ (docker/keycloak/seed/).
 
@@ -12,7 +13,7 @@ Phía back-end được đánh giá trên ba mặt: kiểm thử tự động, k
 
 \subsubsection{Kiểm thử tự động}
 
-Bộ kiểm thử của back-end gồm 23 ca kiểm thử trong năm lớp, chạy bằng lệnh \texttt{mvn test}. Ba lớp kiểm thử tầng điều khiển (controller) chạy API trong môi trường kiểm thử của Spring với token giả lập theo từng vai trò, không cần cơ sở dữ liệu hay Keycloak; hai lớp còn lại kiểm thử trực tiếp tầng dịch vụ. Bảng~\ref{tab:be-tests} tóm tắt kết quả: cả 23 ca đều đạt, và toàn bộ lần chạy, kể cả biên dịch, mất 3,55~giây.
+Bộ kiểm thử của back-end gồm 44 ca kiểm thử trong chín lớp, chạy bằng lệnh \texttt{mvn test}. Ba lớp kiểm thử tầng điều khiển (controller) chạy API trong môi trường kiểm thử của Spring với token giả lập theo từng vai trò, không cần cơ sở dữ liệu hay Keycloak; sáu lớp còn lại kiểm thử trực tiếp tầng dịch vụ, với kho dữ liệu được thay bằng đối tượng giả lập. Bảng~\ref{tab:be-tests} tóm tắt kết quả: cả 44 ca đều đạt, và toàn bộ lần chạy, kể cả biên dịch và đo độ phủ, mất khoảng 6~giây.
 
 \begin{table}[H]
     \centering
@@ -30,7 +31,15 @@ Bộ kiểm thử của back-end gồm 23 ca kiểm thử trong năm lớp, ch�
         \hline
         \texttt{AssistantServiceTest} & 3 & Xác định vai trò có quyền cao nhất; báo lỗi khi dịch vụ AI không chạy; giới hạn số lượt & 3/3 đạt \\
         \hline
-        \textbf{Tổng} & \textbf{23} & & \textbf{23/23 đạt} \\
+        \texttt{AnnouncementServiceTest} & 6 & Chỉ hiện thông báo trong khung thời gian; thời điểm kết thúc phải sau thời điểm bắt đầu; thông báo không tồn tại & 6/6 đạt \\
+        \hline
+        \texttt{ProductServiceTest} & 4 & Từ chối tên trùng, không phân biệt chữ hoa; sản phẩm giữ được tên của chính mình khi sửa; sản phẩm được tắt chứ không xóa & 4/4 đạt \\
+        \hline
+        \texttt{SiteContentServiceTest} & 6 & Nội dung để trống thì quay về văn bản mặc định; từ chối khóa sai định dạng và nội dung quá dài & 6/6 đạt \\
+        \hline
+        \texttt{UserServiceTest} & 5 & Ghi nhận người dùng khi đăng nhập chỉ với vai trò của Farmora; cắt giá trị quá dài; đồng bộ tài khoản từ Keycloak & 5/5 đạt \\
+        \hline
+        \textbf{Tổng} & \textbf{44} & & \textbf{44/44 đạt} \\
         \hline
     \end{tabular}
     \caption{Kết quả kiểm thử tự động phía back-end}
@@ -68,7 +77,26 @@ Trọng tâm của bộ kiểm thử là phân quyền, vì đây là quy tắc 
     \label{tab:be-security-cases}
 \end{table}
 
-Bộ kiểm thử hiện chỉ bao phủ các phần đã hiện thực của back-end: phân quyền ở tầng điều khiển, thông số vận hành và thành phần chuyển tiếp trợ lý. Chưa có kiểm thử tích hợp với cơ sở dữ liệu thật, và các mô-đun nghiệp vụ B0--B8 chưa có kiểm thử vì chưa được hiện thực.
+Độ phủ của bộ kiểm thử được đo bằng JaCoCo. Bộ kiểm thử ban đầu gồm 23 ca chỉ tập trung vào phân quyền, thông số vận hành và thành phần chuyển tiếp trợ lý; 21 ca được bổ sung để kiểm thử các dịch vụ còn lại đã hiện thực, gồm thông báo, danh mục sản phẩm, nội dung trang và người dùng. Bảng~\ref{tab:be-coverage} cho thấy độ phủ tăng từ 40,5\% lên 71,9\% số dòng lệnh, và từ 31,2\% lên 60,4\% số nhánh.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5.2cm}|p{4.4cm}|p{4.4cm}|}
+        \hline
+        \textbf{Chỉ số} & \textbf{23 ca ban đầu} & \textbf{44 ca} \\
+        \hline
+        Dòng lệnh & 40,5\% (203/501) & 71,9\% (360/501) \\
+        \hline
+        Nhánh & 31,2\% (48/154) & 60,4\% (93/154) \\
+        \hline
+        Dòng lệnh của tầng dịch vụ & 35,2\% (88/250) & 69,6\% (174/250) \\
+        \hline
+    \end{tabular}
+    \caption{Độ phủ của bộ kiểm thử back-end}
+    \label{tab:be-coverage}
+\end{table}
+
+Phần chưa được phủ lớn nhất là lớp đọc danh sách tài khoản từ Keycloak, vì lớp này gọi giao diện quản trị của Keycloak qua mạng và cần một máy chủ Keycloak giả lập để kiểm thử. Ngoài ra, chưa có kiểm thử tích hợp với cơ sở dữ liệu thật, và các mô-đun nghiệp vụ B0--B8 chưa có kiểm thử vì chưa được hiện thực.
 
 \subsubsection{Khởi tạo lược đồ cơ sở dữ liệu}
 

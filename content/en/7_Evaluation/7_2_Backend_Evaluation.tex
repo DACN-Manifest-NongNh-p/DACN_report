@@ -5,6 +5,7 @@
 \label{sec:backend-evaluation}
 % Source: measured on 2026-12-07 on agri-supply-demand-platform, branch dev, commit f391c0f.
 %         Raw results: eval_results/2026-12-07/ (mvn-test.log, api-fresh.log, latency-public.json).
+%         Tests and coverage: eval_results/final/tests/ (coverage-summary.txt, jacoco-after-44-tests.csv).
 % TODO: measure the response time of the authenticated APIs (/api/me, /api/admin/users) after importing the
 %       test accounts into the local Keycloak (docker/keycloak/seed/).
 
@@ -12,7 +13,7 @@ The back-end is evaluated on three aspects: automated tests, the ability to buil
 
 \subsubsection{Automated tests}
 
-The back-end test suite has 23 test cases in five classes, run with \texttt{mvn test}. Three controller-level classes run the API in Spring's test environment with simulated tokens for each role, without a database or Keycloak; the other two test the service layer directly. Table~\ref{tab:be-tests} summarizes the results: all 23 cases pass, and the whole run, compilation included, takes 3.55~seconds.
+The back-end test suite has 44 test cases in nine classes, run with \texttt{mvn test}. Three controller-level classes run the API in Spring's test environment with simulated tokens for each role, without a database or Keycloak; the other six test the service layer directly, with the data stores replaced by mock objects. Table~\ref{tab:be-tests} summarizes the results: all 44 cases pass, and the whole run, including compilation and coverage measurement, takes about 6~seconds.
 
 \begin{table}[H]
     \centering
@@ -30,7 +31,15 @@ The back-end test suite has 23 test cases in five classes, run with \texttt{mvn 
         \hline
         \texttt{AssistantServiceTest} & 3 & Picks the highest-privilege role; reports an unavailable AI service; limits the number of turns & 3/3 pass \\
         \hline
-        \textbf{Total} & \textbf{23} & & \textbf{23/23 pass} \\
+        \texttt{AnnouncementServiceTest} & 6 & Shows announcements only inside their time window; the end must come after the start; missing announcements & 6/6 pass \\
+        \hline
+        \texttt{ProductServiceTest} & 4 & Rejects duplicate names whatever their case; a product may keep its own name when edited; products are switched off, not deleted & 4/4 pass \\
+        \hline
+        \texttt{SiteContentServiceTest} & 6 & An empty value brings back the default text; rejects malformed keys and text that is too long & 6/6 pass \\
+        \hline
+        \texttt{UserServiceTest} & 5 & Records a signed-in user with only the Farmora roles; clips values that are too long; synchronizes accounts from Keycloak & 5/5 pass \\
+        \hline
+        \textbf{Total} & \textbf{44} & & \textbf{44/44 pass} \\
         \hline
     \end{tabular}
     \caption{Results of the back-end automated tests}
@@ -68,7 +77,26 @@ The suite focuses on access control, because it is a rule that applies to the wh
     \label{tab:be-security-cases}
 \end{table}
 
-The suite currently covers only the implemented parts of the back-end: controller-level access control, the operating parameters and the assistant proxy. There are no integration tests against a real database yet, and the B0--B8 business modules have no tests because they are not implemented yet.
+Test coverage was measured with JaCoCo. The original suite of 23 cases focused only on access control, the operating parameters and the assistant proxy; 21 cases were added to test the remaining implemented services: announcements, the product catalog, site content and users. Table~\ref{tab:be-coverage} shows that coverage rose from 40.5\% to 71.9\% of lines, and from 31.2\% to 60.4\% of branches.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5.2cm}|p{4.4cm}|p{4.4cm}|}
+        \hline
+        \textbf{Metric} & \textbf{Original 23 cases} & \textbf{44 cases} \\
+        \hline
+        Lines & 40.5\% (203/501) & 71.9\% (360/501) \\
+        \hline
+        Branches & 31.2\% (48/154) & 60.4\% (93/154) \\
+        \hline
+        Lines of the service layer & 35.2\% (88/250) & 69.6\% (174/250) \\
+        \hline
+    \end{tabular}
+    \caption{Coverage of the back-end test suite}
+    \label{tab:be-coverage}
+\end{table}
+
+The largest part not yet covered is the class that reads the account list from Keycloak, because it calls Keycloak's admin interface over the network and needs a simulated Keycloak server to be tested. In addition, there are no integration tests against a real database yet, and the B0--B8 business modules have no tests because they are not implemented yet.
 
 \subsubsection{Building the database schema}
 

@@ -5,9 +5,10 @@
 \label{sec:frontend-evaluation}
 % Source: measured on 2026-12-07 on agri-supply-demand-platform, branch dev, commit f391c0f.
 %         Raw results: eval_results/2026-12-07/ (lint.log, build.log, lh-home-*.json, lh-desk-*.json).
+%         Unit tests: eval_results/final/tests/vitest.txt.
 % TODO: Lighthouse on the role pages and a manual functional checklist, which need test accounts in the local Keycloak.
 
-The front-end is evaluated on two aspects: the quality of the source code and the build, and the performance and accessibility of the page in the browser. The measurements use the same machine and source code version as Section~\ref{sec:backend-evaluation}, with Node.js 22.18.0, Google Chrome 158 and Lighthouse 12.8.2.
+The front-end is evaluated on three aspects: the quality of the source code and the build, unit tests, and the performance and accessibility of the page in the browser. The measurements use the same machine and source code version as Section~\ref{sec:backend-evaluation}, with Node.js 22.18.0, Google Chrome 158 and Lighthouse 12.8.2.
 
 \subsubsection{Source code quality and build}
 
@@ -42,6 +43,29 @@ The front-end source code consists of 219 TypeScript files with 32,388 lines. Th
 
 Four JavaScript bundles exceed the 500~kB threshold at which Vite issues a warning. The application's routing file imports the screens of every area directly; only the delivery and trip detail pages, the route map, the market chart and the Excel reader library are loaded on demand. As a result, as soon as the first page opens, the browser downloads the \texttt{index}, \texttt{routes} and \texttt{format} bundles, about 2072~kB in total, or 574~kB compressed, even when the user only views the landing page. This is the clearest opportunity for improvement: splitting each role area into its own bundle, loaded only when the user opens that area.
 
+\subsubsection{Unit tests}
+
+The front-end is unit-tested with Vitest, using the happy-dom simulated browser environment, and run with \texttt{npm test}. The tests focus on the two pieces of logic whose failure has the greatest consequences: the safety gate of the UI action agent, which decides which buttons must wait for the user's consent before being clicked; and role routing, which decides which area a user lands on after signing in. Table~\ref{tab:fe-tests} summarizes the test cases; all 46 pass.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.2cm}|p{1.3cm}|p{7.4cm}|p{1.6cm}|}
+        \hline
+        \textbf{Test file} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
+        \hline
+        \texttt{runner.test.ts} & 37 & 17 Vietnamese and 7 English verbs must wait for the user's consent; 6 harmless buttons must not; case is ignored; the verb must start the label and be a whole word; \texttt{aria-label}, \texttt{role=button} elements, form submit buttons, elements marked \texttt{data-agent-confirm}; links are not stopped & 37/37 pass \\
+        \hline
+        \texttt{keycloak.test.ts} & 9 & The five roles land on the right area; visitors who are not signed in and users without a Farmora role have no area; priority order with several roles; roles are read from the token & 9/9 pass \\
+        \hline
+        \textbf{Total} & \textbf{46} & & \textbf{46/46 pass} \\
+        \hline
+    \end{tabular}
+    \caption{Front-end unit test results}
+    \label{tab:fe-tests}
+\end{table}
+
+On the first run, three test cases failed: the buttons ``Giữ hàng'' (hold), ``Xoá lô hàng'' (delete lot) and ``Huỷ đơn'' (cancel order) were not stopped, which means the agent could click them without asking the user. The cause was that the expression recognizing the verbs used a word boundary that only knows unaccented letters, so it missed verbs ending in an accented letter such as ``giữ'', ``xoá'' or ``huỷ''; the spellings ``xóa'' and ``hủy'' end in an unaccented letter and were still recognized. This was a real safety fault, because a hold commits both the supplier and the buyer. The expression was fixed to check word boundaries according to Unicode; after the fix all 46 cases pass, including one added to ensure that the verb must still be a whole word.
+
 \subsubsection{Performance and accessibility}
 
 Lighthouse was run on the production build, served with \texttt{vite preview}, against the public landing page. Each configuration was run three times: the mobile configuration, which simulates a slow network and processor, and the desktop configuration. The three runs gave almost identical results; Table~\ref{tab:fe-lighthouse} presents the scores and the main metrics, namely first contentful paint (FCP), largest contentful paint (LCP), total blocking time (TBT) and cumulative layout shift (CLS).
@@ -67,4 +91,4 @@ The accessibility score of 91 loses points in three places: some text and backgr
 
 \subsubsection{Limitations of the evaluation}
 
-The front-end has no unit tests yet, so its code quality is ensured only by the TypeScript type check and ESLint. The role areas, for suppliers, buyers, coordinators and logistics providers, run on sample data in the browser; the results in this section therefore evaluate the user interface and the build, not real business flows. Lighthouse has been run only on the public landing page, because the role pages require signing in.
+The unit tests cover only two important pieces of logic, the agent's safety gate and role routing; the user interface components have no tests yet. The role areas, for suppliers, buyers, coordinators and logistics providers, run on sample data in the browser; the results in this section therefore evaluate the user interface and the build, not real business flows. Lighthouse has been run only on the public landing page, because the role pages require signing in.
