@@ -254,96 +254,89 @@ Nhóm này giúp các bên trao đổi và không bỏ lỡ các bước cần x
 \subsubsection{Yêu cầu phi chức năng}
 \label{sec:non-functional-requirements}
 
-Yêu cầu phi chức năng áp dụng cho toàn hệ thống và được chia thành bảy nhóm chất lượng: hiệu năng, độ tin cậy, toàn vẹn dữ liệu, bảo mật, khả năng truy vết, khả năng sử dụng và tính tương thích. Mỗi yêu cầu nêu kèm giá trị cần đạt để có thể kiểm tra khi kiểm thử (Bảng~\ref{tab:nfr}).
+\paragraph{Hiệu năng}
+\begin{itemize}
+    \item \textbf{NFR-01.} Hệ thống phản hồi 95\% yêu cầu xem và cập nhật dữ liệu, như mở trang danh sách hay lưu biểu mẫu, trong không quá 2 giây khi có 200 người dùng truy cập đồng thời. Mô-đun nghiệp vụ Spring Boot có thể chạy nhiều bản song song, và dữ liệu được đọc thường xuyên được lưu đệm trên Redis.
+    \item \textbf{NFR-02.} Việc tra cứu lô hàng và danh bạ đơn vị vận tải với nhiều bộ lọc kết hợp trả kết quả trong không quá 2 giây, nhờ chỉ mục tìm kiếm trên Elasticsearch.
+    \item \textbf{NFR-03.} Khi đơn vị thu mua ghi nhận đã nhận hàng, công bố kết quả nghiệm thu hoặc báo sai lệch, thông báo phải đến nhà cung cấp trong không quá 5 giây.
+    \item \textbf{NFR-04.} Bảng điều khoản được tạo trong không quá 5 giây sau khi giao dịch được xác nhận, và hợp đồng được tạo trong không quá 5 giây sau khi bảng điều khoản được xác nhận.
+    \item \textbf{NFR-05.} Mỗi phiên khớp lệnh xử lý xong toàn bộ lệnh và công bố kết quả trong không quá 5 phút sau giờ khớp.
+    \item \textbf{NFR-06.} Giá khớp, thời gian còn lại và giá đặt của phiên đấu giá, trạng thái lệnh và giao dịch hiện trên màn hình người dùng trong không quá 2 giây kể từ khi thay đổi mà không cần tải lại trang. Các thay đổi được phát qua Kafka, trạng thái mới nhất được giữ trên Redis và được đẩy tới trình duyệt bằng Server-Sent Events (SSE).
+\end{itemize}
 
-{\renewcommand{\arraystretch}{1.3}
-\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{10.6cm}|}
-    \hline
-    \textbf{Nhóm} & \textbf{Mã} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    Hiệu năng & NFR-01 & 95\% yêu cầu xem và cập nhật dữ liệu (mở trang danh sách, lưu biểu mẫu) được phản hồi trong không quá 2 giây khi có 200 người dùng truy cập đồng thời. \\
-    \cline{2-3}
-     & NFR-02 & Tra cứu lô hàng và danh bạ đơn vị vận tải với nhiều bộ lọc kết hợp trả kết quả trong không quá 2 giây. \\
-    \cline{2-3}
-     & NFR-03 & Thông báo nhận hàng, kết quả nghiệm thu và sai lệch đến nhà cung cấp trong không quá 5 giây kể từ khi đơn vị thu mua ghi nhận. \\
-    \cline{2-3}
-     & NFR-04 & Bảng điều khoản được tạo trong không quá 5 giây sau khi giao dịch được xác nhận; hợp đồng được tạo trong không quá 5 giây sau khi bảng điều khoản được xác nhận. \\
-    \cline{2-3}
-     & NFR-05 & Mỗi phiên khớp lệnh xử lý xong và công bố kết quả trong không quá 5 phút sau giờ khớp. \\
-    \cline{2-3}
-     & NFR-06 & Giá khớp, thời gian còn lại và giá đặt của phiên đấu giá, trạng thái lệnh và giao dịch hiển thị trên màn hình người dùng trong không quá 2 giây kể từ khi thay đổi, không cần tải lại trang. \\
-    \hline
-    Độ tin cậy & NFR-07 & Hệ thống sẵn sàng ít nhất 99,5\% thời gian mỗi tháng, không tính thời gian bảo trì có kế hoạch; không bảo trì trong khung giờ diễn ra các phiên khớp lệnh. \\
-    \cline{2-3}
-     & NFR-08 & Khi có sự cố, dịch vụ được khôi phục trong không quá 30 phút và mất không quá 5 phút dữ liệu; cơ sở dữ liệu được sao lưu ít nhất mỗi ngày một lần. \\
-    \cline{2-3}
-     & NFR-09 & Mọi mốc thời gian (thời hạn nhận hồ sơ, giờ đóng phiên đấu giá, giờ chốt sổ lệnh, giờ khớp lệnh) tính theo đồng hồ máy chủ, múi giờ UTC+7; 100\% thao tác đến sau thời điểm đóng, dù chỉ trễ 1 giây, bị từ chối hoặc chuyển sang phiên sau. \\
-    \cline{2-3}
-     & NFR-10 & Khi kết nối nhận dữ liệu thời gian thực bị ngắt, trình duyệt tự nối lại trong không quá 10 giây và nhận đủ các thay đổi đã bỏ lỡ. \\
-    \hline
-    Toàn vẹn dữ liệu & NFR-11 & Khi có ít nhất 100 yêu cầu giữ chỗ đồng thời trên cùng một lô hàng, tổng số lượng giữ chỗ không vượt số lượng khả dụng (0 trường hợp vượt). \\
-    \cline{2-3}
-     & NFR-12 & Không có giá đặt nào được ghi nhận sau giờ kết thúc phiên đấu giá; kết quả phiên khớp lệnh được ghi trọn vẹn hoặc không ghi phần nào; chạy lại một phiên với cùng dữ liệu cho kết quả giống hệt. \\
-    \cline{2-3}
-     & NFR-13 & Mọi số tiền được tính bằng số thập phân chính xác đến đơn vị đồng; giá trị đối soát và số tiền còn lại sai lệch 0 đồng so với tính tay. \\
-    \hline
-    Bảo mật & NFR-14 & Mật khẩu dài ít nhất 8 ký tự và được lưu ở dạng băm; tài khoản bị khóa tạm thời sau 5 lần đăng nhập sai liên tiếp; phiên đăng nhập hết hạn sau 30 phút không hoạt động. \\
-    \cline{2-3}
-     & NFR-15 & Toàn bộ dữ liệu giữa trình duyệt và máy chủ được truyền qua HTTPS (TLS 1.2 trở lên). \\
-    \cline{2-3}
-     & NFR-16 & Quyền truy cập cấp theo vai trò: 100\% lần truy cập trái quyền vào hồ sơ xác minh, giá đề xuất, giá giới hạn trong lệnh, hợp đồng, bằng chứng và chứng từ thanh toán bị từ chối khi kiểm thử theo từng vai trò, kể cả khi hỏi qua trợ lý AI. \\
-    \hline
-    Khả năng truy vết & NFR-17 & 100\% thao tác thay đổi trạng thái được ghi lại người thực hiện và thời điểm; lịch sử xác minh, lệnh, giá đặt, kết quả khớp, phiên bản điều khoản, nhật ký hành trình và bằng chứng không sửa hay xóa được. \\
-    \hline
-    Khả năng sử dụng & NFR-18 & Các thao tác chính (khai báo hồ sơ, tạo lô hàng, trả giá, đặt lệnh, cập nhật hành trình, nghiệm thu, chụp ảnh bằng chứng) hoàn thành được trên điện thoại có màn hình rộng từ 360 điểm ảnh. \\
-    \cline{2-3}
-     & NFR-19 & Người dùng mới hoàn thành việc tạo một lô hàng hoặc đặt một lệnh trong không quá 5 phút mà không cần hướng dẫn trực tiếp. \\
-    \hline
-    Tính tương thích & NFR-20 & Giao diện hoạt động đúng trên hai phiên bản mới nhất của Chrome, Edge, Firefox và Safari, trên cả máy tính và điện thoại. \\
-    \hline
-    \caption{Yêu cầu phi chức năng của Farmora}
-    \label{tab:nfr}
-\end{longtable}
-}
+\paragraph{Độ tin cậy}
+\begin{itemize}
+    \item \textbf{NFR-07.} Hệ thống sẵn sàng ít nhất 99,5\% thời gian mỗi tháng, không tính thời gian bảo trì có kế hoạch, và không bảo trì trong khung giờ diễn ra các phiên khớp lệnh. Redis được triển khai có nút dự phòng để tiếp tục hoạt động khi nút chính gặp sự cố.
+    \item \textbf{NFR-08.} Khi xảy ra sự cố, dịch vụ được khôi phục trong không quá 30 phút và lượng dữ liệu bị mất không vượt quá 5 phút gần nhất; cơ sở dữ liệu PostgreSQL được sao lưu ít nhất mỗi ngày một lần.
+    \item \textbf{NFR-09.} Mọi mốc thời gian, gồm hạn nhận hồ sơ, giờ đóng phiên đấu giá, giờ chốt sổ lệnh và giờ khớp lệnh, được tính theo đồng hồ máy chủ ở múi giờ Việt Nam (UTC+7). Mọi thao tác đến sau thời điểm đóng, dù chỉ trễ 1 giây, đều bị từ chối hoặc chuyển sang phiên sau.
+    \item \textbf{NFR-10.} Khi kết nối nhận dữ liệu thời gian thực bị gián đoạn, trình duyệt tự nối lại trong không quá 10 giây và nhận đủ các thay đổi đã bỏ lỡ trong thời gian mất kết nối.
+\end{itemize}
+
+\paragraph{Toàn vẹn dữ liệu}
+\begin{itemize}
+    \item \textbf{NFR-11.} Khi có ít nhất 100 yêu cầu giữ chỗ đồng thời trên cùng một lô hàng từ các cơ chế giao dịch khác nhau, tổng số lượng được giữ chỗ không bao giờ vượt số lượng khả dụng của lô.
+    \item \textbf{NFR-12.} Không có giá đặt nào được ghi nhận sau khi phiên đấu giá kết thúc. Kết quả của một phiên khớp lệnh được ghi trọn vẹn hoặc không ghi phần nào, và chạy lại phiên với cùng dữ liệu, cùng cấu hình cho kết quả giống hệt lần đầu.
+    \item \textbf{NFR-13.} Mọi số tiền được tính và lưu chính xác đến đơn vị đồng, không dùng số thực dấu phẩy động; giá trị đối soát và số tiền còn lại phải trùng khớp với kết quả tính tay trên cùng dữ liệu.
+\end{itemize}
+
+\paragraph{Bảo mật}
+\begin{itemize}
+    \item \textbf{NFR-14.} Việc đăng nhập và quản lý tài khoản do Keycloak đảm nhận. Mật khẩu dài ít nhất 8 ký tự và chỉ được lưu ở dạng băm; tài khoản bị khóa tạm thời sau 5 lần đăng nhập sai liên tiếp, và phiên đăng nhập hết hạn sau 30 phút không hoạt động.
+    \item \textbf{NFR-15.} Toàn bộ dữ liệu trao đổi giữa trình duyệt và máy chủ được mã hóa khi truyền qua HTTPS.
+    \item \textbf{NFR-16.} Mỗi yêu cầu gửi tới mô-đun nghiệp vụ đều được kiểm tra danh tính và vai trò của người gửi trước khi xử lý. Khi kiểm thử theo từng vai trò, 100\% lần truy cập trái quyền vào hồ sơ xác minh, giá đề xuất, giá giới hạn trong lệnh, hợp đồng, bằng chứng và chứng từ thanh toán đều bị từ chối, kể cả khi hỏi qua trợ lý AI.
+\end{itemize}
+
+\paragraph{Khả năng truy vết}
+\begin{itemize}
+    \item \textbf{NFR-17.} Mọi thao tác thay đổi trạng thái đều được ghi lại người thực hiện và thời điểm thực hiện. Lịch sử xác minh, lệnh, giá đặt, kết quả khớp, phiên bản bảng điều khoản, nhật ký hành trình và bằng chứng không thể bị sửa hay xóa sau khi đã ghi nhận.
+\end{itemize}
+
+\paragraph{Khả năng sử dụng}
+\begin{itemize}
+    \item \textbf{NFR-18.} Các thao tác chính, gồm khai báo hồ sơ, tạo lô hàng, trả giá, đặt lệnh, cập nhật hành trình, nghiệm thu và chụp ảnh bằng chứng, hoàn thành được trên điện thoại có màn hình rộng từ 360 điểm ảnh; giao diện React tự điều chỉnh theo kích thước màn hình.
+    \item \textbf{NFR-19.} Một người dùng mới có thể tự tạo một lô hàng hoặc đặt một lệnh trong không quá 5 phút mà không cần hướng dẫn trực tiếp.
+\end{itemize}
+
+\paragraph{Tính tương thích}
+\begin{itemize}
+    \item \textbf{NFR-20.} Giao diện hoạt động đúng trên hai phiên bản mới nhất của các trình duyệt Chrome, Edge, Firefox và Safari, trên cả máy tính và điện thoại.
+\end{itemize}
 
 \subsubsection{Yêu cầu dữ liệu}
 \label{sec:data-requirements}
 
-Dữ liệu của Farmora được chia thành sáu nhóm, tương ứng với các nhóm chức năng. Bảng~\ref{tab:data-groups} nêu dữ liệu chính và yêu cầu đặc trưng của từng nhóm.
+\sloppy
+\paragraph{Tài khoản và chủ thể}
+Mỗi người dùng có một tài khoản (\texttt{USER\_ACCOUNT}) và chỉ mang một vai trò: nhà cung cấp (\texttt{SUPPLIER}), đơn vị thu mua (\texttt{BUYER}) hoặc điều phối viên (\texttt{COORDINATOR}). Nhà cung cấp khai báo các vùng sản xuất (\texttt{PRODUCTION\_AREA}) của mình, mỗi vùng cho biết vị trí, diện tích và những cây trồng đang canh tác (\texttt{PRODUCTION\_AREA\_CROP}). Thông tin trên giấy tờ của nhà cung cấp, của vùng sản xuất và của đơn vị thu mua được lưu thành tài liệu xác minh (\texttt{VERIFICATION\_DOCUMENT}, \texttt{BUYER\_VERIFICATION\_DOCUMENT}). Mỗi lần điều phối viên ra quyết định, hệ thống ghi lại một bản ghi xác minh (\texttt{VERIFICATION\_RECORD}, \texttt{BUYER\_VERIFICATION\_RECORD}). Chỉ chủ thể và vùng sản xuất đã được xác minh mới được tạo dữ liệu ở các chặng sau.
 
-{\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6cm}|>{\raggedright\arraybackslash}p{6cm}|}
-        \hline
-        \textbf{Nhóm dữ liệu} & \textbf{Dữ liệu chính} & \textbf{Yêu cầu đặc trưng} \\
-        \hline
-        Chủ thể & Tài khoản, nhà cung cấp, vùng sản xuất, đơn vị thu mua, hồ sơ và lịch sử xác minh & Mỗi vùng sản xuất có mã định danh duy nhất; giấy tờ định danh là dữ liệu cá nhân, chỉ chủ hồ sơ và điều phối viên được xem \\
-        \hline
-        Nguồn cung & Kế hoạch sản xuất, lô hàng, chỉ tiêu chất lượng, bằng chứng, phiên bản lô hàng & Mã kế hoạch và mã lô hàng là duy nhất; số lượng của lô luôn bằng phần khả dụng cộng phần giữ chỗ và phần đã vào giao dịch \\
-        \hline
-        Giao dịch & Nhu cầu thu mua, đề xuất cung ứng, phiên đấu giá, giá đặt, lệnh, phiên khớp lệnh, kết quả khớp, giao dịch & Lịch sử lệnh, giá đặt và kết quả khớp chỉ được thêm, không sửa hay xóa; giao dịch lưu lại các giá trị đã chốt tại thời điểm xác nhận \\
-        \hline
-        Hợp đồng và vận chuyển & Bảng điều khoản và các phiên bản, hợp đồng, phụ lục, kế hoạch vận chuyển, danh bạ đơn vị vận tải, nhật ký hành trình, sự cố & Phiên bản đã gửi và hợp đồng đang hiệu lực không bị sửa; nhật ký hành trình chỉ được thêm mới \\
-        \hline
-        Nghiệm thu và đối soát & Tiêu chí nghiệm thu, biên bản giao nhận, kết quả nghiệm thu, sai lệch, bản đối soát, khoản điều chỉnh, nghĩa vụ thanh toán, khai báo thanh toán và chứng từ & Số tiền dùng số thập phân chính xác; chứng từ thanh toán là dữ liệu mật của giao dịch \\
-        \hline
-        Danh mục và cấu hình & Loại và giống cây trồng, chỉ tiêu và tiêu chuẩn chất lượng, hạng chất lượng, đơn vị đo, vùng giao nhận, cấu hình hệ thống & Là nguồn chung để mọi lô hàng, lệnh và giao dịch mô tả hàng hóa theo cùng một cách; chỉ quản trị viên được thay đổi \\
-        \hline
-    \end{tabular}
-    \caption{Các nhóm dữ liệu của Farmora}
-    \label{tab:data-groups}
-\end{table}
-}
+\paragraph{Nguồn cung}
+Nhà cung cấp lập kế hoạch sản xuất (\texttt{PRODUCTION\_PLAN}) cho một giống cây trồng trên một vùng đã được xác minh, nêu mùa vụ, thời gian thu hoạch và sản lượng dự kiến. Khi sắp có hàng, nhà cung cấp tách kế hoạch thành các lô hàng (\texttt{SUPPLY\_LOT}). Mỗi lô hàng mô tả chất lượng (\texttt{SUPPLY\_LOT\_QUALITY}), bằng chứng (\texttt{SUPPLY\_LOT\_EVIDENCE}) và điều kiện bán (\texttt{SUPPLY\_LOT\_TERMS}); mỗi lần sửa lô hàng đã công bố tạo thêm một phiên bản (\texttt{SUPPLY\_LOT\_VERSION}). Lô hàng là nguồn hàng chung cho cả ba cơ chế giao dịch.
 
-Ngoài yêu cầu riêng của từng nhóm, mọi dữ liệu trên Farmora tuân theo các quy tắc chung sau:
+\paragraph{Kết nối giao dịch}
+Ba cơ chế giao dịch đi theo ba con đường khác nhau nhưng cùng kết thúc ở một giao dịch. Với thu mua theo nhu cầu, đơn vị thu mua đăng nhu cầu (\texttt{DEMAND}) cùng các mặt hàng cần mua (\texttt{DEMAND\_ITEM}) và tiêu chí chọn (\texttt{DEMAND\_EVALUATION\_CRITERIA}); nhà cung cấp gửi đề xuất (\texttt{SUPPLIER\_PROPOSAL}), đề xuất được chấm điểm (\texttt{PROPOSAL\_EVALUATION}), có thể thương lượng (\texttt{PROPOSAL\_NEGOTIATION}), và quyết định chọn nhà cung cấp (\texttt{AWARD}) chia số lượng cho từng đề xuất (\texttt{AWARD\_ALLOCATION}).
+
+Với đấu giá, nhà cung cấp mở phiên đấu giá (\texttt{AUCTION}) cho một lô hàng; đơn vị thu mua đặt giá (\texttt{BID}), mọi lần sửa giá được lưu lại (\texttt{BID\_HISTORY}), và nhà cung cấp chọn người thắng bằng các phần phân bổ (\texttt{AUCTION\_ALLOCATION}).
+
+Với khớp lệnh, đơn vị thu mua đặt lệnh mua (\texttt{BUY\_ORDER}) và nhà cung cấp đặt lệnh bán (\texttt{SELL\_ORDER}) trên một lô hàng; cả hai là lệnh (\texttt{ORDER}) và mọi thay đổi được lưu lại (\texttt{ORDER\_HISTORY}). Mỗi phiên khớp lệnh (\texttt{MATCHING\_SESSION}) ghép lệnh mua với lệnh bán thành các kết quả khớp (\texttt{MATCH\_RESULT}) và ghi phần đã khớp vào từng lệnh (\texttt{ORDER\_EXECUTION}).
+
+Khi hai bên xác nhận một phần phân bổ hoặc một kết quả khớp, hệ thống tạo đúng một giao dịch (\texttt{TRANSACTION}) ghi lô hàng, hai bên, giá và số lượng đã chốt. Mọi dữ liệu ở các chặng sau đều bắt đầu từ giao dịch này.
+
+\paragraph{Hợp đồng và vận chuyển}
+Từ giao dịch, nhà cung cấp soạn bảng điều khoản (\texttt{TERM\_SHEET}); mỗi lần sửa là một phiên bản mới (\texttt{TERM\_SHEET\_VERSION}) và mỗi lần đơn vị thu mua phản hồi được ghi lại (\texttt{TERM\_SHEET\_REVIEW}). Phiên bản được hai bên đồng ý trở thành hợp đồng (\texttt{CONTRACT}), kèm xác nhận ký của từng bên (\texttt{CONTRACT\_SIGNING}) và các phụ lục sửa đổi (\texttt{CONTRACT\_AMENDMENT}).
+
+Hàng của một giao dịch có thể đi thành nhiều chuyến, mỗi chuyến có một kế hoạch vận chuyển (\texttt{TRANSPORTATION\_PLAN}) và tổng khối lượng các chuyến không vượt khối lượng đã chốt. Điều phối viên quản lý danh bạ đơn vị vận tải (\texttt{LOGISTICS\_PARTNER}) cùng năng lực phục vụ của từng đơn vị (\texttt{LOGISTICS\_SERVICE\_CAPABILITY}) để các bên tra cứu. Trong lúc vận chuyển, mỗi chuyến được theo dõi (\texttt{SHIPMENT\_TRACKING}) qua các mốc hành trình (\texttt{TRANSPORTATION\_EVENT}), các sự cố (\texttt{TRANSPORTATION\_INCIDENT}) và bằng chứng của sự cố (\texttt{INCIDENT\_EVIDENCE}).
+
+\paragraph{Nghiệm thu và đối soát}
+Khi hàng tới nơi, đơn vị thu mua lập biên bản giao nhận (\texttt{DELIVERY\_RECORD}) và đối chiếu với tiêu chí nghiệm thu lấy từ hợp đồng (\texttt{ACCEPTANCE\_CRITERIA}). Kết quả nghiệm thu (\texttt{ACCEPTANCE\_RECORD}) ghi nhận hàng đạt hay không, các sai lệch nếu có (\texttt{DELIVERY\_DISCREPANCY}) và bằng chứng kèm theo (\texttt{DELIVERY\_EVIDENCE}).
+
+Sau nghiệm thu, mỗi giao dịch có một bản đối soát (\texttt{SETTLEMENT}) tính số tiền cuối cùng, gồm cả các khoản điều chỉnh do sai lệch (\texttt{SETTLEMENT\_ADJUSTMENT}). Số tiền này được chia thành các đợt thanh toán (\texttt{PAYMENT\_OBLIGATION}); mỗi lần trả tiền được khai báo (\texttt{PAYMENT\_RECORD}) kèm chứng từ (\texttt{PAYMENT\_EVIDENCE}).
+
+\paragraph{Yêu cầu chung về dữ liệu}
 \begin{itemize}
-    \item \textbf{Truy xuất nguồn gốc:} mỗi giao dịch truy ngược được về lô hàng, kế hoạch sản xuất, vùng sản xuất và nhà cung cấp đã được xác minh.
-    \item \textbf{Lưu theo phiên bản:} lô hàng và bảng điều khoản được lưu theo phiên bản, để luôn biết bên kia đã đồng ý với nội dung nào.
-    \item \textbf{Không xóa lịch sử:} các bản ghi đã xác nhận chỉ được bổ sung, không bị sửa hay xóa.
-    \item \textbf{Bằng chứng gắn với từng bước:} ảnh, video và tài liệu được gắn với bước tạo ra chúng; ảnh và tài liệu tối đa 20~MB mỗi tệp, video tối đa 50~MB; bằng chứng được lưu đủ lâu để đối chiếu khi có tranh chấp.
-    \item \textbf{Phân quyền dữ liệu:} mỗi vai trò chỉ được đọc và ghi phần dữ liệu thuộc trách nhiệm của mình.
+    \item \textbf{Số lượng luôn khớp:} với mỗi lô hàng, số lượng còn bán, đang giữ chỗ và đã vào giao dịch cộng lại luôn bằng tổng số lượng, và không phần nào âm.
+    \item \textbf{Truy xuất được nguồn gốc:} từ một khoản thanh toán có thể lần ngược về giao dịch, lô hàng, vùng sản xuất và nhà cung cấp đã được xác minh.
+    \item \textbf{Giữ nguyên lịch sử:} dữ liệu đã tham gia nghiệp vụ không bị xóa mà chỉ chuyển sang trạng thái hủy; các bản ghi xác minh, phiên bản và nhật ký chỉ được thêm mới.
+    \item \textbf{Giá trị hợp lệ và thống nhất:} số lượng, giá và diện tích phải lớn hơn 0; đơn vị đo và tiền tệ lấy từ danh mục chung; số tiền được lưu chính xác.
+    \item \textbf{Bảo vệ theo mức độ nhạy cảm:} mật khẩu chỉ lưu ở dạng băm; giấy tờ cá nhân chỉ chủ hồ sơ và điều phối viên được xem; dữ liệu giao dịch chỉ dành cho hai bên và điều phối viên.
 \end{itemize}
+\fussy

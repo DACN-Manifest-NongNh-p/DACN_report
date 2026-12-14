@@ -1,5 +1,11 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
 \subsection{Kết chương}
-% TODO
+\label{sec:chapter4-summary}
+
+Chương này đi từ thực tế giao dịch nông sản B2B đến hình hài của hệ thống đề xuất. Quy trình giao dịch hiện nay cho thấy thông tin bị đứt gãy ở năm điểm: chủ thể và nguồn gốc khó kiểm chứng, nguồn cung không được chuẩn hóa theo lô, cách hình thành giá phụ thuộc vào trung gian, các bước sau khi chốt đơn rời rạc, và khâu nghiệm thu, đối soát dễ phát sinh tranh chấp. Vì việc phối hợp chủ yếu qua điện thoại và tin nhắn, các bên còn thường ra quyết định trên thông tin đã cũ. Cùng với đó, giao dịch phải tuân theo các quy định về thương mại, mã số vùng trồng, giao dịch điện tử và bảo vệ dữ liệu cá nhân.
+
+Từ các vấn đề này, nhóm đề xuất Farmora, một nền tảng điều phối cung -- cầu và quản lý vòng đời giao dịch nông sản B2B trên cùng một nguồn dữ liệu. Hệ thống phục vụ bốn vai trò người dùng, tổ chức thành chín nhóm chức năng và vận hành theo một luồng nghiệp vụ năm giai đoạn, trong đó ba cơ chế giao dịch cùng dẫn về một giao dịch có cấu trúc thống nhất. Các thay đổi về giá, kết quả giao dịch và tiến độ thực hiện được đưa tới các bên liên quan ngay khi xảy ra.
+
+Các yêu cầu đối với hệ thống được cụ thể hóa thành 43 yêu cầu chức năng theo chín nhóm chức năng, 20 yêu cầu phi chức năng có giá trị đo được thuộc bảy nhóm chất lượng, và yêu cầu dữ liệu cho 69 thực thể, trong đó nổi bật là bộ đếm số lượng dùng chung cho mỗi lô hàng, chuỗi truy xuất nguồn gốc từ khoản thanh toán về vùng sản xuất, và nguyên tắc giữ nguyên lịch sử. Đây là cơ sở để phân tích, thiết kế và kiểm thử hệ thống.

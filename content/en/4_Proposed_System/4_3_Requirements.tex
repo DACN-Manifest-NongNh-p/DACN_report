@@ -254,96 +254,91 @@ This group helps the parties communicate and not miss the steps they need to act
 \subsubsection{Non-functional requirements}
 \label{sec:non-functional-requirements}
 
-The non-functional requirements apply to the whole system and are divided into seven quality groups: performance, reliability, data integrity, security, accountability, usability and compatibility. Each requirement states the value to be reached so that it can be checked during testing (Table~\ref{tab:nfr}).
+\paragraph{Performance}
+\begin{itemize}
+    \item \textbf{NFR-01.} The system answers 95\% of requests to view and update data, such as opening a list page or saving a form, within 2 seconds with 200 concurrent users. The Spring Boot business module can run several instances in parallel, and frequently read data is cached in Redis.
+    \item \textbf{NFR-02.} Searching lots and the logistics partner directory with several combined filters returns results within 2 seconds, using search indexes in Elasticsearch.
+    \item \textbf{NFR-03.} When the buyer records receipt of goods, publishes an acceptance result or reports a discrepancy, the notice reaches the supplier within 5 seconds.
+    \item \textbf{NFR-04.} The term sheet is created within 5 seconds after the transaction is confirmed, and the contract is created within 5 seconds after the term sheet is confirmed.
+    \item \textbf{NFR-05.} Each matching session processes all its orders and publishes the results within 5 minutes after the matching time.
+    \item \textbf{NFR-06.} Clearing prices, auction time remaining and bids, and the status of orders and transactions appear on the user's screen within 2 seconds of a change, without reloading the page. Changes are published through Kafka, the latest state is kept in Redis, and it is pushed to the browser with Server-Sent Events (SSE).
+\end{itemize}
 
-{\renewcommand{\arraystretch}{1.3}
-\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{10.6cm}|}
-    \hline
-    \textbf{Group} & \textbf{Code} & \textbf{Description} \\
-    \hline
-    \endhead
-    Performance & NFR-01 & 95\% of requests to view and update data (opening a list page, saving a form) are answered within 2 seconds with 200 concurrent users. \\
-    \cline{2-3}
-     & NFR-02 & Searching lots and the logistics partner directory with several combined filters returns results within 2 seconds. \\
-    \cline{2-3}
-     & NFR-03 & Notifications of receipt, acceptance results and discrepancies reach the supplier within 5 seconds of the buyer recording them. \\
-    \cline{2-3}
-     & NFR-04 & The term sheet is created within 5 seconds after the transaction is confirmed; the contract is created within 5 seconds after the term sheet is confirmed. \\
-    \cline{2-3}
-     & NFR-05 & Each matching session is processed and its result published within 5 minutes after the matching time. \\
-    \cline{2-3}
-     & NFR-06 & Clearing prices, auction time remaining and bids, and the status of orders and transactions appear on the user's screen within 2 seconds of the change, without reloading the page. \\
-    \hline
-    Reliability & NFR-07 & The system is available at least 99.5\% of the time each month, excluding planned maintenance; no maintenance takes place during matching sessions. \\
-    \cline{2-3}
-     & NFR-08 & After a failure, service is restored within 30 minutes with no more than 5 minutes of data lost; the database is backed up at least once a day. \\
-    \cline{2-3}
-     & NFR-09 & All deadlines (submission deadlines, auction end times, order book cut-off, matching times) follow the server clock in UTC+7; 100\% of actions arriving after the closing time, even 1 second late, are rejected or moved to the next session. \\
-    \cline{2-3}
-     & NFR-10 & When the real-time connection drops, the browser reconnects within 10 seconds and receives all the changes it missed. \\
-    \hline
-    Data integrity & NFR-11 & With at least 100 concurrent reservation requests on the same lot, the total reserved quantity does not exceed the available quantity (0 cases of excess). \\
-    \cline{2-3}
-     & NFR-12 & No bid is recorded after the end of an auction; a matching session result is recorded in full or not at all; re-running a session with the same data gives exactly the same result. \\
-    \cline{2-3}
-     & NFR-13 & All amounts are computed with exact decimals to the dong; settlement and outstanding amounts differ by 0 dong from a manual calculation. \\
-    \hline
-    Security & NFR-14 & Passwords have at least 8 characters and are stored hashed; an account is temporarily locked after 5 consecutive failed logins; a session expires after 30 minutes of inactivity. \\
-    \cline{2-3}
-     & NFR-15 & All data between the browser and the server is sent over HTTPS (TLS 1.2 or higher). \\
-    \cline{2-3}
-     & NFR-16 & Access is granted by role: 100\% of unauthorized attempts to reach verification records, proposed prices, order limit prices, contracts, evidence and payment documents are denied in role-based testing, also through the AI assistant. \\
-    \hline
-    Accountability & NFR-17 & 100\% of status-changing actions record who performed them and when; verification history, orders, bids, match results, term sheet versions, shipment logs and evidence cannot be changed or deleted. \\
-    \hline
-    Usability & NFR-18 & The main actions (submitting records, creating lots, bidding, placing orders, updating shipments, acceptance, taking evidence photos) can be completed on phones with screens from 360 pixels wide. \\
-    \cline{2-3}
-     & NFR-19 & A new user completes creating a lot or placing an order within 5 minutes without direct guidance. \\
-    \hline
-    Compatibility & NFR-20 & The interface works correctly on the two latest versions of Chrome, Edge, Firefox and Safari, on both computers and phones. \\
-    \hline
-    \caption{Non-functional requirements of Farmora}
-    \label{tab:nfr}
-\end{longtable}
-}
+\paragraph{Reliability}
+\begin{itemize}
+    \item \textbf{NFR-07.} The system is available at least 99.5\% of the time each month, excluding planned maintenance, and no maintenance takes place while matching sessions run. Redis is deployed with standby nodes so that it keeps working when the primary node fails.
+    \item \textbf{NFR-08.} After a failure, service is restored within 30 minutes and no more than the last 5 minutes of data is lost; the PostgreSQL database is backed up at least once a day.
+    \item \textbf{NFR-09.} Every deadline, including submission deadlines, auction closing times, order book cut-off and matching times, follows the server clock in the Vietnam time zone (UTC+7). Every action arriving after a closing time, even 1 second late, is rejected or moved to the next session.
+    \item \textbf{NFR-10.} When the real-time connection is interrupted, the browser reconnects within 10 seconds and receives every change it missed while disconnected.
+\end{itemize}
+
+\paragraph{Data integrity}
+\begin{itemize}
+    \item \textbf{NFR-11.} With at least 100 concurrent hold requests on the same lot from different trading mechanisms, the total quantity on hold never exceeds the available quantity of the lot.
+    \item \textbf{NFR-12.} No bid is recorded after an auction has ended. The result of a matching session is written in full or not at all, and rerunning the session with the same data and configuration gives exactly the same result as the first run.
+    \item \textbf{NFR-13.} Every amount of money is computed and stored exactly to the dong, without floating-point numbers; settlement values and remaining amounts must match a manual calculation on the same data.
+\end{itemize}
+
+\paragraph{Security}
+\begin{itemize}
+    \item \textbf{NFR-14.} Sign-in and account management are handled by Keycloak. Passwords are at least 8 characters long and stored only as hashes; an account is locked temporarily after 5 failed sign-ins in a row, and a session expires after 30 minutes of inactivity.
+    \item \textbf{NFR-15.} All data exchanged between the browser and the server is encrypted in transit over HTTPS.
+    \item \textbf{NFR-16.} Every request to the business module is checked for the sender's identity and role before it is handled. In role-by-role testing, 100\% of unauthorized attempts to access verification records, proposed prices, order limit prices, contracts, evidence and payment documents are refused, including through the AI assistant.
+\end{itemize}
+
+\paragraph{Accountability}
+\begin{itemize}
+    \item \textbf{NFR-17.} Every status change records who made it and when. The history of verification, orders, bids, match results, term sheet versions, shipment logs and evidence cannot be changed or deleted once recorded.
+\end{itemize}
+
+\paragraph{Usability}
+\begin{itemize}
+    \item \textbf{NFR-18.} The main tasks, namely filing a profile, creating a lot, bidding, placing an order, updating a shipment, accepting goods and photographing evidence, can be completed on a phone with a screen at least 360 pixels wide; the React interface adapts to the screen size.
+    \item \textbf{NFR-19.} A new user can create a lot or place an order on their own within 5 minutes without hands-on guidance.
+\end{itemize}
+
+\paragraph{Compatibility}
+\begin{itemize}
+    \item \textbf{NFR-20.} The interface works correctly on the two latest versions of Chrome, Edge, Firefox and Safari, on both desktop and mobile.
+\end{itemize}
 
 \subsubsection{Data requirements}
 \label{sec:data-requirements}
 
-Farmora's data is divided into six groups that match the function groups. Table~\ref{tab:data-groups} gives the main data and the specific requirements of each group.
+\sloppy
+Farmora's data can be pictured as a one-way flow that follows the journey of the produce: parties are verified, supply is declared, it meets a buyer through one trading mechanism, and the trade then moves through contract, transport, acceptance and payment. Each stage creates new data and refers to the data of the stage before it; entity names are given in parentheses.
 
-{\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6cm}|>{\raggedright\arraybackslash}p{6cm}|}
-        \hline
-        \textbf{Data group} & \textbf{Main data} & \textbf{Specific requirements} \\
-        \hline
-        Parties & Accounts, suppliers, production areas, buyers, verification records and history & Each production area has a unique identifier; identity documents are personal data, visible only to their owner and the coordinator \\
-        \hline
-        Supply & Production plans, lots, quality attributes, evidence, lot versions & Plan codes and lot codes are unique; the quantity of a lot always equals the available part plus the reserved and committed parts \\
-        \hline
-        Trading & Purchase demands, supply proposals, auctions, bids, orders, matching sessions, match results, transactions & The history of orders, bids and match results can only be added to, not changed or deleted; a transaction keeps the values agreed at the moment of confirmation \\
-        \hline
-        Contract and transport & Term sheets and their versions, contracts, amendments, transportation plans, logistics partner directory, shipment logs, incidents & Submitted versions and active contracts are not changed; shipment logs can only be added to \\
-        \hline
-        Acceptance and settlement & Acceptance criteria, delivery records, acceptance results, discrepancies, settlements, adjustments, payment obligations, payment declarations and documents & Amounts use exact decimal numbers; payment documents are confidential data of the transaction \\
-        \hline
-        Catalog and configuration & Crop types and varieties, quality attributes and standards, quality grades, units of measure, delivery zones, system configuration & The common source that lets every lot, order and transaction describe goods in the same way; only the admin can change it \\
-        \hline
-    \end{tabular}
-    \caption{Farmora's data groups}
-    \label{tab:data-groups}
-\end{table}
-}
+\paragraph{Accounts and parties}
+Each user has one account (\texttt{USER\_ACCOUNT}) holding a single role: supplier (\texttt{SUPPLIER}), buyer (\texttt{BUYER}) or coordinator (\texttt{COORDINATOR}). A supplier declares its production areas (\texttt{PRODUCTION\_AREA}), each giving its location, its size and the crops grown on it (\texttt{PRODUCTION\_AREA\_CROP}). The details on the papers of a supplier, a production area or a buyer are stored as verification documents (\texttt{VERIFICATION\_DOCUMENT}, \texttt{BUYER\_VERIFICATION\_DOCUMENT}). Each decision a coordinator makes is kept as a verification record (\texttt{VERIFICATION\_RECORD}, \texttt{BUYER\_VERIFICATION\_RECORD}). Only verified parties and production areas can create data in the later stages.
 
-Besides the requirements of each group, all data on Farmora follows these common rules:
+\paragraph{Supply}
+A supplier draws up a production plan (\texttt{PRODUCTION\_PLAN}) for one variety on one verified area, stating the season, the harvest period and the expected yield. When the harvest approaches, the supplier splits the plan into supply lots (\texttt{SUPPLY\_LOT}). Each lot describes its quality (\texttt{SUPPLY\_LOT\_QUALITY}), its evidence (\texttt{SUPPLY\_LOT\_EVIDENCE}) and its terms of sale (\texttt{SUPPLY\_LOT\_TERMS}); every change to a published lot adds a version (\texttt{SUPPLY\_LOT\_VERSION}). Supply lots are the common source of goods for all three trading mechanisms.
+
+\paragraph{Trade matching}
+The three trading mechanisms follow three different paths but all end in one transaction. In demand-based procurement, a buyer posts a demand (\texttt{DEMAND}) with the items it needs (\texttt{DEMAND\_ITEM}) and its selection criteria (\texttt{DEMAND\_EVALUATION\_CRITERIA}); suppliers send proposals (\texttt{SUPPLIER\_PROPOSAL}), which are scored (\texttt{PROPOSAL\_EVALUATION}) and may be negotiated (\texttt{PROPOSAL\_NEGOTIATION}), and the award (\texttt{AWARD}) splits the quantity among the chosen proposals (\texttt{AWARD\_ALLOCATION}).
+
+In an auction, a supplier opens an auction (\texttt{AUCTION}) for one lot; buyers place bids (\texttt{BID}), every change to a bid is kept (\texttt{BID\_HISTORY}), and the supplier picks the winners through allocations (\texttt{AUCTION\_ALLOCATION}).
+
+In order matching, buyers place buy orders (\texttt{BUY\_ORDER}) and suppliers place sell orders (\texttt{SELL\_ORDER}) on a lot; both are orders (\texttt{ORDER}) and every change is kept (\texttt{ORDER\_HISTORY}). Each matching session (\texttt{MATCHING\_SESSION}) pairs buy orders with sell orders into match results (\texttt{MATCH\_RESULT}) and records the matched part on each order (\texttt{ORDER\_EXECUTION}).
+
+When both sides confirm an allocation or a match result, the system creates exactly one transaction (\texttt{TRANSACTION}) holding the lot, the two parties, and the agreed price and quantity. All data in the later stages starts from this transaction.
+
+\paragraph{Contract and transport}
+From the transaction, the supplier drafts a term sheet (\texttt{TERM\_SHEET}); each change is a new version (\texttt{TERM\_SHEET\_VERSION}) and each response from the buyer is recorded (\texttt{TERM\_SHEET\_REVIEW}). The version both sides agree on becomes the contract (\texttt{CONTRACT}), with each side's signing (\texttt{CONTRACT\_SIGNING}) and any amendments (\texttt{CONTRACT\_AMENDMENT}).
+
+The goods of one transaction may travel in several shipments, each with its own transportation plan (\texttt{TRANSPORTATION\_PLAN}), and together the shipments never exceed the agreed quantity. The coordinator keeps a directory of carriers (\texttt{LOGISTICS\_PARTNER}) and what each can serve (\texttt{LOGISTICS\_SERVICE\_CAPABILITY}) for the parties to look up. On the way, each shipment is tracked (\texttt{SHIPMENT\_TRACKING}) through its milestones (\texttt{TRANSPORTATION\_EVENT}), its incidents (\texttt{TRANSPORTATION\_INCIDENT}) and the evidence of those incidents (\texttt{INCIDENT\_EVIDENCE}).
+
+\paragraph{Acceptance and settlement}
+When the goods arrive, the buyer makes a delivery record (\texttt{DELIVERY\_RECORD}) and checks it against the acceptance criteria taken from the contract (\texttt{ACCEPTANCE\_CRITERIA}). The acceptance record (\texttt{ACCEPTANCE\_RECORD}) states whether the goods pass, any discrepancies (\texttt{DELIVERY\_DISCREPANCY}) and the supporting evidence (\texttt{DELIVERY\_EVIDENCE}).
+
+After acceptance, each transaction has one settlement (\texttt{SETTLEMENT}) that works out the final amount, including adjustments for discrepancies (\texttt{SETTLEMENT\_ADJUSTMENT}). This amount is split into payment instalments (\texttt{PAYMENT\_OBLIGATION}); each payment made is declared (\texttt{PAYMENT\_RECORD}) with its receipt (\texttt{PAYMENT\_EVIDENCE}).
+
+\paragraph{Common data requirements}
 \begin{itemize}
-    \item \textbf{Traceability:} every transaction can be traced back to its lot, production plan, production area and verified supplier.
-    \item \textbf{Versioning:} lots and term sheets are stored by version, so that it is always known which content the other side agreed to.
-    \item \textbf{No deletion of history:} confirmed records can only be added to, never changed or deleted.
-    \item \textbf{Evidence tied to each step:} photos, videos and documents are attached to the step that produced them; photos and documents are limited to 20~MB per file and videos to 50~MB; evidence is kept long enough to be checked in case of dispute.
-    \item \textbf{Data permissions:} each role can read and write only the data it is responsible for.
+    \item \textbf{Quantities always add up:} for each supply lot, the quantity still for sale, the quantity on hold and the quantity already in transactions always add up to the total, and none is negative.
+    \item \textbf{Origin can be traced:} from a payment it is possible to go back to the transaction, the supply lot, the production area and the verified supplier.
+    \item \textbf{History is kept:} data that took part in a business process is never deleted, only marked as cancelled; verification records, versions and logs are only ever added to.
+    \item \textbf{Values are valid and consistent:} quantities, prices and areas must be greater than 0; units and currencies come from the shared catalog; amounts of money are stored exactly.
+    \item \textbf{Protection follows sensitivity:} passwords are stored only as hashes; personal papers are visible only to their owner and coordinators; trade data is visible only to the two parties and coordinators.
 \end{itemize}
+\fussy
