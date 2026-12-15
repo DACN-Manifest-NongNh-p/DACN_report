@@ -106,6 +106,8 @@ The business layer of Farmora has to keep quantities correct when several partie
         \hline
         Database & PostgreSQL 16 & Stores business data; runs in a container or on Neon \\
         \hline
+        File storage & MinIO & Stores evidence files such as verification documents and delivery evidence \\
+        \hline
         Schema management & Flyway & Applies migration files in version order when the API starts \\
         \hline
         Start-up & Docker Compose & Runs Keycloak, the two databases and the API together \\
@@ -116,7 +118,7 @@ The business layer of Farmora has to keep quantities correct when several partie
 \end{table}
 }
 
-The cache, the event queue and the object storage in the architecture design are not part of this phase; attachments are currently stored on the disk of the API server.
+The cache and the event queue in the architecture design are not part of this phase.
 
 \paragraph{Selection criteria}
 

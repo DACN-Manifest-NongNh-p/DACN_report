@@ -106,6 +106,8 @@ Tầng xử lý nghiệp vụ của Farmora phải giữ đúng số lượng h�
         \hline
         Cơ sở dữ liệu & PostgreSQL 16 & Lưu dữ liệu nghiệp vụ; chạy trong container hoặc trên Neon \\
         \hline
+        Lưu trữ tệp & MinIO & Lưu tệp bằng chứng như tài liệu xác minh và bằng chứng giao nhận \\
+        \hline
         Quản lý lược đồ & Flyway & Áp dụng các tệp migration theo thứ tự phiên bản khi API khởi động \\
         \hline
         Khởi chạy & Docker Compose & Chạy Keycloak, hai cơ sở dữ liệu và API cùng lúc \\
@@ -116,7 +118,7 @@ Tầng xử lý nghiệp vụ của Farmora phải giữ đúng số lượng h�
 \end{table}
 }
 
-Bộ nhớ đệm, hàng đợi sự kiện và kho lưu trữ đối tượng trong thiết kế kiến trúc chưa được đưa vào giai đoạn này; tệp đính kèm hiện được lưu trên ổ đĩa của máy chủ API.
+Bộ nhớ đệm và hàng đợi sự kiện trong thiết kế kiến trúc chưa được đưa vào giai đoạn này.
 
 \paragraph{Tiêu chí lựa chọn}
 

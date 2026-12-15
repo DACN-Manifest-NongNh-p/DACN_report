@@ -159,6 +159,19 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Khách (người chưa đăng nhập) | Guest |
 | Bên phụ trách vận chuyển | Party in charge of transport |
 | Sơ đồ trang (sitemap) | Sitemap |
+| Lược đồ thành phần | Component diagram |
+| Kiến trúc nguyên khối phân lớp | Layered monolith |
+| Vi dịch vụ | Microservices |
+| Kiến trúc hướng sự kiện | Event-driven architecture |
+| Kiến trúc phi máy chủ | Serverless architecture |
+| Web Client (tên thành phần ứng dụng web) | Web Client |
+| Business Service (tên thành phần xử lý nghiệp vụ) | Business Service |
+| Lược đồ lớp | Class diagram |
+| Lớp miền, lược đồ lớp miền | Domain class, domain class diagram |
+| Gói (trong lược đồ lớp) | Package |
+| Bội số | Multiplicity |
+| Quan hệ hợp thành | Composition |
+| Quan hệ tổng quát hóa | Generalization |
 
 ## Adding terms
 
