@@ -1,5 +1,35 @@
 % !TEX root = ../../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
 \subsubsection{Thiết kế lược đồ lớp}
-% TODO
+\label{sec:class-diagrams}
+% Nguồn: docs/data-specification/farmora_data_specification.md (mục 3.2, 4–18); farmora-backend (feat/confirmation)
+%        db/migration/V1–V5, domain/SupplyTypes.java, domain/VerificationTypes.java.
+% Hình sinh bằng docs/report-diagrams/chapter5/gen_ch5_class.py từ class_data.py (một bộ hình tiếng Anh cho cả hai bản).
+
+Hình~\ref{fig:class-overview} là lược đồ lớp miền (domain class diagram) của Farmora. Các lớp được nhóm thành gói (package) theo nhóm chức năng; mỗi đường nối là một liên kết giữa hai lớp, số ở hai đầu đường là bội số (multiplicity).
+
+\begin{landscape}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{image/chapter5/class-overview.png}
+    \caption{Lược đồ lớp miền tổng quan của Farmora}
+    \label{fig:class-overview}
+\end{figure}
+\end{landscape}
+
+Nội dung của từng gói như sau:
+\begin{itemize}
+    \item \textbf{Account \& Catalog}: tài khoản người dùng (AppUser) và các danh mục dùng chung như sản phẩm (Product), giống, tiêu chuẩn chất lượng, đơn vị tính; cùng các thiết lập vận hành, nội dung trang và thông báo.
+    \item \textbf{Verification}: hồ sơ của các bên tham gia. Mỗi AppUser có thể là một Supplier hoặc một Buyer, và một Supplier có nhiều ProductionArea. Hồ sơ Supplier, ProductionArea và Buyer được điều phối viên thẩm định qua các bản ghi xác minh và tài liệu kèm theo.
+    \item \textbf{Supply}: mỗi ProductionPlan thuộc một ProductionArea, gắn với một Product và sinh ra nhiều SupplyLot. SupplyLot giữ số lượng khả dụng, đang giữ chỗ và đang giao dịch, cùng chất lượng, bằng chứng, điều kiện cung ứng và các phiên bản đã công bố.
+    \item \textbf{Procurement}: Buyer đăng Demand gồm nhiều mặt hàng; Supplier gửi SupplierProposal từ một SupplyLot; các đề xuất được chọn trở thành AwardAllocation.
+    \item \textbf{Auction}: Supplier mở Auction trên một SupplyLot, Buyer đặt Bid, và các Bid được chọn được phân bổ thành AuctionAllocation.
+    \item \textbf{Order Matching}: Order là lớp trừu tượng, có hai lớp con là BuyOrder của Buyer và SellOrder lập từ một SupplyLot. Mỗi MatchingSession khớp lệnh mua với lệnh bán thành các MatchResult.
+    \item \textbf{Transaction \& Contract}: một AwardAllocation, AuctionAllocation hoặc MatchResult khi được xác nhận trở thành một Transaction. Transaction sinh ra một TermSheet, và TermSheet được xác nhận thành Contract.
+    \item \textbf{Transport}: mỗi Transaction có các TransportationPlan; mỗi kế hoạch được theo dõi bằng một ShipmentTracking, kèm sự kiện hành trình và sự cố.
+    \item \textbf{Acceptance}: khi hàng đến, DeliveryRecord ghi nhận việc giao nhận và AcceptanceRecord ghi kết quả nghiệm thu, kèm sai lệch và bằng chứng nếu có.
+    \item \textbf{Settlement}: mỗi Transaction có một Settlement; Settlement lập các PaymentObligation, và mỗi nghĩa vụ được thanh toán qua một hoặc nhiều PaymentRecord.
+\end{itemize}
+
+Lược đồ chi tiết của từng gói, kèm thuộc tính chính của mỗi lớp, được trình bày tại Phụ lục~\ref{app:class-diagrams}.
