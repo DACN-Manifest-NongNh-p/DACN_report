@@ -172,6 +172,26 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Bội số | Multiplicity |
 | Quan hệ hợp thành | Composition |
 | Quan hệ tổng quát hóa | Generalization |
+| Thiết kế luận lý | Logical design |
+| Thiết kế vật lý | Physical design |
+| Lược đồ thực thể – mối liên kết (ERD) | Entity-relationship diagram (ERD) |
+| Thực thể, thực thể yếu | Entity, weak entity |
+| Mối liên kết, mối liên kết định danh | Relationship, identifying relationship |
+| Thuộc tính khóa, khóa bộ phận | Key attribute, partial key |
+| Thuộc tính đa trị, dẫn xuất, phức hợp | Multivalued, derived, composite attribute |
+| Tham gia toàn phần, tham gia bộ phận | Total participation, partial participation |
+| Chuyên biệt hóa rời nhau | Disjoint specialization |
+| Cột kiểm toán | Audit column |
+| Bảng lịch sử bất biến | Immutable history table |
+| Khóa chính, khóa ngoại | Primary key, foreign key |
+| Ràng buộc, ràng buộc bảng | Constraint, table constraint |
+| Kiểu dữ liệu | Data type |
+| Khóa thay thế, mã nghiệp vụ | Surrogate key, business code |
+| Khóa ngoại dẫn xuất | Derived foreign key |
+| Lớp cha, lớp con | Superclass, subclass |
+| Thuộc tính danh mục | Catalog attribute |
+| Giá trị liệt kê | Enumerated value |
+| Kho đối tượng | Object storage |
 
 ## Adding terms
 

@@ -12,6 +12,7 @@
 
 - Every new file in `content/` MUST start with `% !TEX root = ...` (relative path to `main_vi.tex` or `main_en.tex`), followed by the ownership header (`01-structure.md`).
 - Starred headings (`\section*`, `\subsection*`) MUST NOT be used inside chapters, so the contents and numbering stay correct. (Appendices are the exception; see below.)
+- Heading levels inside a chapter: `\subsection` (n.m), `\subsubsection` (n.m.k), `\subsubsubsection` (n.m.k.l, defined in `common/layout.tex`). `\paragraph` is an unnumbered run-in heading inside a section.
 - Fixed strings of the frame (labels, part titles) belong in `lang/vi.tex` and `lang/en.tex`, never hard-coded in `common/`.
 
 ## Labels and cross-references
