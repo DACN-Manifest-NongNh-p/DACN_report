@@ -175,6 +175,15 @@ The agent's first step was tested with 11 requests from five roles, such as ``Tá
 
 The first ingestion embedded all 674 chunks and took 284.7~seconds, including loading the embedding model. Two rebuilds with unchanged documents each reused all 674 vectors, embedded no chunk, and took only 2.8 and 2.6~seconds, about 100 times faster. This confirms that detecting unchanged chunks by their hash makes it possible to rebuild after every document edit or parameter change at almost no cost in time.
 
+\subsubsection{Voice input}
+% TODO: speech-to-text evaluation, not measured yet. Planned:
+%       - word error rate (WER) and character error rate (CER), split by Northern, Central and Southern dialect, on real voices;
+%       - errors on domain terms;
+%       - transcription time against utterance length; time to load the voice activity detector on the first microphone press;
+%       - Recall@5 when querying with the transcript versus the typed question;
+%       - Whisper small compared with larger sizes and PhoWhisper.
+% TODO: once results exist, add this aspect to the opening paragraph of the section, to Section 7.4 and to Section 8.2.
+
 \subsubsection{Limitations of the evaluation}
 
 The question set is written by the team, including the paraphrased, dialect and odd-wording questions, so it does not fully represent how real users ask; any adjustment based on these results must be checked on a different question set, ideally questions collected from users. Retrieval is scored by the document and keywords of the expected chunk; for questions that list only one expected document, a chunk with the same content in another document still counts as a miss, because the policy documents deliberately summarize each other's topics. Answer quality has been evaluated on only 52 questions, and each question was sent to the language model only once, while the model's answers may vary between runs. Finally, the agent has been tested only on its first step, not end to end in the browser.

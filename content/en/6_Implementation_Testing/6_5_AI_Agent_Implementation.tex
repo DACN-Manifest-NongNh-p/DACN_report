@@ -5,11 +5,11 @@
 \label{sec:ai-agent-implementation}
 % Sources: S2 agri-supply-demand-platform (dev branch): ai/, docs/policy/, compose.yml, docker/elasticsearch/,
 %          backend/.../AssistantService.java, AssistantController.java, application.yml,
-%          frontend/src/components/chatbot/.
+%          frontend/src/components/chatbot/ (including voice/), ai/app/speech/, ai/tests/.
 % TODO: docs/policy/business/ and ai/scripts/sync_farmora_docs.py are not committed yet; check again once merged.
 % TODO: the team must confirm the design-versus-implementation table (Table tab:ai-design-vs-implementation).
 
-In the specialized project phase, the AI component was implemented for the platform's assistant: it answers questions about Farmora's policies from the policy texts, with citations, and acts on the page for the user when asked. The assistant is built as a separate Python service behind the Spring Boot API. The browser never calls the AI service directly: the Spring Boot API checks the token issued by Keycloak, determines the user's role from the token and only then forwards the request. This arrangement follows from the need to restrict documents by role: the role decides which documents the assistant may read, so it must come from a verified token, not from data sent by the browser.
+In the specialized project phase, the AI component was implemented for the platform's assistant: it answers questions about Farmora's policies from the policy texts, with citations, and acts on the page for the user when asked. Users can ask by typing or by speaking; speech is turned into text by a speech recognition model running inside the AI service itself. The assistant is built as a separate Python service behind the Spring Boot API. The browser never calls the AI service directly: the Spring Boot API checks the token issued by Keycloak, determines the user's role from the token and only then forwards the request. This arrangement follows from the need to restrict documents by role: the role decides which documents the assistant may read, so it must come from a verified token, not from data sent by the browser.
 
 Table~\ref{tab:ai-design-vs-implementation} compares the components of the design in Section~\ref{sec:ai-model-design} with what has been implemented. The implementation follows two main ideas of the design, namely that knowledge is released in versions and that every data access passes through a permission filter, but at the scale of a single service: there is no Kafka, graph database, MCP server or multi-agent setup yet.
 
@@ -56,6 +56,8 @@ Table~\ref{tab:ai-design-vs-implementation} compares the components of the desig
     \hline
     MCP server, web search, local data & Not yet \\
     \hline
+    Voice input & Implemented as in Figure~\ref{fig:ai-speech-architecture}, with an additional fallback recording mode for when the voice activity detector cannot load \\
+    \hline
     \caption{Design and implementation of the AI component}
     \label{tab:ai-design-vs-implementation}
 \end{longtable}
@@ -70,8 +72,10 @@ ai/
     app/
         main.py       config.py       es.py
         ingest/       retrieval/      agent/
+        speech/
     scripts/
     eval/
+    tests/
     Dockerfile
     requirements.txt
 docs/policy/
@@ -97,10 +101,21 @@ The service offers two modes. In chat mode, the model may use the search tool fo
 
 In page-action mode, a turn consists of several round trips between the browser and the service, because page actions can only run in the browser. The browser sends the message with a text ``snapshot'' of the page; the service returns either a list of actions or the final answer. After running the actions, the browser sends back the results with a new snapshot, and the loop continues. Besides the search tool, the model has a \texttt{plan} tool to announce a plan of 2--6 steps and five page actions: navigate, click, type, select and scroll. Each turn is limited to 15 page actions and 6 model calls per round trip; the snapshot is cut at 8000 characters to keep the prompt short. The state of a turn is kept in the service's memory, expires after 10 minutes, and only the user who started the turn may continue it. Because the state lives in the memory of one process, running several processes would require moving it to a shared store.
 
+\paragraph{Speech-to-text (\texttt{app/speech/})}
+The \texttt{POST /transcribe} endpoint receives an audio file in a multipart request and returns the transcript, the length of the utterance, the processing time and the model name. The service reads at most 2~MB of the file; a larger file is rejected with code 413 without being decoded. The \texttt{WhisperTranscriber} class decodes the file to a 16~kHz mono signal, so it accepts both the WAV files produced in the browser and the WebM, Ogg and MP4 files of the fallback recording mode. Utterances shorter than 0.3~seconds, longer than 30~seconds or unreadable are rejected with code 422 and a message giving the reason. The model is called with Vietnamese as a fixed language, beam search with a width of 5, and an initial prompt listing the platform's domain terms, such as ``lô hàng'', ``giữ hàng'', ``đặt cọc'', ``VietGAP'', ``xe lạnh'' and ``điểm uy tín'', so that the model favors the correct spelling of these terms. The recognized segments are joined into one sentence.
+
+The small Whisper model takes about 460~MB and is loaded only on the first request; loading is guarded by a lock, so two concurrent requests do not load the model twice, and the AI service still starts quickly when nobody has used voice input yet. The service logs only the length of the utterance and the processing time, never the audio or the transcript, because they are the user's own words.
+
 \paragraph{Integration with the API and the user interface}
 On the API side, the Spring Boot class \texttt{AssistantService} provides two endpoints, \texttt{/api/assistant/chat} and \texttt{/api/assistant/step}, for signed-in users only. A user with several roles is served under the role with the highest privilege. Each message is a paid model call, so each user may start, by default, 10 turns per minute; the later round trips of the same turn are not counted. When a user exceeds the limit, the API returns status 429; when the AI service is not running, it returns 503; when the AI service returns an error, it returns 502.
 
 On the user interface side, the assistant does not see the page through a screenshot but through a list of at most 200 interactive elements, each with a reference number that actions target. Each action is carried out by a virtual pointer moving across the page, with a caption saying what the assistant is about to do. Consequential buttons, recognized by labels starting with verbs such as place, confirm, pay, save, delete or cancel, are clicked only with the user's consent; if the user declines, the model receives the result ``declined'' and must ask the user again. When an action fails, the remaining actions of the same batch are skipped, because they were planned for a page that did not appear.
+
+For voice input, \texttt{AssistantService} adds the \texttt{/api/assistant/transcribe} endpoint, also for signed-in users only. The file is checked before it leaves the business module: an empty file is rejected with code 400, a file that is not WAV, WebM, Ogg or MP4 with code 415, and a file larger than 2~MB with code 413; the 2~MB limit is also set for the whole multipart request in the Spring configuration. Each user may send 20 recordings per minute by default, counted separately from messages, so that using voice does not use up the question quota and vice versa. Errors from the AI service are turned into readable messages: a recording rejected by the AI service (code 422) is returned with code 400 and the reason, an unavailable AI service is reported with code 503, and other errors with code 502.
+
+On the user interface side, the voice input code lives in the \texttt{chatbot/voice/} folder and has three parts. The \texttt{listen.ts} file turns on the microphone and runs the Silero VAD v5 voice activity detector on 32~ms frames; an utterance keeps an extra 400~ms from before speech starts and ends after 700~ms of silence, while bursts of speech shorter than 300~ms, such as a cough or a tap, are not counted as utterances. An utterance is cut at 29~seconds, so that its total length including the extra 400~ms stays within the AI service's 30-second limit; if nobody speaks within 8~seconds, the microphone is turned off and nothing is sent. The \texttt{wav.ts} file packs the utterance into a 16-bit, mono, 16~kHz WAV file of about 32~kB per second, so the longest utterance stays under 1~MB. The \texttt{useVoiceInput.ts} file connects these two parts to the API call and manages the states of the microphone button: opening the microphone, listening, recording and transcribing. The transcript is appended to whatever is already in the input box and is never sent automatically; errors such as a blocked microphone, a device without a microphone or an unresponsive server are shown as Vietnamese status lines in the chatbox. Each press records only one utterance, after which the microphone is turned off; closing the chatbox also turns off the microphone and cancels any pending request.
+
+Two implementation details keep this feature light and free of outside dependencies. First, the Silero model (2.3~MB), the audio processing script and the ONNX Runtime WebAssembly engine (14.8~MB) are served from the site itself under \texttt{/vad/}, through a small plugin in the Vite configuration, rather than from an external content delivery network. Second, the voice activity detection library and the model engine are loaded only when the user first presses the microphone, so they do not add to the page's initial download. If the voice activity detector cannot load, the microphone button falls back to plain recording with MediaRecorder: the browser records in WebM, Ogg or MP4, depending on what it supports, and the user presses stop when done. Conversely, when the user blocks microphone access, the fallback is not used, because it needs the microphone too.
 
 \subsubsection{Configuration and setup}
 
@@ -114,3 +129,5 @@ curl http://localhost:8000/health
 \end{minted}
 
 The \texttt{/health} endpoint reports the state of Elasticsearch, whether the index exists, the model names, whether the Gemini key is configured, and the result of the automatic ingestion. On the API side, Spring Boot reads the AI service address from \texttt{AI\_SERVICE\_URL} (default \texttt{http://localhost:8000}) and the message limit from \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} (default 10). The connection to the AI service times out after 3~seconds; the response timeout is 120~seconds, because a turn may search several times and each model call may take up to 60~seconds.
+
+The speech recognition model is configured with three variables: \texttt{STT\_MODEL} (default \texttt{small}), \texttt{STT\_COMPUTE\_TYPE} (default \texttt{int8}) and \texttt{STT\_MAX\_SECONDS} (default 30). In Docker, the downloaded model is kept in the same volume as the embedding model, so it is not downloaded again after each rebuild either. On the Spring Boot side, the number of recordings each user may send per minute is set with \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} (default 20).

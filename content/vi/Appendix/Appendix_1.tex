@@ -4,7 +4,7 @@
 \AppendixSection{Chi tiết hiện thực thành phần AI}
 \label{app:ai-implementation}
 % Nguồn: S2 agri-supply-demand-platform (nhánh dev): ai/, docs/policy/, compose.yml, backend/src/main/resources/application.yml,
-%        frontend/src/components/chatbot/agent/snapshot.ts.
+%        frontend/src/components/chatbot/agent/snapshot.ts, frontend/src/components/chatbot/voice/listen.ts.
 
 Phụ lục này bổ sung cho Mục~\ref{sec:ai-agent-implementation}: vai trò của từng tệp trong dịch vụ AI, các điểm cuối của dịch vụ, các biến môi trường và các giới hạn được đặt trong mã nguồn.
 
@@ -49,9 +49,13 @@ Phụ lục này bổ sung cho Mục~\ref{sec:ai-agent-implementation}: vai trò
     \hline
     \texttt{ai/app/agent/sessions.py} & Lưu trạng thái các lượt đang chạy trong bộ nhớ \\
     \hline
+    \texttt{ai/app/speech/transcribe.py} & Giải mã âm thanh, kiểm tra độ dài câu nói, nạp mô hình Whisper ở lần dùng đầu và chuyển giọng nói thành văn bản \\
+    \hline
     \texttt{ai/scripts/sync\_farmora\_docs.py} & Đồng bộ tài liệu nghiệp vụ từ \texttt{farmora\_docs} vào kho tri thức \\
     \hline
     \texttt{ai/eval/} & Thư mục dành cho bộ câu hỏi đánh giá \\
+    \hline
+    \texttt{ai/tests/} & Kiểm thử điểm cuối \texttt{/transcribe} và bước giải mã âm thanh bằng pytest \\
     \hline
     \texttt{ai/Dockerfile}, \texttt{ai/requirements.txt} & Ảnh Docker và các thư viện của dịch vụ \\
     \hline
@@ -83,6 +87,8 @@ Dịch vụ AI chỉ được API Spring Boot gọi tới. Bảng~\ref{tab:ai-en
         \texttt{POST /chat} & Một lượt trò chuyện; tin nhắn tối đa 2000 ký tự \\
         \hline
         \texttt{POST /agent/step} & Một vòng của lượt thao tác trên trang: bắt đầu bằng tin nhắn, tiếp tục bằng mã lượt và kết quả thao tác \\
+        \hline
+        \texttt{POST /transcribe} & Chuyển một câu nói thành văn bản; tệp tối đa 2~MB (mã 413), câu nói dài 0,3--30~giây (mã 422) \\
         \hline
     \end{tabular}
     \caption{Các điểm cuối của dịch vụ AI}
@@ -116,15 +122,23 @@ Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột gi�
     \hline
     \texttt{AUTO\_INGEST} & \texttt{off}; Docker: \texttt{always} & Chế độ nạp tự động: \texttt{always}, \texttt{missing} hoặc \texttt{off} \\
     \hline
+    \texttt{STT\_MODEL} & \texttt{small} & Cỡ hoặc tên mô hình Whisper \\
+    \hline
+    \texttt{STT\_COMPUTE\_TYPE} & \texttt{int8} & Kiểu tính toán của mô hình Whisper \\
+    \hline
+    \texttt{STT\_MAX\_SECONDS} & \texttt{30} & Độ dài tối đa của câu nói được nhận dạng, tính bằng giây \\
+    \hline
     \texttt{AI\_PORT} & \texttt{8000} & Cổng của dịch vụ AI trong Docker \\
     \hline
-    \texttt{HF\_CACHE\_DIR} & ổ đĩa \texttt{ai-models} & Nơi lưu mô hình nhúng đã tải \\
+    \texttt{HF\_CACHE\_DIR} & ổ đĩa \texttt{ai-models} & Nơi lưu mô hình nhúng và mô hình Whisper đã tải \\
     \hline
     \texttt{ES\_JAVA\_OPTS} & \texttt{-Xms1g -Xmx1g} & Bộ nhớ của Elasticsearch \\
     \hline
     \texttt{AI\_SERVICE\_URL} & \texttt{http://localhost:8000} & Địa chỉ dịch vụ AI, phía Spring Boot \\
     \hline
     \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & \texttt{10} & Số lượt mỗi người dùng được bắt đầu trong một phút, phía Spring Boot \\
+    \hline
+    \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} & \texttt{20} & Số bản ghi âm mỗi người dùng được gửi trong một phút, phía Spring Boot \\
     \hline
     \caption{Các biến môi trường của thành phần AI}
     \label{tab:ai-environment}
@@ -171,6 +185,22 @@ Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột gi�
     Thời gian chờ Elasticsearch khi nạp tự động & 180~giây & \texttt{startup.py} \\
     \hline
     Số lượt mỗi người dùng mỗi phút & 10 & \texttt{application.yml} \\
+    \hline
+    Kích thước tệp âm thanh & 2~MB & \texttt{main.py}, \texttt{application.yml}, \texttt{AssistantService.java} \\
+    \hline
+    Độ dài câu nói được nhận dạng & 0,3--30~giây & \texttt{transcribe.py} \\
+    \hline
+    Số bản ghi âm mỗi người dùng mỗi phút & 20 & \texttt{application.yml} \\
+    \hline
+    Đoạn giữ thêm trước lúc bắt đầu nói & 400~ms & \texttt{listen.ts} \\
+    \hline
+    Khoảng im lặng kết thúc câu nói & 700~ms & \texttt{listen.ts} \\
+    \hline
+    Độ dài tối thiểu của tiếng nói & 300~ms & \texttt{listen.ts} \\
+    \hline
+    Độ dài tối đa của tiếng nói & 29~giây & \texttt{listen.ts} \\
+    \hline
+    Thời gian chờ khi không có tiếng nói & 8~giây & \texttt{listen.ts} \\
     \hline
     \caption{Các giới hạn của trợ lý trong mã nguồn}
     \label{tab:ai-limits}

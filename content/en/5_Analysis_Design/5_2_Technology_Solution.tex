@@ -17,7 +17,7 @@
 %          app/ingest/, app/retrieval/search.py, app/agent/), compose.yml.
 % TODO: criteria and alternatives from the research document (S3/S4) are not added yet.
 
-The design in Section~\ref{sec:ai-model-design} defines the kinds of artificial intelligence (AI) components Farmora needs, but apart from Kafka the diagrams do not name specific products. In the specialized project phase, the team first implemented an assistant that answers questions about the platform's policies and acts on the page for the user, following the retrieval-augmented generation (RAG) approach. Specific technologies were chosen for the components this problem needs; the other components remain at the design level. Table~\ref{tab:ai-design-technologies} places each choice next to the corresponding design component.
+The design in Section~\ref{sec:ai-model-design} defines the kinds of artificial intelligence (AI) components Farmora needs, but apart from Kafka the diagrams do not name specific products. In the specialized project phase, the team first implemented an assistant that answers questions about the platform's policies and acts on the page for the user, following the retrieval-augmented generation (RAG) approach. The assistant accepts questions both typed and spoken. Specific technologies were chosen for the components this problem needs; the other components remain at the design level. Table~\ref{tab:ai-design-technologies} places each choice next to the corresponding design component.
 
 \begin{table}[H]
     \centering
@@ -43,6 +43,10 @@ The design in Section~\ref{sec:ai-model-design} defines the kinds of artificial 
         \hline
         Model Context Protocol (MCP) server & Not used; tools are declared directly to the model \\
         \hline
+        Voice activity detection (VAD) & Silero VAD v5 running in the browser on ONNX Runtime Web 1.31, through the \texttt{@ricky0123/vad-web} 0.0.31 library \\
+        \hline
+        Speech-to-text & Whisper small model running locally on the CPU through \texttt{faster-whisper} 1.2.1, with int8-quantized weights \\
+        \hline
     \end{tabular}
     \caption{AI components in the design and the technologies chosen}
     \label{tab:ai-design-technologies}
@@ -59,3 +63,13 @@ For retrieval, there are three options: the BM25 (Best Matching 25) keyword rank
 For the large language model, the Gemini 2.5 models are closed to new projects and the full Gemini 3.x flash models were overloaded when tested, so the team chose Gemini 3.5 flash-lite. For the embedding model, bge-m3 was chosen over the e5 family because it needs no prefix.
 % TODO: compare with other LLM providers, other embedding models and other vector databases (S3/S4).
 % TODO: the graph database, Kafka and MCP are not compared because they are not implemented yet.
+
+\paragraph{Voice input}
+% Sources: S2 ai/app/speech/, ai/requirements.txt, frontend/package.json, frontend/src/components/chatbot/voice/;
+%          the writer's decisions: speech is transcribed only by a model running in the AI service,
+%          Gemini is not used, not even as a fallback; the text is reviewed by the user before it is sent.
+% TODO: compare with other Vietnamese speech recognition models (larger Whisper sizes, PhoWhisper) once evaluation results exist.
+
+For voice input, the team had to answer two questions: where to separate speech from silence, and where to turn speech into text. For the first, there are two options: stream the microphone audio continuously to the server and detect speech there, or detect speech in the browser itself. The team chose the second. When speech is detected in the browser, only the audio that contains the question is sent; silence and any sound before the user speaks never leave the device. The server receives one complete file per question, so the transfer remains an ordinary request to the Spring Boot API, with no additional streaming connection. Silero VAD was chosen because the model is available in the Open Neural Network Exchange (ONNX) format, runs in the browser on ONNX Runtime Web, and the \texttt{@ricky0123/vad-web} library already packages microphone capture, audio framing and utterance segmentation.
+
+For the second question, using an external service, including the Gemini model the assistant already uses, was ruled out: the team decided that users' voices are processed only by a model running inside the platform's infrastructure and are never sent outside, not even as a fallback when the local model fails. The remaining option is to run a speech recognition model inside the AI service. The team chose Whisper through the faster-whisper library because the library runs on the CPU with int8-quantized weights, which meets the no-GPU criterion above, and because Whisper accepts Vietnamese as a fixed language together with an initial prompt containing domain terms such as ``lô hàng'', ``đặt cọc'' and ``VietGAP''. The small size is the default. The model size is a configuration setting, so a larger Whisper model can be used without changing the code; a model fine-tuned for Vietnamese such as PhoWhisper is an option the team will consider once the evaluation in Section~\ref{sec:ai-evaluation} is available. Finally, because the model runs locally, transcription incurs no per-call cost, unlike the large language model.

@@ -5,11 +5,11 @@
 \label{sec:ai-agent-implementation}
 % Nguồn: S2 agri-supply-demand-platform (nhánh dev): ai/, docs/policy/, compose.yml, docker/elasticsearch/,
 %        backend/.../AssistantService.java, AssistantController.java, application.yml,
-%        frontend/src/components/chatbot/.
+%        frontend/src/components/chatbot/ (kể cả voice/), ai/app/speech/, ai/tests/.
 % TODO: docs/policy/business/ và ai/scripts/sync_farmora_docs.py chưa được commit; xác nhận lại khi đã merge.
 % TODO: nhóm xác nhận bảng đối chiếu thiết kế và hiện thực (Bảng tab:ai-design-vs-implementation).
 
-Trong giai đoạn đồ án chuyên ngành, thành phần AI được hiện thực cho bài toán trợ lý của nền tảng: trả lời câu hỏi về quy định của Farmora dựa trên văn bản quy định, có trích nguồn, và thao tác trên trang thay người dùng khi được nhờ. Trợ lý được xây dựng thành một dịch vụ Python riêng, đặt sau API Spring Boot. Trình duyệt không gọi trực tiếp dịch vụ AI: API Spring Boot kiểm tra token do Keycloak cấp, xác định vai trò của người dùng từ token rồi mới chuyển tiếp yêu cầu. Cách bố trí này xuất phát từ yêu cầu phân quyền tài liệu: vai trò quyết định trợ lý được đọc những tài liệu nào, nên vai trò phải được lấy từ token đã kiểm tra, không lấy từ dữ liệu trình duyệt gửi lên.
+Trong giai đoạn đồ án chuyên ngành, thành phần AI được hiện thực cho bài toán trợ lý của nền tảng: trả lời câu hỏi về quy định của Farmora dựa trên văn bản quy định, có trích nguồn, và thao tác trên trang thay người dùng khi được nhờ. Người dùng có thể đặt câu hỏi bằng cách gõ hoặc nói; lời nói được chuyển thành văn bản bằng một mô hình nhận dạng tiếng nói chạy trong chính dịch vụ AI. Trợ lý được xây dựng thành một dịch vụ Python riêng, đặt sau API Spring Boot. Trình duyệt không gọi trực tiếp dịch vụ AI: API Spring Boot kiểm tra token do Keycloak cấp, xác định vai trò của người dùng từ token rồi mới chuyển tiếp yêu cầu. Cách bố trí này xuất phát từ yêu cầu phân quyền tài liệu: vai trò quyết định trợ lý được đọc những tài liệu nào, nên vai trò phải được lấy từ token đã kiểm tra, không lấy từ dữ liệu trình duyệt gửi lên.
 
 Bảng~\ref{tab:ai-design-vs-implementation} đối chiếu các thành phần trong thiết kế ở Mục~\ref{sec:ai-model-design} với phần đã hiện thực. Phần hiện thực bám theo hai ý chính của thiết kế, gồm tri thức được phát hành theo phiên bản và mọi truy cập dữ liệu đều đi qua bộ lọc quyền, nhưng ở quy mô của một dịch vụ đơn lẻ: chưa có Kafka, cơ sở dữ liệu đồ thị, máy chủ MCP và mô hình nhiều tác tử.
 
@@ -56,6 +56,8 @@ Bảng~\ref{tab:ai-design-vs-implementation} đối chiếu các thành phần t
     \hline
     Máy chủ MCP, tìm kiếm web, kho dữ liệu cục bộ & Chưa có \\
     \hline
+    Nhập liệu bằng giọng nói & Đã hiện thực theo Hình~\ref{fig:ai-speech-architecture}; có thêm chế độ ghi âm dự phòng khi bộ phát hiện tiếng nói không tải được \\
+    \hline
     \caption{Đối chiếu thiết kế và phần hiện thực của thành phần AI}
     \label{tab:ai-design-vs-implementation}
 \end{longtable}
@@ -70,8 +72,10 @@ ai/
     app/
         main.py       config.py       es.py
         ingest/       retrieval/      agent/
+        speech/
     scripts/
     eval/
+    tests/
     Dockerfile
     requirements.txt
 docs/policy/
@@ -97,10 +101,21 @@ Dịch vụ cung cấp hai chế độ. Ở chế độ trò chuyện, mô hình
 
 Ở chế độ thao tác trên trang, một lượt gồm nhiều vòng trao đổi giữa trình duyệt và dịch vụ, vì thao tác chỉ có thể chạy trong trình duyệt. Trình duyệt gửi tin nhắn kèm ``ảnh chụp trang'' dạng văn bản; dịch vụ trả về hoặc danh sách thao tác, hoặc câu trả lời cuối cùng. Sau khi chạy các thao tác, trình duyệt gửi lại kết quả kèm ảnh chụp trang mới, và vòng lặp tiếp tục. Ngoài công cụ tìm kiếm, mô hình có công cụ \texttt{plan} để công bố kế hoạch 2--6 bước và năm thao tác trên trang: chuyển trang, nhấp, gõ chữ, chọn và cuộn. Mỗi lượt được giới hạn 15 thao tác trên trang và 6 lần gọi mô hình mỗi vòng; ảnh chụp trang được cắt ở 8000 ký tự để lời nhắc không quá dài. Trạng thái của lượt được lưu trong bộ nhớ của dịch vụ, hết hạn sau 10 phút, và chỉ người dùng đã bắt đầu lượt mới được tiếp tục lượt đó. Vì trạng thái nằm trong bộ nhớ của một tiến trình, khi chạy nhiều tiến trình cần chuyển trạng thái sang một kho dùng chung.
 
+\paragraph{Chuyển giọng nói thành văn bản (\texttt{app/speech/})}
+Điểm cuối \texttt{POST /transcribe} nhận một tệp âm thanh trong yêu cầu nhiều phần và trả về văn bản nhận dạng, độ dài câu nói, thời gian xử lý và tên mô hình. Dịch vụ chỉ đọc tối đa 2~MB của tệp; tệp lớn hơn bị từ chối với mã 413 mà không được giải mã. Lớp \texttt{WhisperTranscriber} giải mã tệp về tín hiệu đơn kênh 16~kHz, nhờ đó nhận được cả tệp WAV do trình duyệt tạo lẫn các tệp WebM, Ogg và MP4 của chế độ ghi âm dự phòng. Câu nói ngắn hơn 0,3~giây, dài hơn 30~giây hoặc không đọc được bị từ chối với mã 422, kèm thông báo cho biết lý do. Mô hình được gọi với ngôn ngữ cố định là tiếng Việt, tìm kiếm chùm (beam search) độ rộng 5, và một lời nhắc ban đầu liệt kê các từ chuyên ngành của nền tảng như ``lô hàng'', ``giữ hàng'', ``đặt cọc'', ``VietGAP'', ``xe lạnh'' và ``điểm uy tín'', để mô hình ưu tiên cách viết đúng của các từ này. Các đoạn văn bản nhận dạng được nối lại thành một câu.
+
+Mô hình Whisper cỡ small chiếm khoảng 460~MB và chỉ được nạp ở yêu cầu đầu tiên; việc nạp có khóa, nên hai yêu cầu đồng thời không nạp mô hình hai lần, và dịch vụ AI vẫn khởi động nhanh khi chưa ai dùng giọng nói. Nhật ký của dịch vụ chỉ ghi độ dài câu nói và thời gian xử lý, không ghi âm thanh hay văn bản nhận dạng, vì đó là lời nói của người dùng.
+
 \paragraph{Tích hợp với API và giao diện}
 Phía API, lớp \texttt{AssistantService} của Spring Boot cung cấp hai điểm cuối \texttt{/api/assistant/chat} và \texttt{/api/assistant/step}, chỉ dành cho người dùng đã đăng nhập. Người dùng có nhiều vai trò được phục vụ theo vai trò có quyền cao nhất. Mỗi tin nhắn là một lần gọi mô hình có tính phí, nên mỗi người dùng chỉ được bắt đầu mặc định 10 lượt mỗi phút; các vòng tiếp theo của cùng một lượt không bị tính. Khi người dùng vượt giới hạn, API trả mã lỗi 429; khi dịch vụ AI không chạy, API trả mã 503; khi dịch vụ AI trả lỗi, API trả mã 502.
 
 Phía giao diện, trợ lý không nhìn trang bằng ảnh chụp màn hình mà bằng một danh sách tối đa 200 phần tử tương tác, mỗi phần tử có một số tham chiếu để thao tác nhắm tới. Mỗi thao tác được thực hiện bằng một con trỏ ảo di chuyển trên trang, kèm một câu chú thích cho biết trợ lý sắp làm gì. Các nút có hệ quả, nhận biết qua nhãn bắt đầu bằng các động từ như đặt, xác nhận, thanh toán, lưu, xóa, hủy, chỉ được bấm khi người dùng đồng ý; nếu người dùng từ chối, mô hình nhận kết quả ``declined'' và phải hỏi lại người dùng. Khi một thao tác thất bại, các thao tác còn lại trong cùng đợt bị bỏ qua, vì chúng được lên kế hoạch cho một trang đã không xuất hiện.
+
+Với giọng nói, \texttt{AssistantService} có thêm điểm cuối \texttt{/api/assistant/transcribe}, cũng chỉ dành cho người dùng đã đăng nhập. Tệp được kiểm tra trước khi rời mô-đun nghiệp vụ: tệp rỗng bị từ chối với mã 400, tệp không thuộc các loại WAV, WebM, Ogg hoặc MP4 bị từ chối với mã 415, và tệp lớn hơn 2~MB bị từ chối với mã 413; giới hạn 2~MB cũng được đặt cho toàn bộ yêu cầu nhiều phần trong cấu hình Spring. Mỗi người dùng được gửi mặc định 20 bản ghi âm mỗi phút, đếm riêng với số tin nhắn, để việc dùng giọng nói không làm hết lượt hỏi và ngược lại. Lỗi từ dịch vụ AI được chuyển thành thông báo dễ hiểu: bản ghi bị dịch vụ AI từ chối (mã 422) được trả về với mã 400 kèm lý do, dịch vụ AI không chạy được báo bằng mã 503, các lỗi khác bằng mã 502.
+
+Phía giao diện, mã nhập liệu bằng giọng nói nằm trong thư mục \texttt{chatbot/voice/} và gồm ba phần. Tệp \texttt{listen.ts} bật micro và chạy bộ phát hiện tiếng nói Silero VAD v5 trên các khung 32~ms; câu nói được giữ thêm 400~ms trước lúc bắt đầu nói và kết thúc sau 700~ms im lặng, còn đoạn có tiếng nói ngắn hơn 300~ms, như tiếng ho hay tiếng gõ, không được tính là câu nói. Câu nói bị cắt ở 29~giây, để tổng độ dài kể cả 400~ms giữ thêm vẫn nằm trong giới hạn 30~giây của dịch vụ AI; nếu không có ai nói trong 8~giây, micro được tắt và không có gì được gửi đi. Tệp \texttt{wav.ts} đóng câu nói thành tệp WAV 16 bit, đơn kênh, 16~kHz, khoảng 32~kB mỗi giây, nên câu nói dài nhất vẫn dưới 1~MB. Tệp \texttt{useVoiceInput.ts} nối hai phần trên với lời gọi API và quản lý các trạng thái của nút micro: đang mở micro, đang nghe, đang ghi âm và đang chuyển thành văn bản. Văn bản nhận được nối vào nội dung đang có trong ô nhập và không được gửi tự động; các lỗi như micro bị chặn, thiết bị không có micro hay máy chủ không phản hồi được hiển thị thành dòng trạng thái tiếng Việt trong khung chat. Mỗi lần bấm chỉ ghi một câu nói, sau đó micro được tắt; đóng khung chat cũng tắt micro và hủy yêu cầu đang chờ.
+
+Hai chi tiết hiện thực giữ cho chức năng này nhẹ và không phụ thuộc bên ngoài. Thứ nhất, mô hình Silero (2,3~MB), tệp xử lý âm thanh và bộ chạy ONNX Runtime trên WebAssembly (14,8~MB) được phục vụ từ chính trang web tại đường dẫn \texttt{/vad/}, nhờ một phần mở rộng nhỏ trong cấu hình Vite, thay vì được tải từ một mạng phân phối nội dung bên ngoài. Thứ hai, thư viện phát hiện tiếng nói và bộ chạy mô hình chỉ được tải khi người dùng bấm micro lần đầu, nên không làm tăng dung lượng tải ban đầu của trang. Nếu bộ phát hiện tiếng nói không tải được, nút micro chuyển sang chế độ ghi âm thường bằng MediaRecorder: trình duyệt ghi ở định dạng WebM, Ogg hoặc MP4 tùy khả năng hỗ trợ, và người dùng bấm dừng khi nói xong. Ngược lại, khi người dùng chặn quyền dùng micro, chế độ dự phòng không được dùng, vì nó cũng cần micro.
 
 \subsubsection{Cấu hình và cài đặt}
 
@@ -114,3 +129,5 @@ curl http://localhost:8000/health
 \end{minted}
 
 Điểm cuối \texttt{/health} cho biết trạng thái Elasticsearch, chỉ mục đã tồn tại hay chưa, tên các mô hình, khóa Gemini đã được cấu hình hay chưa, và kết quả của lần nạp tự động. Phía API, Spring Boot đọc địa chỉ dịch vụ AI từ \texttt{AI\_SERVICE\_URL} (mặc định \texttt{http://localhost:8000}) và giới hạn tin nhắn từ \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} (mặc định 10). Kết nối tới dịch vụ AI có thời hạn chờ 3~giây; thời hạn chờ trả lời là 120~giây, vì một lượt có thể tìm kiếm nhiều lần và mỗi lần gọi mô hình được phép kéo dài tới 60~giây.
+
+Mô hình nhận dạng tiếng nói được cấu hình bằng ba biến: \texttt{STT\_MODEL} (mặc định \texttt{small}), \texttt{STT\_COMPUTE\_TYPE} (mặc định \texttt{int8}) và \texttt{STT\_MAX\_SECONDS} (mặc định 30). Trong Docker, mô hình tải về được lưu trong cùng ổ đĩa với mô hình nhúng, nên cũng không phải tải lại sau mỗi lần dựng. Phía Spring Boot, số bản ghi âm mỗi người dùng được gửi trong một phút được đặt bằng \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} (mặc định 20).

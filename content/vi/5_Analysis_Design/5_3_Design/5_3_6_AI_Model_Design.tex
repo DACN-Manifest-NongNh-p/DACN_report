@@ -133,3 +133,63 @@ Ba bước đầu chuẩn bị đầu vào. Bước dựng ngữ cảnh đảm n
 Trọng tâm của bộ điều phối là vòng lặp giữa bước lập kế hoạch và bước điều phối công cụ, theo cách tiếp cận ReAct (Reasoning and Acting) kết hợp chuỗi suy luận (Chain-of-Thought -- CoT): LLM suy luận để chọn hành động, bộ điều phối công cụ thực hiện hành động qua các tác tử, rồi kết quả được đưa trở lại cho LLM để suy luận tiếp, cho tới khi LLM trả về câu trả lời cuối cùng. Vì định dạng đã do LLM tuân theo khuôn mẫu kết quả, bước tổng hợp kết quả chỉ kiểm tra lại câu trả lời và ánh xạ các trích dẫn tới nguồn tương ứng. Bước kiểm soát vòng lặp tồn tại để mỗi lượt luôn kết thúc: một mô hình quá tải có thể giữ yêu cầu trong nhiều phút, và một mô hình liên tục gọi công cụ có thể không bao giờ trả lời, nên số vòng và thời gian chờ đều phải có giới hạn.
 
 Vì thao tác trên trang chỉ chạy được trong trình duyệt của người dùng, một lượt có thể gồm nhiều vòng trao đổi giữa trình duyệt và dịch vụ AI: bộ điều phối công cụ trả thao tác về trình duyệt, và lượt được tiếp tục khi trình duyệt gửi lại kết quả cùng ảnh chụp trang mới. Thành phần quản lý trạng thái (state management) giữ toàn bộ lượt giữa các vòng này, nên trình duyệt không phải gửi lại cả hội thoại. Giới hạn cụ thể của từng bước và mức độ hiện thực được trình bày tại Mục~\ref{sec:ai-agent-implementation}.
+
+\paragraph{Kiến trúc nhập liệu bằng giọng nói}
+% Nguồn: S1 farmora_docs/AI Architecture/Speech Input Architecture.drawio (image/chapter5/speech-detection-architecture.png).
+% TODO: nhóm duyệt sơ đồ nhập liệu bằng giọng nói.
+
+Ngoài hai kiến trúc trên, trợ lý có thêm một đường nhập câu hỏi bằng giọng nói, được mô tả trong Hình~\ref{fig:ai-speech-architecture}. Kiến trúc này đứng trước bộ điều phối tác tử và chỉ có một nhiệm vụ: chuyển một câu nói thành văn bản. Văn bản đó đi vào tác tử như một tin nhắn được gõ, nên bộ điều phối, bộ lọc quyền và các giới hạn của lượt không phải thay đổi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/chapter5/speech-detection-architecture.png}
+    \caption{Kiến trúc nhập liệu bằng giọng nói của trợ lý}
+    \label{fig:ai-speech-architecture}
+\end{figure}
+
+Sơ đồ chia thành ba vùng ứng với ba nơi chạy: trình duyệt, mô-đun nghiệp vụ và dịch vụ AI. Bảng~\ref{tab:ai-speech-components} tóm tắt vai trò của từng thành phần.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+        \hline
+        \textbf{Thành phần} & \textbf{Vai trò} \\
+        \hline
+        \multicolumn{2}{|l|}{\textit{Trình duyệt}} \\
+        \hline
+        Micro & Thu âm thanh sau khi người dùng bấm nút micro \\
+        \hline
+        AudioWorklet & Chia âm thanh thành các khung 32~ms, đơn kênh, tần số lấy mẫu 16~kHz \\
+        \hline
+        Silero VAD v5 & Tính xác suất có tiếng nói của từng khung; chạy bằng ONNX Runtime Web trên WebAssembly \\
+        \hline
+        Bộ đệm câu nói & Gom các khung thành một câu nói, giữ thêm một đoạn ngắn trước lúc bắt đầu nói \\
+        \hline
+        Điều kiện kết thúc & Xác định thời điểm một câu nói kết thúc \\
+        \hline
+        Bộ mã hóa WAV & Đóng câu nói thành một tệp WAV 16 bit \\
+        \hline
+        Khung chat & Hiển thị văn bản nhận dạng để người dùng kiểm tra, sửa rồi gửi \\
+        \hline
+        \multicolumn{2}{|l|}{\textit{Mô-đun nghiệp vụ}} \\
+        \hline
+        \texttt{AssistantController} & Nhận tệp tại \texttt{POST /api/assistant/transcribe}, chỉ cho người dùng đã đăng nhập \\
+        \hline
+        \texttt{AssistantService} & Kiểm tra loại và kích thước tệp, giới hạn số lần ghi âm của mỗi người dùng, chuyển tệp sang dịch vụ AI \\
+        \hline
+        \multicolumn{2}{|l|}{\textit{Dịch vụ AI}} \\
+        \hline
+        \texttt{POST /transcribe} & Nhận tệp, giới hạn kích thước \\
+        \hline
+        \texttt{WhisperTranscriber} & Giải mã âm thanh về 16~kHz và kiểm tra độ dài câu nói \\
+        \hline
+        faster-whisper (small) & Chuyển giọng nói thành văn bản tiếng Việt trên CPU, với lời nhắc chứa các từ chuyên ngành \\
+        \hline
+    \end{tabular}
+    \caption{Các thành phần của kiến trúc nhập liệu bằng giọng nói}
+    \label{tab:ai-speech-components}
+\end{table}
+
+Luồng xử lý đi từ trái sang phải. Sau khi người dùng bấm nút micro, trình duyệt đọc âm thanh, chia thành từng khung và đưa qua bộ phát hiện tiếng nói. Bộ đệm câu nói luôn giữ lại một đoạn ngắn trước thời điểm phát hiện tiếng nói, để âm tiết đầu tiên không bị cắt. Một câu nói kết thúc khi người dùng im lặng đủ lâu, khi người dùng bấm dừng, hoặc khi câu nói chạm giới hạn độ dài. Câu nói được đóng thành một tệp WAV và gửi tới mô-đun nghiệp vụ trong một yêu cầu nhiều phần (multipart); mô-đun nghiệp vụ kiểm tra tệp rồi chuyển sang dịch vụ AI. Văn bản nhận dạng được trả về theo đường ngược lại, kèm độ dài câu nói, và được đặt vào ô nhập của khung chat.
+
+Thiết kế dựa trên bốn nguyên tắc. Thứ nhất, \emph{xử lý tại nguồn}: việc tách lời nói khỏi khoảng lặng diễn ra trong trình duyệt, nên chỉ những đoạn chứa câu hỏi được gửi đi, mỗi câu hỏi là một tệp. Thứ hai, \emph{cùng một đường kiểm soát}: tệp âm thanh đi qua mô-đun nghiệp vụ như mọi yêu cầu khác gửi tới trợ lý, nên được xác thực bằng token, bị giới hạn kích thước và số lần gửi, và trình duyệt không gọi thẳng dịch vụ AI. Thứ ba, \emph{giọng nói không rời hạ tầng của nền tảng}: mô hình nhận dạng chạy trong dịch vụ AI, tệp âm thanh không được lưu lại sau khi yêu cầu kết thúc, và nhật ký chỉ ghi độ dài câu nói cùng thời gian xử lý, không ghi nội dung. Thứ tư, \emph{người dùng duyệt trước khi gửi}: văn bản nhận dạng có thể sai, nhất là với tên riêng, con số và phương ngữ, trong khi một câu hỏi sai có thể khiến tác tử thao tác sai trên trang; vì vậy văn bản chỉ được đặt vào ô nhập để người dùng kiểm tra và sửa, không được gửi tự động.

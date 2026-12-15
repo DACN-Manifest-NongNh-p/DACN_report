@@ -175,6 +175,15 @@ Bước đầu tiên của tác tử được kiểm tra với 11 yêu cầu c�
 
 Lần nạp đầu tiên nhúng toàn bộ 674 đoạn và mất 284,7~giây, kể cả thời gian nạp mô hình nhúng. Hai lần nạp lại khi tài liệu không đổi đều tái sử dụng cả 674 vector, không nhúng lại đoạn nào, và chỉ mất 2,8 và 2,6~giây, nhanh hơn khoảng 100 lần. Kết quả này xác nhận việc nhận biết đoạn không đổi bằng mã băm cho phép nạp lại sau mỗi lần sửa tài liệu hay đổi thông số mà gần như không tốn thời gian.
 
+\subsubsection{Nhập liệu bằng giọng nói}
+% TODO: đánh giá chuyển giọng nói thành văn bản, chưa đo. Dự kiến:
+%       - tỷ lệ lỗi theo từ (WER) và theo ký tự (CER), tách theo phương ngữ Bắc, Trung, Nam, trên giọng nói thật;
+%       - lỗi ở các từ chuyên ngành;
+%       - thời gian nhận dạng so với độ dài câu nói; thời gian tải bộ phát hiện tiếng nói ở lần bấm micro đầu tiên;
+%       - Recall@5 khi truy vấn bằng văn bản nhận dạng so với câu gõ;
+%       - so sánh Whisper small với các cỡ lớn hơn và PhoWhisper.
+% TODO: khi có kết quả, bổ sung mặt đánh giá này vào đoạn mở đầu của mục, vào Mục 7.4 và Mục 8.2.
+
 \subsubsection{Giới hạn của đánh giá}
 
 Bộ câu hỏi do nhóm tự soạn, kể cả các câu diễn đạt khác văn bản, các câu theo phương ngữ và các câu hỏi lạ, nên chưa đại diện đầy đủ cho cách người dùng thật đặt câu hỏi; mọi điều chỉnh dựa trên kết quả này cần được kiểm tra trên một bộ câu hỏi khác, tốt nhất là câu hỏi thu từ người dùng. Việc chấm truy xuất dựa trên tài liệu và từ khóa của đoạn đích; ở các câu chỉ khai báo một tài liệu đích, một đoạn có cùng nội dung nằm ở tài liệu khác vẫn bị tính là trượt, vì các tài liệu quy định cố ý tóm tắt lại chủ đề của nhau. Chất lượng câu trả lời mới được đánh giá trên 52 câu, và mỗi câu chỉ được gửi tới mô hình ngôn ngữ một lần, trong khi câu trả lời của mô hình có thể khác nhau giữa các lần. Cuối cùng, tác tử mới được kiểm tra ở bước đầu tiên, chưa được kiểm tra trọn vẹn trong trình duyệt.

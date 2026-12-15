@@ -133,3 +133,63 @@ The first three steps prepare the input. The context builder handles conversatio
 The core of the orchestrator is the loop between the planner and the tool dispatcher, following the ReAct (Reasoning and Acting) approach combined with chain-of-thought (CoT): the LLM reasons to choose an action, the tool dispatcher carries out the action through the agents, and the result is fed back to the LLM to reason again, until the LLM returns a final answer. Since the LLM already follows the result template for the format, the response composer only checks the answer and maps the citations to their sources. The loop controller exists so that every turn ends: an overloaded model can hold a request for minutes, and a model that keeps calling tools may never answer, so both the number of rounds and the waiting time must be bounded.
 
 Because page actions can only run in the user's browser, a turn may take several round trips between the browser and the AI service: the tool dispatcher returns the actions to the browser, and the turn resumes when the browser sends back the results with a new page snapshot. The state manager keeps the whole turn between these round trips, so the browser does not have to resend the conversation. The concrete limits of each step and what has been implemented are given in Section~\ref{sec:ai-agent-implementation}.
+
+\paragraph{Voice input architecture}
+% Sources: S1 farmora_docs/AI Architecture/Speech Input Architecture.drawio (image/chapter5/speech-detection-architecture.png).
+% TODO: the team must review the voice input diagram.
+
+Besides the two architectures above, the assistant has a path for asking questions by voice, shown in Figure~\ref{fig:ai-speech-architecture}. This architecture sits in front of the agent orchestrator and has a single task: turning one utterance into text. That text enters the agent like a typed message, so the orchestrator, the permission filter and the turn limits do not change.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/chapter5/speech-detection-architecture.png}
+    \caption{Voice input architecture of the assistant}
+    \label{fig:ai-speech-architecture}
+\end{figure}
+
+The diagram is divided into three regions matching the three places where code runs: the browser, the business module and the AI service. Table~\ref{tab:ai-speech-components} summarizes the role of each component.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+        \hline
+        \textbf{Component} & \textbf{Role} \\
+        \hline
+        \multicolumn{2}{|l|}{\textit{Browser}} \\
+        \hline
+        Microphone & Captures audio after the user presses the microphone button \\
+        \hline
+        AudioWorklet & Splits the audio into 32~ms frames, mono, sampled at 16~kHz \\
+        \hline
+        Silero VAD v5 & Computes the speech probability of each frame; runs on ONNX Runtime Web over WebAssembly \\
+        \hline
+        Utterance buffer & Collects frames into one utterance and keeps a short stretch from before speech starts \\
+        \hline
+        End conditions & Decide when an utterance ends \\
+        \hline
+        WAV encoder & Packs the utterance into a 16-bit WAV file \\
+        \hline
+        Chatbox & Shows the transcript so the user can check it, edit it and send it \\
+        \hline
+        \multicolumn{2}{|l|}{\textit{Business module}} \\
+        \hline
+        \texttt{AssistantController} & Receives the file at \texttt{POST /api/assistant/transcribe}, for signed-in users only \\
+        \hline
+        \texttt{AssistantService} & Checks the file type and size, limits how many recordings each user may send, forwards the file to the AI service \\
+        \hline
+        \multicolumn{2}{|l|}{\textit{AI service}} \\
+        \hline
+        \texttt{POST /transcribe} & Receives the file, with a size limit \\
+        \hline
+        \texttt{WhisperTranscriber} & Decodes the audio to 16~kHz and checks the length of the utterance \\
+        \hline
+        faster-whisper (small) & Transcribes Vietnamese speech on the CPU, with a prompt containing domain terms \\
+        \hline
+    \end{tabular}
+    \caption{Components of the voice input architecture}
+    \label{tab:ai-speech-components}
+\end{table}
+
+The flow runs from left to right. After the user presses the microphone button, the browser reads the audio, splits it into frames and passes them through the voice activity detector. The utterance buffer always keeps a short stretch from before the moment speech is detected, so that the first syllable is not cut off. An utterance ends when the user has been silent long enough, when the user presses stop, or when the utterance reaches the length limit. The utterance is packed into a WAV file and sent to the business module in a multipart request; the business module checks the file and forwards it to the AI service. The transcript comes back along the same path in reverse, together with the length of the utterance, and is placed in the chatbox input.
+
+The design rests on four principles. First, \emph{processing at the source}: speech is separated from silence in the browser, so only the stretches that contain a question are sent, one file per question. Second, \emph{one path of control}: the audio file goes through the business module like every other request to the assistant, so it is authenticated with the token, limited in size and number, and the browser never calls the AI service directly. Third, \emph{voices stay inside the platform's infrastructure}: the recognition model runs in the AI service, the audio file is not kept once the request ends, and the logs record only the length of the utterance and the processing time, never the content. Fourth, \emph{the user reviews before sending}: a transcript can be wrong, especially for proper names, numbers and dialect, while a wrong question can lead the agent to act wrongly on the page; the transcript is therefore only placed in the input box for the user to check and edit, and is never sent automatically.

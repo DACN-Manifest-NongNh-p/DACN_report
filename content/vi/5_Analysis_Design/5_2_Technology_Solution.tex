@@ -17,7 +17,7 @@
 %        app/ingest/, app/retrieval/search.py, app/agent/), compose.yml.
 % TODO: tiêu chí và phương án thay thế lấy từ tài liệu nghiên cứu (S3/S4) chưa được bổ sung.
 
-Thiết kế ở Mục~\ref{sec:ai-model-design} xác định các loại thành phần trí tuệ nhân tạo (Artificial Intelligence -- AI) mà Farmora cần, nhưng ngoài Kafka, sơ đồ không chỉ định sản phẩm cụ thể. Trong giai đoạn đồ án chuyên ngành, nhóm hiện thực trước bài toán trợ lý trả lời câu hỏi về quy định của nền tảng và thao tác trên trang thay người dùng, theo hướng sinh câu trả lời tăng cường bằng truy xuất (Retrieval-Augmented Generation -- RAG). Công nghệ cụ thể được chọn cho những thành phần phục vụ bài toán này; các thành phần còn lại được giữ ở mức thiết kế. Bảng~\ref{tab:ai-design-technologies} đặt từng lựa chọn cạnh thành phần thiết kế tương ứng.
+Thiết kế ở Mục~\ref{sec:ai-model-design} xác định các loại thành phần trí tuệ nhân tạo (Artificial Intelligence -- AI) mà Farmora cần, nhưng ngoài Kafka, sơ đồ không chỉ định sản phẩm cụ thể. Trong giai đoạn đồ án chuyên ngành, nhóm hiện thực trước bài toán trợ lý trả lời câu hỏi về quy định của nền tảng và thao tác trên trang thay người dùng, theo hướng sinh câu trả lời tăng cường bằng truy xuất (Retrieval-Augmented Generation -- RAG). Trợ lý nhận câu hỏi cả ở dạng gõ phím lẫn giọng nói. Công nghệ cụ thể được chọn cho những thành phần phục vụ bài toán này; các thành phần còn lại được giữ ở mức thiết kế. Bảng~\ref{tab:ai-design-technologies} đặt từng lựa chọn cạnh thành phần thiết kế tương ứng.
 
 \begin{table}[H]
     \centering
@@ -43,6 +43,10 @@ Thiết kế ở Mục~\ref{sec:ai-model-design} xác định các loại thành
         \hline
         Máy chủ Model Context Protocol (MCP) & Chưa sử dụng; công cụ được khai báo trực tiếp cho mô hình \\
         \hline
+        Phát hiện tiếng nói (Voice Activity Detection -- VAD) & Silero VAD v5 chạy trong trình duyệt bằng ONNX Runtime Web 1.31, qua thư viện \texttt{@ricky0123/vad-web} 0.0.31 \\
+        \hline
+        Chuyển giọng nói thành văn bản & Mô hình Whisper cỡ small chạy cục bộ trên CPU qua thư viện \texttt{faster-whisper} 1.2.1, trọng số lượng tử hóa int8 \\
+        \hline
     \end{tabular}
     \caption{Thành phần AI trong thiết kế và công nghệ được chọn}
     \label{tab:ai-design-technologies}
@@ -59,3 +63,13 @@ Với bài toán truy xuất, có ba phương án: chỉ dùng hàm xếp hạng
 Với mô hình ngôn ngữ lớn, các mô hình Gemini 2.5 không còn mở cho dự án mới và các mô hình Gemini 3.x flash bản đầy đủ bị quá tải khi thử nghiệm, nên nhóm chọn Gemini 3.5 flash-lite. Với mô hình nhúng, bge-m3 được chọn thay vì các mô hình họ e5 vì không cần tiền tố.
 % TODO: so sánh với nhà cung cấp mô hình ngôn ngữ lớn khác, mô hình nhúng khác, cơ sở dữ liệu vector khác (S3/S4).
 % TODO: cơ sở dữ liệu đồ thị, Kafka và MCP chưa được so sánh vì chưa hiện thực.
+
+\paragraph{Nhập liệu bằng giọng nói}
+% Nguồn: S2 ai/app/speech/, ai/requirements.txt, frontend/package.json, frontend/src/components/chatbot/voice/;
+%        quyết định của người viết: giọng nói chỉ được chuyển thành văn bản bằng mô hình chạy trong dịch vụ AI,
+%        không dùng Gemini kể cả làm phương án dự phòng; văn bản được người dùng duyệt trước khi gửi.
+% TODO: so sánh với các mô hình nhận dạng tiếng Việt khác (các cỡ Whisper lớn hơn, PhoWhisper) sau khi có kết quả đánh giá.
+
+Với nhập liệu bằng giọng nói, nhóm phải trả lời hai câu hỏi: tách lời nói khỏi khoảng lặng ở đâu, và chuyển lời nói thành văn bản ở đâu. Với câu hỏi thứ nhất, có hai phương án: gửi liên tục âm thanh từ micro về máy chủ để máy chủ tự phát hiện tiếng nói, hoặc phát hiện tiếng nói ngay trong trình duyệt. Nhóm chọn phương án thứ hai. Khi việc phát hiện tiếng nói diễn ra trong trình duyệt, chỉ đoạn âm thanh chứa câu hỏi được gửi đi; khoảng lặng và mọi âm thanh trước lúc người dùng nói không rời khỏi thiết bị. Máy chủ nhận một tệp hoàn chỉnh cho mỗi câu hỏi, nên việc truyền dữ liệu vẫn là một yêu cầu thông thường gửi tới API Spring Boot, không cần thêm kết nối truyền luồng. Silero VAD được chọn vì mô hình này có sẵn ở định dạng Open Neural Network Exchange (ONNX), chạy được trong trình duyệt bằng ONNX Runtime Web, và thư viện \texttt{@ricky0123/vad-web} đã đóng gói sẵn các bước đọc micro, chia khung âm thanh và cắt câu nói.
+
+Với câu hỏi thứ hai, phương án dùng một dịch vụ bên ngoài, kể cả chính mô hình Gemini mà trợ lý đang dùng, bị loại: nhóm quyết định giọng nói của người dùng chỉ được xử lý bởi mô hình chạy trong hạ tầng của nền tảng và không được gửi ra ngoài, kể cả để dự phòng khi mô hình cục bộ gặp lỗi. Phương án còn lại là chạy một mô hình nhận dạng tiếng nói trong dịch vụ AI. Nhóm chọn Whisper qua thư viện faster-whisper vì thư viện này chạy được trên CPU với trọng số lượng tử hóa int8, đáp ứng tiêu chí không cần GPU đã nêu ở trên, và vì Whisper cho phép chỉ định ngôn ngữ là tiếng Việt cùng một lời nhắc ban đầu chứa các từ chuyên ngành như ``lô hàng'', ``đặt cọc'' hay ``VietGAP''. Cỡ small được dùng làm mặc định. Cỡ mô hình là một biến cấu hình, nên có thể chuyển sang mô hình Whisper lớn hơn mà không phải sửa mã; một mô hình đã được tinh chỉnh cho tiếng Việt như PhoWhisper là phương án nhóm sẽ cân nhắc khi có kết quả đánh giá tại Mục~\ref{sec:ai-evaluation}. Cuối cùng, vì mô hình chạy cục bộ, việc chuyển giọng nói thành văn bản không phát sinh chi phí theo lượt gọi như mô hình ngôn ngữ lớn.

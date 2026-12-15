@@ -4,7 +4,7 @@
 \AppendixSection{AI component implementation details}
 \label{app:ai-implementation}
 % Sources: S2 agri-supply-demand-platform (dev branch): ai/, docs/policy/, compose.yml, backend/src/main/resources/application.yml,
-%          frontend/src/components/chatbot/agent/snapshot.ts.
+%          frontend/src/components/chatbot/agent/snapshot.ts, frontend/src/components/chatbot/voice/listen.ts.
 
 This appendix complements Section~\ref{sec:ai-agent-implementation}: the role of each file of the AI service, the service's endpoints, the environment variables and the limits set in the source code.
 
@@ -49,9 +49,13 @@ This appendix complements Section~\ref{sec:ai-agent-implementation}: the role of
     \hline
     \texttt{ai/app/agent/sessions.py} & In-memory state of the running turns \\
     \hline
+    \texttt{ai/app/speech/transcribe.py} & Decodes audio, checks the length of the utterance, loads the Whisper model on first use and transcribes speech \\
+    \hline
     \texttt{ai/scripts/sync\_farmora\_docs.py} & Synchronizes the business documents from \texttt{farmora\_docs} into the knowledge base \\
     \hline
     \texttt{ai/eval/} & Folder for the evaluation question set \\
+    \hline
+    \texttt{ai/tests/} & pytest tests of the \texttt{/transcribe} endpoint and of audio decoding \\
     \hline
     \texttt{ai/Dockerfile}, \texttt{ai/requirements.txt} & Docker image and libraries of the service \\
     \hline
@@ -83,6 +87,8 @@ The AI service is called only by the Spring Boot API. Table~\ref{tab:ai-endpoint
         \texttt{POST /chat} & One chat turn; messages of at most 2000 characters \\
         \hline
         \texttt{POST /agent/step} & One round trip of a page-action turn: started with a message, continued with the turn id and the action results \\
+        \hline
+        \texttt{POST /transcribe} & Transcribes one utterance; files up to 2~MB (code 413), utterances of 0.3--30~seconds (code 422) \\
         \hline
     \end{tabular}
     \caption{Endpoints of the AI service}
@@ -116,15 +122,23 @@ Table~\ref{tab:ai-environment} lists the environment variables; the default colu
     \hline
     \texttt{AUTO\_INGEST} & \texttt{off}; Docker: \texttt{always} & Automatic ingestion mode: \texttt{always}, \texttt{missing} or \texttt{off} \\
     \hline
+    \texttt{STT\_MODEL} & \texttt{small} & Whisper model size or name \\
+    \hline
+    \texttt{STT\_COMPUTE\_TYPE} & \texttt{int8} & Compute type of the Whisper model \\
+    \hline
+    \texttt{STT\_MAX\_SECONDS} & \texttt{30} & Longest utterance transcribed, in seconds \\
+    \hline
     \texttt{AI\_PORT} & \texttt{8000} & Port of the AI service in Docker \\
     \hline
-    \texttt{HF\_CACHE\_DIR} & volume \texttt{ai-models} & Where the downloaded embedding model is kept \\
+    \texttt{HF\_CACHE\_DIR} & volume \texttt{ai-models} & Where the downloaded embedding and Whisper models are kept \\
     \hline
     \texttt{ES\_JAVA\_OPTS} & \texttt{-Xms1g -Xmx1g} & Elasticsearch memory \\
     \hline
     \texttt{AI\_SERVICE\_URL} & \texttt{http://localhost:8000} & AI service address, on the Spring Boot side \\
     \hline
     \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & \texttt{10} & Turns each user may start per minute, on the Spring Boot side \\
+    \hline
+    \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} & \texttt{20} & Recordings each user may send per minute, on the Spring Boot side \\
     \hline
     \caption{Environment variables of the AI component}
     \label{tab:ai-environment}
@@ -171,6 +185,22 @@ Table~\ref{tab:ai-environment} lists the environment variables; the default colu
     Wait for Elasticsearch during automatic ingestion & 180~seconds & \texttt{startup.py} \\
     \hline
     Turns each user may start per minute & 10 & \texttt{application.yml} \\
+    \hline
+    Size of an audio file & 2~MB & \texttt{main.py}, \texttt{application.yml}, \texttt{AssistantService.java} \\
+    \hline
+    Length of a transcribed utterance & 0.3--30~seconds & \texttt{transcribe.py} \\
+    \hline
+    Recordings per user per minute & 20 & \texttt{application.yml} \\
+    \hline
+    Extra audio kept before speech starts & 400~ms & \texttt{listen.ts} \\
+    \hline
+    Silence that ends an utterance & 700~ms & \texttt{listen.ts} \\
+    \hline
+    Shortest speech counted & 300~ms & \texttt{listen.ts} \\
+    \hline
+    Longest speech & 29~seconds & \texttt{listen.ts} \\
+    \hline
+    Wait when nobody speaks & 8~seconds & \texttt{listen.ts} \\
     \hline
     \caption{Assistant limits in the source code}
     \label{tab:ai-limits}
