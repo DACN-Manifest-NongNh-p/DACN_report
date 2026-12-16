@@ -1,8 +1,38 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: README.md of farmora-frontend, farmora-backend (Architecture diagram) and farmora-ai; git remotes of the
+%          three repositories. Figure: docs/report-diagrams/chapter6/gen_ch6_components.py (export_ch6.sh).
 \subsection{Tổ chức mã nguồn dự án}
-% Tổng quan tổ chức mã nguồn: các thành phần (frontend/, backend/, ai/, docker/),
-% cách chúng liên kết và cách khởi chạy toàn hệ thống (compose.yml).
-% Source of truth: agri-supply-demand-platform/README.md, compose.yml
-% TODO
+\label{sec:source-code-organization}
+
+Mã nguồn của Farmora được chia thành ba kho mã nguồn (repository) trên GitHub; mỗi kho được cấu hình và khởi chạy độc lập. Bảng~\ref{tab:source-repositories} liệt kê ba kho cùng vai trò của từng kho.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{6.0cm}|}
+    \hline
+    \textbf{Kho mã nguồn} & \textbf{Đường dẫn} & \textbf{Vai trò} \\
+    \hline
+    \endhead
+    \caption{Các kho mã nguồn của Farmora}
+    \label{tab:source-repositories}
+    \endlastfoot
+    \texttt{farmora-frontend} & \url{https://github.com/DACN-Manifest-NongNh-p/farmora-frontend} & Ứng dụng web một trang cho bốn vai trò, viết bằng React, TypeScript và Vite. \\
+    \hline
+    \texttt{farmora-backend} & \url{https://github.com/DACN-Manifest-NongNh-p/farmora-backend} & Business Service viết bằng Spring Boot; Keycloak với realm, giao diện đăng nhập và phần mở rộng gán vai trò; cơ sở dữ liệu PostgreSQL. \\
+    \hline
+    \texttt{farmora-ai} & \url{https://github.com/DACN-Manifest-NongNh-p/farmora-ai} & AI Service viết bằng FastAPI, kho tài liệu chính sách cho trợ lý và Elasticsearch. \\
+    \hline
+\end{longtable}
+}
+
+Hình~\ref{fig:source-components} thể hiện các thành phần của ba kho mã nguồn và cổng của từng thành phần khi chạy trên máy; mỗi lời gọi đi kèm nội dung gửi đi và nội dung trả về.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{image/chapter6/source-components.pdf}
+    \caption{Liên kết giữa các thành phần của ba kho mã nguồn}
+    \label{fig:source-components}
+\end{figure}
+
+Ứng dụng web làm việc với ba thành phần: người dùng đăng nhập qua Keycloak theo OIDC với PKCE; mọi yêu cầu nghiệp vụ được gửi tới Spring Boot API kèm mã truy cập JSON Web Token (JWT); và các thay đổi được nhận qua luồng SSE của Realtime Gateway. API kiểm tra mã truy cập và đọc danh sách tài khoản từ Keycloak, là thành phần duy nhất đọc ghi cơ sở dữ liệu ứng dụng, lưu giấy tờ và bằng chứng vào MinIO, và gọi Goong để gợi ý địa chỉ. Sau mỗi giao dịch cơ sở dữ liệu thành công, API phát sự kiện lên Kafka; Projection Worker đọc các sự kiện này và cập nhật trạng thái mới nhất vào Redis, nơi Realtime Gateway đăng ký nhận và đẩy tiếp tới trình duyệt. Trợ lý AI cũng đi qua API: API chuyển câu hỏi tới AI Service; AI Service tìm tri thức trong Elasticsearch, gọi Google Gemini để tạo câu trả lời, và đọc thông số vận hành từ API khi lập chỉ mục. Keycloak và API dùng hai cơ sở dữ liệu PostgreSQL riêng. MinIO và các thành phần thời gian thực (Kafka, Projection Worker, Redis, Realtime Gateway) thuộc kho \texttt{farmora-backend} và được bổ sung ở giai đoạn sau; cổng của chúng trên hình là cổng dự kiến.

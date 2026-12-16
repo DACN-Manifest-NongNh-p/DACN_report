@@ -205,6 +205,13 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Mã truy cập | Access token |
 | Luồng xử lý (của API) | Flow (of an API) |
 
+## Implementation (Chapter 6)
+
+| Vietnamese | English |
+|---|---|
+| Kho mã nguồn (repository) | Repository |
+| Mã truy cập JWT | JWT access token |
+
 ## Adding terms
 
 - Add a term here **before** using it in the report, in the same pull request.

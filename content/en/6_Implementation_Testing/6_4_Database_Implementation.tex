@@ -1,7 +1,147 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora-backend (feat/confirmation): src/main/resources/db/migration/V1-V5 (tables, keys, triggers,
+%          catalog data), src/main/resources/db/seed/R__demo_data.sql (demo data), keycloak/seed/ (README.md,
+%          test-users.json), keycloak/realms/agri-platform-realm.json, application.yml. Row counts read from the
+%          SQL files (every join key checked). The three DBeaver screenshots are inserted by the author.
 \subsection{Database implementation}
-% Implementation of the database schema, migrations and seed data.
-% Source of truth: agri-supply-demand-platform/backend/src/main/resources/db/migration/, backend/db/seed/
-% TODO
+\label{sec:database-implementation}
+
+\subsubsection{Database schema}
+
+Farmora's application database runs on PostgreSQL 16 and has 38 tables in the \texttt{public} schema, in the five groups of Table~\ref{tab:db-implemented-tables}. The schema is created automatically when the Business Service first starts on an empty database. Business tables use \texttt{uuid} keys; catalog and log tables use auto-increment numeric keys; \texttt{app\_user} uses the user id issued by Keycloak, and \texttt{supplier}, \texttt{buyer} and \texttt{coordinator} share this key; link tables use composite keys. Enumerated values, quantities and areas are limited by \texttt{CHECK} constraints; eight history tables, covering verification decisions and events, plan changes, lot versions and quantity changes, have triggers that block every update and delete.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \hline
+    \textbf{Group} & \textbf{Tables} \\
+    \hline
+    \endhead
+    \caption{Tables of the application database}
+    \label{tab:db-implemented-tables}
+    \endlastfoot
+    Accounts and site content (4) & \texttt{app\_user}, \texttt{site\_content}, \texttt{announcement}, \texttt{platform\_setting} \\
+    \hline
+    Catalogs (10) & \texttt{crop\_category}, \texttt{measurement\_unit}, \texttt{product}, \texttt{variety}, \texttt{quality\_standard}, \texttt{product\_standard}, \texttt{quality\_grade}, \texttt{quality\_attribute}, \texttt{delivery\_zone}, \texttt{product\_zone} \\
+    \hline
+    Party verification (14) & \texttt{coordinator}, \texttt{supplier}, \texttt{production\_area}, \texttt{production\_area\_crop}, \texttt{verification\_document}, \texttt{verification\_record}, \texttt{verification\_record\_document}, \texttt{buyer}, \texttt{buyer\_procurement\_category}, \texttt{buyer\_preferred\_region}, \texttt{buyer\_verification\_document}, \texttt{buyer\_verification\_record}, \texttt{buyer\_verification\_record\_document}, \texttt{verification\_event} \\
+    \hline
+    Supply (9) & \texttt{production\_plan}, \texttt{production\_plan\_change}, \texttt{supply\_lot}, \texttt{supply\_lot\_quality}, \texttt{supply\_lot\_evidence}, \texttt{supply\_lot\_standard}, \texttt{supply\_lot\_terms}, \texttt{supply\_lot\_version}, \texttt{supply\_lot\_quantity\_event} \\
+    \hline
+    Notifications (1) & \texttt{notification} \\
+    \hline
+\end{longtable}
+}
+
+Figure~\ref{fig:dbeaver-tables} shows the tables of the \texttt{public} schema after creation, viewed in DBeaver.
+
+\begin{figure}[H]
+    \centering
+    % Replace the box below with: 
+    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-tables.png}
+    \fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering [Insert DBeaver screenshot: the 38 tables of the \texttt{public} schema]}}
+    \caption{Tables of the application database in DBeaver}
+    \label{fig:dbeaver-tables}
+\end{figure}
+
+\subsubsection{Seed data}
+
+The seed data has three parts. Catalog data, covering crop categories, measurement units, products, varieties, quality standards, quality grades and attributes, and delivery zones, sits in the schema scripts themselves and is loaded together with the schema. Demo data lives in \texttt{src/\allowbreak{}main/\allowbreak{}resources/\allowbreak{}db/\allowbreak{}seed/\allowbreak{}R\_\_demo\_data.sql} and covers accounts, supplier and buyer profiles in every verification status, production areas, documents, verification decisions and their history; this file is loaded automatically after the schema is created in the local environment and is not used in deployments. Each demo row is inserted only when it is missing, so running it again does not overwrite data changed through the application; to start over, run \texttt{docker compose down -v}. Names of people and businesses are invented, while places, crops, varieties and the formats of ID and tax numbers follow reality. Table~\ref{tab:db-seed-records} gives the number of seed rows of each table; tables not listed there have no seed data.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6.0cm}|}
+    \hline
+    \textbf{Table} & \textbf{Rows} & \textbf{Content} \\
+    \hline
+    \endhead
+    \caption{Number of seed rows of each table}
+    \label{tab:db-seed-records}
+    \endlastfoot
+    \multicolumn{3}{|l|}{\textbf{Catalog data (169 rows)}} \\
+    \hline
+    \texttt{crop\_category} & 5 & Crop categories \\
+    \hline
+    \texttt{measurement\_unit} & 13 & Units of weight, area, money, price, quality and packaging \\
+    \hline
+    \texttt{product} & 11 & Kinds of fruit \\
+    \hline
+    \texttt{variety} & 11 & Varieties of five kinds of fruit \\
+    \hline
+    \texttt{quality\_standard} & 5 & VietGAP, GlobalGAP, organic, OCOP, HACCP \\
+    \hline
+    \texttt{product\_standard} & 33 & Three standards for each product \\
+    \hline
+    \texttt{quality\_grade} & 44 & Four quality grades for each product \\
+    \hline
+    \texttt{quality\_attribute} & 33 & Three quality attributes for each product \\
+    \hline
+    \texttt{delivery\_zone} & 5 & Delivery zones \\
+    \hline
+    \texttt{product\_zone} & 9 & Delivery zones linked to each product \\
+    \hline
+    \multicolumn{3}{|l|}{\textbf{Demo data (152 rows)}} \\
+    \hline
+    \texttt{app\_user} & 13 & Copies of the Keycloak accounts used in the demo data \\
+    \hline
+    \texttt{coordinator} & 2 & Coordinators \\
+    \hline
+    \texttt{variety} & 7 (18 in total) & Additional varieties \\
+    \hline
+    \texttt{supplier} & 6 & Suppliers in different verification statuses \\
+    \hline
+    \texttt{production\_area} & 6 & Production areas \\
+    \hline
+    \texttt{production\_area\_crop} & 8 & Crops of each area \\
+    \hline
+    \texttt{verification\_document} & 18 & Verification documents of suppliers and areas \\
+    \hline
+    \texttt{verification\_record} & 7 & Verification decisions on suppliers and areas \\
+    \hline
+    \texttt{verification\_record\_document} & 9 & Assessment of each document \\
+    \hline
+    \texttt{buyer} & 4 & Buyers in different verification statuses \\
+    \hline
+    \texttt{buyer\_procurement\_category} & 13 & Products each buyer is interested in \\
+    \hline
+    \texttt{buyer\_preferred\_region} & 10 & Preferred sourcing regions \\
+    \hline
+    \texttt{buyer\_verification\_document} & 9 & Verification documents of buyers \\
+    \hline
+    \texttt{buyer\_verification\_record} & 4 & Verification decisions on buyers \\
+    \hline
+    \texttt{buyer\_verification\_record\_document} & 4 & Assessment of each document \\
+    \hline
+    \texttt{verification\_event} & 31 & History of the verification steps \\
+    \hline
+    \texttt{announcement} & 1 & Announcement for suppliers \\
+    \hline
+\end{longtable}
+}
+
+Figure~\ref{fig:dbeaver-product} and Figure~\ref{fig:dbeaver-supplier} show the data of the \texttt{product} and \texttt{supplier} tables after loading, viewed in DBeaver.
+
+\begin{figure}[H]
+    \centering
+    % Replace the box below with: 
+    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-product.png}
+    \caption{Product catalog data in DBeaver}
+    \label{fig:dbeaver-product}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % Replace the box below with: 
+    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-supplier.png}
+    \caption{Supplier demo data in DBeaver}
+    \label{fig:dbeaver-supplier}
+\end{figure}
+
+The matching sign-in accounts are in Keycloak. The \texttt{agri-platform} realm comes with three demo accounts for a supplier, a buyer and a coordinator. The file \texttt{keycloak/seed/test-users.json} adds 21 test accounts: 10 suppliers, 7 buyers, 2 coordinators, 1 admin and 1 account without a role. These accounts have fixed ids that match the ids in the demo data, and are loaded into Keycloak with the \texttt{kcadm} command-line tool after signing in to it with the Keycloak admin account:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm, breaklines]{powershell}
+docker compose cp keycloak/seed/test-users.json keycloak:/tmp/test-users.json
+docker compose exec keycloak /opt/keycloak/bin/kcadm.sh create partialImport -r agri-platform -s ifResourceExists=SKIP -o -f /tmp/test-users.json
+\end{minted}
+
+The admin then runs the sync on the user management page to copy the remaining accounts into the \texttt{app\_user} table.

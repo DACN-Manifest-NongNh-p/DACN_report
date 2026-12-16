@@ -1,11 +1,89 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora-frontend (feat/confirmation): README.md ("Run it locally", "Configuration", "Deployment",
+%          "Repository map"), .env.example, package.json, vite.config.ts, Dockerfile, .github/workflows, src/.
 \subsection{Front-end implementation}
-% Source of truth: agri-supply-demand-platform/frontend/
+\label{sec:frontend-implementation}
 
 \subsubsection{Directory structure}
-% TODO
+
+The \texttt{farmora-frontend} repository has the following structure, shortened:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
+farmora-frontend/
+|-- src/
+|   |-- main.tsx            # starts the application
+|   |-- App.tsx             # routes by role
+|   |-- components/
+|   |   |-- screens/        # screens of each area
+|   |   |-- auth/           # role guard for pages
+|   |   |-- workspace/      # shared workspace frame
+|   |   |-- chatbot/        # AI assistant panel
+|   |   `-- ...             # other shared components
+|   |-- lib/                # API calls, sign-in, shared data
+|   |-- styles/             # design tokens, shared styles
+|   `-- assets/             # images
+|-- public/                 # icons, session check page
+|-- .env.example            # sample environment variables
+|-- vite.config.ts          # Vite configuration
+|-- package.json            # libraries and commands
+|-- Dockerfile, nginx.conf  # Docker image served by nginx
+`-- .github/workflows/      # automatic checks
+\end{minted}
+
+The role of each part:
+\begin{itemize}\raggedright
+    \item \texttt{src/main.tsx}: starts the Keycloak sign-in and loads the site configuration at the same time, then renders the application.
+    \item \texttt{src/App.tsx}: declares the routes; each area, \texttt{/supplier}, \texttt{/buyer}, \texttt{/coordinator} and \texttt{/admin}, opens only for its role.
+    \item \texttt{components/screens/}: the screens of the six areas: landing page, sign-in, supplier, buyer, coordinator and admin. Each folder holds the area's pages, page sections and styles.
+    \item \texttt{components/auth/}: the \texttt{RequireRole} component that guards pages by role, and the page that receives the result after sign-in.
+    \item \texttt{components/workspace/}: the shared workspace frame of the areas, with the top bar and the navigation bar.
+    \item \texttt{components/chatbot/}: the AI assistant panel; it sends questions to the API and runs on the page the actions the assistant returns.
+    \item Other shared folders in \texttt{components/}: notifications and banners (\texttt{notifications}), filters and paging (\texttt{list}), the personal profile (\texttt{profile}), counterparty details (\texttt{parties}), countdowns and order steps (\texttt{orders}), the transaction life cycle (\texttt{lifecycle}), verification documents (\texttt{verification}) and a searchable select box (\texttt{ui}).
+    \item \texttt{lib/}: \texttt{keycloak.ts} handles sign-in and access tokens; \texttt{api.ts} calls the API with the access token and reads error messages; the \texttt{supply/}, \texttt{verification/} and \texttt{contract/} folders hold the API calls, data types and display labels of each functional group.
+    \item \texttt{styles/}: \texttt{tokens.css} declares the design tokens (colors, font sizes, spacing) and the shared styles of the workspace.
+    \item \texttt{assets/} and \texttt{public/}: the interface images; the site icons and \texttt{silent-check-sso.html}, which the keycloak-js library needs to check the sign-in session.
+    \item Files at the root: \texttt{.env.example} is the sample of environment variables; \texttt{vite.config.ts} fixes port 5173 and sets the \texttt{@} alias for \texttt{src/}; \texttt{package.json} declares the libraries and commands; \texttt{Dockerfile} and \texttt{nginx.conf} build the Docker image; \texttt{.github/workflows/} lints the code and runs a test build on GitHub Actions on every push.
+\end{itemize}
 
 \subsubsection{Configuration and setup}
-% TODO
+
+The application needs Node.js 20.19 or later (or 22.12 or later), and \texttt{farmora-backend} must be running, with Keycloak on port 8081 and the API on port 8082. The configuration lives in \texttt{.env.local}, copied from \texttt{.env.example}, and holds the four variables of Table~\ref{tab:frontend-env}.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \hline
+    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
+    \hline
+    \endhead
+    \caption{Environment variables of the web application}
+    \label{tab:frontend-env}
+    \endlastfoot
+    \texttt{VITE\_API\_URL} & Spring Boot API address, as the browser reaches it & \texttt{http://localhost:8082} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_URL} & Keycloak address, as the browser reaches it & \texttt{http://localhost:8081} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_REALM} & Keycloak realm & \texttt{agri-platform} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_CLIENT\_ID} & Public client used to sign in & \texttt{farmora-web} \\
+    \hline
+\end{longtable}
+}
+
+The application is installed and run on one machine with the commands below; then open \url{http://localhost:5173}. Vite keeps port 5173 fixed because it is the address that Keycloak and the API allow; if the port is busy, stop the process using it rather than change the port.
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+Copy-Item .env.example .env.local
+npm install
+npm run dev
+\end{minted}
+
+\texttt{npm run lint} checks the source code and \texttt{npm run build} builds the deployable bundle into \texttt{dist/}. The \texttt{VITE\_*} variables are compiled into the bundle, so each environment needs its own build with its own values. For a Docker deployment, the \texttt{Dockerfile} builds the bundle and serves it with nginx; \texttt{nginx.conf} sends every path that is not a file to \texttt{index.html}, so that routing in the browser works:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+docker build -t farmora-frontend `
+  --build-arg VITE_API_URL=https://api.example.com `
+  --build-arg VITE_KEYCLOAK_URL=https://auth.example.com .
+docker run -p 8080:80 farmora-frontend
+\end{minted}
