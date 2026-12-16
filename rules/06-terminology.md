@@ -192,6 +192,18 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Thuộc tính danh mục | Catalog attribute |
 | Giá trị liệt kê | Enumerated value |
 | Kho đối tượng | Object storage |
+| Endpoint **(keep)** | Endpoint |
+| Vùng đường dẫn, vùng vai trò | Path area, role area |
+| Thao tác chuyển trạng thái | State transition action |
+| Tham số truy vấn | Query parameter |
+| Thân yêu cầu, thân phản hồi | Request body, response body |
+| Mã trạng thái HTTP | HTTP status code |
+| Chi tiết lỗi (Problem Details) | Problem Details |
+| Luồng SSE | SSE stream |
+| Sự kiện giữ kết nối | Keep-alive event |
+| Giới hạn tần suất | Rate limit |
+| Mã truy cập | Access token |
+| Luồng xử lý (của API) | Flow (of an API) |
 
 ## Adding terms
 
