@@ -65,7 +65,23 @@ Bảng~\ref{tab:ai-dialect-examples} minh họa cách một ý hỏi được vi
 
 \subsubsection{So sánh phương án truy xuất}
 
-Ba phương án được so sánh trên 173 câu có đoạn đích: chỉ dùng BM25, chỉ dùng kNN trên vector nhúng, và truy xuất lai gộp hai danh sách bằng RRF, là phương án trợ lý đang dùng. Mỗi phương án trả về năm đoạn; câu hỏi được tính là truy xuất đúng khi một trong các đoạn là đoạn đích. Ba chỉ số được dùng: Hit@1 là số câu có đoạn đích đứng đầu; Recall@5 là số câu có đoạn đích trong năm kết quả; MRR (Mean Reciprocal Rank) là trung bình của nghịch đảo thứ hạng đoạn đích đầu tiên, bằng 0 khi không tìm thấy. Cả 200 câu được hỏi ba lần với mỗi phương án, vừa để đo độ trễ, vừa để kiểm tra lộ quyền. Bảng~\ref{tab:ai-retrieval-overall} trình bày kết quả tổng.
+Ba phương án được so sánh trên 173 câu có đoạn đích: chỉ dùng BM25, chỉ dùng kNN trên vector nhúng, và truy xuất lai gộp hai danh sách bằng RRF, là phương án trợ lý đang dùng. BM25 xếp hạng đoạn theo mức độ khớp từ khóa, còn kNN xếp hạng theo độ gần của vector truy vấn với vector đoạn. Mỗi phương án trả về năm đoạn đầu (top-5). Với câu hỏi $q$, gọi $r_q$ là thứ hạng của đoạn đích đầu tiên trong danh sách kết quả; nếu không có đoạn đích thì $r_q=\infty$. Các chỉ số được tính như sau, với $N=173$:
+\begin{equation}
+    \mathrm{Hit@1} = \frac{1}{N}\sum_{q=1}^{N}\mathbf{1}[r_q=1],
+    \qquad
+    \mathrm{Recall@5} = \frac{1}{N}\sum_{q=1}^{N}\mathbf{1}[r_q\leq 5],
+    \qquad
+    \mathrm{MRR} = \frac{1}{N}\sum_{q=1}^{N}\frac{\mathbf{1}[r_q\leq 5]}{r_q}.
+\end{equation}
+Trong phép đánh giá này, \textit{Recall@5} được tính ở mức câu hỏi: một câu được tính là tìm thấy nếu top-5 có ít nhất một đoạn khớp tài liệu đích và các từ khóa khai báo. Vì vậy, chỉ số này tương đương tỷ lệ câu hỏi có kết quả đúng trong top-5, không phải tỷ lệ thu hồi trên tổng số đoạn liên quan. MRR thưởng thứ hạng cao hơn: đoạn đích ở hạng 1 đóng góp 1, ở hạng 2 đóng góp $1/2$, còn không tìm thấy trong top-5 đóng góp 0. Cả 200 câu được hỏi ba lần với mỗi phương án, vừa để đo độ trễ, vừa để kiểm tra lộ quyền. Bảng~\ref{tab:ai-retrieval-overall} trình bày kết quả tổng.
+
+Với truy xuất lai, RRF chỉ kết hợp thứ hạng, không cộng trực tiếp điểm BM25 với điểm tương đồng vector:
+\begin{equation}
+    \mathrm{RRF}(d) =
+    \sum_{m\in\{\mathrm{BM25},\,\mathrm{kNN}\}}
+    \frac{1}{60 + r_m(d)},
+\end{equation}
+trong đó $r_m(d)$ là thứ hạng của đoạn $d$ trong danh sách của phương án $m$; đoạn không xuất hiện trong một danh sách không nhận điểm từ danh sách đó. Các đoạn được xếp theo điểm RRF giảm dần và lấy năm đoạn đầu. Ví dụ minh họa (không phải một truy vấn trong bộ đánh giá): nếu đoạn A đứng hạng 1 ở BM25 và hạng 3 ở kNN, còn đoạn B đứng hạng 2 ở BM25 và hạng 1 ở kNN, thì $\mathrm{RRF}(A)=1/61+1/63\approx0{,}03227$ và $\mathrm{RRF}(B)=1/62+1/61\approx0{,}03252$. RRF xếp B trước A vì B có thứ hạng cao trong cả hai danh sách.
 
 \begin{table}[H]
     \centering
@@ -84,7 +100,7 @@ Ba phương án được so sánh trên 173 câu có đoạn đích: chỉ dùng
     \label{tab:ai-retrieval-overall}
 \end{table}
 
-Truy xuất lai cho kết quả tốt nhất ở cả ba chỉ số: nó tìm được đoạn đích ở 159 trên 173 câu (91,9\%), nhiều hơn kNN bảy câu và BM25 mười ba câu, và có MRR cao nhất. Không phương án nào trả về đoạn mà vai trò của người hỏi không được đọc, trong tổng cộng 1.800 lần truy vấn. Bảng~\ref{tab:ai-retrieval-groups} cho thấy kết quả theo từng nhóm câu hỏi.
+Truy xuất lai cho kết quả tốt nhất ở cả ba chỉ số: Hit@1 là 126/173 (72,8\%), Recall@5 là 159/173 (91,9\%), và MRR là 0,803. Trong top-5, RRF tìm được đoạn đích nhiều hơn kNN bảy câu và BM25 mười ba câu; ở vị trí đầu tiên, RRF hơn kNN hai câu và BM25 mười ba câu. Như vậy, lợi ích chính của RRF là tăng khả năng đưa ít nhất một đoạn đích vào năm kết quả, đồng thời đạt MRR cao nhất, chứ không phải luôn đưa đoạn đích lên vị trí đầu. Không phương án nào trả về đoạn mà vai trò của người hỏi không được đọc, trong tổng cộng 1.800 lần truy vấn. Bảng~\ref{tab:ai-retrieval-groups} cho thấy kết quả theo từng nhóm câu hỏi.
 
 \begin{table}[H]
     \centering

@@ -65,7 +65,23 @@ Table~\ref{tab:ai-dialect-examples} illustrates how one intent is written in the
 
 \subsubsection{Comparison of retrieval approaches}
 
-Three approaches were compared on the 173 questions that have an expected chunk: BM25 alone, kNN over embeddings alone, and hybrid retrieval that merges the two lists with RRF, which is the approach the assistant uses. Each approach returns five chunks; a question counts as correctly retrieved when one of them is an expected chunk. Three metrics are used: Hit@1 is the number of questions whose expected chunk comes first; Recall@5 is the number of questions with an expected chunk in the top five; MRR (mean reciprocal rank) is the mean of the reciprocal rank of the first expected chunk, 0 when it is not found. All 200 questions were asked three times with each approach, both to measure latency and to check for leaks. Table~\ref{tab:ai-retrieval-overall} presents the overall results.
+Three approaches were compared on the 173 questions that have an expected chunk: BM25 alone, kNN over embeddings alone, and hybrid retrieval that merges the two lists with RRF, which is the approach the assistant uses. BM25 ranks chunks by keyword match, while kNN ranks them by the distance between the query vector and each chunk vector. Each approach returns the first five results (top-5). For a question $q$, let $r_q$ be the rank of the first expected chunk in the result list; if none is found, let $r_q=\infty$. The metrics are calculated as follows, with $N=173$:
+\begin{equation}
+    \mathrm{Hit@1} = \frac{1}{N}\sum_{q=1}^{N}\mathbf{1}[r_q=1],
+    \qquad
+    \mathrm{Recall@5} = \frac{1}{N}\sum_{q=1}^{N}\mathbf{1}[r_q\leq 5],
+    \qquad
+    \mathrm{MRR} = \frac{1}{N}\sum_{q=1}^{N}\frac{\mathbf{1}[r_q\leq 5]}{r_q}.
+\end{equation}
+In this evaluation, \textit{Recall@5} is calculated at the question level: a question counts as retrieved if the top five contain at least one chunk matching the expected document and declared keywords. Thus, it is the fraction of questions with a correct result in the top five, not recall over the total number of relevant chunks. MRR gives more credit to higher-ranked results: a relevant chunk at rank 1 contributes 1, at rank 2 contributes $1/2$, and a miss in the top five contributes 0. All 200 questions were asked three times with each approach, both to measure latency and to check for leaks. Table~\ref{tab:ai-retrieval-overall} presents the overall results.
+
+Hybrid retrieval uses RRF to combine ranks, rather than directly adding BM25 scores to vector-similarity scores:
+\begin{equation}
+    \mathrm{RRF}(d) =
+    \sum_{m\in\{\mathrm{BM25},\,\mathrm{kNN}\}}
+    \frac{1}{60 + r_m(d)},
+\end{equation}
+where $r_m(d)$ is the rank of chunk $d$ in approach $m$'s list; a chunk absent from a list receives no contribution from that list. Chunks are sorted by descending RRF score and the first five are returned. As an illustrative example (not a query from the evaluation set), suppose chunk A is ranked first by BM25 and third by kNN, while chunk B is ranked second by BM25 and first by kNN. Then $\mathrm{RRF}(A)=1/61+1/63\approx0.03227$ and $\mathrm{RRF}(B)=1/62+1/61\approx0.03252$. RRF ranks B before A because B ranks highly in both lists.
 
 \begin{table}[H]
     \centering
@@ -84,7 +100,7 @@ Three approaches were compared on the 173 questions that have an expected chunk:
     \label{tab:ai-retrieval-overall}
 \end{table}
 
-Hybrid retrieval gives the best results on all three metrics: it finds an expected chunk for 159 of 173 questions (91.9\%), seven more than kNN and thirteen more than BM25, and has the highest MRR. No approach returned a chunk that the asker's role may not read, over 1,800 queries in total. Table~\ref{tab:ai-retrieval-groups} shows the results by question group.
+Hybrid retrieval gives the best results on all three metrics: Hit@1 is 126/173 (72.8\%), Recall@5 is 159/173 (91.9%), and MRR is 0.803. In the top five, RRF finds an expected chunk for seven more questions than kNN and thirteen more than BM25; at rank 1, RRF leads kNN by two questions and BM25 by thirteen. Thus, RRF's main benefit is increasing the chance that at least one expected chunk appears among the five results, while achieving the highest MRR—not necessarily placing the expected chunk first in every case. No approach returned a chunk that the asker's role may not read, over 1,800 queries in total. Table~\ref{tab:ai-retrieval-groups} shows the results by question group.
 
 \begin{table}[H]
     \centering
