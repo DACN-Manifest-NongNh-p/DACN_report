@@ -28,6 +28,27 @@
 \titleformat{\section}{\normalfont\Large\bfseries\raggedright\hyphenpenalty=10000}{\LblChapter~\thesection.}{0.5em}{\MakeUppercase}
 \newcommand{\sectionbreak}{\clearpage}
 
+% ---- Fourth heading level \subsubsubsection (numbered n.m.k.l), between \subsubsection and \paragraph ----
+% \paragraph and \subparagraph keep their run-in, unnumbered style one level lower.
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+\titleformat{\subsubsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsubsection}{1em}{}
+\titlespacing*{\subsubsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1em}
+\titleformat{\subparagraph}[runin]{\normalfont\normalsize\bfseries}{\thesubparagraph}{1em}{}
+\titlespacing*{\subparagraph}{\parindent}{3.25ex plus 1ex minus .2ex}{1em}
+\makeatletter
+\def\toclevel@subsubsubsection{4}
+\def\toclevel@paragraph{5}
+\def\toclevel@subparagraph{6}
+\def\l@subsubsubsection{\@dottedtocline{4}{7em}{4em}}
+\def\l@paragraph{\@dottedtocline{5}{10em}{5em}}
+\def\l@subparagraph{\@dottedtocline{6}{14em}{6em}}
+\makeatother
+\setcounter{secnumdepth}{4}
+
 % ---- Tiêu đề căn giữa cho các phần mở đầu (lời cam đoan, lời cảm ơn, tóm tắt) ----
 \newcommand{\FrontMatterSection}[1]{%
     \begingroup
