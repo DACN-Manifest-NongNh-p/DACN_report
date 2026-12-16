@@ -204,6 +204,25 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Giới hạn tần suất | Rate limit |
 | Mã truy cập | Access token |
 | Luồng xử lý (của API) | Flow (of an API) |
+| Test case **(keep)** | Test case |
+| Kiểm thử đơn vị, tích hợp, hệ thống, chấp nhận | Unit, integration, system, acceptance testing |
+| Kiểm thử phi chức năng | Non-functional testing |
+| Kỹ thuật hộp đen | Black-box technique |
+| Phân vùng tương đương, giá trị biên | Equivalence partitioning, boundary value |
+| Bảng quyết định | Decision table |
+| Kiểm thử chuyển trạng thái | State transition testing |
+| Điều kiện trước | Precondition |
+| Kết quả mong đợi | Expected result |
+| Môi trường kiểm thử | Test environment |
+| Tiêu chí nghiệm thu | Acceptance criteria |
+| Chính sách xử lý nghiệp vụ | Business processing policy |
+| Thời hạn và ngưỡng xử lý | Processing deadlines and thresholds |
+| Giờ đóng sổ (phiên khớp lệnh) | Cut-off (matching session) |
+| Dung sai số lượng | Quantity tolerance |
+| Gắn cờ quá hạn | Flag as overdue |
+| Giá giới hạn (trong lệnh) | Limit price |
+| Bên thứ ba; dịch vụ kỹ thuật của bên thứ ba | Third party; third-party technical service |
+| Quyền xem dữ liệu nhạy cảm | Access to sensitive data |
 
 ## Adding terms
 

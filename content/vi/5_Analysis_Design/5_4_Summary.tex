@@ -1,5 +1,11 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
 \subsection{Kết chương}
-% TODO
+\label{sec:chapter5-summary}
+
+Chương này chuyển các yêu cầu của Farmora thành mô hình phân tích và bản thiết kế đủ chi tiết để hiện thực. Tám nhóm quy trình nghiệp vụ, từ xác minh chủ thể đến đối soát và thanh toán, được mô hình hóa bằng lược đồ hoạt động; tương tác giữa người dùng và hệ thống được chia thành 11 module với 174 use case, thể hiện qua 18 lược đồ use case và 49 đặc tả use case.
+
+Về giải pháp công nghệ, giao diện là ứng dụng web một trang viết bằng React và TypeScript; phần xử lý nghiệp vụ dùng Java 21 với Spring Boot, PostgreSQL, Keycloak và MinIO; trợ lý AI dùng FastAPI, Google Gemini, mô hình nhúng BAAI/bge-m3 và Elasticsearch. Về thiết kế, hệ thống lấy kiến trúc nguyên khối phân lớp làm lõi, tách riêng dịch vụ AI và dịch vụ định danh, và dùng hướng sự kiện để đẩy dữ liệu thời gian thực. Từ đó, sơ đồ trang được tổ chức theo từng loại người dùng; lược đồ lớp miền và 13 lược đồ thực thể -- mối liên kết dẫn tới 84 bảng với quy ước đặt tên, khóa và ràng buộc thống nhất; thành phần AI gồm kiến trúc nạp tri thức, kiến trúc tác tử và nhập liệu bằng giọng nói; 216 API được chia theo vùng vai trò, kèm quy ước cho trợ lý AI và các luồng thời gian thực; 75 test case cơ bản được thiết kế theo sáu mức kiểm thử; và các chính sách quy định thời hạn xử lý, quyền xem dữ liệu nhạy cảm cũng như cách làm việc với các bên thứ ba.
+
+Các phần thiết kế thống nhất với nhau từ use case, bảng dữ liệu đến API và test case, nên là căn cứ trực tiếp để tổ chức mã nguồn và hiện thực giao diện, xử lý nghiệp vụ và cơ sở dữ liệu của Farmora.
