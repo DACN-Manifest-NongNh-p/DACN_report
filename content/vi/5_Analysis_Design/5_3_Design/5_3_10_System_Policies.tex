@@ -1,5 +1,117 @@
 % !TEX root = ../../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora-ai/docs/policy (terms-of-use, verification, trading-mechanisms, contract-and-transport,
+%          acceptance-and-settlement); farmora-backend PlatformRule.java (default values; session cut-off set to
+%          10 minutes as in docs/analysis/3.3, decided by the author), AddressSearchService, AssistantService;
+%          farmora-ai app/config.py, app/main.py; farmora-frontend chatbot/agent/snapshot.ts; docs/srd/01 (C-01),
+%          docs/srd/02 (D12), docs/srd/04 (D06); use case specifications (uc_specs.py); DACN_report 4.3 (NFR).
 \subsubsection{Các chính sách đối với xử lý của hệ thống và các bên thứ ba}
-% TODO
+\label{sec:system-policies}
+
+\subsubsubsection{Chính sách xử lý nghiệp vụ}
+
+Farmora kết nối hai bên và ghi nhận toàn bộ quá trình giao dịch, nhưng không đứng ra làm thay các bên. Nền tảng không thu, giữ hay chuyển tiền; không điều xe hay đặt dịch vụ vận tải; không kiểm định chất lượng tại hiện trường; không thẩm định pháp lý hợp đồng và không tự quyết định trách nhiệm bồi thường. Điều phối viên hỗ trợ khi có vướng mắc nhưng chỉ ghi nhận phương án các bên đã thống nhất, không quyết định thay. Kết quả trao thầu, đấu giá hay khớp lệnh chỉ trở thành giao dịch khi cả hai bên xác nhận, và trạng thái đã xác minh là kết quả xác minh nội bộ của Farmora, không thay cho chứng nhận của cơ quan có thẩm quyền và không bảo đảm khả năng thanh toán của đơn vị thu mua.
+
+Ở các bước sau khi giao dịch đã được xác nhận, quá hạn chỉ dẫn tới việc nhắc bên đang đến lượt và gắn cờ để điều phối viên theo dõi; hệ thống không tự xác nhận và không tự hủy, để giao dịch nông sản tươi đã chốt không bị mất chỉ vì một bên thao tác chậm. Phiên khớp lệnh bị lỗi được hủy toàn bộ kết quả chưa hoàn tất và chỉ được chạy lại từ ảnh chụp lệnh đã lưu, nên kết quả giống một lần chạy đúng. Bảng~\ref{tab:policy-deadlines} nêu các thời hạn và ngưỡng mà Farmora áp dụng khi xử lý nghiệp vụ.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{8.4cm}|}
+    \hline
+    \textbf{Chính sách} & \textbf{Giá trị} & \textbf{Nội dung} \\
+    \hline
+    \endhead
+    \caption{Thời hạn và ngưỡng xử lý nghiệp vụ}
+    \label{tab:policy-deadlines}
+    \endlastfoot
+    Phiên khớp lệnh và giờ đóng sổ & Ba phiên mỗi ngày lúc 08:00, 11:00, 14:00; đóng sổ trước giờ khớp 10~phút & Lệnh đặt hoặc sửa sau giờ đóng sổ chờ phiên kế tiếp; lệnh đã vào phiên không sửa, không hủy được cho tới khi phiên chạy xong. \\
+    \hline
+    Xác nhận kết quả giao dịch & 24~giờ & Áp dụng cho kết quả trao thầu, phân bổ đấu giá và kết quả khớp; kết quả bị từ chối hoặc hết hạn thì hết hiệu lực và số lượng tạm giữ trở về lô hàng. \\
+    \hline
+    Hoàn thiện và xem xét bảng điều khoản & 48~giờ mỗi lượt & Quá hạn thì bên đang đến lượt được nhắc và giao dịch bị gắn cờ quá hạn để điều phối viên theo dõi. \\
+    \hline
+    Xác nhận hợp đồng & 3~ngày & Hợp đồng chỉ có hiệu lực khi đủ xác nhận của hai bên; mới một bên xác nhận thì bên còn lại được nhắc; quá hạn thì gắn cờ như bảng điều khoản. \\
+    \hline
+    Xác nhận kế hoạch vận chuyển & 24~giờ & Bên không phụ trách vận chuyển xác nhận hoặc yêu cầu điều chỉnh kế hoạch trong thời hạn này. \\
+    \hline
+    Ghi nhận giao nhận và nghiệm thu & 24~giờ sau khi hàng đến & Đơn vị thu mua ghi số lượng thực nhận và kết quả nghiệm thu; nhận hàng tại điểm giao chưa có nghĩa là chấp nhận chất lượng. \\
+    \hline
+    Dung sai số lượng & 3\%; hợp đồng được đặt từ 0 đến 20\% & Thiếu hụt trong dung sai được chấp nhận mà không cần ghi nhận sai lệch. \\
+    \hline
+    Phản hồi sai lệch & 48~giờ & Nhà cung cấp đồng ý hoặc phản đối kết quả nghiệm thu; quá hạn không phản hồi thì điều phối viên được báo. \\
+    \hline
+    Xác nhận đối soát & 72~giờ & Nghĩa vụ thanh toán chỉ được tạo sau khi cả hai bên xác nhận giá trị đối soát. \\
+    \hline
+    Nhắc hạn thanh toán & 2~ngày trước hạn & Nghĩa vụ quá hạn mà chưa được xác nhận đủ chuyển sang quá hạn và điều phối viên được báo. \\
+    \hline
+    Xét hồ sơ xác minh & 48~giờ & Hồ sơ chờ lâu hơn được đánh dấu quá hạn trong hàng chờ của điều phối viên. \\
+    \hline
+    Dung lượng tệp tải lên & 10~MB mỗi tệp & Tệp lớn hơn không được nhận; giấy tờ xác minh chỉ nhận PDF, JPEG, PNG. \\
+    \hline
+    Vượt sản lượng kế hoạch & 0\% & Lô làm tổng số lượng của kế hoạch vượt sản lượng dự kiến vẫn công bố được, nhưng nhà cung cấp phải nêu lý do. \\
+    \hline
+\end{longtable}
+}
+
+\subsubsubsection{Chính sách dữ liệu và quyền riêng tư}
+
+Danh tính và vai trò của người gọi chỉ được lấy từ phiên đăng nhập, không lấy từ dữ liệu gửi lên; mật khẩu chỉ được Keycloak lưu ở dạng băm và mọi dữ liệu trao đổi với trình duyệt đều đi qua HTTPS. Dữ liệu cá nhân của nông hộ và người đại diện, như danh tính, vị trí vùng trồng và thông tin liên hệ, chỉ được dùng cho việc xác minh và thực hiện giao dịch, và được xử lý theo Luật Bảo vệ dữ liệu cá nhân năm 2025. Giấy tờ, bằng chứng và chứng từ được lưu ở kho đối tượng MinIO, không có địa chỉ công khai và chỉ tải được sau khi Business Service kiểm tra quyền. Lịch sử xác minh, phiên bản điều khoản, xác nhận hợp đồng, cập nhật vận chuyển, nghiệm thu, đối soát và khai báo thanh toán được giữ lại, không bị sửa hay xóa, để đối chiếu khi có tranh chấp. Bảng~\ref{tab:policy-data-access} nêu ai được xem từng loại dữ liệu nhạy cảm.
+\nocite{quochoi2025luat}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
+    \hline
+    \textbf{Dữ liệu} & \textbf{Người được xem} & \textbf{Điều kiện} \\
+    \hline
+    \endhead
+    \caption{Quyền xem dữ liệu nhạy cảm}
+    \label{tab:policy-data-access}
+    \endlastfoot
+    Hồ sơ và giấy tờ xác minh & Chủ hồ sơ; điều phối viên & Quyết định xác minh đã lưu không sửa, không xóa được. \\
+    \hline
+    Lô hàng đang chào bán & Mọi người dùng đã đăng nhập & Chỉ hiện lô của chủ thể và vùng sản xuất đã xác minh; thông tin chất lượng tự khai báo được gắn nhãn riêng. \\
+    \hline
+    Giá và nội dung đề xuất cung ứng & Nhà cung cấp gửi đề xuất; đơn vị thu mua của nhu cầu & Nhà cung cấp không xem được đề xuất và giá của nhà cung cấp khác. \\
+    \hline
+    Giá đặt trong phiên đấu giá & Đơn vị thu mua đặt giá; nhà cung cấp tổ chức phiên & Người tham gia khác chỉ thấy giá cao nhất và thời gian còn lại. \\
+    \hline
+    Giá giới hạn trong lệnh mua, lệnh bán & Chủ lệnh & Thị trường chỉ thấy giá khớp và tổng khối lượng khớp sau mỗi phiên. \\
+    \hline
+    Bảng điều khoản, hợp đồng, kết quả nghiệm thu, bằng chứng, chứng từ thanh toán & Hai bên của giao dịch & Điều phối viên và quản trị viên được phân quyền xem khi hỗ trợ xử lý. \\
+    \hline
+    Thông tin liên hệ trực tiếp của đối tác & Hai bên của giao dịch & Chỉ hiện khi hợp đồng đã có hiệu lực. \\
+    \hline
+    Dữ liệu riêng khi dùng trợ lý AI & Chính người dùng & Trợ lý đọc dữ liệu bằng quyền của người dùng; dữ liệu riêng không được đưa vào kho tri thức chung; tài liệu tri thức được lọc theo vai trò. \\
+    \hline
+\end{longtable}
+}
+
+\subsubsubsection{Chính sách đối với bên thứ ba}
+
+Các bên tham gia hoạt động mua bán nhưng không có tài khoản trên Farmora được xử lý như sau. Đơn vị vận tải chỉ xuất hiện trong danh bạ tham khảo do điều phối viên quản lý; Farmora không báo giá, không thương lượng, không đặt xe và không bảo đảm năng lực của đơn vị trong danh bạ, nên bên tổ chức vận chuyển tự chọn, tự thuê và trả cước bên ngoài nền tảng. Tiền hàng được đơn vị thu mua chuyển trực tiếp cho nhà cung cấp qua ngân hàng; Farmora không quản lý tài khoản ngân hàng và không tự đối chiếu với ngân hàng, mà chỉ coi một khoản là đã thanh toán khi nhà cung cấp xác nhận đã nhận tiền. Xác minh của Farmora không thay việc cấp mã số vùng trồng hay chứng nhận chất lượng của cơ quan có thẩm quyền; kết quả của đơn vị kiểm định độc lập, nếu có, chỉ được lưu như tài liệu tham khảo.
+
+Farmora dùng các dịch vụ kỹ thuật trong Bảng~\ref{tab:policy-third-party-services}. Chỉ mô hình ngôn ngữ lớn Google Gemini và dịch vụ gợi ý địa chỉ Goong nằm ngoài hạ tầng của Farmora, nên dữ liệu gửi tới hai dịch vụ này được giới hạn ở mức cần thiết.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \hline
+    \textbf{Dịch vụ} & \textbf{Dùng cho} & \textbf{Dữ liệu nhận từ Farmora} & \textbf{Ràng buộc} \\
+    \hline
+    \endhead
+    \caption{Dịch vụ kỹ thuật của bên thứ ba}
+    \label{tab:policy-third-party-services}
+    \endlastfoot
+    Keycloak & Đăng ký, đăng nhập, khôi phục và đổi mật khẩu; cấp mã truy cập & Tên đăng nhập, email, họ tên, số điện thoại, vai trò, mật khẩu & Vận hành cùng hệ thống; mật khẩu chỉ lưu ở dạng băm; khóa tạm tài khoản sau 5 lần đăng nhập sai; phiên hết hạn sau 30 phút không hoạt động. \\
+    \hline
+    Dịch vụ gửi thư điện tử & Thư xác thực email và đặt lại mật khẩu & Địa chỉ email và liên kết xác thực & Chỉ Keycloak sử dụng, cho thư về tài khoản. \\
+    \hline
+    Google Gemini & Trả lời câu hỏi và lập các bước thao tác của trợ lý AI & Câu hỏi, lịch sử hội thoại, vai trò, các đoạn tài liệu tìm được và ảnh chụp cấu trúc trang; giá trị ô mật khẩu không bao giờ được gửi & Chỉ AI Service gọi; giới hạn số tin nhắn mỗi phút của từng người dùng; nội dung trang được coi là dữ liệu, không phải mệnh lệnh; thao tác có hệ quả phải được người dùng đồng ý; khi dịch vụ lỗi, chỉ trợ lý AI báo lỗi. \\
+    \hline
+    Goong & Gợi ý và tra cứu địa chỉ khi khai báo vùng sản xuất & Chuỗi địa chỉ người dùng đang gõ và mã địa điểm được chọn & Khi không có gợi ý phù hợp, người dùng nhập địa chỉ tự do kèm tỉnh và xã, phường. \\
+    \hline
+    Elasticsearch, mô hình nhúng BAAI/bge-m3 & Chỉ mục và tìm kiếm tri thức của trợ lý AI & Tài liệu quy trình, chính sách của nền tảng & Vận hành cùng hệ thống; không chứa dữ liệu riêng của người dùng. \\
+    \hline
+    MinIO & Lưu giấy tờ, bằng chứng, chứng từ và tệp hợp đồng & Tệp người dùng tải lên & Vận hành cùng hệ thống; tệp không có địa chỉ công khai, chỉ tải qua Business Service sau khi kiểm tra quyền. \\
+    \hline
+\end{longtable}
+}

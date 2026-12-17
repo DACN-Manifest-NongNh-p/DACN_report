@@ -1,5 +1,117 @@
 % !TEX root = ../../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora-ai/docs/policy (terms-of-use, verification, trading-mechanisms, contract-and-transport,
+%          acceptance-and-settlement); farmora-backend PlatformRule.java (default values; session cut-off set to
+%          10 minutes as in docs/analysis/3.3, decided by the author), AddressSearchService, AssistantService;
+%          farmora-ai app/config.py, app/main.py; farmora-frontend chatbot/agent/snapshot.ts; docs/srd/01 (C-01),
+%          docs/srd/02 (D12), docs/srd/04 (D06); use case specifications (uc_specs.py); DACN_report 4.3 (NFR).
 \subsubsection{Policies for system processing and third parties}
-% TODO
+\label{sec:system-policies}
+
+\subsubsubsection{Business processing policies}
+
+Farmora connects the two parties and records the whole course of a transaction, but does not act in their place. The platform does not collect, hold or transfer money; it does not dispatch trucks or book transport services; it does not inspect quality on site, does not review contracts legally and does not decide liability for compensation. Coordinators help when problems arise but only record the solution the parties agreed on; they do not decide for them. An award, an auction result or a match becomes a transaction only when both sides confirm it, and the verified status is Farmora's internal verification result: it does not replace a certificate from a competent authority and does not guarantee a buyer's ability to pay.
+
+In the steps after a transaction is confirmed, a missed deadline only leads to a reminder for the side whose turn it is and a flag for coordinators to follow; the system neither confirms nor cancels on its own, so that an agreed trade in fresh produce is not lost because one side acted late. A failed matching session has all its unfinished results cancelled and can only be re-run from the stored order snapshot, so the result equals a correct run. Table~\ref{tab:policy-deadlines} lists the deadlines and thresholds Farmora applies when processing business operations.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{8.4cm}|}
+    \hline
+    \textbf{Policy} & \textbf{Value} & \textbf{Content} \\
+    \hline
+    \endhead
+    \caption{Business processing deadlines and thresholds}
+    \label{tab:policy-deadlines}
+    \endlastfoot
+    Matching sessions and cut-off & Three sessions a day at 08:00, 11:00 and 14:00; the book closes 10~minutes before & Orders placed or edited after the cut-off wait for the next session; orders in a running session cannot be edited or cancelled until it finishes. \\
+    \hline
+    Confirming a trade result & 24~hours & Applies to awards, auction allocations and matches; a declined or expired result lapses and its held quantity returns to the lot. \\
+    \hline
+    Completing and reviewing the term sheet & 48~hours per turn & When late, the side whose turn it is gets a reminder and the transaction is flagged as overdue for coordinators. \\
+    \hline
+    Confirming the contract & 3~days & The contract takes effect only with both confirmations; once one side confirms, the other is reminded; when late, it is flagged as for the term sheet. \\
+    \hline
+    Confirming a transport plan & 24~hours & The party not in charge of transport confirms the plan or asks for changes within this time. \\
+    \hline
+    Recording delivery and acceptance & 24~hours after arrival & The buyer records the quantity received and the acceptance result; receiving goods at the delivery point does not mean accepting their quality. \\
+    \hline
+    Quantity tolerance & 3\%; contracts may set 0 to 20\% & A shortfall within the tolerance is accepted without recording a discrepancy. \\
+    \hline
+    Responding to a discrepancy & 48~hours & The supplier agrees with or disputes the acceptance result; without a response in time, a coordinator is notified. \\
+    \hline
+    Confirming the settlement & 72~hours & Payment obligations are created only after both sides confirm the settlement amount. \\
+    \hline
+    Payment reminder & 2~days before the due date & An overdue obligation not fully confirmed becomes overdue and a coordinator is notified. \\
+    \hline
+    Reviewing a verification profile & 48~hours & Profiles waiting longer are marked overdue in the coordinators' queue. \\
+    \hline
+    Uploaded file size & 10~MB per file & Larger files are refused; verification documents accept only PDF, JPEG and PNG. \\
+    \hline
+    Exceeding the plan's yield & 0\% & A lot that takes a plan's total above its expected yield can still be published, but the supplier must give a reason. \\
+    \hline
+\end{longtable}
+}
+
+\subsubsubsection{Data and privacy policies}
+
+The caller's identity and role come only from the sign-in session, never from data sent in a request; passwords are stored only as hashes by Keycloak, and all data exchanged with the browser goes over HTTPS. Personal data of farm households and representatives, such as identity, growing area location and contact details, is used only to verify parties and carry out transactions, and is processed under the 2025 Law on Personal Data Protection. Documents, evidence and receipts are kept in MinIO object storage, have no public address and can be downloaded only after the Business Service checks access. The history of verification, term sheet versions, contract confirmations, transport updates, acceptance, settlement and payment records is kept and never edited or deleted, so it can be checked in a dispute. Table~\ref{tab:policy-data-access} lists who may see each kind of sensitive data.
+\nocite{quochoi2025luat}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
+    \hline
+    \textbf{Data} & \textbf{Who may see it} & \textbf{Condition} \\
+    \hline
+    \endhead
+    \caption{Access to sensitive data}
+    \label{tab:policy-data-access}
+    \endlastfoot
+    Verification profiles and documents & The profile owner; coordinators & A stored verification decision cannot be edited or deleted. \\
+    \hline
+    Lots on offer & Every signed-in user & Only lots of verified parties and production areas are shown; self-declared quality data is labelled apart. \\
+    \hline
+    Proposal prices and content & The proposing supplier; the buyer of the demand & Suppliers cannot see other suppliers' proposals or prices. \\
+    \hline
+    Bids in an auction & The bidding buyer; the supplier running the auction & Other participants only see the highest price and the time left. \\
+    \hline
+    Limit prices of buy and sell orders & The order owner & The market only sees the clearing price and the total matched volume after each session. \\
+    \hline
+    Term sheets, contracts, acceptance results, evidence, payment receipts & The two parties to the transaction & Coordinators and admins with the right permission may see them when helping. \\
+    \hline
+    A counterparty's direct contact details & The two parties to the transaction & Shown only once the contract is in force. \\
+    \hline
+    Private data when using the AI assistant & The user alone & The assistant reads data with the user's own rights; private data never enters the shared knowledge base; knowledge documents are filtered by role. \\
+    \hline
+\end{longtable}
+}
+
+\subsubsubsection{Third-party policies}
+
+Parties that take part in trading but have no account on Farmora are handled as follows. Logistics partners only appear in a reference directory managed by coordinators; Farmora does not quote, negotiate or book trucks and does not vouch for the partners in the directory, so the party in charge of transport chooses, hires and pays them outside the platform. The buyer pays the supplier directly through a bank; Farmora does not manage bank accounts or reconcile with banks, and treats a payment as paid only when the supplier confirms receipt. Farmora's verification does not replace the production unit codes or quality certificates issued by competent authorities; results from an independent inspector, if any, are kept only as reference documents.
+
+Farmora uses the technical services in Table~\ref{tab:policy-third-party-services}. Only the Google Gemini large language model and the Goong address suggestion service run outside Farmora's infrastructure, so the data sent to them is limited to what they need.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \hline
+    \textbf{Service} & \textbf{Used for} & \textbf{Data received from Farmora} & \textbf{Constraints} \\
+    \hline
+    \endhead
+    \caption{Third-party technical services}
+    \label{tab:policy-third-party-services}
+    \endlastfoot
+    Keycloak & Sign-up, sign-in, password recovery and change; issuing access tokens & Username, email, name, phone number, role, password & Runs with the system; passwords stored only as hashes; accounts locked for a while after 5 failed sign-ins; sessions expire after 30 idle minutes. \\
+    \hline
+    Email delivery service & Email verification and password reset messages & Email address and verification link & Used only by Keycloak, for account messages. \\
+    \hline
+    Google Gemini & Answering questions and planning the AI assistant's actions & Question, conversation history, role, retrieved document passages and the page structure snapshot; password field values are never sent & Called only by the AI Service; per-user limit on messages per minute; page content is treated as data, not instructions; actions with consequences need the user's consent; on failure only the AI assistant reports an error. \\
+    \hline
+    Goong & Suggesting and looking up addresses when declaring production areas & The address text being typed and the chosen place id & Without a suitable suggestion, the user enters a free address with province and commune or ward. \\
+    \hline
+    Elasticsearch, BAAI/bge-m3 embedding model & The AI assistant's knowledge index and search & The platform's process and policy documents & Runs with the system; holds no private user data. \\
+    \hline
+    MinIO & Storing documents, evidence, receipts and contract files & Files uploaded by users & Runs with the system; files have no public address and are downloaded only through the Business Service after an access check. \\
+    \hline
+\end{longtable}
+}
