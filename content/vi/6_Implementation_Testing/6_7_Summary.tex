@@ -1,5 +1,11 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
 \subsection{Kết chương}
-% TODO
+\label{sec:chapter6-summary}
+
+Chương này trình bày kết quả hiện thực Farmora. Mã nguồn được tổ chức thành các kho riêng cho giao diện, xử lý nghiệp vụ và trợ lý AI; mỗi kho được cấu hình và khởi chạy độc lập nhưng liên kết với nhau qua những giao tiếp rõ ràng, nên từng phần có thể được phát triển và triển khai riêng mà không ảnh hưởng tới các phần còn lại.
+
+Ứng dụng web đưa mỗi người dùng vào đúng khu vực làm việc của vai trò mình, với các màn hình dùng chung một khung làm việc và một cách trao đổi dữ liệu thống nhất với máy chủ. Phần xử lý nghiệp vụ được tổ chức theo từng tầng, kiểm tra quyền của người gọi ở mọi yêu cầu, và đi kèm dịch vụ định danh đã được cấu hình sẵn cho việc đăng ký và đăng nhập. Cơ sở dữ liệu được tạo tự động khi hệ thống khởi động lần đầu, giữ nguyên lịch sử của các thao tác nghiệp vụ, và có sẵn dữ liệu danh mục cùng dữ liệu mẫu ở nhiều trạng thái để chạy thử ngay các luồng xác minh. Trợ lý AI trả lời câu hỏi về quy định của nền tảng kèm nguồn trích dẫn, cho phép đặt câu hỏi bằng giọng nói và thao tác trên trang thay người dùng khi được nhờ.
+
+Mỗi phần của hệ thống đều có hướng dẫn cấu hình và cài đặt riêng, nên toàn bộ Farmora có thể được dựng lại trên một máy mới hoặc một môi trường khác. Đây là cơ sở để đánh giá các phần đã hiện thực của hệ thống.

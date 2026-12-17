@@ -1,8 +1,38 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: README.md of farmora-frontend, farmora-backend (Architecture diagram) and farmora-ai; git remotes of the
+%          three repositories. Figure: docs/report-diagrams/chapter6/gen_ch6_components.py (export_ch6.sh).
 \subsection{Source code organization}
-% Overview of the code base: its components (frontend/, backend/, ai/, docker/),
-% how they fit together and how the whole system is started (compose.yml).
-% Source of truth: agri-supply-demand-platform/README.md, compose.yml
-% TODO
+\label{sec:source-code-organization}
+
+Farmora's source code is split into three repositories on GitHub; each repository is configured and started on its own. Table~\ref{tab:source-repositories} lists the three repositories and the role of each.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{6.0cm}|}
+    \hline
+    \textbf{Repository} & \textbf{Link} & \textbf{Role} \\
+    \hline
+    \endhead
+    \caption{Farmora's source code repositories}
+    \label{tab:source-repositories}
+    \endlastfoot
+    \texttt{farmora-frontend} & \url{https://github.com/DACN-Manifest-NongNh-p/farmora-frontend} & Single-page web application for the four roles, written in React, TypeScript and Vite. \\
+    \hline
+    \texttt{farmora-backend} & \url{https://github.com/DACN-Manifest-NongNh-p/farmora-backend} & Business Service written in Spring Boot; Keycloak with its realm, login theme and role-assigner extension; the PostgreSQL databases. \\
+    \hline
+    \texttt{farmora-ai} & \url{https://github.com/DACN-Manifest-NongNh-p/farmora-ai} & AI Service written in FastAPI, the policy documents for the assistant and Elasticsearch. \\
+    \hline
+\end{longtable}
+}
+
+Figure~\ref{fig:source-components} shows the parts of the three repositories and the port of each part when they run on one machine; every call comes with what is sent and what is returned.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{image/chapter6/source-components.pdf}
+    \caption{Links between the parts of the three repositories}
+    \label{fig:source-components}
+\end{figure}
+
+The web application works with three parts: users sign in through Keycloak with OIDC and PKCE; every business request goes to the Spring Boot API with a JSON Web Token (JWT) access token; and changes arrive through the SSE stream of the Realtime Gateway. The API checks the token and reads the account list from Keycloak, is the only part that reads and writes the application database, stores documents and evidence in MinIO, and calls Goong for address suggestions. After each successful database transaction, the API publishes events to Kafka; the Projection Worker reads them and writes the latest state to Redis, where the Realtime Gateway subscribes and pushes it on to the browser. The AI assistant also goes through the API: the API forwards questions to the AI Service, which searches its knowledge in Elasticsearch, calls Google Gemini to produce the answer, and reads the operating rules from the API when it builds its index. Keycloak and the API use two separate PostgreSQL databases. MinIO and the real-time parts (Kafka, Projection Worker, Redis, Realtime Gateway) belong to the \texttt{farmora-backend} repository and are added in a later phase; their ports in the figure are the planned ones.

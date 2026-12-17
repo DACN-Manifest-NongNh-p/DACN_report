@@ -1,11 +1,89 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora-frontend (feat/confirmation): README.md ("Run it locally", "Configuration", "Deployment",
+%          "Repository map"), .env.example, package.json, vite.config.ts, Dockerfile, .github/workflows, src/.
 \subsection{Hiện thực phía front-end}
-% Source of truth: agri-supply-demand-platform/frontend/
+\label{sec:frontend-implementation}
 
 \subsubsection{Cấu trúc thư mục}
-% TODO
+
+Kho \texttt{farmora-frontend} có cấu trúc rút gọn như sau:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
+farmora-frontend/
+|-- src/
+|   |-- main.tsx            # khởi động ứng dụng
+|   |-- App.tsx             # định tuyến theo vai trò
+|   |-- components/
+|   |   |-- screens/        # màn hình của từng khu vực
+|   |   |-- auth/           # chặn trang theo vai trò
+|   |   |-- workspace/      # khung làm việc chung
+|   |   |-- chatbot/        # khung trợ lý AI
+|   |   `-- ...             # thành phần dùng chung khác
+|   |-- lib/                # gọi API, đăng nhập, dữ liệu dùng chung
+|   |-- styles/             # design token, kiểu dùng chung
+|   `-- assets/             # hình ảnh
+|-- public/                 # biểu tượng, trang kiểm tra phiên
+|-- .env.example            # biến môi trường mẫu
+|-- vite.config.ts          # cấu hình Vite
+|-- package.json            # thư viện và lệnh
+|-- Dockerfile, nginx.conf  # ảnh Docker chạy bằng nginx
+`-- .github/workflows/      # kiểm tra tự động
+\end{minted}
+
+Vai trò của từng thành phần:
+\begin{itemize}\raggedright
+    \item \texttt{src/main.tsx}: khởi tạo đăng nhập Keycloak và nạp cấu hình trang cùng lúc, rồi mới hiển thị ứng dụng.
+    \item \texttt{src/App.tsx}: khai báo các đường dẫn; mỗi khu vực \texttt{/supplier}, \texttt{/buyer}, \texttt{/coordinator}, \texttt{/admin} chỉ mở cho đúng vai trò.
+    \item \texttt{components/screens/}: màn hình của sáu khu vực: trang giới thiệu, đăng nhập, nhà cung cấp, đơn vị thu mua, điều phối viên và quản trị viên. Mỗi thư mục gồm các trang, các phần của trang và kiểu riêng của khu vực đó.
+    \item \texttt{components/auth/}: thành phần \texttt{RequireRole} chặn trang theo vai trò, và trang nhận kết quả sau khi đăng nhập.
+    \item \texttt{components/workspace/}: khung làm việc chung của các khu vực, gồm thanh trên cùng và thanh điều hướng.
+    \item \texttt{components/chatbot/}: khung trợ lý AI; gửi câu hỏi tới API và thực hiện trên trang các thao tác mà trợ lý trả về.
+    \item Các thư mục dùng chung khác trong \texttt{components/}: thông báo và banner (\texttt{notifications}), bộ lọc và phân trang (\texttt{list}), hồ sơ cá nhân (\texttt{profile}), thông tin đối tác (\texttt{parties}), đếm ngược và các bước của lệnh (\texttt{orders}), vòng đời giao dịch (\texttt{lifecycle}), giấy tờ xác minh (\texttt{verification}) và ô chọn có tìm kiếm (\texttt{ui}).
+    \item \texttt{lib/}: \texttt{keycloak.ts} lo đăng nhập và cấp mã truy cập; \texttt{api.ts} gọi API kèm mã truy cập và đọc thông báo lỗi; các thư mục \texttt{supply/}, \texttt{verification/}, \texttt{contract/} chứa lời gọi API, kiểu dữ liệu và nhãn hiển thị của từng nhóm chức năng.
+    \item \texttt{styles/}: \texttt{tokens.css} khai báo design token (màu, cỡ chữ, khoảng cách) và các kiểu dùng chung của khung làm việc.
+    \item \texttt{assets/} và \texttt{public/}: hình ảnh của giao diện; biểu tượng trang và \texttt{silent-check-sso.html} mà thư viện keycloak-js cần để kiểm tra phiên đăng nhập.
+    \item Các tệp ở thư mục gốc: \texttt{.env.example} là mẫu biến môi trường; \texttt{vite.config.ts} cố định cổng 5173 và đặt bí danh \texttt{@} cho \texttt{src/}; \texttt{package.json} khai báo thư viện và các lệnh; \texttt{Dockerfile} cùng \texttt{nginx.conf} dựng ảnh Docker; \texttt{.github/workflows/} chạy kiểm tra mã và dựng thử trên GitHub Actions mỗi khi đẩy mã.
+\end{itemize}
 
 \subsubsection{Cấu hình và cài đặt}
-% TODO
+
+Ứng dụng cần Node.js 20.19 trở lên (hoặc 22.12 trở lên), và \texttt{farmora-backend} phải đang chạy với Keycloak ở cổng 8081 và API ở cổng 8082. Cấu hình nằm trong tệp \texttt{.env.local}, sao chép từ \texttt{.env.example}, gồm bốn biến ở Bảng~\ref{tab:frontend-env}.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \hline
+    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
+    \hline
+    \endhead
+    \caption{Biến môi trường của ứng dụng web}
+    \label{tab:frontend-env}
+    \endlastfoot
+    \texttt{VITE\_API\_URL} & Địa chỉ Spring Boot API mà trình duyệt gọi tới & \texttt{http://localhost:8082} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_URL} & Địa chỉ Keycloak mà trình duyệt gọi tới & \texttt{http://localhost:8081} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_REALM} & Realm của Keycloak & \texttt{agri-platform} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_CLIENT\_ID} & Client công khai dùng để đăng nhập & \texttt{farmora-web} \\
+    \hline
+\end{longtable}
+}
+
+Ứng dụng được cài đặt và chạy trên máy bằng các lệnh sau, rồi mở \url{http://localhost:5173}. Vite giữ cố định cổng 5173 vì đây là địa chỉ mà Keycloak và API cho phép; nếu cổng đang bận, cần tắt tiến trình đang dùng cổng thay vì đổi cổng.
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+Copy-Item .env.example .env.local
+npm install
+npm run dev
+\end{minted}
+
+Lệnh \texttt{npm run lint} kiểm tra mã nguồn và \texttt{npm run build} dựng bản triển khai vào thư mục \texttt{dist/}. Các biến \texttt{VITE\_*} được gắn vào bản dựng, nên mỗi môi trường cần dựng riêng với giá trị của môi trường đó. Khi triển khai bằng Docker, \texttt{Dockerfile} dựng bản build rồi phục vụ bằng nginx; \texttt{nginx.conf} chuyển mọi đường dẫn không phải tệp về \texttt{index.html} để định tuyến phía trình duyệt hoạt động:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+docker build -t farmora-frontend `
+  --build-arg VITE_API_URL=https://api.example.com `
+  --build-arg VITE_KEYCLOAK_URL=https://auth.example.com .
+docker run -p 8080:80 farmora-frontend
+\end{minted}
