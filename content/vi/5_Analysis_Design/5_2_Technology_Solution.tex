@@ -243,8 +243,43 @@ Mã nguồn ghi lại các tiêu chí nhóm dùng khi chọn công nghệ trong 
 
 Với bài toán truy xuất, có ba phương án: chỉ dùng hàm xếp hạng theo từ khóa BM25 (Best Matching 25), chỉ dùng phép tìm k láng giềng gần nhất (k-Nearest Neighbors -- kNN) trên vector nhúng, và kết hợp hai cách. BM25 khớp đúng các từ có trong văn bản; kNN khớp theo nghĩa, kể cả khi câu hỏi dùng từ khác với văn bản. Hai cách bổ sung cho nhau, nên nhóm chọn phương án lai: chạy cả hai truy vấn rồi gộp hai danh sách kết quả bằng phương pháp gộp thứ hạng nghịch đảo (Reciprocal Rank Fusion -- RRF). RRF tính điểm của mỗi đoạn chỉ từ thứ hạng của nó trong từng danh sách, cụ thể là tổng các giá trị $1/(60 + r)$ với $r$ là thứ hạng, nên không cần đưa điểm BM25 và điểm cosine về cùng một thang đo. Kết quả đo của ba phương án được trình bày tại Mục~\ref{sec:ai-evaluation}.
 
-Với mô hình ngôn ngữ lớn, các mô hình Gemini 2.5 không còn mở cho dự án mới và các mô hình Gemini 3.x flash bản đầy đủ bị quá tải khi thử nghiệm, nên nhóm chọn Gemini 3.5 flash-lite. Với mô hình nhúng, bge-m3 được chọn thay vì các mô hình họ e5 vì không cần tiền tố.
-% TODO: so sánh với nhà cung cấp mô hình ngôn ngữ lớn khác, mô hình nhúng khác, cơ sở dữ liệu vector khác (S3/S4).
+Với mô hình ngôn ngữ lớn, nhóm chọn Gemini 3.5 Flash-Lite cho giai đoạn thử nghiệm ban đầu. Để đặt lựa chọn này trong bối cảnh chi phí và năng lực, Bảng~\ref{tab:llm-model-comparison} đối chiếu thông số công bố của mô hình đang dùng với Gemini 3.8 Flash và Gemini 4 Hydrogen. Đây là so sánh thông số và giá niêm yết, không phải kết quả benchmark chất lượng của Farmora.
+
+{\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{2.4cm}|p{2.1cm}|p{1.4cm}|p{1.6cm}|p{1.6cm}|p{3.4cm}|}
+        \hline
+        \textbf{Mô hình} & \textbf{Giới hạn token đầu vào / đầu ra} & \textbf{Gọi hàm} & \textbf{Giá đầu vào (USD/1 triệu token)} & \textbf{Giá đầu ra (USD/1 triệu token)} & \textbf{Định vị theo tài liệu nhà cung cấp} \\
+        \hline
+        Gemini 3.5 Flash-Lite & 1.048.576 / 65.536 & Có & 0,30 & 2,50 & Tối ưu chi phí, độ trễ thấp và tác vụ agent khối lượng lớn \\
+        \hline
+        Gemini 3.8 Flash & 1.048.576 / 65.536 & Có & 0,75 đến 31/12/2026; 1,50 từ 01/01/2027 & 3,75 đến 31/12/2026; 7,50 từ 01/01/2027 & Flash thiên về tác vụ agent và quy trình phức tạp \\
+        \hline
+        Gemini 4 Hydrogen & 1.048.576 tổng ngữ cảnh; đầu ra tối đa 65.536 ở chế độ đồng bộ & Có & 1,50 & 7,50 & Thiên về hiệu năng và tác vụ agent hằng ngày \\
+        \hline
+    \end{tabular}
+    \caption{Thông số và giá công bố của một số mô hình Gemini}
+    \label{tab:llm-model-comparison}
+\end{table}
+}
+
+Giá trong bảng là giá Standard của gói trả phí theo tài liệu chính thức được tra cứu ngày 17/12/2026; mức giá Gemini 3.8 Flash được công bố đến hết ngày 31/12/2026 sẽ tăng từ 01/01/2027. Đây là giá trên mỗi triệu token, không phải chi phí cố định cho một lượt hỏi. Với một mô hình có giá đầu vào $P_{\mathrm{in}}$ và đầu ra $P_{\mathrm{out}}$ trên mỗi triệu token, chi phí token ước tính của một lượt agent gồm $J$ lần gọi là:
+\begin{equation}
+    C_{\mathrm{turn}} =
+    \sum_{j=1}^{J}
+    \frac{T_{\mathrm{in},j}P_{\mathrm{in}} + T_{\mathrm{out},j}P_{\mathrm{out}}}{10^6},
+\end{equation}
+trong đó $T_{\mathrm{in},j}$ và $T_{\mathrm{out},j}$ lần lượt là số token đầu vào và đầu ra của lần gọi thứ $j$. Khi tính chi phí cần tính cả prompt hệ thống, lịch sử hội thoại, kết quả truy xuất, khai báo công cụ và token suy nghĩ/đầu ra mà nhà cung cấp tính phí. Các model trong bảng đều có cửa sổ ngữ cảnh lớn hơn đáng kể so với lượng ngữ cảnh mà phiên bản hiện tại của Farmora gửi, nên riêng giới hạn context chưa tạo khác biệt cần thiết cho prototype. \nocite{google2026gemini35flashlite}
+\nocite{google2026gemini38flash}
+\nocite{google2026gemini4hydrogen}
+
+Gemini 3.5 Flash-Lite được giữ làm lựa chọn hiện tại vì hỗ trợ gọi hàm mà bộ điều phối đang dùng, có giới hạn ngữ cảnh đủ cho prompt, lịch sử và kết quả truy xuất của hệ thống, đồng thời có giá token thấp hơn hai phương án đối chiếu tại thời điểm tra cứu. Điều này giúp nhóm kiểm chứng trước luồng RAG và thao tác công cụ mà chưa phải tối ưu chất lượng mô hình cho môi trường production. Tuy nhiên, bảng thông số và giá không chứng minh Flash-Lite cho câu trả lời chính xác hơn hoặc gọi công cụ tốt hơn. Vì vậy, ở giai đoạn 2 nhóm sẽ benchmark các mô hình trên cùng bộ câu hỏi, prompt và cấu hình công cụ, đo độ đúng/đầy đủ câu trả lời, độ chính xác trích dẫn, tỷ lệ từ chối đúng, tỷ lệ gọi công cụ thành công, latency p50/p95, lỗi và token/chi phí trung bình mỗi tác vụ; sau đó mới quyết định có giữ model hay chuyển sang phương án khác.
+
+Với mô hình nhúng, bge-m3 được chọn thay vì các mô hình họ e5 vì không cần tiền tố.
+% TODO giai đoạn 2: benchmark thực nghiệm các LLM và so sánh với nhà cung cấp khác; so sánh thêm mô hình nhúng và cơ sở dữ liệu vector (S3/S4).
 % TODO: cơ sở dữ liệu đồ thị, Kafka và MCP chưa được so sánh vì chưa hiện thực.
 
 \paragraph{Nhập liệu bằng giọng nói}
