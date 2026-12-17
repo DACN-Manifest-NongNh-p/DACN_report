@@ -28,16 +28,12 @@ At the end of the specialized project, Farmora is a web platform that runs on on
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-landing.png}
-        % Capture: page / while signed out.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: landing page]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-landing.png}
         \caption{Landing page}
     \end{subfigure}\hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-signup.png}
-        % Capture: the sign-up page (/signup), choosing the account type.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: sign-up]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-signup.png}
         \caption{Sign-up and role choice}
     \end{subfigure}
     \caption{Landing page and sign-up}
@@ -50,16 +46,12 @@ Suppliers declare their identity profile for their type, upload documents and su
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-identity.png}
-        % Capture: /supplier/verification, a supplier account (e.g. ncc.nguyenvantam).
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: identity profile]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-identity.png}
         \caption{Identity profile and documents}
     \end{subfigure}\hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-area.png}
-        % Capture: /supplier/areas/:id, a production area with its location map.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: production area]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-area.png}
         \caption{Production area}
     \end{subfigure}
     \caption{Supplier and production area verification}
@@ -70,16 +62,12 @@ Suppliers declare their identity profile for their type, upload documents and su
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-plan.png}
-        % Capture: /supplier/plans/:id. The sample data has no plan: create one on a verified area first.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: production plan]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-plan.png}
         \caption{Production plan}
     \end{subfigure}\hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-lot.png}
-        % Capture: /supplier/lots/:code of a published lot, showing quantities and versions.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: lot detail]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-lot.png}
         \caption{Lot detail}
     \end{subfigure}
     \caption{Production plans and supply lots}
@@ -92,65 +80,49 @@ Coordinators work on a shared verification queue: they filter it by profile type
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-verification-queue.png}
-        % Capture: /coordinator/verification/profiles, a coordinator account (e.g. coord.ha).
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: verification queue]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-queue.png}
         \caption{Verification queue}
     \end{subfigure}\hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-verification-review.png}
-        % Capture: /coordinator/verification/:kind/:id of a profile under review.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: profile review]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-review.png}
         \caption{Profile review}
     \end{subfigure}
     \caption{Profile verification by coordinators}
     \label{fig:demo-coordinator-verification}
 \end{figure}
 
-Buyers declare their company profile to be verified, search the lots on offer in the supply market by product, region, quality grade and ready date, and open a lot's detail with its growing area origin, quality and evidence; quality data self-declared by the supplier carries its own label (Figure~\ref{fig:demo-market}). Admins view the user list, sync accounts from the identity service, and manage the product catalog, operating rules, page content and announcements (Figure~\ref{fig:demo-admin}).
+Buyers declare their company profile to be verified, search the lots on offer in the supply market by product, region, quality grade and ready date, and open a lot's detail with its growing area origin, quality and evidence; quality data self-declared by the supplier carries its own label (Figure~\ref{fig:demo-market}).
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-market.png}
-        % Capture: /buyer/market, a buyer account (e.g. mua.phuongnamviet), with at least one published lot.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: supply market]}}
-        \caption{Supply market}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-market-lot.png}
-        % Capture: /buyer/market/:code.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: lot in the market]}}
-        \caption{Lot detail in the market}
-    \end{subfigure}
-    \caption{The buyers' supply market}
+    \includegraphics[width=\linewidth]{image/chapter8/demo-market-lot.png}
+    \caption{Lot detail in the supply market}
     \label{fig:demo-market}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-users.png}
-        % Capture: /admin/users, an admin account (e.g. admin.quan).
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: user management]}}
-        \caption{User management}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-products.png}
-        % Capture: /admin/products.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: product catalog]}}
-        \caption{Product catalog}
-    \end{subfigure}
-    \caption{The admin area}
-    \label{fig:demo-admin}
-\end{figure}
+% No screenshot yet: uncomment the block below once it is taken, and add back the sentence that refers to it.
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}[t]{0.48\textwidth}
+%         \centering
+%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-users.png}
+%         % Capture: /admin/users, an admin account (e.g. admin.quan).
+%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: user management]}}
+%         \caption{User management}
+%     \end{subfigure}\hfill
+%     \begin{subfigure}[t]{0.48\textwidth}
+%         \centering
+%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-products.png}
+%         % Capture: /admin/products.
+%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: product catalog]}}
+%         \caption{Product catalog}
+%     \end{subfigure}
+%     \caption{The admin area}
+%     \label{fig:demo-admin}
+% \end{figure}
 
-On every page, users can open the AI assistant to ask about the platform's processes and rules; answers come with citations that can be opened. Users can also ask the assistant to act on the current page; the assistant announces its steps before acting and stops to ask for consent before any action with consequences (Figure~\ref{fig:demo-assistant}). Asking questions by voice exists in an experimental version and has not yet been moved into the main AI Service.
+On every page, users can open the AI assistant to ask about the platform's processes and rules; answers come with citations that can be opened. Users can also ask the assistant to act on the current page; the assistant announces its steps before acting and stops to ask for consent before any action with consequences (Figure~\ref{fig:demo-assistant}). Asking questions by voice exists in an experimental version: users press the microphone in the assistant panel, and their speech is turned into text and placed in the question box (Figure~\ref{fig:demo-voice}); this function has not yet been moved into the main AI Service.
 
 \begin{figure}[H]
     \centering
@@ -172,43 +144,51 @@ On every page, users can open the AI assistant to ask about the platform's proce
     \label{fig:demo-assistant}
 \end{figure}
 
-\paragraph{Interface of the trading steps.} The interface of the steps after a lot is published has been built with complete flows for all three business roles, but it currently runs on sample data kept in the browser and is not yet stored on the server. Buyers post demands and choose among suppliers' proposals, and suppliers open auctions on a lot (Figure~\ref{fig:demo-procurement-auction}); both sides place buy and sell orders and confirm match results, while coordinators follow the matching sessions (Figure~\ref{fig:demo-matching}). Once a transaction is confirmed, both sides complete the term sheet and confirm the contract (Figure~\ref{fig:demo-contract}), then follow transport, acceptance, settlement and payment on the transaction page; problems become cases for coordinators to help with (Figure~\ref{fig:demo-fulfilment}).
+\begin{figure}[H]
+    \centering
+    % Replace the box with: \includegraphics[width=0.6\textwidth]{image/chapter8/demo-voice.png}
+    % Capture: the assistant panel while recording with the microphone, or just after the recognized text is filled in (experimental version, agri-supply-demand-platform branch dev).
+    \fbox{\parbox[c][5cm][c]{0.56\textwidth}{\centering\small [Screenshot: asking by voice]}}
+    \caption{Asking a question by voice}
+    \label{fig:demo-voice}
+\end{figure}
+
+\paragraph{Interface of the trading steps.} The interface of the steps after a lot is published has been built with complete flows for all three business roles, but it currently runs on sample data kept in the browser and is not yet stored on the server. Buyers post demands, follow how proposals come in and choose among suppliers' proposals (Figure~\ref{fig:demo-demand}). Suppliers open an auction on a lot and choose the bids themselves when it ends, while buyers follow their own bids and the result of each auction (Figure~\ref{fig:demo-auction}). Both sides place buy and sell orders, follow the market's price board before each matching session and confirm match results (Figure~\ref{fig:demo-matching}). Once a transaction is confirmed, both sides complete the term sheet and confirm the contract (Figure~\ref{fig:demo-contract}), then follow transport, acceptance, settlement and payment on the transaction page; problems become cases for coordinators to help with.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-demand.png}
-        % Capture: /buyer/demands/:code, a buyer account.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: demand]}}
-        \caption{Demand and proposals}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-auction.png}
-        % Capture: /supplier/auctions/:code, a supplier account.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: auction]}}
-        \caption{Auction}
-    \end{subfigure}
-    \caption{Demand-led procurement and auctions}
-    \label{fig:demo-procurement-auction}
+    \includegraphics[width=\linewidth]{image/chapter8/demo-demand.png}
+    \caption{Buyer's demands}
+    \label{fig:demo-demand}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.png}
-        % Capture: /buyer/orders, a buyer account.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: buy orders]}}
-        \caption{Buy orders and match results}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-auction-supplier.png}
+        \caption{The supplier chooses bids}
     \end{subfigure}\hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-matching-sessions.png}
-        % Capture: /coordinator/sessions, a coordinator account.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: matching sessions]}}
-        \caption{Following matching sessions}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-auction.png}
+        \caption{The buyer's bids}
+    \end{subfigure}
+    \caption{Auctions}
+    \label{fig:demo-auction}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.png}
+        \caption{Buy orders and the next session}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-price-board.png}
+        \caption{Market price board}
     \end{subfigure}
     \caption{Session-based order matching}
     \label{fig:demo-matching}
@@ -218,38 +198,35 @@ On every page, users can open the AI assistant to ask about the platform's proce
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.png}
-        % Capture: /buyer/transactions/:code/term-sheet.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: term sheet]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.png}
         \caption{Term sheet}
     \end{subfigure}\hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-contract.png}
-        % Capture: /buyer/transactions/:code/contract.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: contract]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-contract.png}
         \caption{Contract}
     \end{subfigure}
     \caption{Term sheet and contract}
     \label{fig:demo-contract}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-transaction.png}
-        % Capture: /buyer/transactions/:code, the transport, acceptance and settlement parts.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: transaction detail]}}
-        \caption{Transport, acceptance and settlement}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-cases.png}
-        % Capture: /coordinator/cases, a coordinator account.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: cases]}}
-        \caption{Coordinator cases}
-    \end{subfigure}
-    \caption{Carrying out transactions and handling cases}
-    \label{fig:demo-fulfilment}
-\end{figure}
+% No screenshot yet: uncomment the block below once it is taken, and add back the sentence that refers to it.
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}[t]{0.48\textwidth}
+%         \centering
+%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-transaction.png}
+%         % Capture: /buyer/transactions/:code.
+%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: transaction detail]}}
+%         \caption{Transport, acceptance and settlement}
+%     \end{subfigure}\hfill
+%     \begin{subfigure}[t]{0.48\textwidth}
+%         \centering
+%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-cases.png}
+%         % Capture: /coordinator/cases.
+%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: cases]}}
+%         \caption{Coordinator cases}
+%     \end{subfigure}
+%     \caption{Carrying out transactions and handling cases}
+%     \label{fig:demo-fulfilment}
+% \end{figure}
