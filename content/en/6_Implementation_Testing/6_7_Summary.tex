@@ -1,5 +1,11 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
 \subsection{Chapter summary}
-% TODO
+\label{sec:chapter6-summary}
+
+This chapter presented the implementation of Farmora. The source code is organized into separate repositories for the interface, business processing and the AI assistant; each repository is configured and started on its own, yet they are linked through clear interfaces, so each part can be developed and deployed without affecting the others.
+
+The web application takes each user to the workspace of their role, with screens that share one workspace frame and one consistent way of exchanging data with the server. Business processing is organized in layers, checks the caller's rights on every request, and comes with an identity service already set up for sign-up and sign-in. The database is created automatically when the system first starts, keeps the history of business operations, and ships with catalog data and sample data in many states, so the verification flows can be tried right away. The AI assistant answers questions about the platform's rules with cited sources, accepts spoken questions and acts on the page for the user when asked.
+
+Every part of the system has its own configuration and setup guide, so the whole of Farmora can be rebuilt on a new machine or in another environment. This is the basis for evaluating the implemented parts of the system.
