@@ -2,7 +2,7 @@
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Scope}
-The scope of the project is defined along four aspects: the functions of the platform, the data it manages, the applications of artificial intelligence, and the activities that lie outside the system boundary. Sections~\ref{sec:functional-scope} to~\ref{sec:out-of-scope} present the design scope that Farmora aims at, that is, what the platform is intended to provide and what is not its responsibility. Section~\ref{sec:implementation-status} alone describes the implementation level of each component in the specialized project, distinguishing the functions that have actually been implemented from those that remain at the level of an interface prototype running on sample data. Separating these two layers keeps the reader from confusing the design scope of the system with the work that has actually been completed.
+The scope of the project is defined along four aspects: the functions of the platform, the data it manages, the applications of artificial intelligence, and the activities that lie outside the system boundary. Sections~\ref{sec:functional-scope} to~\ref{sec:out-of-scope} present the design scope that Farmora aims at, that is, what the platform is intended to provide and what is not its responsibility.
 
 \subsubsection{Functional scope}
 \label{sec:functional-scope}
@@ -43,7 +43,7 @@ The project surveys and applies artificial intelligence (AI), machine learning (
     \item \textbf{Acting on the interface:} when the user asks for something to be done on a page, the assistant can navigate, click, type, select and scroll. For tasks of two or more steps, it announces a plan first, and each action comes with a short explanation shown next to a virtual cursor. Actions with consequences, such as holding stock, paying, bidding, confirming, saving, submitting, deleting or cancelling, are not performed automatically and must be confirmed with the user first; the number of actions in a turn is also capped.
     \item \textbf{Access control:} the browser does not call the AI service directly. The Spring Boot server checks the login session, determines the role from the login credentials and limits each user's message rate before forwarding the request to the AI service.
 \end{itemize}
-The assistant relies only on the indexed regulation documents and the snapshot of the page being displayed; it currently has no tool for querying a user's own data such as orders or bids. The assistant is built on a FastAPI service, Elasticsearch and Gemini; its implementation level is presented in Section~\ref{sec:implementation-status}.
+The assistant relies only on the indexed regulation documents and the snapshot of the page being displayed; it currently has no tool for querying a user's own data such as orders or bids. The assistant is built on a FastAPI service, Elasticsearch and Gemini.
 
 \textbf{Third, AI supporting software development.} The project examines the use of AI and LLMs in some software-engineering activities such as requirements analysis, coding assistance, writing test scenarios, producing technical documentation and analyzing source code. This direction serves the development team and is not a function offered to Farmora users.
 
@@ -62,40 +62,3 @@ Farmora focuses on managing and coordinating information, so it does not directl
     \item letting AI automatically make and execute important business decisions without human review and confirmation.
 \end{itemize}
 With these limits, Farmora acts as a platform that supports connection, information management and coordination among the parties in the supply chain, rather than replacing producers, traders, carriers, inspectors or payment providers.
-
-\subsubsection{Implementation level in the specialized project}
-\label{sec:implementation-status}
-Sections~\ref{sec:functional-scope} to~\ref{sec:out-of-scope} describe the functional scope and direction of Farmora. However, not every function mentioned has been fully implemented in the specialized project. Table~\ref{tab:implementation-status} classifies the implementation level of each component according to the state of the source code at the time of writing, using three levels: \emph{implemented} (really running), \emph{written as documents} and \emph{interface prototype} (a sample interface running on sample data in the browser). Components with different implementation levels are listed on separate rows.
-
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{6.2cm}|p{3.0cm}|p{6.1cm}|}
-        \hline
-        \textbf{Component} & \textbf{Level} & \textbf{How it is implemented} \\
-        \hline
-        Registration, login, password reset and role-based navigation & Implemented & Keycloak, realm \texttt{agri-platform} \\
-        \hline
-        Administration area: page content, announcements, operating rules and product catalog & Implemented & Spring Boot API and PostgreSQL database \\
-        \hline
-        User management: user table, login recording and synchronization from Keycloak & Implemented & Spring Boot API and PostgreSQL database \\
-        \hline
-        AI assistant that answers questions about platform rules and policies by role and performs actions on the page & Implemented & FastAPI service, Elasticsearch and Gemini \\
-        \hline
-        Operating regulations: terms, trading rules, quality, delivery & Written as documents & Policy documents, used as the knowledge source of the AI assistant \\
-        \hline
-        Batch and purchasing-demand management, scored matching, allocation and stock holding & Interface prototype & Sample data in the browser; not stored in a database \\
-        \hline
-        Three buyer-side trading mechanisms (session-based order matching, buyer-led procurement, supplier-led auction) & Interface prototype & Sample data in the browser; not stored in a database \\
-        \hline
-        Supplier side of the trading mechanisms and the remaining supplier screens & Not fully connected & Supplier-side data model written but not used by the screens; several supplier pages are empty or use the older model \\
-        \hline
-        Delivery and fleet management for carriers & Interface prototype & Sample data in the browser; the areas do not share state through a server \\
-        \hline
-        Temperature monitoring, spoilage-risk indicator and goods rescue proposals & Interface prototype & Simulated with sample data in the browser; no server-side processing or state synchronization \\
-        \hline
-    \end{tabular}
-    \caption{Implementation level of the Farmora components}
-    \label{tab:implementation-status}
-\end{table}
-
-In summary, the project has implemented the foundation components for authentication, administration, user management and the AI assistant. The main business functions for supply-chain coordination, such as batch management, matching, allocation, transactions, transport and monitoring, are currently shown through an interface prototype and sample data (partly stored locally in the browser) and are not yet connected into a single operating flow on the server side. In particular, temperature and the spoilage-risk indicator are currently simulated data, so the report does not claim that the system monitors the real temperature of the cold chain.

@@ -2,7 +2,7 @@
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Phạm vi của đề tài}
-Phạm vi của đề tài được xác định trên bốn khía cạnh: chức năng của nền tảng, dữ liệu được quản lý, ứng dụng trí tuệ nhân tạo và những hoạt động nằm ngoài ranh giới hệ thống. Các Mục~\ref{sec:functional-scope} đến~\ref{sec:out-of-scope} trình bày phạm vi thiết kế mà Farmora hướng tới, tức là những gì nền tảng được định hướng xây dựng và những gì không thuộc trách nhiệm của nền tảng. Riêng Mục~\ref{sec:implementation-status} mô tả mức độ hiện thực của từng thành phần trong đồ án chuyên ngành, phân biệt giữa chức năng đã được triển khai thật và chức năng mới dừng ở mức mô hình giao diện chạy trên dữ liệu minh họa. Việc tách hai lớp này giúp người đọc không nhầm lẫn giữa phạm vi thiết kế của hệ thống với khối lượng công việc đã thực sự hoàn thành.
+Phạm vi của đề tài được xác định trên bốn khía cạnh: chức năng của nền tảng, dữ liệu được quản lý, ứng dụng trí tuệ nhân tạo và những hoạt động nằm ngoài ranh giới hệ thống. Các Mục~\ref{sec:functional-scope} đến~\ref{sec:out-of-scope} trình bày phạm vi thiết kế mà Farmora hướng tới, tức là những gì nền tảng được định hướng xây dựng và những gì không thuộc trách nhiệm của nền tảng.
 
 \subsubsection{Phạm vi chức năng}
 \label{sec:functional-scope}
@@ -43,7 +43,7 @@ Các dữ liệu trên được sử dụng xuyên suốt quá trình vận hàn
     \item \textbf{Thao tác trên giao diện:} khi người dùng nhờ làm một việc trên trang, trợ lý có thể điều hướng, nhấp, nhập liệu, chọn và cuộn trang. Với việc từ hai bước trở lên, trợ lý công bố kế hoạch trước; mỗi thao tác kèm một câu giải thích hiển thị cạnh con trỏ ảo. Các thao tác có hệ quả như giữ hàng, thanh toán, đặt giá, xác nhận, lưu, gửi, xóa hoặc hủy không được tự thực hiện mà phải hỏi người dùng trước; số bước thao tác trong một lượt cũng bị giới hạn.
     \item \textbf{Kiểm soát truy cập:} trình duyệt không gọi trực tiếp dịch vụ AI. Máy chủ Spring Boot kiểm tra phiên đăng nhập, xác định vai trò từ thông tin đăng nhập, giới hạn số tin nhắn của mỗi người dùng theo thời gian rồi mới chuyển yêu cầu sang dịch vụ AI.
 \end{itemize}
-Trợ lý chỉ dựa trên tài liệu quy định đã lập chỉ mục và ảnh chụp trang đang hiển thị; hiện chưa có công cụ cho phép trợ lý truy vấn dữ liệu riêng của từng người dùng như đơn hàng hay giá thầu. Trợ lý được xây dựng trên dịch vụ FastAPI, Elasticsearch và Gemini; mức độ hiện thực được trình bày tại Mục~\ref{sec:implementation-status}.
+Trợ lý chỉ dựa trên tài liệu quy định đã lập chỉ mục và ảnh chụp trang đang hiển thị; hiện chưa có công cụ cho phép trợ lý truy vấn dữ liệu riêng của từng người dùng như đơn hàng hay giá thầu. Trợ lý được xây dựng trên dịch vụ FastAPI, Elasticsearch và Gemini.
 
 \textbf{Thứ ba, AI hỗ trợ quá trình phát triển phần mềm.} Đề tài khảo sát khả năng sử dụng AI và LLM trong một số hoạt động kỹ thuật phần mềm như phân tích yêu cầu, hỗ trợ viết mã, xây dựng kịch bản kiểm thử, tạo tài liệu kỹ thuật và phân tích mã nguồn. Đây là hướng ứng dụng phục vụ đội ngũ phát triển, không phải chức năng dành cho người dùng Farmora.
 
@@ -62,40 +62,3 @@ Farmora tập trung vào quản lý và điều phối thông tin, do đó khôn
     \item để AI tự động đưa ra và thực thi các quyết định nghiệp vụ quan trọng mà không có sự xem xét, xác nhận của con người.
 \end{itemize}
 Với những giới hạn trên, Farmora đóng vai trò là nền tảng hỗ trợ kết nối, quản lý thông tin và điều phối hoạt động giữa các bên tham gia chuỗi cung ứng, thay vì thay thế các đơn vị sản xuất, thương mại, vận tải, kiểm định hoặc thanh toán.
-
-\subsubsection{Mức độ hiện thực trong đồ án chuyên ngành}
-\label{sec:implementation-status}
-Các Mục~\ref{sec:functional-scope} đến~\ref{sec:out-of-scope} mô tả phạm vi chức năng và định hướng của Farmora. Tuy nhiên, không phải mọi chức năng được đề cập đều đã được triển khai hoàn chỉnh trong đồ án chuyên ngành. Bảng~\ref{tab:implementation-status} phân loại mức độ hiện thực của từng thành phần theo trạng thái của mã nguồn tại thời điểm viết báo cáo, với ba mức: \emph{đã hiện thực} (vận hành thật), \emph{đã soạn thành văn bản} và \emph{mô hình giao diện} (giao diện mẫu chạy trên dữ liệu minh họa trong trình duyệt). Những thành phần có mức độ hiện thực khác nhau được tách thành các dòng riêng.
-
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{6.2cm}|p{3.0cm}|p{6.1cm}|}
-        \hline
-        \textbf{Thành phần} & \textbf{Mức độ} & \textbf{Cách hiện thực} \\
-        \hline
-        Đăng ký, đăng nhập, đặt lại mật khẩu và điều hướng theo vai trò & Đã hiện thực & Keycloak, realm \texttt{agri-platform} \\
-        \hline
-        Khu vực quản trị: nội dung trang, thông báo, quy tắc vận hành và danh mục sản phẩm & Đã hiện thực & API Spring Boot và cơ sở dữ liệu PostgreSQL \\
-        \hline
-        Quản lý người dùng: bảng người dùng, ghi nhận khi đăng nhập và đồng bộ từ Keycloak & Đã hiện thực & API Spring Boot và cơ sở dữ liệu PostgreSQL \\
-        \hline
-        Trợ lý AI trả lời câu hỏi về quy định và chính sách của nền tảng theo vai trò, và thực hiện thao tác trên trang & Đã hiện thực & Dịch vụ FastAPI, Elasticsearch và Gemini \\
-        \hline
-        Bộ quy chế vận hành: điều khoản, quy tắc giao dịch, chất lượng, giao nhận & Đã soạn thành văn bản & Tài liệu chính sách, là nguồn tri thức của trợ lý AI \\
-        \hline
-        Quản lý lô hàng và nhu cầu thu mua, ghép nối có điểm số, phân bổ và giữ hàng & Mô hình giao diện & Dữ liệu minh họa trong trình duyệt; chưa lưu vào cơ sở dữ liệu \\
-        \hline
-        Ba cơ chế giao dịch phía người mua (khớp lệnh theo phiên, thu mua do bên mua khởi xướng, đấu giá do nhà cung cấp tổ chức) & Mô hình giao diện & Dữ liệu minh họa trong trình duyệt; chưa lưu vào cơ sở dữ liệu \\
-        \hline
-        Phía nhà cung cấp của các cơ chế giao dịch và phần giao diện nhà cung cấp còn lại & Chưa kết nối đầy đủ & Mô hình dữ liệu phía nhà cung cấp đã viết nhưng chưa được các màn hình sử dụng; nhiều trang của nhà cung cấp còn trống hoặc dùng mô hình cũ \\
-        \hline
-        Giao nhận và quản lý đội xe cho đơn vị vận tải & Mô hình giao diện & Dữ liệu minh họa trong trình duyệt; các khu vực chưa chia sẻ trạng thái qua máy chủ \\
-        \hline
-        Theo dõi nhiệt độ, chỉ số rủi ro hư hỏng và đề xuất giải cứu hàng hóa & Mô hình giao diện & Mô phỏng bằng dữ liệu minh họa trên trình duyệt; chưa có xử lý và đồng bộ trạng thái ở phía máy chủ \\
-        \hline
-    \end{tabular}
-    \caption{Mức độ hiện thực của các thành phần Farmora}
-    \label{tab:implementation-status}
-\end{table}
-
-Như vậy, đồ án đã hiện thực các thành phần nền tảng liên quan đến xác thực, quản trị, quản lý người dùng và trợ lý AI. Các nghiệp vụ chính phục vụ điều phối chuỗi cung ứng như quản lý lô hàng, ghép nối, phân bổ, giao dịch, vận chuyển và giám sát hiện được thể hiện thông qua mô hình giao diện và dữ liệu minh họa (một phần được lưu cục bộ trên trình duyệt), chưa được kết nối thành một quy trình vận hành thống nhất ở phía máy chủ. Đặc biệt, nhiệt độ và chỉ số rủi ro hư hỏng hiện là dữ liệu mô phỏng, nên báo cáo không khẳng định hệ thống đã giám sát nhiệt độ thực tế của chuỗi lạnh.

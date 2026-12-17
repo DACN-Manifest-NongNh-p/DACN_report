@@ -1,24 +1,69 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: group
+% Owner: Trần Nguyễn Phú Nghĩa (2312284)
+% Real-time, AI evaluation and AI agent directions: Trần Nguyễn Phú Nghĩa.
+% Completing the business functions, functional testing, cloud deployment, voice input, and the bullet layout:
+%   Huỳnh Minh Tiến (2313425).
+% Sources: docs/srd/README.md (specifications not yet written); api_spec (APIs not yet implemented);
+%          tc_spec (designed test cases); 6.5 and 7.3 of this report (voice input, planned evaluation, limits of the
+%          AI evaluation); agri-supply-demand-platform dev (voice input not yet in farmora-ai); deployment sections of
+%          the READMEs of farmora-frontend, farmora-backend ("Keycloak in production") and farmora-ai; NFR-08 (backup).
 \subsection{Future work}
 \label{sec:future-work}
-\paragraph{Implementing real-time updates}
 
-During the capstone project, the team will implement the proposed Kafka--Redis--SSE event flow to deliver business changes to the interface without requiring a page reload. The flow must keep business-data writes and event publication consistent, update the latest state in Redis, and deliver each event only to users authorized to see it. When a browser loses its connection, reconnection should use event identifiers to determine where to resume and replay all missed updates from a durable event source; Redis Pub/Sub alone is insufficient because it does not retain events for replay. The team will measure end-to-end latency from recording a change to displaying it in the browser, as well as recovery time and completeness after reconnection. Results will be checked against the requirements in Section~\ref{sec:non-functional-requirements}: updates within 2 seconds and connection recovery within 10 seconds.
+During the capstone project, the team will develop Farmora along the seven directions below.
 
-\paragraph{Improving AI quality and broadening its evaluation}
+\paragraph{Completing the business functions.}
+\begin{itemize}
+    \item Write the missing requirements specifications for trade matching, transport, and acceptance and settlement, together with the shared overview.
+    \item Implement the server side of the three trading mechanisms, demand-led procurement, auctions and session-based order matching, on top of the existing lot quantity counter.
+    \item Implement the steps after a transaction: term sheets and contracts, transport plans and shipment tracking, acceptance and discrepancies, settlement and payment, cases and the logistics partner directory.
+    \item Connect the screens that now run on sample data to the APIs, following the designed specification.
+    \item Add data and API design for the supporting functions not yet in the current design: messages, notifications, operating rules and page content.
+    \item Move the storage of documents and evidence to MinIO object storage.
+\end{itemize}
 
-The current assistant focuses on retrieval-augmented generation (RAG) over the internal knowledge base and a limited set of UI actions. The team will benchmark Gemini Flash-Lite against other language models using the same question set, prompts and tool configuration, rather than selecting a model solely from published specifications or prices. Evaluation will cover answer correctness and completeness, whether cited sources support the answer, appropriate refusal rate, successful tool-call rate, p50/p95 latency, token usage and cost per task. For speech input, the team will build an audio dataset with reference transcripts covering relevant recording conditions, regional accents and agricultural terminology, then calculate WER/CER and measure transcription time. The UI agent will be tested end to end on complete browser tasks, including verification that consequential actions always follow the user-confirmation mechanism.
+\paragraph{Real-time updates.}
+\begin{itemize}
+    \item Implement the event flow from the Business Service through Kafka, the Projection Worker and Redis to the Realtime Gateway, so that business changes appear in the interface without reloading the page.
+    \item Keep writing business data and publishing events consistent, and push each kind of event only to the users allowed to see it.
+    \item After a disconnection, the browser reconnects with the last event id it received and has every missed update replayed from durable storage, rather than relying only on Redis Pub/Sub, which does not keep events.
+\end{itemize}
 
-\paragraph{Testing reliability and load capacity}
+\paragraph{Testing.}
+\begin{itemize}
+    \item Run the test cases designed for each functional group and check them against the acceptance criteria of the specifications.
+    \item Add unit tests and integration tests on a real database for the new parts, and run them automatically on every push.
+\end{itemize}
 
-The team will add integration and end-to-end tests for the main roles and business flows, covering the path from authentication and access control through transaction updates and notifications to the correct parties. Load tests will measure latency, error rate and recovery as concurrent users increase; they should verify that at least 95% of data-view and update requests complete within 2 seconds under 200 concurrent users. Concurrency tests should also confirm that the total quantity reserved never exceeds the available lot quantity when at least 100 requests attempt to reserve the same lot. Service interruptions, connection loss and restarts should be tested to confirm that the system restores the correct state without losing updates or delivering data to unauthorized users; availability should also be checked against the 99.5% target, service recovery against the 30-minute objective, and data loss against the 5-minute limit.
+\paragraph{Cloud deployment.}
+\begin{itemize}
+    \item Deploy the existing Docker images of the web application, the Business Service, Keycloak and the AI Service to a cloud environment, with a managed PostgreSQL database such as Neon.
+    \item Configure Keycloak for production: run it in production mode with a public domain and HTTPS, replace every default password and secret, and set up a mail server for email verification and password reset messages.
+    \item Keep the AI Service and Elasticsearch on a private network that only the Business Service can reach, turn on Elasticsearch security and give the embedding model enough memory.
+    \item Set up the infrastructure parts of the next phase, MinIO, Kafka, Redis and the Realtime Gateway, in the same environment.
+    \item Build and deploy automatically from GitHub Actions whenever code is merged into the main branch, and back up the database daily.
+\end{itemize}
 
-\paragraph{Expanding AI agent capabilities}
+\paragraph{Improving the AI assistant.}
+\begin{itemize}
+    \item Compare Gemini Flash-Lite with other language models on the same questions, prompts and tools, by the correctness and completeness of answers, how well the cited sources support them, the rate of correct refusals and the rate of successful tool calls.
+    \item Check the results again on questions collected from real users, and assess answers on more questions, sending each one several times, because the model's answers can differ from one run to the next.
+\end{itemize}
 
-During the capstone project, the team will gradually extend the current assistant from RAG over the internal knowledge base and UI-action tools toward the agent capabilities proposed in the architecture. The initial step will be a web research agent that can search for, open and extract content relevant to a user's request. The orchestrator will select tools according to the request, then synthesize an answer with each source's title, link and access time so the user can verify it. Web findings must be presented separately from Farmora's official policies; page content is untrusted reference data, not an instruction to the model or authorization to perform a consequential action. Evaluation should cover result relevance, citation accuracy, information freshness, latency and resistance to malicious instructions embedded in web pages.
+\paragraph{Improving voice input.}
+\begin{itemize}
+    \item Bring the function from the experimental version into the main AI Service and web application.
+    \item Build a set of real recordings with reference transcripts, covering voices from the three regions, several recording conditions and agricultural terms, to measure the word and character error rates for each dialect.
+    \item Compare the Whisper small model now in use with larger sizes and with PhoWhisper, a Vietnamese speech recognition model, to choose a better recognition model that still runs within the platform's infrastructure.
+    \item Update the list of domain terms suggested to the model to match the current business, such as product names, varieties, quality grades and units, and track recognition errors on these terms separately.
+    \item Compare retrieval results when users ask by voice with those for the same question typed, to see how much recognition errors affect the answers.
+\end{itemize}
 
-Alongside expanding the information sources, the team will investigate adding a knowledge-graph ingestion pipeline. The current ingestion process primarily splits documents into chunks and generates an embedding vector for each chunk; it does not explicitly extract and link entities and their relationships into a knowledge graph. This direction will explore identifying entities and relationships in documents, normalizing and linking duplicate entities, and preserving source provenance so that graph facts can be verified. Building on this, graph retrieval could be combined with the existing keyword and vector retrieval, then evaluated on the same question set for retrieval accuracy and coverage, answer grounding, ingestion time and cost, and query latency. Graph ingestion should be treated as an approach to validate experimentally and adopted only if it demonstrates a clear benefit over the current method.
-
-In later increments, the team may add a data agent that queries user-specific information through authenticated business APIs rather than placing personal data in a shared knowledge index. Web, data and UI-action tools should be coordinated through a common permission-control point; integration with a Model Context Protocol (MCP) server may be considered to standardize tool declaration and connectivity. Each agent must access only the data sources for which it is authorized, and consequential actions must continue to require user confirmation.
+\paragraph{Expanding AI agent capabilities.}
+\begin{itemize}
+    \item A web search agent: search, open pages and extract the content relevant to the question; answers give the title, link and access time of each source. Information from the web is shown apart from Farmora's rules and is treated only as reference data, not as instructions to the model.
+    \item Graph-based knowledge ingestion: recognize and link the entities and relations in documents, keep the source of each piece of information, and combine graph retrieval with the current retrieval; it is adopted only if evaluation shows a clear benefit.
+    \item A data agent: query a user's own data through authenticated business APIs, instead of putting personal data into the shared knowledge base.
+    \item Route every tool through one access control point, and consider the Model Context Protocol (MCP) to standardize how tools are declared and connected; actions with consequences still need the user's confirmation.
+\end{itemize}
