@@ -4,11 +4,12 @@
 \subsection{Đánh giá phía front-end}
 \label{sec:frontend-evaluation}
 % Nguồn: đo ngày 2026-12-07 trên agri-supply-demand-platform, nhánh dev, commit f391c0f.
-%        Số liệu thô: eval_results/2026-12-07/ (lint.log, build.log, lh-home-*.json, lh-desk-*.json).
+%        Số liệu thô: eval_results/2026-12-07/ (lint.log, build.log).
+%        Lighthouse: eval_results/2026-12-17/ (lh-home-*.json, lh-desk-*.json, README.md), commit 36897dd.
 %        Kiểm thử đơn vị: eval_results/final/tests/vitest.txt.
 % TODO: Lighthouse cho các trang theo vai trò và checklist chức năng chạy tay, cần tài khoản test trong Keycloak cục bộ.
 
-Phía front-end được đánh giá trên ba mặt: chất lượng mã nguồn cùng bản dựng (build), kiểm thử đơn vị, và hiệu năng cùng khả năng truy cập của trang khi chạy trong trình duyệt. Các phép đo dùng cùng máy và cùng phiên bản mã nguồn như Mục~\ref{sec:backend-evaluation}, với Node.js 22.18.0, Google Chrome 158 và Lighthouse 12.8.2.
+Phía front-end được đánh giá trên ba mặt: chất lượng mã nguồn cùng bản dựng (build), kiểm thử đơn vị, và hiệu năng cùng khả năng truy cập của trang khi chạy trong trình duyệt. Các phép đo dùng cùng máy và cùng phiên bản mã nguồn như Mục~\ref{sec:backend-evaluation}, với Node.js 22.18.0; riêng Lighthouse 12.8.2 được chạy với Google Chrome 159 trên phiên bản mã nguồn mới hơn, đã có chức năng nhập liệu bằng giọng nói.
 
 \subsubsection{Chất lượng mã nguồn và bản dựng}
 
@@ -68,7 +69,7 @@ Front-end được kiểm thử đơn vị bằng Vitest, với môi trường t
 
 \subsubsection{Hiệu năng và khả năng truy cập}
 
-Lighthouse được chạy trên bản dựng phát hành, phục vụ bằng \texttt{vite preview}, với trang chủ công khai. Mỗi cấu hình được chạy ba lần: cấu hình di động mô phỏng mạng và bộ xử lý chậm, và cấu hình máy tính để bàn. Kết quả của ba lần chạy gần như trùng nhau; Bảng~\ref{tab:fe-lighthouse} trình bày điểm và các chỉ số chính, gồm thời điểm hiển thị nội dung đầu tiên (First Contentful Paint -- FCP), thời điểm hiển thị phần tử lớn nhất (Largest Contentful Paint -- LCP), tổng thời gian luồng chính bị chặn (Total Blocking Time -- TBT) và độ dịch chuyển bố cục (Cumulative Layout Shift -- CLS).
+Lighthouse được chạy trên bản dựng phát hành, phục vụ bằng \texttt{vite preview}, với trang chủ công khai, khi API và Keycloak đang chạy và người dùng chưa đăng nhập. Mỗi cấu hình được chạy ba lần: cấu hình di động mô phỏng mạng và bộ xử lý chậm, và cấu hình máy tính để bàn. Kết quả của ba lần chạy gần như trùng nhau; Bảng~\ref{tab:fe-lighthouse} trình bày điểm và các chỉ số chính, gồm thời điểm hiển thị nội dung đầu tiên (First Contentful Paint -- FCP), thời điểm hiển thị phần tử lớn nhất (Largest Contentful Paint -- LCP), tổng thời gian luồng chính bị chặn (Total Blocking Time -- TBT) và độ dịch chuyển bố cục (Cumulative Layout Shift -- CLS). Hình~\ref{fig:fe-lighthouse} là báo cáo của Lighthouse ở lần chạy đầu tiên của mỗi cấu hình.
 
 \begin{table}[H]
     \centering
@@ -76,18 +77,35 @@ Lighthouse được chạy trên bản dựng phát hành, phục vụ bằng \t
         \hline
         \textbf{Cấu hình} & \textbf{Hiệu năng} & \textbf{Truy cập} & \textbf{Thực hành tốt} & \textbf{SEO} & \textbf{FCP} & \textbf{LCP} & \textbf{TBT} & \textbf{CLS} \\
         \hline
-        Di động & 57 & 91 & 96 & 83 & 4,5~s & 9,2~s & 50--60~ms & 0 \\
+        Di động & 63--64 & 91 & 100 & 83 & 4,6~s & 9,3--9,5~s & 0--10~ms & 0 \\
         \hline
-        Máy tính & 83 & 91 & 96 & 83 & 0,9~s & 1,7~s & 0~ms & 0 \\
+        Máy tính & 92 & 91 & 100 & 83 & 0,9~s & 1,7~s & 0~ms & 0 \\
         \hline
     \end{tabular}
     \caption{Kết quả Lighthouse trên trang chủ}
     \label{tab:fe-lighthouse}
 \end{table}
 
-Trên máy tính, trang chủ hiển thị phần tử lớn nhất sau 1,7~giây và không có độ trễ tương tác. Trên di động, điểm hiệu năng chỉ đạt 57 do LCP kéo dài 9,2~giây. Lighthouse xác định phần tử lớn nhất là ảnh nền đầu trang có kích thước 1920~$\times$~1280 điểm ảnh, và chỉ ra bốn hướng cải thiện có mức tiết kiệm ước tính lớn nhất: dùng ảnh đúng kích thước theo màn hình (2,55~giây), giảm JavaScript không dùng tới (2,1~giây), dùng định dạng ảnh mới (1,95~giây) và tải trước ảnh nền đầu trang (1,35~giây). Bố cục trang ổn định, với CLS bằng 0 ở cả hai cấu hình.
 
-Điểm truy cập 91 bị trừ ở ba điểm: một số cặp màu chữ và màu nền không đủ độ tương phản, một phần tử có vai trò theo chuẩn Accessible Rich Internet Applications (ARIA) thiếu các phần tử con bắt buộc, và một số ảnh có văn bản thay thế trùng với chữ bên cạnh. Điểm tối ưu cho công cụ tìm kiếm (Search Engine Optimization -- SEO) bị trừ do trang chưa có thẻ mô tả và tệp \texttt{robots.txt} chưa hợp lệ. Điểm thực hành tốt bị trừ do lỗi trong bảng điều khiển của trình duyệt; các lỗi này phát sinh vì API và Keycloak không chạy trong lúc đo, nên không phản ánh lỗi của trang.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter7/lighthouse-mobile-report.png}
+        \caption{Cấu hình di động}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter7/lighthouse-desktop-report.png}
+        \caption{Cấu hình máy tính}
+    \end{subfigure}
+    \caption{Báo cáo của Lighthouse trên trang chủ}
+    \label{fig:fe-lighthouse}
+\end{figure}
+
+Trên máy tính, trang chủ đạt điểm hiệu năng 92, hiển thị phần tử lớn nhất sau 1,7~giây và không có độ trễ tương tác. Trên di động, điểm hiệu năng chỉ đạt 63--64, chủ yếu do LCP kéo dài hơn 9~giây. Lighthouse xác định phần tử lớn nhất là ảnh nền đầu trang có kích thước 1920~$\times$~1280 điểm ảnh, và chỉ ra bốn hướng cải thiện có mức tiết kiệm ước tính lớn nhất (theo lần chạy trong Hình~\ref{fig:fe-lighthouse}): dùng ảnh đúng kích thước theo màn hình (2,55~giây), giảm JavaScript không dùng tới (2,25~giây), dùng định dạng ảnh mới (2,1~giây) và tải trước ảnh nền đầu trang (1,5~giây). Bố cục trang ổn định, với CLS bằng 0 ở cả hai cấu hình.
+
+Điểm truy cập 91 bị trừ ở ba điểm: một số cặp màu chữ và màu nền không đủ độ tương phản, một phần tử có vai trò theo chuẩn Accessible Rich Internet Applications (ARIA) thiếu các phần tử con bắt buộc, và một số ảnh có văn bản thay thế trùng với chữ bên cạnh. Điểm tối ưu cho công cụ tìm kiếm (Search Engine Optimization -- SEO) bị trừ do trang chưa có thẻ mô tả và tệp \texttt{robots.txt} chưa hợp lệ. Điểm thực hành tốt đạt tối đa ở cả hai cấu hình.
 
 \subsubsection{Giới hạn của đánh giá}
 

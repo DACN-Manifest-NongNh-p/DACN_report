@@ -4,11 +4,12 @@
 \subsection{Front-end evaluation}
 \label{sec:frontend-evaluation}
 % Source: measured on 2026-12-07 on agri-supply-demand-platform, branch dev, commit f391c0f.
-%         Raw results: eval_results/2026-12-07/ (lint.log, build.log, lh-home-*.json, lh-desk-*.json).
+%         Raw results: eval_results/2026-12-07/ (lint.log, build.log).
+%         Lighthouse: eval_results/2026-12-17/ (lh-home-*.json, lh-desk-*.json, README.md), commit 36897dd.
 %         Unit tests: eval_results/final/tests/vitest.txt.
 % TODO: Lighthouse on the role pages and a manual functional checklist, which need test accounts in the local Keycloak.
 
-The front-end is evaluated on three aspects: the quality of the source code and the build, unit tests, and the performance and accessibility of the page in the browser. The measurements use the same machine and source code version as Section~\ref{sec:backend-evaluation}, with Node.js 22.18.0, Google Chrome 158 and Lighthouse 12.8.2.
+The front-end is evaluated on three aspects: the quality of the source code and the build, unit tests, and the performance and accessibility of the page in the browser. The measurements use the same machine and source code version as Section~\ref{sec:backend-evaluation}, with Node.js 22.18.0; only Lighthouse 12.8.2 was run with Google Chrome 159 on a newer source code version, which already includes voice input.
 
 \subsubsection{Source code quality and build}
 
@@ -68,7 +69,7 @@ On the first run, three test cases failed: the buttons ``Giữ hàng'' (hold), `
 
 \subsubsection{Performance and accessibility}
 
-Lighthouse was run on the production build, served with \texttt{vite preview}, against the public landing page. Each configuration was run three times: the mobile configuration, which simulates a slow network and processor, and the desktop configuration. The three runs gave almost identical results; Table~\ref{tab:fe-lighthouse} presents the scores and the main metrics, namely first contentful paint (FCP), largest contentful paint (LCP), total blocking time (TBT) and cumulative layout shift (CLS).
+Lighthouse was run on the production build, served with \texttt{vite preview}, against the public landing page, with the API and Keycloak running and no user signed in. Each configuration was run three times: the mobile configuration, which simulates a slow network and processor, and the desktop configuration. The three runs gave almost identical results; Table~\ref{tab:fe-lighthouse} presents the scores and the main metrics, namely first contentful paint (FCP), largest contentful paint (LCP), total blocking time (TBT) and cumulative layout shift (CLS). Figure~\ref{fig:fe-lighthouse} shows the Lighthouse report of the first run of each configuration.
 
 \begin{table}[H]
     \centering
@@ -76,18 +77,35 @@ Lighthouse was run on the production build, served with \texttt{vite preview}, a
         \hline
         \textbf{Preset} & \textbf{Perfor\-mance} & \textbf{Access\-ibility} & \textbf{Best practices} & \textbf{SEO} & \textbf{FCP} & \textbf{LCP} & \textbf{TBT} & \textbf{CLS} \\
         \hline
-        Mobile & 57 & 91 & 96 & 83 & 4.5~s & 9.2~s & 50--60~ms & 0 \\
+        Mobile & 63--64 & 91 & 100 & 83 & 4.6~s & 9.3--9.5~s & 0--10~ms & 0 \\
         \hline
-        Desktop & 83 & 91 & 96 & 83 & 0.9~s & 1.7~s & 0~ms & 0 \\
+        Desktop & 92 & 91 & 100 & 83 & 0.9~s & 1.7~s & 0~ms & 0 \\
         \hline
     \end{tabular}
     \caption{Lighthouse results on the landing page}
     \label{tab:fe-lighthouse}
 \end{table}
 
-On desktop, the landing page shows its largest element after 1.7~seconds and has no interaction delay. On mobile, the performance score is only 57 because LCP takes 9.2~seconds. Lighthouse identifies the largest element as the 1920~$\times$~1280-pixel hero background image, and lists the four improvements with the largest estimated savings: serving images sized for the screen (2.55~seconds), reducing unused JavaScript (2.1~seconds), using modern image formats (1.95~seconds) and preloading the hero image (1.35~seconds). The layout is stable, with a CLS of 0 in both configurations.
 
-The accessibility score of 91 loses points in three places: some text and background color pairs lack sufficient contrast, one element with an Accessible Rich Internet Applications (ARIA) role is missing its required child elements, and some images have alternative text that repeats the adjacent text. The search engine optimization (SEO) score loses points because the page has no description tag and its \texttt{robots.txt} file is invalid. The best practices score loses points because of errors in the browser console; these errors occurred because the API and Keycloak were not running during the measurement, so they do not reflect faults of the page.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter7/lighthouse-mobile-report.png}
+        \caption{Mobile configuration}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter7/lighthouse-desktop-report.png}
+        \caption{Desktop configuration}
+    \end{subfigure}
+    \caption{Lighthouse reports on the landing page}
+    \label{fig:fe-lighthouse}
+\end{figure}
+
+On desktop, the landing page scores 92 for performance, shows its largest element after 1.7~seconds and has no interaction delay. On mobile, the performance score is only 63--64, mainly because LCP takes more than 9~seconds. Lighthouse identifies the largest element as the 1920~$\times$~1280-pixel hero background image, and lists the four improvements with the largest estimated savings (in the run shown in Figure~\ref{fig:fe-lighthouse}): serving images sized for the screen (2.55~seconds), reducing unused JavaScript (2.25~seconds), using modern image formats (2.1~seconds) and preloading the hero image (1.5~seconds). The layout is stable, with a CLS of 0 in both configurations.
+
+The accessibility score of 91 loses points in three places: some text and background color pairs lack sufficient contrast, one element with an Accessible Rich Internet Applications (ARIA) role is missing its required child elements, and some images have alternative text that repeats the adjacent text. The search engine optimization (SEO) score loses points because the page has no description tag and its \texttt{robots.txt} file is invalid. The best practices score is the maximum in both configurations.
 
 \subsubsection{Limitations of the evaluation}
 

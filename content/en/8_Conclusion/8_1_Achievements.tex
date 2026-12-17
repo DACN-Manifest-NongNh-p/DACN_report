@@ -122,22 +122,18 @@ Buyers declare their company profile to be verified, search the lots on offer in
 %     \label{fig:demo-admin}
 % \end{figure}
 
-On every page, users can open the AI assistant to ask about the platform's processes and rules; answers come with citations that can be opened. Users can also ask the assistant to act on the current page; the assistant announces its steps before acting and stops to ask for consent before any action with consequences (Figure~\ref{fig:demo-assistant}). Asking questions by voice exists in an experimental version: users press the microphone in the assistant panel, and their speech is turned into text and placed in the question box (Figure~\ref{fig:demo-voice}); this function has not yet been moved into the main AI Service.
+On every page, users can open the AI assistant to ask about the platform's processes and rules; answers come with citations that can be opened. Users can also ask the assistant to act on the current page; the assistant announces its steps before acting and stops to ask for consent before any action with consequences (Figure~\ref{fig:demo-assistant}). In the left image, the assistant answers a question about how much bruising is allowed on delivery, attaches a citation number to each point and names the exact rule it used. In the right image, from a request to buy 500~kg of dragon fruit, the assistant makes a three-step plan, marks the step in progress and types the product name into the demand form. Asking questions by voice exists in an experimental version: users press the microphone in the assistant panel, and their speech is turned into text and placed in the question box (Figure~\ref{fig:demo-voice}); this function has not yet been moved into the main AI Service.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[b]{0.3\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
-        % Capture: the assistant panel with an answer that has [n] citations and the source list.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: answer with citations]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
         \caption{Answer with citations}
     \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[b]{0.67\textwidth}
         \centering
-        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
-        % Capture: the assistant acting on the page, showing its plan or the consent prompt.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: acting on the page]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
         \caption{Acting on the page}
     \end{subfigure}
     \caption{The AI assistant}
@@ -146,9 +142,7 @@ On every page, users can open the AI assistant to ask about the platform's proce
 
 \begin{figure}[H]
     \centering
-    % Replace the box with: \includegraphics[width=0.6\textwidth]{image/chapter8/demo-voice.png}
-    % Capture: the assistant panel while recording with the microphone, or just after the recognized text is filled in (experimental version, agri-supply-demand-platform branch dev).
-    \fbox{\parbox[c][5cm][c]{0.56\textwidth}{\centering\small [Screenshot: asking by voice]}}
+    \includegraphics[width=\linewidth]{image/chapter8/demo-voice.png}
     \caption{Asking a question by voice}
     \label{fig:demo-voice}
 \end{figure}

@@ -122,22 +122,18 @@ Nhà cung cấp khai báo hồ sơ danh tính theo loại hình, tải giấy t�
 %     \label{fig:demo-admin}
 % \end{figure}
 
-Ở mọi trang, người dùng có thể mở trợ lý AI để hỏi về quy trình và quy định của nền tảng; câu trả lời kèm nguồn trích dẫn có thể mở ra xem. Người dùng cũng có thể nhờ trợ lý thao tác trên trang đang xem; trợ lý công bố các bước trước khi làm và dừng lại xin đồng ý trước những thao tác có hệ quả (Hình~\ref{fig:demo-assistant}). Nhập câu hỏi bằng giọng nói đã có ở bản thử nghiệm: người dùng bấm micro trong khung trợ lý, lời nói được chuyển thành văn bản và điền vào ô nhập câu hỏi (Hình~\ref{fig:demo-voice}); chức năng này chưa được đưa vào AI Service chính.
+Ở mọi trang, người dùng có thể mở trợ lý AI để hỏi về quy trình và quy định của nền tảng; câu trả lời kèm nguồn trích dẫn có thể mở ra xem. Người dùng cũng có thể nhờ trợ lý thao tác trên trang đang xem; trợ lý công bố các bước trước khi làm và dừng lại xin đồng ý trước những thao tác có hệ quả (Hình~\ref{fig:demo-assistant}). Trong hình bên trái, trợ lý trả lời một câu hỏi về mức dập nát cho phép khi nhận hàng, gắn số trích dẫn vào từng ý và chỉ ra đúng mục quy định được dùng. Trong hình bên phải, từ yêu cầu mua 500~kg thanh long, trợ lý lập kế hoạch ba bước, đánh dấu bước đang làm và nhập tên sản phẩm vào biểu mẫu đăng nhu cầu thu mua. Nhập câu hỏi bằng giọng nói đã có ở bản thử nghiệm: người dùng bấm micro trong khung trợ lý, lời nói được chuyển thành văn bản và điền vào ô nhập câu hỏi (Hình~\ref{fig:demo-voice}); chức năng này chưa được đưa vào AI Service chính.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[b]{0.3\textwidth}
         \centering
-        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
-        % Chụp: khung trợ lý với một câu trả lời có trích dẫn [n] và danh sách nguồn.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: trợ lý trả lời có trích dẫn]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
         \caption{Trả lời có trích dẫn}
     \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[b]{0.67\textwidth}
         \centering
-        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
-        % Chụp: trợ lý đang thao tác trên trang, thấy kế hoạch các bước hoặc hộp xin đồng ý.
-        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: trợ lý thao tác trên trang]}}
+        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
         \caption{Thao tác trên trang}
     \end{subfigure}
     \caption{Trợ lý AI}
@@ -146,9 +142,7 @@ Nhà cung cấp khai báo hồ sơ danh tính theo loại hình, tải giấy t�
 
 \begin{figure}[H]
     \centering
-    % Thay khung bằng: \includegraphics[width=0.6\textwidth]{image/chapter8/demo-voice.png}
-    % Chụp: khung trợ lý khi đang ghi âm bằng micro hoặc vừa điền văn bản nhận dạng (bản thử nghiệm, agri-supply-demand-platform nhánh dev).
-    \fbox{\parbox[c][5cm][c]{0.56\textwidth}{\centering\small [Ảnh: nhập câu hỏi bằng giọng nói]}}
+    \includegraphics[width=\linewidth]{image/chapter8/demo-voice.png}
     \caption{Nhập câu hỏi bằng giọng nói}
     \label{fig:demo-voice}
 \end{figure}
