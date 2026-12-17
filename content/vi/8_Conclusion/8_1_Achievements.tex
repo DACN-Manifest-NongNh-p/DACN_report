@@ -1,6 +1,255 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: the report itself (Ch.2-7) for the research and design results; farmora-frontend and farmora-backend
+%          (feat/confirmation) and farmora-ai (main) for what runs with the server and what is a UI on sample data;
+%          agri-supply-demand-platform (dev) for voice input. Screenshots are inserted by the author: each box names
+%          the image file, the page to open and a suggested account (accounts from farmora-backend keycloak/seed).
 \subsection{Kết quả đạt được}
-% Những gì đã thực hiện và đạt được.
-% TODO
+\label{sec:achievements}
+
+\subsubsection{Kết quả nghiên cứu và thiết kế}
+
+Về nghiên cứu, nhóm đã khảo sát thực tế giao dịch nông sản giữa doanh nghiệp tại Việt Nam, chỉ ra những điểm thông tin bị đứt gãy giữa các bên, từ việc kiểm chứng chủ thể và nguồn gốc đến khâu nghiệm thu và đối soát, cùng các quy định về thương mại, mã số vùng trồng, giao dịch điện tử và bảo vệ dữ liệu cá nhân mà một nền tảng như vậy phải tuân theo. Nhóm cũng tìm hiểu các kiến thức và công nghệ nền tảng, khảo sát các nghiên cứu và hệ thống liên quan, từ đó xác định khoảng trống mà Farmora hướng tới: một nền tảng giao dịch và điều phối nhiều bên cho nông sản tươi, quản lý trọn vòng đời giao dịch trên cùng một nguồn dữ liệu, thay vì một chợ nông sản thông thường.
+
+Từ kết quả khảo sát, hệ thống được mô tả với bốn vai trò người dùng và một luồng nghiệp vụ đi từ xác minh chủ thể đến đối soát và thanh toán, rồi được cụ thể hóa thành các yêu cầu chức năng, các yêu cầu phi chức năng có giá trị đo được và các yêu cầu dữ liệu. Song song với báo cáo, nhóm xây dựng bộ tài liệu dùng chung cho cả nhóm, gồm tài liệu phân tích nghiệp vụ cho từng quy trình, đặc tả yêu cầu phần mềm cho các module xác minh chủ thể, quản lý nguồn cung, điều khoản và hợp đồng, và đặc tả dữ liệu; cùng với đó là bộ quy chế vận hành viết cho người dùng, cũng là nguồn tri thức của trợ lý AI.
+
+Về thiết kế, các quy trình nghiệp vụ và tương tác của người dùng được mô hình hóa bằng lược đồ hoạt động, lược đồ use case và đặc tả use case. Kiến trúc của hệ thống được chọn sau khi so sánh các phương án, lấy kiến trúc nguyên khối phân lớp làm lõi, tách riêng dịch vụ AI và dịch vụ định danh, và dùng hướng sự kiện cho dữ liệu thời gian thực. Trên nền kiến trúc đó, nhóm thiết kế sơ đồ trang cho từng loại người dùng, lược đồ lớp miền, cơ sở dữ liệu với quy ước thống nhất cho toàn hệ thống, kiến trúc nạp tri thức và kiến trúc tác tử cho thành phần AI, đặc tả API theo vùng vai trò cùng các luồng thời gian thực, bộ test case cho từng nhóm chức năng, và các chính sách xử lý nghiệp vụ, bảo vệ dữ liệu và làm việc với bên thứ ba. Bản thiết kế bao quát cả những chức năng chưa hiện thực, nên là căn cứ trực tiếp cho giai đoạn phát triển tiếp theo.
+
+Đối với trợ lý AI, nhóm đã xây dựng một bộ câu hỏi đánh giá riêng, gồm cả câu hỏi diễn đạt khác văn bản, viết không dấu và viết theo phương ngữ, rồi dùng bộ câu hỏi này để so sánh các phương án truy xuất và đánh giá chất lượng câu trả lời. Kết quả cho thấy truy xuất lai, kết hợp tìm theo từ khóa và tìm theo ngữ nghĩa, là phương án ổn định nhất trên các nhóm câu hỏi.
+
+\subsubsection{Hệ thống đã xây dựng}
+
+Đến thời điểm kết thúc đồ án chuyên ngành, Farmora là một nền tảng web chạy được trên máy, gồm ứng dụng web, Business Service, dịch vụ định danh, cơ sở dữ liệu và AI Service, phục vụ bốn vai trò: nhà cung cấp, đơn vị thu mua, điều phối viên và quản trị viên. Các chức năng được chia thành hai nhóm: nhóm đã vận hành đầy đủ với máy chủ, và nhóm giao diện của các bước giao dịch đang chạy bằng dữ liệu mẫu.
+
+\paragraph{Chức năng đã vận hành với máy chủ.} Khách xem trang giới thiệu của Farmora và tự đăng ký tài khoản, chọn vai trò nhà cung cấp hoặc đơn vị thu mua; sau khi đăng nhập, mỗi người dùng được đưa tới đúng khu vực làm việc của vai trò mình (Hình~\ref{fig:demo-auth}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-landing.png}
+        % Chụp: trang / khi chưa đăng nhập.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: trang giới thiệu]}}
+        \caption{Trang giới thiệu}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-signup.png}
+        % Chụp: trang đăng ký (/signup), đang chọn loại tài khoản.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: đăng ký tài khoản]}}
+        \caption{Đăng ký và chọn vai trò}
+    \end{subfigure}
+    \caption{Trang giới thiệu và đăng ký tài khoản}
+    \label{fig:demo-auth}
+\end{figure}
+
+Nhà cung cấp khai báo hồ sơ danh tính theo loại hình, tải giấy tờ và gửi xét; khi danh tính đã được xác minh, nhà cung cấp khai báo vùng sản xuất với địa chỉ được gợi ý trên bản đồ, cây trồng và giấy tờ của vùng (Hình~\ref{fig:demo-supplier-verification}). Trên vùng đã xác minh, nhà cung cấp lập kế hoạch sản xuất, tạo lô hàng từ kế hoạch, khai báo chất lượng, bằng chứng và điều kiện bán, rồi công bố lô; mỗi lần sửa lô đã công bố tạo một phiên bản mới, và trang chi tiết lô cho thấy số lượng khả dụng, đang giữ chỗ và đang giao dịch (Hình~\ref{fig:demo-supply}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-identity.png}
+        % Chụp: /supplier/verification, tài khoản nhà cung cấp (ví dụ ncc.nguyenvantam).
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: hồ sơ danh tính]}}
+        \caption{Hồ sơ danh tính và giấy tờ}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-area.png}
+        % Chụp: /supplier/areas/:id, vùng sản xuất có bản đồ vị trí.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: vùng sản xuất]}}
+        \caption{Vùng sản xuất}
+    \end{subfigure}
+    \caption{Xác minh nhà cung cấp và vùng sản xuất}
+    \label{fig:demo-supplier-verification}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-plan.png}
+        % Chụp: /supplier/plans/:id. Dữ liệu mẫu không có kế hoạch: tạo một kế hoạch trên vùng đã xác minh trước khi chụp.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: kế hoạch sản xuất]}}
+        \caption{Kế hoạch sản xuất}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-lot.png}
+        % Chụp: /supplier/lots/:code của một lô đã công bố, thấy số lượng và phiên bản.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: chi tiết lô hàng]}}
+        \caption{Chi tiết lô hàng}
+    \end{subfigure}
+    \caption{Kế hoạch sản xuất và lô hàng}
+    \label{fig:demo-supply}
+\end{figure}
+
+Điều phối viên làm việc trên hàng chờ xác minh chung: lọc theo loại hồ sơ, nhận một hồ sơ để thẩm định, đối chiếu thông tin khai báo với từng giấy tờ trên cùng một màn hình, rồi chấp thuận, yêu cầu bổ sung hoặc từ chối; hồ sơ đơn vị thu mua được xét theo hai bước, doanh nghiệp trước rồi tới người đại diện (Hình~\ref{fig:demo-coordinator-verification}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-verification-queue.png}
+        % Chụp: /coordinator/verification/profiles, tài khoản điều phối viên (ví dụ coord.ha).
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: hàng chờ xác minh]}}
+        \caption{Hàng chờ xác minh}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-verification-review.png}
+        % Chụp: /coordinator/verification/:kind/:id của một hồ sơ đang xét.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: thẩm định hồ sơ]}}
+        \caption{Thẩm định hồ sơ}
+    \end{subfigure}
+    \caption{Xác minh hồ sơ của điều phối viên}
+    \label{fig:demo-coordinator-verification}
+\end{figure}
+
+Đơn vị thu mua khai báo hồ sơ doanh nghiệp để được xác minh, tìm lô hàng đang chào bán trên chợ nguồn cung theo sản phẩm, khu vực, hạng chất lượng và thời gian sẵn sàng, rồi xem chi tiết lô cùng nguồn gốc vùng trồng, chất lượng và bằng chứng; thông tin chất lượng do nhà cung cấp tự khai báo được ghi nhãn riêng (Hình~\ref{fig:demo-market}). Quản trị viên xem danh sách người dùng, đồng bộ tài khoản từ dịch vụ định danh, quản lý danh mục sản phẩm, quy tắc vận hành, nội dung trang và thông báo chung (Hình~\ref{fig:demo-admin}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-market.png}
+        % Chụp: /buyer/market, tài khoản đơn vị thu mua (ví dụ mua.phuongnamviet), có ít nhất một lô đã công bố.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: chợ nguồn cung]}}
+        \caption{Chợ nguồn cung}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-market-lot.png}
+        % Chụp: /buyer/market/:code.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: chi tiết lô trên chợ]}}
+        \caption{Chi tiết lô hàng trên chợ}
+    \end{subfigure}
+    \caption{Chợ nguồn cung của đơn vị thu mua}
+    \label{fig:demo-market}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-users.png}
+        % Chụp: /admin/users, tài khoản quản trị viên (ví dụ admin.quan).
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: quản lý người dùng]}}
+        \caption{Quản lý người dùng}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-products.png}
+        % Chụp: /admin/products.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: danh mục sản phẩm]}}
+        \caption{Danh mục sản phẩm}
+    \end{subfigure}
+    \caption{Khu vực quản trị}
+    \label{fig:demo-admin}
+\end{figure}
+
+Ở mọi trang, người dùng có thể mở trợ lý AI để hỏi về quy trình và quy định của nền tảng; câu trả lời kèm nguồn trích dẫn có thể mở ra xem. Người dùng cũng có thể nhờ trợ lý thao tác trên trang đang xem; trợ lý công bố các bước trước khi làm và dừng lại xin đồng ý trước những thao tác có hệ quả (Hình~\ref{fig:demo-assistant}). Nhập câu hỏi bằng giọng nói đã có ở bản thử nghiệm và chưa được đưa vào AI Service chính.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
+        % Chụp: khung trợ lý với một câu trả lời có trích dẫn [n] và danh sách nguồn.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: trợ lý trả lời có trích dẫn]}}
+        \caption{Trả lời có trích dẫn}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
+        % Chụp: trợ lý đang thao tác trên trang, thấy kế hoạch các bước hoặc hộp xin đồng ý.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: trợ lý thao tác trên trang]}}
+        \caption{Thao tác trên trang}
+    \end{subfigure}
+    \caption{Trợ lý AI}
+    \label{fig:demo-assistant}
+\end{figure}
+
+\paragraph{Giao diện các bước giao dịch.} Giao diện của các bước sau khi lô hàng được công bố đã được dựng đủ luồng cho cả ba vai trò nghiệp vụ, nhưng hiện chạy bằng dữ liệu mẫu lưu trong trình duyệt và chưa được lưu ở máy chủ. Đơn vị thu mua đăng nhu cầu thu mua và chọn đề xuất của nhà cung cấp, nhà cung cấp mở phiên đấu giá trên một lô (Hình~\ref{fig:demo-procurement-auction}); hai bên đặt lệnh mua, lệnh bán và xác nhận kết quả khớp, còn điều phối viên theo dõi các phiên khớp lệnh (Hình~\ref{fig:demo-matching}). Sau khi giao dịch được xác nhận, hai bên hoàn thiện bảng điều khoản và xác nhận hợp đồng (Hình~\ref{fig:demo-contract}), rồi theo dõi vận chuyển, nghiệm thu, đối soát và thanh toán trên trang của giao dịch; những vướng mắc được chuyển thành vụ việc để điều phối viên hỗ trợ (Hình~\ref{fig:demo-fulfilment}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-demand.png}
+        % Chụp: /buyer/demands/:code, tài khoản đơn vị thu mua.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: nhu cầu thu mua]}}
+        \caption{Nhu cầu thu mua và đề xuất}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-auction.png}
+        % Chụp: /supplier/auctions/:code, tài khoản nhà cung cấp.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: phiên đấu giá]}}
+        \caption{Phiên đấu giá}
+    \end{subfigure}
+    \caption{Thu mua theo nhu cầu và đấu giá}
+    \label{fig:demo-procurement-auction}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.png}
+        % Chụp: /buyer/orders, tài khoản đơn vị thu mua.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: lệnh mua]}}
+        \caption{Lệnh mua và kết quả khớp}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-matching-sessions.png}
+        % Chụp: /coordinator/sessions, tài khoản điều phối viên.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: phiên khớp lệnh]}}
+        \caption{Theo dõi phiên khớp lệnh}
+    \end{subfigure}
+    \caption{Khớp lệnh theo phiên}
+    \label{fig:demo-matching}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.png}
+        % Chụp: /buyer/transactions/:code/term-sheet.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: bảng điều khoản]}}
+        \caption{Bảng điều khoản}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-contract.png}
+        % Chụp: /buyer/transactions/:code/contract.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: hợp đồng]}}
+        \caption{Hợp đồng}
+    \end{subfigure}
+    \caption{Bảng điều khoản và hợp đồng}
+    \label{fig:demo-contract}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-transaction.png}
+        % Chụp: /buyer/transactions/:code, phần vận chuyển, nghiệm thu, đối soát.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: chi tiết giao dịch]}}
+        \caption{Vận chuyển, nghiệm thu và đối soát}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-cases.png}
+        % Chụp: /coordinator/cases, tài khoản điều phối viên.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: vụ việc]}}
+        \caption{Vụ việc của điều phối viên}
+    \end{subfigure}
+    \caption{Thực hiện giao dịch và xử lý vụ việc}
+    \label{fig:demo-fulfilment}
+\end{figure}

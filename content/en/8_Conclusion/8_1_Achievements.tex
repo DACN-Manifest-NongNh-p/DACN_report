@@ -1,6 +1,255 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: the report itself (Ch.2-7) for the research and design results; farmora-frontend and farmora-backend
+%          (feat/confirmation) and farmora-ai (main) for what runs with the server and what is a UI on sample data;
+%          agri-supply-demand-platform (dev) for voice input. Screenshots are inserted by the author: each box names
+%          the image file, the page to open and a suggested account (accounts from farmora-backend keycloak/seed).
 \subsection{Achievements}
-% What has been done and achieved.
-% TODO
+\label{sec:achievements}
+
+\subsubsection{Research and design results}
+
+On the research side, the team surveyed how agricultural products are traded between businesses in Vietnam, identified where information breaks down between the parties, from checking who a party is and where goods come from to acceptance and settlement, and studied the rules on trade, production unit codes, electronic transactions and personal data protection that such a platform must follow. The team also studied the underlying knowledge and technologies and reviewed related research and systems, which showed the gap Farmora aims at: a multi-party trading and coordination platform for fresh produce that manages the whole life of a transaction on one source of data, rather than a conventional agricultural marketplace.
+
+From this survey, the system was described with four user roles and one business flow running from party verification to settlement and payment, then made concrete as functional requirements, measurable non-functional requirements and data requirements. Alongside the report, the team built a shared set of documents: business analysis documents for each process, software requirements specifications for the party verification, supply management, and term sheet and contract modules, and a data specification; together with them comes a set of operating rules written for users, which is also the knowledge source of the AI assistant.
+
+On the design side, business processes and user interactions are modeled with activity diagrams, use case diagrams and use case specifications. The system architecture was chosen after comparing the alternatives: a layered monolith as the core, with the AI service and the identity service kept apart and an event-driven approach for real-time data. On top of this architecture, the team designed the sitemap for each type of user, the domain class diagram, a database with conventions shared across the whole system, the ingestion and agent architectures of the AI component, an API specification organized by role area together with the real-time streams, a set of test cases for each functional group, and the policies for business processing, data protection and work with third parties. The design also covers the functions not yet implemented, so it serves directly as the basis for the next phase of development.
+
+For the AI assistant, the team built its own evaluation question set, including questions worded differently from the documents, written without diacritics and written in regional dialects, and used it to compare retrieval options and to assess answer quality. The results showed that hybrid retrieval, which combines keyword search with semantic search, is the most stable option across the question groups.
+
+\subsubsection{The system built}
+
+At the end of the specialized project, Farmora is a web platform that runs on one machine, made of the web application, the Business Service, the identity service, the database and the AI Service, and serving four roles: supplier, buyer, coordinator and admin. Its functions fall into two groups: those that run fully with the server, and the interface of the trading steps, which currently runs on sample data.
+
+\paragraph{Functions running with the server.} Guests see Farmora's landing page and sign up on their own, choosing the supplier or buyer role; after signing in, each user is taken to the workspace of their role (Figure~\ref{fig:demo-auth}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-landing.png}
+        % Capture: page / while signed out.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: landing page]}}
+        \caption{Landing page}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-signup.png}
+        % Capture: the sign-up page (/signup), choosing the account type.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: sign-up]}}
+        \caption{Sign-up and role choice}
+    \end{subfigure}
+    \caption{Landing page and sign-up}
+    \label{fig:demo-auth}
+\end{figure}
+
+Suppliers declare their identity profile for their type, upload documents and submit them for review; once their identity is verified, they declare production areas with an address suggested on a map, the crops and the area's documents (Figure~\ref{fig:demo-supplier-verification}). On a verified area, suppliers draw up production plans, create lots from a plan, declare quality, evidence and sale terms, and publish the lot; each edit of a published lot creates a new version, and the lot's detail page shows the available, held and traded quantities (Figure~\ref{fig:demo-supply}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-identity.png}
+        % Capture: /supplier/verification, a supplier account (e.g. ncc.nguyenvantam).
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: identity profile]}}
+        \caption{Identity profile and documents}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-area.png}
+        % Capture: /supplier/areas/:id, a production area with its location map.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: production area]}}
+        \caption{Production area}
+    \end{subfigure}
+    \caption{Supplier and production area verification}
+    \label{fig:demo-supplier-verification}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-plan.png}
+        % Capture: /supplier/plans/:id. The sample data has no plan: create one on a verified area first.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: production plan]}}
+        \caption{Production plan}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-lot.png}
+        % Capture: /supplier/lots/:code of a published lot, showing quantities and versions.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: lot detail]}}
+        \caption{Lot detail}
+    \end{subfigure}
+    \caption{Production plans and supply lots}
+    \label{fig:demo-supply}
+\end{figure}
+
+Coordinators work on a shared verification queue: they filter it by profile type, claim a profile to review, compare the declared information with each document on one screen, and then approve, ask for more information or reject; a buyer profile is reviewed in two stages, the company first and then the representative (Figure~\ref{fig:demo-coordinator-verification}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-verification-queue.png}
+        % Capture: /coordinator/verification/profiles, a coordinator account (e.g. coord.ha).
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: verification queue]}}
+        \caption{Verification queue}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-verification-review.png}
+        % Capture: /coordinator/verification/:kind/:id of a profile under review.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: profile review]}}
+        \caption{Profile review}
+    \end{subfigure}
+    \caption{Profile verification by coordinators}
+    \label{fig:demo-coordinator-verification}
+\end{figure}
+
+Buyers declare their company profile to be verified, search the lots on offer in the supply market by product, region, quality grade and ready date, and open a lot's detail with its growing area origin, quality and evidence; quality data self-declared by the supplier carries its own label (Figure~\ref{fig:demo-market}). Admins view the user list, sync accounts from the identity service, and manage the product catalog, operating rules, page content and announcements (Figure~\ref{fig:demo-admin}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-market.png}
+        % Capture: /buyer/market, a buyer account (e.g. mua.phuongnamviet), with at least one published lot.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: supply market]}}
+        \caption{Supply market}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-market-lot.png}
+        % Capture: /buyer/market/:code.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: lot in the market]}}
+        \caption{Lot detail in the market}
+    \end{subfigure}
+    \caption{The buyers' supply market}
+    \label{fig:demo-market}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-users.png}
+        % Capture: /admin/users, an admin account (e.g. admin.quan).
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: user management]}}
+        \caption{User management}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-products.png}
+        % Capture: /admin/products.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: product catalog]}}
+        \caption{Product catalog}
+    \end{subfigure}
+    \caption{The admin area}
+    \label{fig:demo-admin}
+\end{figure}
+
+On every page, users can open the AI assistant to ask about the platform's processes and rules; answers come with citations that can be opened. Users can also ask the assistant to act on the current page; the assistant announces its steps before acting and stops to ask for consent before any action with consequences (Figure~\ref{fig:demo-assistant}). Asking questions by voice exists in an experimental version and has not yet been moved into the main AI Service.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
+        % Capture: the assistant panel with an answer that has [n] citations and the source list.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: answer with citations]}}
+        \caption{Answer with citations}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
+        % Capture: the assistant acting on the page, showing its plan or the consent prompt.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: acting on the page]}}
+        \caption{Acting on the page}
+    \end{subfigure}
+    \caption{The AI assistant}
+    \label{fig:demo-assistant}
+\end{figure}
+
+\paragraph{Interface of the trading steps.} The interface of the steps after a lot is published has been built with complete flows for all three business roles, but it currently runs on sample data kept in the browser and is not yet stored on the server. Buyers post demands and choose among suppliers' proposals, and suppliers open auctions on a lot (Figure~\ref{fig:demo-procurement-auction}); both sides place buy and sell orders and confirm match results, while coordinators follow the matching sessions (Figure~\ref{fig:demo-matching}). Once a transaction is confirmed, both sides complete the term sheet and confirm the contract (Figure~\ref{fig:demo-contract}), then follow transport, acceptance, settlement and payment on the transaction page; problems become cases for coordinators to help with (Figure~\ref{fig:demo-fulfilment}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-demand.png}
+        % Capture: /buyer/demands/:code, a buyer account.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: demand]}}
+        \caption{Demand and proposals}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-auction.png}
+        % Capture: /supplier/auctions/:code, a supplier account.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: auction]}}
+        \caption{Auction}
+    \end{subfigure}
+    \caption{Demand-led procurement and auctions}
+    \label{fig:demo-procurement-auction}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.png}
+        % Capture: /buyer/orders, a buyer account.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: buy orders]}}
+        \caption{Buy orders and match results}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-matching-sessions.png}
+        % Capture: /coordinator/sessions, a coordinator account.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: matching sessions]}}
+        \caption{Following matching sessions}
+    \end{subfigure}
+    \caption{Session-based order matching}
+    \label{fig:demo-matching}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.png}
+        % Capture: /buyer/transactions/:code/term-sheet.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: term sheet]}}
+        \caption{Term sheet}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-contract.png}
+        % Capture: /buyer/transactions/:code/contract.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: contract]}}
+        \caption{Contract}
+    \end{subfigure}
+    \caption{Term sheet and contract}
+    \label{fig:demo-contract}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-transaction.png}
+        % Capture: /buyer/transactions/:code, the transport, acceptance and settlement parts.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: transaction detail]}}
+        \caption{Transport, acceptance and settlement}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-cases.png}
+        % Capture: /coordinator/cases, a coordinator account.
+        \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: cases]}}
+        \caption{Coordinator cases}
+    \end{subfigure}
+    \caption{Carrying out transactions and handling cases}
+    \label{fig:demo-fulfilment}
+\end{figure}

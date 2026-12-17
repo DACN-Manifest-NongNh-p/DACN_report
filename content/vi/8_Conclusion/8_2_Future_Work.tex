@@ -1,24 +1,69 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: group
+% Owner: Trần Nguyễn Phú Nghĩa (2312284)
+% Real-time, AI evaluation and AI agent directions: Trần Nguyễn Phú Nghĩa.
+% Completing the business functions, functional testing, cloud deployment, voice input, and the bullet layout:
+%   Huỳnh Minh Tiến (2313425).
+% Sources: docs/srd/README.md (specifications not yet written); api_spec (APIs not yet implemented);
+%          tc_spec (designed test cases); 6.5 and 7.3 of this report (voice input, planned evaluation, limits of the
+%          AI evaluation); agri-supply-demand-platform dev (voice input not yet in farmora-ai); deployment sections of
+%          the READMEs of farmora-frontend, farmora-backend ("Keycloak in production") and farmora-ai; NFR-08 (backup).
 \subsection{Hướng phát triển}
 \label{sec:future-work}
-\paragraph{Hiện thực cập nhật thời gian thực}
 
-Trong giai đoạn Đồ án tốt nghiệp, nhóm sẽ hiện thực luồng sự kiện Kafka--Redis--SSE đã đề xuất để đưa thay đổi nghiệp vụ đến giao diện mà không cần tải lại trang. Luồng này cần bảo đảm việc ghi dữ liệu nghiệp vụ và sự kiện được nhất quán, cập nhật trạng thái mới nhất trên Redis, đồng thời chỉ đẩy từng loại sự kiện đến những người dùng có quyền xem. Khi trình duyệt mất kết nối, cơ chế nối lại cần dùng mã sự kiện để xác định điểm tiếp tục và phát lại đầy đủ các cập nhật bị lỡ từ một nguồn lưu trữ bền vững; không nên chỉ dựa vào Redis Pub/Sub vì cơ chế này không lưu sự kiện để phát lại. Nhóm sẽ đo độ trễ từ khi thay đổi được ghi nhận đến khi hiển thị trên trình duyệt, cùng thời gian khôi phục và mức độ đầy đủ của dữ liệu sau khi kết nối lại. Kết quả được đối chiếu với các yêu cầu tại Mục~\ref{sec:non-functional-requirements}: cập nhật trong không quá 2 giây và khôi phục kết nối trong không quá 10 giây.
+Trong giai đoạn đồ án tốt nghiệp, nhóm sẽ phát triển Farmora theo bảy hướng sau.
 
-\paragraph{Nâng chất lượng và mở rộng đánh giá AI}
+\paragraph{Hoàn thiện các chức năng nghiệp vụ.}
+\begin{itemize}
+    \item Soạn các đặc tả yêu cầu còn thiếu cho kết nối giao dịch, vận chuyển, nghiệm thu và đối soát, cùng phần tổng quan dùng chung.
+    \item Hiện thực phía máy chủ cho ba cơ chế giao dịch: thu mua theo nhu cầu, đấu giá và khớp lệnh theo phiên, dùng chung bộ đếm số lượng của lô hàng đã có.
+    \item Hiện thực các bước sau giao dịch: bảng điều khoản và hợp đồng, kế hoạch vận chuyển và theo dõi chuyến hàng, nghiệm thu và sai lệch, đối soát và thanh toán, vụ việc và danh bạ đơn vị vận tải.
+    \item Nối các màn hình đang chạy bằng dữ liệu mẫu với API theo đặc tả đã thiết kế.
+    \item Bổ sung thiết kế dữ liệu và API cho các chức năng hỗ trợ chưa có trong thiết kế hiện tại: tin nhắn, thông báo, quy tắc vận hành và nội dung trang.
+    \item Chuyển việc lưu giấy tờ và bằng chứng sang kho đối tượng MinIO.
+\end{itemize}
 
-Trợ lý hiện tại tập trung vào sinh câu trả lời tăng cường bằng truy xuất (RAG) từ kho tri thức nội bộ và một số thao tác trên giao diện. Nhóm sẽ benchmark Gemini Flash-Lite với các mô hình ngôn ngữ khác trên cùng bộ câu hỏi, lời nhắc và cấu hình công cụ, thay vì lựa chọn chỉ dựa trên thông số hay giá công bố. Việc đánh giá sẽ xét độ đúng và đầy đủ của câu trả lời, mức độ hỗ trợ của nguồn được trích dẫn, tỷ lệ từ chối đúng, tỷ lệ gọi công cụ thành công, độ trễ p50/p95, số token và chi phí trên mỗi tác vụ. Với nhập liệu bằng giọng nói, nhóm sẽ xây dựng tập âm thanh có bản chép lời chuẩn, bao gồm các điều kiện thu âm, phương ngữ và thuật ngữ nông nghiệp phù hợp; sau đó tính WER/CER và đo thời gian nhận dạng. Tác tử thao tác giao diện cần được kiểm thử đầu-cuối trên các tác vụ hoàn chỉnh trong trình duyệt, đồng thời xác nhận các thao tác có hệ quả luôn tuân theo cơ chế xin phép người dùng.
+\paragraph{Cập nhật thời gian thực.}
+\begin{itemize}
+    \item Hiện thực luồng sự kiện từ Business Service qua Kafka, Projection Worker và Redis tới Realtime Gateway, để thay đổi nghiệp vụ hiện trên giao diện mà không cần tải lại trang.
+    \item Bảo đảm việc ghi dữ liệu nghiệp vụ và phát sự kiện luôn nhất quán, và chỉ đẩy mỗi loại sự kiện tới những người dùng có quyền xem.
+    \item Khi mất kết nối, trình duyệt nối lại bằng mã sự kiện cuối cùng đã nhận và được phát lại đủ các cập nhật bị lỡ từ một nguồn lưu bền vững, thay vì chỉ dựa vào Redis Pub/Sub vốn không lưu sự kiện.
+\end{itemize}
 
-\paragraph{Kiểm thử độ tin cậy và khả năng chịu tải}
+\paragraph{Kiểm thử.}
+\begin{itemize}
+    \item Chạy các test case đã thiết kế cho từng nhóm chức năng và đối chiếu với tiêu chí nghiệm thu của đặc tả.
+    \item Bổ sung kiểm thử đơn vị và kiểm thử tích hợp trên cơ sở dữ liệu thật cho các phần mới, và đưa chúng vào kiểm tra tự động mỗi khi đẩy mã.
+\end{itemize}
 
-Nhóm sẽ bổ sung kiểm thử tích hợp và đầu-cuối cho các vai trò cùng những luồng nghiệp vụ chính, từ xác thực và phân quyền đến khi giao dịch được cập nhật và thông báo đến đúng các bên. Kiểm thử tải sẽ đo độ trễ, tỷ lệ lỗi và khả năng phục hồi khi số người dùng đồng thời tăng; trong đó cần xác minh ít nhất 95\% yêu cầu xem và cập nhật dữ liệu phản hồi trong không quá 2 giây khi có 200 người dùng đồng thời. Kiểm thử đồng thời cũng cần xác nhận tổng lượng hàng được giữ chỗ không vượt quá lượng khả dụng khi có ít nhất 100 yêu cầu cùng giữ chỗ trên một lô. Các kịch bản gián đoạn dịch vụ, mất kết nối và khởi động lại cần được thử để xác nhận hệ thống khôi phục đúng trạng thái, không làm mất cập nhật hoặc gửi dữ liệu vượt quyền; đồng thời đối chiếu mục tiêu sẵn sàng 99,5\%, khôi phục dịch vụ trong không quá 30 phút và mất dữ liệu không quá 5 phút.
+\paragraph{Triển khai lên đám mây.}
+\begin{itemize}
+    \item Đưa các ảnh Docker đã có của ứng dụng web, Business Service, Keycloak và AI Service lên một môi trường đám mây, dùng cơ sở dữ liệu PostgreSQL được quản lý như Neon.
+    \item Cấu hình Keycloak cho môi trường thật: chạy ở chế độ triển khai với tên miền công khai và HTTPS, thay toàn bộ mật khẩu và khóa bí mật mặc định, và cấu hình máy chủ gửi thư để gửi thư xác thực email và đặt lại mật khẩu.
+    \item Đặt AI Service và Elasticsearch trong mạng nội bộ, chỉ Business Service gọi tới được, bật bảo mật cho Elasticsearch và cấp đủ bộ nhớ cho mô hình nhúng.
+    \item Dựng thêm các thành phần hạ tầng của giai đoạn sau, gồm MinIO, Kafka, Redis và Realtime Gateway, trên cùng môi trường.
+    \item Tự động dựng và triển khai từ GitHub Actions mỗi khi mã được gộp vào nhánh chính, và sao lưu cơ sở dữ liệu hằng ngày.
+\end{itemize}
 
-\paragraph{Mở rộng năng lực tác tử AI}
+\paragraph{Nâng chất lượng trợ lý AI.}
+\begin{itemize}
+    \item So sánh Gemini Flash-Lite với các mô hình ngôn ngữ khác trên cùng bộ câu hỏi, lời nhắc và công cụ, theo độ đúng và đầy đủ của câu trả lời, mức độ hỗ trợ của nguồn trích dẫn, tỷ lệ từ chối đúng và tỷ lệ gọi công cụ thành công.
+    \item Kiểm tra lại kết quả trên bộ câu hỏi thu từ người dùng thật, và đánh giá câu trả lời trên nhiều câu hỏi hơn, mỗi câu gửi nhiều lần vì câu trả lời của mô hình có thể khác nhau giữa các lần.
+\end{itemize}
 
-Trong giai đoạn Đồ án tốt nghiệp, nhóm sẽ từng bước mở rộng trợ lý hiện tại từ RAG trên kho tri thức nội bộ và các công cụ thao tác giao diện sang các năng lực tác tử được đề xuất trong kiến trúc. Trước mắt, nhóm sẽ hiện thực tác tử tra cứu web với khả năng tìm kiếm, mở trang và trích xuất nội dung liên quan đến yêu cầu của người dùng. Bộ điều phối sẽ chọn công cụ phù hợp với mục đích câu hỏi, sau đó tổng hợp câu trả lời kèm tiêu đề, liên kết và thời điểm truy cập của nguồn để người dùng kiểm chứng. Thông tin tìm được từ web phải được trình bày tách biệt với quy định chính thức của Farmora; nội dung trang được xem là dữ liệu tham khảo không đáng tin cậy, không phải chỉ dẫn cho mô hình hay căn cứ để tự thực hiện thao tác có hệ quả. Việc đánh giá cần xem xét độ liên quan của kết quả, độ chính xác của trích dẫn, độ mới của thông tin, độ trễ và khả năng chống lại chỉ dẫn độc hại được nhúng trong trang web.
+\paragraph{Cải thiện nhập liệu bằng giọng nói.}
+\begin{itemize}
+    \item Đưa chức năng từ bản thử nghiệm vào AI Service và ứng dụng web chính.
+    \item Xây dựng tập âm thanh thật có bản chép lời chuẩn, gồm giọng nói ba miền, nhiều điều kiện thu âm và thuật ngữ nông nghiệp, để đo tỷ lệ lỗi theo từ và theo ký tự cho từng phương ngữ.
+    \item So sánh mô hình Whisper cỡ small đang dùng với các cỡ lớn hơn và với PhoWhisper, một mô hình nhận dạng tiếng Việt, để chọn mô hình nhận dạng tốt hơn mà vẫn chạy được trong hạ tầng của nền tảng.
+    \item Cập nhật danh sách từ chuyên ngành gợi ý cho mô hình theo nghiệp vụ hiện tại, như tên nông sản, giống, hạng chất lượng và đơn vị đo, và theo dõi riêng lỗi nhận dạng ở các từ này.
+    \item So sánh kết quả truy xuất khi người dùng hỏi bằng giọng nói với khi gõ cùng câu hỏi, để biết lỗi nhận dạng ảnh hưởng tới câu trả lời đến mức nào.
+\end{itemize}
 
-Song song với việc mở rộng nguồn thông tin, nhóm sẽ nghiên cứu bổ sung quy trình nạp tri thức dưới dạng đồ thị. Hiện tại, quy trình nạp chủ yếu chia tài liệu thành các đoạn và tạo vector embedding cho từng đoạn; hệ thống chưa trích xuất và liên kết tường minh các thực thể cùng quan hệ giữa chúng thành đồ thị tri thức. Hướng phát triển này sẽ khảo sát cách nhận diện thực thể và quan hệ từ tài liệu, chuẩn hóa và liên kết các thực thể trùng lặp, đồng thời lưu vết nguồn để mỗi thông tin trên đồ thị có thể được kiểm chứng. Trên cơ sở đó, nhóm có thể kết hợp truy xuất theo đồ thị với truy xuất từ khóa và vector hiện tại, rồi đánh giá trên cùng bộ câu hỏi về độ chính xác và độ bao phủ của truy xuất, mức độ căn cứ của câu trả lời, thời gian và chi phí nạp tri thức, cũng như độ trễ truy vấn. Việc bổ sung đồ thị cần được xem là một hướng cần thực nghiệm; chỉ nên đưa vào hệ thống nếu kết quả cho thấy lợi ích rõ ràng so với phương pháp hiện tại.
-
-Ở các bước tiếp theo, có thể bổ sung tác tử dữ liệu để truy vấn thông tin riêng của người dùng thông qua API nghiệp vụ có xác thực, thay vì đưa dữ liệu cá nhân vào chỉ mục tri thức dùng chung. Các công cụ web, dữ liệu và thao tác giao diện cần được điều phối qua một điểm kiểm soát quyền thống nhất; việc tích hợp máy chủ Model Context Protocol (MCP) có thể được xem xét để chuẩn hóa cách khai báo và kết nối công cụ. Mỗi tác tử chỉ được truy cập đúng nguồn dữ liệu được cấp quyền, và các thao tác có hệ quả vẫn phải tuân theo cơ chế xác nhận của người dùng.
+\paragraph{Mở rộng năng lực tác tử AI.}
+\begin{itemize}
+    \item Tác tử tra cứu web: tìm kiếm, mở trang và trích nội dung liên quan tới câu hỏi; câu trả lời ghi tiêu đề, liên kết và thời điểm truy cập nguồn. Thông tin từ web được trình bày tách biệt với quy định của Farmora và chỉ được coi là dữ liệu tham khảo, không phải chỉ dẫn cho mô hình.
+    \item Nạp tri thức dạng đồ thị: nhận diện và liên kết các thực thể, quan hệ trong tài liệu, lưu vết nguồn của từng thông tin, rồi kết hợp truy xuất theo đồ thị với truy xuất hiện tại; chỉ đưa vào hệ thống nếu đánh giá cho thấy lợi ích rõ ràng.
+    \item Tác tử dữ liệu: truy vấn dữ liệu riêng của người dùng qua API nghiệp vụ có xác thực, thay vì đưa dữ liệu cá nhân vào kho tri thức dùng chung.
+    \item Điều phối mọi công cụ qua một điểm kiểm soát quyền thống nhất, xem xét dùng Model Context Protocol (MCP) để chuẩn hóa cách khai báo và kết nối công cụ; thao tác có hệ quả vẫn phải được người dùng xác nhận.
+\end{itemize}
