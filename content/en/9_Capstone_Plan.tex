@@ -1,11 +1,150 @@
 % !TEX root = ../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: group
+% Owner: Trần Nguyễn Phú Nghĩa (2312284)
+% Sources: Section 8.2 (the seven directions and the writer of each), Chapter 7 (the limitations and risks measured),
+%          agri-supply-demand-platform docs/buyer/README.md (order matching is the main trading channel).
+%          Owners: the writers of the directions in Section 8.2; the share of Nguyễn Ngọc Trúc Quỳnh follows the commit
+%          history of agri-supply-demand-platform (role-area interfaces, Keycloak sign-in, admin API).
+% TODO: the team must confirm the weekly schedule and the owners; check against the faculty calendar when known.
 \clearpage
 \phantomsection
 \section*{Capstone Project Plan}
 \addcontentsline{toc}{section}{Capstone Project Plan}
 \label{sec:capstone-plan}
 
-% A plan for the 15-week capstone project.
-% TODO
+The capstone project lasts 15 weeks and builds directly on the results of the specialized project. The plan below turns the seven directions of Section~\ref{sec:future-work} into work packages with a schedule, an owner and concrete deliverables. By the end of the project, Farmora must run the whole transaction life cycle on the server, from party verification to settlement and payment, deliver real-time updates to every party, be tested against the designed test cases and be deployed in a cloud environment; the AI assistant must be evaluated again on real data and gain new agents.
+
+\paragraph{Planning principles.} The order of the work packages follows their dependencies. The server-side business functions come first, because real-time updates, the data agent and end-to-end tests all need real transaction data; among the three trading mechanisms, session-based order matching is the main channel and is therefore given priority. Work that does not depend on the business functions, namely the evaluation of the AI assistant and voice input, runs in parallel from the start. The cloud environment is set up early, while the system is still small, so that deployment problems surface before the integration phase. Testing runs continuously instead of being left to the end. Week 14 is kept free as a buffer, and week 15 is reserved for completing the report and preparing the defense.
+
+\paragraph{Schedule.} Figure~\ref{fig:capstone-gantt} shows the weekly schedule of the work packages, grouped by the seven directions, together with five milestones; arrows show the main dependencies. Table~\ref{tab:capstone-work-packages} gives the owner and the deliverables of each direction.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{ganttchart}[
+        hgrid, vgrid,
+        x unit=0.62cm, y unit title=0.55cm, y unit chart=0.52cm,
+        title height=1, title label font=\footnotesize,
+        bar height=0.5, bar top shift=0.25,
+        bar/.append style={fill=green!20, draw=green!40!black},
+        bar label font=\footnotesize,
+        group height=0.3, group top shift=0.35, group peaks height=0.15, group peaks width=0.2,
+        group/.append style={fill=black!65},
+        group label font=\footnotesize\bfseries,
+        milestone height=0.5, milestone top shift=0.25,
+        milestone/.append style={fill=orange!85!black, draw=orange!60!black},
+        milestone label font=\footnotesize\bfseries,
+        link/.style={->, thick, draw=black!55},
+    ]{1}{15}
+        \gantttitle{Week}{15} \\
+        \gantttitlelist{1,...,15}{1} \\
+        \ganttgroup{Business functions}{1}{10} \\
+        \ganttbar{Remaining specifications}{1}{2} \\
+        \ganttbar[name=trade]{Three trading mechanisms}{2}{6} \\
+        \ganttbar[name=post]{Post-trade steps}{6}{10} \\
+        \ganttbar{UI connected to the API, MinIO}{3}{10} \\
+        \ganttgroup{Real-time updates}{7}{11} \\
+        \ganttbar[name=events]{Event flow to the browser}{7}{10} \\
+        \ganttbar{Reconnection and event replay}{10}{11} \\
+        \ganttgroup{Testing}{3}{14} \\
+        \ganttbar{Unit and integration tests, CI}{3}{14} \\
+        \ganttbar{Running the designed test cases}{11}{13} \\
+        \ganttgroup{Cloud deployment}{4}{13} \\
+        \ganttbar{Cloud environment, CI/CD}{4}{5} \\
+        \ganttbar{Full infrastructure, production Keycloak}{12}{13} \\
+        \ganttgroup{Improving the AI assistant}{2}{8} \\
+        \ganttbar{Comparing language models}{2}{5} \\
+        \ganttbar{Evaluation on real questions}{6}{8} \\
+        \ganttgroup{Voice input}{1}{6} \\
+        \ganttbar{Moving it into the main AI Service}{1}{2} \\
+        \ganttbar{Recording three dialects, WER/CER}{2}{4} \\
+        \ganttbar{Comparing Whisper and PhoWhisper}{4}{6} \\
+        \ganttgroup{Expanding the AI agents}{8}{13} \\
+        \ganttbar{Web research agent}{8}{10} \\
+        \ganttbar[name=data]{Data agent}{11}{12} \\
+        \ganttbar{Graph knowledge (experimental)}{11}{13} \\
+        \ganttgroup{Report}{14}{15} \\
+        \ganttbar{Buffer, completing the report}{14}{15} \\
+        \ganttmilestone{Milestones M1--M5}{2} \ganttmilestone{}{6} \ganttmilestone{}{10} \ganttmilestone{}{13} \ganttmilestone{}{15}
+        \ganttlink{trade}{post}
+        \ganttlink{trade}{events}
+        \ganttlink{post}{data}
+    \end{ganttchart}%
+    }
+    \caption{Weekly schedule of the capstone project}
+    \label{fig:capstone-gantt}
+\end{figure}
+
+{
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{3.4cm}|p{1.4cm}|p{2.8cm}|p{7.4cm}|}
+    \hline
+    \textbf{Direction} & \textbf{Weeks} & \textbf{Owner} & \textbf{Deliverables} \\
+    \hline
+    \endhead
+    Business functions & 1--10 & Huỳnh Minh Tiến (server), Nguyễn Ngọc Trúc Quỳnh (interface) & Remaining requirement specifications; server-backed API and interface for the three trading mechanisms and the post-trade steps; documents and evidence stored in MinIO \\
+    \hline
+    Real-time updates & 7--11 & Trần Nguyễn Phú Nghĩa & Event flow from the Business Service through Kafka and Redis to the browser; reconnection with event replay; measured latency and recovery time \\
+    \hline
+    Testing & 3--14 & Huỳnh Minh Tiến, Nguyễn Ngọc Trúc Quỳnh (interface) & Unit and integration tests run automatically on every push; tests of the user interface components; results of the designed test cases checked against the acceptance criteria \\
+    \hline
+    Cloud deployment & 4--13 & Huỳnh Minh Tiến, Nguyễn Ngọc Trúc Quỳnh (Keycloak) & Cloud environment with a domain name and HTTPS; Keycloak in production mode with email verification; automated build and deployment; daily database backups \\
+    \hline
+    Improving the AI assistant & 2--8 & Trần Nguyễn Phú Nghĩa & Comparison table of language models; evaluation results on questions collected from real users, with repeated runs \\
+    \hline
+    Voice input & 1--6 & Trần Nguyễn Phú Nghĩa & The function in the main AI Service and web application; a three-dialect audio set with transcripts; word and character error rates of each model \\
+    \hline
+    Expanding the AI agents & 8--13 & Trần Nguyễn Phú Nghĩa & Web research agent and data agent; results of the graph knowledge experiment compared with the current retrieval \\
+    \hline
+    Report & 14--15 & Whole team & Capstone project report and defense presentation \\
+    \hline
+    \caption{Owners and deliverables by direction}
+    \label{tab:capstone-work-packages}
+\end{longtable}
+}
+
+\paragraph{Milestones.} Each milestone ends with a verifiable result, as listed in Table~\ref{tab:capstone-milestones}. At each milestone, the team compares actual progress with the plan and adjusts the later work packages if needed.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{1.9cm}|p{1.2cm}|p{11.9cm}|}
+        \hline
+        \textbf{Milestone} & \textbf{Week} & \textbf{Completion criteria} \\
+        \hline
+        M1 & 2 & The specifications of trade matching, transportation, acceptance and settlement are agreed; voice input runs in the main AI Service \\
+        \hline
+        M2 & 6 & A transaction goes from a published lot to confirmation through all three mechanisms, with its data stored on the server \\
+        \hline
+        M3 & 10 & A transaction goes through its whole life cycle to settlement; changes appear in every party's interface without a page reload \\
+        \hline
+        M4 & 13 & The system runs in the cloud environment; the test cases have been run and severe defects fixed \\
+        \hline
+        M5 & 15 & The capstone report is submitted and defended \\
+        \hline
+    \end{tabular}
+    \caption{Milestones of the capstone project}
+    \label{tab:capstone-milestones}
+\end{table}
+
+\paragraph{Risks and contingencies.} Table~\ref{tab:capstone-risks} lists the main risks, most of which were observed during the evaluation in Chapter~\ref{sec:evaluation}, together with the team's contingency for each.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.6cm}|p{10.4cm}|}
+        \hline
+        \textbf{Risk} & \textbf{Contingency} \\
+        \hline
+        The business functions take more work than expected & Give priority to session-based order matching and to the main flow of each step; use week 14 as a buffer; graph knowledge is an experiment that can be postponed without affecting the milestones \\
+        \hline
+        Specifications change during implementation & Agree the specifications at milestone M1; record every later change and assess its impact before acting on it \\
+        \hline
+        The language model is overloaded or hits its request quota & Retry with backoff when the model reports overload; queue requests; prepare an alternative model from the model comparison \\
+        \hline
+        Recording voices from three regions takes a long time & Start recording in week 2, using questions from the existing evaluation set so that retrieval answers are already known \\
+        \hline
+        Cloud resources are not enough for the embedding and speech recognition models & Set up the environment from week 4 to measure the actual memory needs; size the machines from these measurements \\
+        \hline
+    \end{tabular}
+    \caption{Main risks and contingencies}
+    \label{tab:capstone-risks}
+\end{table}
