@@ -5,8 +5,7 @@
 \label{sec:system-architecture}
 % Nguồn: S2 farmora-backend, farmora-frontend, farmora-ai (README, compose.yml, các gói config/controller/service/repository,
 %        src/lib/api.ts, app/); docs/System Architecture/ (Component Diagram.drawio, Realtime Architecture.drawio).
-% Lược đồ thành phần (một bản tiếng Anh cho cả hai phiên bản) sinh bằng docs/report-diagrams/chapter5/gen_ch5_component.py;
-% logo lấy từ docs/report-diagrams/chapter5/logos/ (devicon, simple-icons, goong.io).
+% Lược đồ thành phần theo UML (một bản tiếng Anh cho cả hai phiên bản) sinh bằng docs/report-diagrams/chapter5/gen_ch5_component_uml.py.
 
 \paragraph{Lựa chọn kiến trúc}
 
@@ -67,66 +66,125 @@ Nhóm chọn kiến trúc nguyên khối phân lớp làm lõi của Farmora, t�
 
 \paragraph{Lược đồ thành phần}
 
-Hình~\ref{fig:component-diagram} là lược đồ thành phần (component diagram) của Farmora. Business Service được vẽ theo các tầng của mã nguồn, logo cho biết công nghệ của từng thành phần, và mỗi lời gọi đi kèm nội dung gửi đi và nội dung trả về.
+Hình~\ref{fig:component-diagram} là lược đồ thành phần (component diagram) của Farmora, vẽ theo ngôn ngữ mô hình hóa thống nhất (Unified Modeling Language, UML). Mỗi thành phần lớn chứa các thành phần con, là các dịch vụ bên trong nó. Các thành phần nối với nhau qua cổng (port) bằng đầu nối lắp ráp (assembly connector): bên cung cấp giữ giao diện cung cấp (provided interface), vẽ bằng vòng tròn; bên sử dụng giữ giao diện yêu cầu (required interface), vẽ bằng nửa vòng tròn. Lược đồ chỉ thể hiện vai trò của các thành phần, không gắn với công nghệ cụ thể.
 
-\begin{landscape}
-\begin{figure}[H]
+\begin{figure}[htb]
     \centering
-    \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{image/chapter5/component-diagram.png}
+    \includegraphics[width=0.78\textwidth]{image/chapter5/component-uml.pdf}
     \caption{Lược đồ thành phần của Farmora}
     \label{fig:component-diagram}
 \end{figure}
-\end{landscape}
 
-Chức năng của các thành phần như sau:
+Chức năng của các thành phần và dịch vụ bên trong như sau; công nghệ được chọn cho từng thành phần ghi trong ngoặc.
 \begin{itemize}
-    \item \textbf{Web Client} (React, TypeScript, Vite): giao diện web chạy trên trình duyệt.
+    \item \textbf{Web Client} (React): giao diện web chạy trên trình duyệt.
     \begin{itemize}
-        \item \textit{Auth}: đăng nhập, đăng xuất và lấy token từ Keycloak bằng thư viện keycloak-js.
-        \item \textit{ApiClient}: gửi yêu cầu REST kèm token tới Business Service và đọc lỗi trả về.
-        \item \textit{Screens}: các màn hình làm việc của nhà cung cấp, đơn vị thu mua, điều phối viên và quản trị viên.
-        \item \textit{ChatWidget}: khung trò chuyện với trợ lý AI; thực hiện trên trang các thao tác mà trợ lý trả về.
-        \item \textit{LiveMarketBoard}: hiển thị dữ liệu thị trường nhận qua kết nối SSE.
+        \item \textit{Public Pages}: trang giới thiệu và các trang dành cho khách.
+        \item \textit{Supplier Workspace}, \textit{Buyer Workspace}, \textit{Coordinator Workspace}, \textit{Admin Workspace}: khu vực làm việc lần lượt của nhà cung cấp, đơn vị thu mua, điều phối viên và quản trị viên.
+        \item \textit{Assistant Widget}: khung trợ lý AI; thực hiện trên trang các thao tác mà trợ lý trả về.
+        \item \textit{Auth Client}: đăng nhập, đăng xuất và giữ mã truy cập do Identity Provider cấp.
+        \item \textit{API Client}: gửi yêu cầu kèm mã truy cập tới Business Service và đọc lỗi trả về.
+        \item \textit{Stream Client}: mở luồng SSE tới Realtime Service để nhận dữ liệu cập nhật.
     \end{itemize}
-    \item \textbf{Identity Provider} (Keycloak): đăng ký, đăng nhập, khôi phục mật khẩu, cấp token và quản lý vai trò; tài khoản được lưu trong \textbf{Identity DB} (PostgreSQL).
-    \item \textbf{Business Service} (Spring Boot, Java): xử lý toàn bộ nghiệp vụ, chia theo tầng như trong mã nguồn.
+    \item \textbf{Identity Provider} (Keycloak): quản lý tài khoản và việc đăng nhập; Farmora không tự lưu mật khẩu.
     \begin{itemize}
-        \item \textit{Security}: kiểm tra token của mọi yêu cầu (SecurityConfig) và chuyển vai trò trong token thành quyền (KeycloakRoleConverter).
-        \item \textit{Controller}: nhận yêu cầu REST theo từng nhóm đường dẫn, kiểm tra dữ liệu đầu vào rồi gọi service; lỗi được trả về theo một định dạng chung (ApiExceptionHandler).
-        \item \textit{Service}: giữ quy tắc nghiệp vụ, chia theo chức năng:
-        \begin{itemize}\raggedright
-            \item Tài khoản: \mbox{UserService}, \mbox{KeycloakUserDirectory}.
-            \item Xác minh chủ thể: \mbox{SupplierVerificationService}, \mbox{BuyerVerificationService}, \mbox{CoordinatorVerificationService}, \mbox{ProductionAreaService}, \mbox{VerificationGateService}.
-            \item Nguồn cung: \mbox{ProductionPlanService}, \mbox{SupplyLotService}, \mbox{LotQuantityService}, \mbox{LotExpiryJob}.
-            \item Thị trường: \mbox{MarketService}.
-            \item Giao dịch: \mbox{ProcurementService}, \mbox{AuctionService}, \mbox{MatchingEngine}.
-            \item Hợp đồng: \mbox{TermSheetService}, \mbox{ContractService}.
-            \item Vận chuyển: \mbox{TransportationService}.
-            \item Nghiệm thu và đối soát: \mbox{DeliveryService}, \mbox{SettlementService}.
-            \item Điều phối vận hành: \mbox{CaseService}, \mbox{LogisticsDirectoryService}.
-            \item Liên lạc: \mbox{MessagingService}, \mbox{NotificationService}.
-            \item Quản trị: \mbox{CatalogService}, \mbox{ProductService}, \mbox{PlatformRuleService}, \mbox{SiteContentService}, \mbox{AnnouncementService}.
-            \item Trợ lý AI và địa chỉ: \mbox{AssistantService}, \mbox{AddressSearchService}.
-        \end{itemize}
-        \item \textit{Repository}: đọc ghi Business DB bằng Spring Data JPA và JDBC; Flyway quản lý phiên bản lược đồ cơ sở dữ liệu. Các lớp dữ liệu (domain) và đối tượng trao đổi (dto) được dùng chung giữa các tầng.
-        \item \textit{DocumentStorage}: lưu và đọc tệp bằng chứng trên Evidence Files.
-        \item \textit{OutboxRelay}: đọc các sự kiện đã ghi trong bảng outbox và phát vào Event Bus.
+        \item \textit{Authentication}: đăng nhập, đăng xuất và khôi phục mật khẩu.
+        \item \textit{Registration}: đăng ký tài khoản; người đăng ký chọn loại tài khoản nhà cung cấp hoặc đơn vị thu mua.
+        \item \textit{Role Assigner}: gán vai trò ứng với loại tài khoản đã chọn, một lần khi đăng ký.
+        \item \textit{Token Issuer}: cấp mã truy cập JWT và công bố tập khóa công khai (JSON Web Key Set, JWKS) để các thành phần khác kiểm tra chữ ký.
+        \item \textit{User Directory}: lưu tài khoản và vai trò của người dùng.
     \end{itemize}
-    \item \textbf{AI Service} (Python, FastAPI): trợ lý AI.
+    \item \textbf{Business Service} (Spring Boot): xử lý toàn bộ nghiệp vụ, kiểm tra mã truy cập của mọi yêu cầu và là thành phần duy nhất đọc ghi Business DB.
     \begin{itemize}
-        \item \textit{Ingest}: nạp tài liệu chính sách và quy tắc vận hành vào Knowledge Index.
-        \item \textit{Retrieval}: tìm các đoạn tri thức phù hợp với câu hỏi và vai trò của người dùng.
-        \item \textit{Agent}: gọi mô hình ngôn ngữ lớn, dùng Retrieval để trả lời và đề xuất thao tác trên trang.
+        \item \textit{Account}: thông tin tài khoản của người dùng, đọc từ Identity Provider.
+        \item \textit{Verification}: hồ sơ xác minh nhà cung cấp, vùng sản xuất và đơn vị thu mua, cùng việc thẩm định của điều phối viên.
+        \item \textit{Supply}: kế hoạch sản xuất, Supply Lot và việc giữ chỗ số lượng.
+        \item \textit{Market}: chợ nguồn cung, nơi đơn vị thu mua xem các lô hàng đã công bố.
+        \item \textit{Procurement}: nhu cầu thu mua và đề xuất của nhà cung cấp.
+        \item \textit{Auction}: phiên đấu giá và các giá đặt.
+        \item \textit{Matching}: lệnh mua, lệnh bán và các phiên khớp lệnh.
+        \item \textit{Contract}: Term Sheet và hợp đồng.
+        \item \textit{Transport}: kế hoạch vận chuyển, chuyến hàng và danh bạ đơn vị vận tải.
+        \item \textit{Acceptance}: nghiệm thu khi giao hàng và ghi nhận sai lệch.
+        \item \textit{Settlement}: đối soát và thanh toán.
+        \item \textit{Case Handling}: vụ việc phát sinh trong giao dịch, do điều phối viên xử lý.
+        \item \textit{Administration}: danh mục sản phẩm, quy tắc vận hành, nội dung trang và thông báo chung.
+        \item \textit{Notification}: thông báo gửi tới người dùng.
+        \item \textit{Assistant Gateway}: nhận câu hỏi từ khung trợ lý, áp dụng giới hạn tần suất rồi chuyển tới AI Service.
+        \item \textit{Event Publisher}: ghi sự kiện vào bảng outbox trong cùng giao dịch với dữ liệu, rồi phát vào Event Bus sau khi giao dịch được xác nhận.
+        \item \textit{Address Lookup}: lấy gợi ý địa chỉ từ Map Service.
+        \item \textit{Document Storage}: lưu và đọc tệp bằng chứng trên Object Storage.
     \end{itemize}
-    \item \textbf{Business DB} (PostgreSQL): dữ liệu nghiệp vụ của Farmora.
-    \item \textbf{Evidence Files} (MinIO): tệp bằng chứng như tài liệu xác minh và bằng chứng giao nhận.
-    \item \textbf{Knowledge Index} (Elasticsearch): chỉ mục từ khóa và vector của tri thức cho trợ lý AI.
-    \item \textbf{Event Bus} (Kafka): chuyển các sự kiện thị trường và giao dịch tới các tiến trình nhận.
-    \item \textbf{Projection Worker}: đọc sự kiện, ghi trạng thái mới nhất và phát tin trên Redis.
-    \item \textbf{Cache, Pub/Sub} (Redis): giữ trạng thái mới nhất và các kênh phát--nhận cho dữ liệu thời gian thực.
-    \item \textbf{Realtime Gateway}: giữ kết nối SSE với trình duyệt và đẩy dữ liệu mà người dùng được phép xem.
-    \item \textbf{LLM} (Google Gemini) và \textbf{Map Service} (Goong): dịch vụ bên ngoài, lần lượt sinh câu trả lời cho trợ lý và gợi ý địa chỉ.
+    \item \textbf{AI Service} (FastAPI): trợ lý AI.
+    \begin{itemize}
+        \item \textit{Chat}: trả lời câu hỏi kèm trích dẫn nguồn.
+        \item \textit{Page Agent}: đề xuất từng bước thao tác trên trang mà người dùng đang mở.
+        \item \textit{Retrieval}: truy xuất lai trên Knowledge Index, lọc theo vai trò của người dùng.
+        \item \textit{Ingestion}: nạp tài liệu chính sách và quy tắc vận hành vào Knowledge Index.
+        \item \textit{Transcription}: chuyển giọng nói của người dùng thành văn bản.
+    \end{itemize}
+    \item \textbf{Realtime Service}: đẩy dữ liệu thay đổi tới trình duyệt.
+    \begin{itemize}
+        \item \textit{Projection Worker}: đọc sự kiện từ Event Bus, ghi trạng thái mới nhất và phát tin trên State Cache.
+        \item \textit{Stream Gateway}: kiểm tra mã truy cập, giữ kết nối SSE và đẩy dữ liệu mà người dùng được phép xem.
+    \end{itemize}
+    \item \textbf{Kho dữ liệu}: Identity DB và Business DB (PostgreSQL) lần lượt lưu tài khoản và dữ liệu nghiệp vụ; Object Storage (MinIO) lưu tệp bằng chứng; Knowledge Index (Elasticsearch) là chỉ mục từ khóa và vector của tri thức; Event Bus (Kafka) chuyển sự kiện theo từng topic; State Cache (Redis) giữ trạng thái mới nhất và các kênh phát--nhận.
+    \item \textbf{Dịch vụ bên ngoài}: Mail Service gửi email cho Identity Provider qua giao thức SMTP (Simple Mail Transfer Protocol); Map Service (Goong) gợi ý địa chỉ; LLM Service (Google Gemini) sinh câu trả lời và lời gọi hàm cho trợ lý.
 \end{itemize}
+
+Bảng~\ref{tab:component-interfaces} liệt kê các giao diện trên lược đồ, kèm bên cung cấp, bên sử dụng và nội dung trao đổi.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6.7cm}|}
+    \hline
+    \textbf{Giao diện} & \textbf{Bên cung cấp} & \textbf{Bên sử dụng} & \textbf{Nội dung trao đổi} \\
+    \hline
+    \endfirsthead
+    \multicolumn{4}{l}{\textit{Các giao diện giữa các thành phần của Farmora (tiếp theo)}} \\
+    \hline
+    \textbf{Giao diện} & \textbf{Bên cung cấp} & \textbf{Bên sử dụng} & \textbf{Nội dung trao đổi} \\
+    \hline
+    \endhead
+    \caption{Các giao diện giữa các thành phần của Farmora}
+    \label{tab:component-interfaces}
+    \endlastfoot
+    SMTP & Mail Service & Identity Provider & Email khôi phục mật khẩu \\
+    \hline
+    SQL & Identity DB & Identity Provider & Truy vấn tài khoản, vai trò và phiên đăng nhập \\
+    \hline
+    OIDC Login & Identity Provider & Web Client & Đăng nhập theo OIDC kèm PKCE; trả về mã truy cập JWT \\
+    \hline
+    JWKS & Identity Provider & Business Service, Realtime Service & Khóa công khai để kiểm tra chữ ký của mã truy cập \\
+    \hline
+    User Admin API & Identity Provider & Business Service & Đọc danh sách tài khoản và vai trò; chỉ đọc \\
+    \hline
+    REST API & Business Service & Web Client & Yêu cầu nghiệp vụ kèm mã truy cập; trả về dữ liệu JSON \\
+    \hline
+    Site Rules API & Business Service & AI Service & Quy tắc vận hành đang áp dụng, được đọc khi nạp tri thức \\
+    \hline
+    Assistant API & AI Service & Business Service & Câu hỏi, vai trò và trang hiện tại; trả về câu trả lời có trích dẫn hoặc thao tác trên trang. Bản ghi âm; trả về văn bản \\
+    \hline
+    Places API & Map Service & Business Service & Từ khóa địa chỉ; trả về các gợi ý địa chỉ \\
+    \hline
+    LLM API & LLM Service & AI Service & Lời nhắc và khai báo hàm; trả về câu trả lời và lời gọi hàm \\
+    \hline
+    Search API & Knowledge Index & AI Service & Truy vấn lai và lập chỉ mục; trả về các đoạn tri thức \\
+    \hline
+    SQL & Business DB & Business Service & Truy vấn dữ liệu nghiệp vụ \\
+    \hline
+    Object API & Object Storage & Business Service & Ghi và đọc tệp bằng chứng \\
+    \hline
+    Event Publishing & Event Bus & Business Service & Sự kiện của các giao dịch đã được xác nhận \\
+    \hline
+    Event Subscription & Event Bus & Realtime Service & Sự kiện theo từng topic \\
+    \hline
+    State Access & State Cache & Realtime Service & Ghi và đọc trạng thái mới nhất; phát và đăng ký kênh phát--nhận \\
+    \hline
+    SSE Stream & Realtime Service & Web Client & Yêu cầu mở luồng kèm mã truy cập; trả về luồng sự kiện SSE \\
+    \hline
+\end{longtable}
+}
 
 \paragraph{Kiến trúc thời gian thực}
 

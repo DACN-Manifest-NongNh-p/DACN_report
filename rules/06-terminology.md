@@ -160,6 +160,10 @@ Source: the team's real-time architecture diagram; `farmora_docs/analysis/3.3`.
 | Bên phụ trách vận chuyển | Party in charge of transport |
 | Sơ đồ trang (sitemap) | Sitemap |
 | Lược đồ thành phần | Component diagram |
+| Thành phần con (trong lược đồ thành phần) | Nested component |
+| Cổng (trong lược đồ thành phần) | Port |
+| Giao diện cung cấp, giao diện yêu cầu | Provided interface, required interface |
+| Đầu nối lắp ráp | Assembly connector |
 | Kiến trúc nguyên khối phân lớp | Layered monolith |
 | Vi dịch vụ | Microservices |
 | Kiến trúc hướng sự kiện | Event-driven architecture |
