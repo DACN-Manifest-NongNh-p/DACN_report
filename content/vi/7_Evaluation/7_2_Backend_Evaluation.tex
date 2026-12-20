@@ -9,7 +9,7 @@
 % TODO: đo thời gian phản hồi của các API cần đăng nhập (/api/me, /api/admin/users) sau khi nạp tài khoản test
 %       vào Keycloak cục bộ (docker/keycloak/seed/).
 
-Phía back-end được đánh giá trên ba mặt: kiểm thử tự động, khả năng khởi tạo lược đồ cơ sở dữ liệu từ đầu, và thời gian phản hồi của API. Mọi phép đo được thực hiện ngày 07/12/2026 trên mã nguồn ở commit \texttt{f391c0f} của nhánh \texttt{dev}, trên một máy Apple M2 với 16~GB bộ nhớ, macOS 15.7.3, Java 21.0.8 và Maven 3.9.11.
+Phía back-end được đánh giá trên ba mặt: kiểm thử tự động, khả năng khởi tạo lược đồ cơ sở dữ liệu từ đầu, và thời gian phản hồi của API. Các phép đo được thực hiện trên máy Apple M2, 16~GB bộ nhớ, chạy macOS và Java~21.
 
 \subsubsection{Kiểm thử tự động}
 
@@ -17,27 +17,27 @@ Bộ kiểm thử của back-end gồm 44 ca kiểm thử trong chín lớp, ch�
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{|p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
         \hline
         \textbf{Lớp kiểm thử} & \textbf{Số ca} & \textbf{Nội dung} & \textbf{Kết quả} \\
         \hline
-        \texttt{UserControllerSecurityTest} & 5 & Ghi nhận người dùng khi đăng nhập; chỉ quản trị viên xem và đồng bộ danh sách người dùng & 5/5 đạt \\
+        \texttt{User\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 5 & Ghi nhận người dùng khi đăng nhập; chỉ quản trị viên xem và đồng bộ danh sách người dùng & 5/5 đạt \\
         \hline
-        \texttt{SiteControllerSecurityTest} & 4 & Ai cũng đọc được nội dung trang; chỉ quản trị viên đổi thông số vận hành & 4/4 đạt \\
+        \texttt{Site\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 4 & Ai cũng đọc được nội dung trang; chỉ quản trị viên đổi thông số vận hành & 4/4 đạt \\
         \hline
-        \texttt{AssistantControllerSecurityTest} & 4 & Chỉ người đã đăng nhập dùng được trợ lý; tin nhắn rỗng bị từ chối & 4/4 đạt \\
+        \texttt{Assistant\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 4 & Chỉ người đã đăng nhập dùng được trợ lý; tin nhắn rỗng bị từ chối & 4/4 đạt \\
         \hline
-        \texttt{PlatformRuleServiceTest} & 7 & Giá trị mặc định, lưu và khôi phục thông số; từ chối giá trị ngoài khoảng và các cặp giá trị mâu thuẫn & 7/7 đạt \\
+        \texttt{Platform\allowbreak{}Rule\allowbreak{}Service\allowbreak{}Test} & 7 & Giá trị mặc định, lưu và khôi phục thông số; từ chối giá trị ngoài khoảng và các cặp giá trị mâu thuẫn & 7/7 đạt \\
         \hline
-        \texttt{AssistantServiceTest} & 3 & Xác định vai trò có quyền cao nhất; báo lỗi khi dịch vụ AI không chạy; giới hạn số lượt & 3/3 đạt \\
+        \texttt{Assistant\allowbreak{}Service\allowbreak{}Test} & 3 & Xác định vai trò có quyền cao nhất; báo lỗi khi dịch vụ AI không chạy; giới hạn số lượt & 3/3 đạt \\
         \hline
-        \texttt{AnnouncementServiceTest} & 6 & Chỉ hiện thông báo trong khung thời gian; thời điểm kết thúc phải sau thời điểm bắt đầu; thông báo không tồn tại & 6/6 đạt \\
+        \texttt{Announcement\allowbreak{}Service\allowbreak{}Test} & 6 & Chỉ hiện thông báo trong khung thời gian; thời điểm kết thúc phải sau thời điểm bắt đầu; thông báo không tồn tại & 6/6 đạt \\
         \hline
-        \texttt{ProductServiceTest} & 4 & Từ chối tên trùng, không phân biệt chữ hoa; sản phẩm giữ được tên của chính mình khi sửa; sản phẩm được tắt chứ không xóa & 4/4 đạt \\
+        \texttt{Product\allowbreak{}Service\allowbreak{}Test} & 4 & Từ chối tên trùng, không phân biệt chữ hoa; sản phẩm giữ được tên của chính mình khi sửa; sản phẩm được tắt chứ không xóa & 4/4 đạt \\
         \hline
-        \texttt{SiteContentServiceTest} & 6 & Nội dung để trống thì quay về văn bản mặc định; từ chối khóa sai định dạng và nội dung quá dài & 6/6 đạt \\
+        \texttt{Site\allowbreak{}Content\allowbreak{}Service\allowbreak{}Test} & 6 & Nội dung để trống thì quay về văn bản mặc định; từ chối khóa sai định dạng và nội dung quá dài & 6/6 đạt \\
         \hline
-        \texttt{UserServiceTest} & 5 & Ghi nhận người dùng khi đăng nhập chỉ với vai trò của Farmora; cắt giá trị quá dài; đồng bộ tài khoản từ Keycloak & 5/5 đạt \\
+        \texttt{User\allowbreak{}Service\allowbreak{}Test} & 5 & Ghi nhận người dùng khi đăng nhập chỉ với vai trò của Farmora; cắt giá trị quá dài; đồng bộ tài khoản từ Keycloak & 5/5 đạt \\
         \hline
         \textbf{Tổng} & \textbf{44} & & \textbf{44/44 đạt} \\
         \hline

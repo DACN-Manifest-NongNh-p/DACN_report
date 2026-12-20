@@ -9,7 +9,7 @@
 % TODO: measure the response time of the authenticated APIs (/api/me, /api/admin/users) after importing the
 %       test accounts into the local Keycloak (docker/keycloak/seed/).
 
-The back-end is evaluated on three aspects: automated tests, the ability to build the database schema from scratch, and the response time of the API. All measurements were taken on 7 December 2026 on the source code at commit \texttt{f391c0f} of the \texttt{dev} branch, on an Apple M2 machine with 16~GB of memory, macOS 15.7.3, Java 21.0.8 and Maven 3.9.11.
+The back-end is evaluated on three aspects: automated tests, the ability to build the database schema from scratch, and the response time of the API. The measurements were taken on an Apple M2 machine with 16~GB of memory, running macOS and Java~21.
 
 \subsubsection{Automated tests}
 
@@ -17,27 +17,27 @@ The back-end test suite has 44 test cases in nine classes, run with \texttt{mvn 
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{|p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
         \hline
         \textbf{Test class} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
         \hline
-        \texttt{UserControllerSecurityTest} & 5 & Records users at sign-in; only admins list and synchronize users & 5/5 pass \\
+        \texttt{User\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 5 & Records users at sign-in; only admins list and synchronize users & 5/5 pass \\
         \hline
-        \texttt{SiteControllerSecurityTest} & 4 & Anyone can read the site content; only admins change the operating parameters & 4/4 pass \\
+        \texttt{Site\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 4 & Anyone can read the site content; only admins change the operating parameters & 4/4 pass \\
         \hline
-        \texttt{AssistantControllerSecurityTest} & 4 & Only signed-in users can use the assistant; empty messages are rejected & 4/4 pass \\
+        \texttt{Assistant\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 4 & Only signed-in users can use the assistant; empty messages are rejected & 4/4 pass \\
         \hline
-        \texttt{PlatformRuleServiceTest} & 7 & Default values, storing and restoring parameters; rejects out-of-range values and conflicting pairs of values & 7/7 pass \\
+        \texttt{Platform\allowbreak{}Rule\allowbreak{}Service\allowbreak{}Test} & 7 & Default values, storing and restoring parameters; rejects out-of-range values and conflicting pairs of values & 7/7 pass \\
         \hline
-        \texttt{AssistantServiceTest} & 3 & Picks the highest-privilege role; reports an unavailable AI service; limits the number of turns & 3/3 pass \\
+        \texttt{Assistant\allowbreak{}Service\allowbreak{}Test} & 3 & Picks the highest-privilege role; reports an unavailable AI service; limits the number of turns & 3/3 pass \\
         \hline
-        \texttt{AnnouncementServiceTest} & 6 & Shows announcements only inside their time window; the end must come after the start; missing announcements & 6/6 pass \\
+        \texttt{Announcement\allowbreak{}Service\allowbreak{}Test} & 6 & Shows announcements only inside their time window; the end must come after the start; missing announcements & 6/6 pass \\
         \hline
-        \texttt{ProductServiceTest} & 4 & Rejects duplicate names whatever their case; a product may keep its own name when edited; products are switched off, not deleted & 4/4 pass \\
+        \texttt{Product\allowbreak{}Service\allowbreak{}Test} & 4 & Rejects duplicate names whatever their case; a product may keep its own name when edited; products are switched off, not deleted & 4/4 pass \\
         \hline
-        \texttt{SiteContentServiceTest} & 6 & An empty value brings back the default text; rejects malformed keys and text that is too long & 6/6 pass \\
+        \texttt{Site\allowbreak{}Content\allowbreak{}Service\allowbreak{}Test} & 6 & An empty value brings back the default text; rejects malformed keys and text that is too long & 6/6 pass \\
         \hline
-        \texttt{UserServiceTest} & 5 & Records a signed-in user with only the Farmora roles; clips values that are too long; synchronizes accounts from Keycloak & 5/5 pass \\
+        \texttt{User\allowbreak{}Service\allowbreak{}Test} & 5 & Records a signed-in user with only the Farmora roles; clips values that are too long; synchronizes accounts from Keycloak & 5/5 pass \\
         \hline
         \textbf{Total} & \textbf{44} & & \textbf{44/44 pass} \\
         \hline

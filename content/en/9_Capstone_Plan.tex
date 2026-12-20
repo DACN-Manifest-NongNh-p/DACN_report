@@ -16,14 +16,15 @@ The capstone project lasts 15 weeks and builds directly on the results of the sp
 
 \paragraph{Planning principles.} The order of the work packages follows their dependencies. The server-side business functions come first, because real-time updates, the data agent and end-to-end tests all need real transaction data; among the three trading mechanisms, session-based order matching is the main channel and is therefore given priority. Work that does not depend on the business functions, namely the evaluation of the AI assistant and voice input, runs in parallel from the start. The cloud environment is set up early, while the system is still small, so that deployment problems surface before the integration phase. Testing runs continuously instead of being left to the end. Week 14 is kept free as a buffer, and week 15 is reserved for completing the report and preparing the defense.
 
-\paragraph{Schedule.} Figure~\ref{fig:capstone-gantt} shows the weekly schedule of the work packages, grouped by the seven directions, together with five milestones; arrows show the main dependencies. Table~\ref{tab:capstone-work-packages} gives the owner and the deliverables of each direction.
+\paragraph{Schedule.} Figure~\ref{fig:capstone-gantt} shows the weekly schedule of the work packages, grouped by the seven directions, together with five milestones; arrows show the main dependencies. The owners of each work package are given in parentheses after its name (Tiến: Huỳnh Minh Tiến; Nghĩa: Trần Nguyễn Phú Nghĩa; Quỳnh: Nguyễn Ngọc Trúc Quỳnh). Table~\ref{tab:capstone-work-packages} gives the owner and the deliverables of each direction.
 
 \begin{figure}[H]
     \centering
+    \newcommand{\ganttowner}[1]{\textcolor{blue!60!black}{\itshape(#1)}}%
     \resizebox{\textwidth}{!}{%
     \begin{ganttchart}[
         hgrid, vgrid,
-        x unit=0.62cm, y unit title=0.55cm, y unit chart=0.52cm,
+        x unit=0.55cm, y unit title=0.55cm, y unit chart=0.52cm,
         title height=1, title label font=\footnotesize,
         bar height=0.5, bar top shift=0.25,
         bar/.append style={fill=green!20, draw=green!40!black},
@@ -39,32 +40,32 @@ The capstone project lasts 15 weeks and builds directly on the results of the sp
         \gantttitle{Week}{15} \\
         \gantttitlelist{1,...,15}{1} \\
         \ganttgroup{Business functions}{1}{10} \\
-        \ganttbar{Remaining specifications}{1}{2} \\
-        \ganttbar[name=trade]{Three trading mechanisms}{2}{6} \\
-        \ganttbar[name=post]{Post-trade steps}{6}{10} \\
-        \ganttbar{UI connected to the API, MinIO}{3}{10} \\
-        \ganttgroup{Real-time updates}{7}{11} \\
-        \ganttbar[name=events]{Event flow to the browser}{7}{10} \\
-        \ganttbar{Reconnection and event replay}{10}{11} \\
-        \ganttgroup{Testing}{3}{14} \\
-        \ganttbar{Unit and integration tests, CI}{3}{14} \\
-        \ganttbar{Running the designed test cases}{11}{13} \\
-        \ganttgroup{Cloud deployment}{4}{13} \\
-        \ganttbar{Cloud environment, CI/CD}{4}{5} \\
-        \ganttbar{Full infrastructure, production Keycloak}{12}{13} \\
-        \ganttgroup{Improving the AI assistant}{2}{8} \\
-        \ganttbar{Comparing language models}{2}{5} \\
-        \ganttbar{Evaluation on real questions}{6}{8} \\
+        \ganttbar{Remaining specifications \ganttowner{Tiến, Quỳnh}}{1}{2} \\
+        \ganttbar[name=trade]{Three trading mechanisms \ganttowner{Tiến, Quỳnh}}{2}{6} \\
+        \ganttbar[name=post]{Post-trade steps \ganttowner{Tiến, Quỳnh}}{6}{10} \\
+        \ganttbar{UI connected to the API, MinIO \ganttowner{Tiến, Quỳnh}}{3}{10} \\
         \ganttgroup{Voice input}{1}{6} \\
-        \ganttbar{Moving it into the main AI Service}{1}{2} \\
-        \ganttbar{Recording three dialects, WER/CER}{2}{4} \\
-        \ganttbar{Comparing Whisper and PhoWhisper}{4}{6} \\
+        \ganttbar{Moving it into the main AI Service \ganttowner{Nghĩa}}{1}{2} \\
+        \ganttbar{Recording three dialects, WER/CER \ganttowner{Nghĩa}}{2}{4} \\
+        \ganttbar{Comparing Whisper and PhoWhisper \ganttowner{Nghĩa}}{4}{6} \\
+        \ganttgroup{Improving the AI assistant}{2}{8} \\
+        \ganttbar{Comparing language models \ganttowner{Nghĩa}}{2}{5} \\
+        \ganttbar{Evaluation on real questions \ganttowner{Nghĩa}}{6}{8} \\
+        \ganttgroup{Testing}{3}{14} \\
+        \ganttbar{Unit and integration tests, CI \ganttowner{Tiến, Quỳnh}}{3}{14} \\
+        \ganttbar{Running the designed test cases \ganttowner{Tiến, Quỳnh}}{11}{13} \\
+        \ganttgroup{Cloud deployment}{4}{13} \\
+        \ganttbar{Cloud environment, CI/CD \ganttowner{Tiến}}{4}{5} \\
+        \ganttbar{Full infrastructure, production Keycloak \ganttowner{Tiến, Quỳnh}}{12}{13} \\
+        \ganttgroup{Real-time updates}{7}{11} \\
+        \ganttbar[name=events]{Event flow to the browser \ganttowner{Nghĩa}}{7}{10} \\
+        \ganttbar{Reconnection and event replay \ganttowner{Nghĩa}}{10}{11} \\
         \ganttgroup{Expanding the AI agents}{8}{13} \\
-        \ganttbar{Web research agent}{8}{10} \\
-        \ganttbar[name=data]{Data agent}{11}{12} \\
-        \ganttbar{Graph knowledge (experimental)}{11}{13} \\
+        \ganttbar{Web research agent \ganttowner{Nghĩa}}{8}{10} \\
+        \ganttbar[name=data]{Data agent \ganttowner{Nghĩa}}{11}{12} \\
+        \ganttbar{Graph knowledge (experimental) \ganttowner{Nghĩa}}{11}{13} \\
         \ganttgroup{Report}{14}{15} \\
-        \ganttbar{Buffer, completing the report}{14}{15} \\
+        \ganttbar{Buffer, completing the report \ganttowner{All members}}{14}{15} \\
         \ganttmilestone{Milestones M1--M5}{2} \ganttmilestone{}{6} \ganttmilestone{}{10} \ganttmilestone{}{13} \ganttmilestone{}{15}
         \ganttlink{trade}{post}
         \ganttlink{trade}{events}
@@ -84,15 +85,15 @@ The capstone project lasts 15 weeks and builds directly on the results of the sp
     \endhead
     Business functions & 1--10 & Huỳnh Minh Tiến (server), Nguyễn Ngọc Trúc Quỳnh (interface) & Remaining requirement specifications; server-backed API and interface for the three trading mechanisms and the post-trade steps; documents and evidence stored in MinIO \\
     \hline
-    Real-time updates & 7--11 & Trần Nguyễn Phú Nghĩa & Event flow from the Business Service through Kafka and Redis to the browser; reconnection with event replay; measured latency and recovery time \\
+    Voice input & 1--6 & Trần Nguyễn Phú Nghĩa & The function in the main AI Service and web application; a three-dialect audio set with transcripts; word and character error rates of each model \\
+    \hline
+    Improving the AI assistant & 2--8 & Trần Nguyễn Phú Nghĩa & Comparison table of language models; evaluation results on questions collected from real users, with repeated runs \\
     \hline
     Testing & 3--14 & Huỳnh Minh Tiến, Nguyễn Ngọc Trúc Quỳnh (interface) & Unit and integration tests run automatically on every push; tests of the user interface components; results of the designed test cases checked against the acceptance criteria \\
     \hline
     Cloud deployment & 4--13 & Huỳnh Minh Tiến, Nguyễn Ngọc Trúc Quỳnh (Keycloak) & Cloud environment with a domain name and HTTPS; Keycloak in production mode with email verification; automated build and deployment; daily database backups \\
     \hline
-    Improving the AI assistant & 2--8 & Trần Nguyễn Phú Nghĩa & Comparison table of language models; evaluation results on questions collected from real users, with repeated runs \\
-    \hline
-    Voice input & 1--6 & Trần Nguyễn Phú Nghĩa & The function in the main AI Service and web application; a three-dialect audio set with transcripts; word and character error rates of each model \\
+    Real-time updates & 7--11 & Trần Nguyễn Phú Nghĩa & Event flow from the Business Service through Kafka and Redis to the browser; reconnection with event replay; measured latency and recovery time \\
     \hline
     Expanding the AI agents & 8--13 & Trần Nguyễn Phú Nghĩa & Web research agent and data agent; results of the graph knowledge experiment compared with the current retrieval \\
     \hline

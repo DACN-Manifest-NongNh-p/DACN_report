@@ -16,14 +16,15 @@
 
 \paragraph{Nguyên tắc lập kế hoạch.} Thứ tự các gói việc được xác định theo quan hệ phụ thuộc giữa chúng. Các chức năng nghiệp vụ phía máy chủ được làm trước, vì cập nhật thời gian thực, tác tử dữ liệu và kiểm thử đầu-cuối đều cần dữ liệu giao dịch thật; trong ba cơ chế giao dịch, khớp lệnh theo phiên là kênh chính nên được ưu tiên. Những việc không phụ thuộc vào nghiệp vụ, gồm đánh giá trợ lý AI và nhập liệu bằng giọng nói, được làm song song ngay từ đầu. Môi trường đám mây được dựng sớm, khi hệ thống còn nhỏ, để các vấn đề triển khai lộ ra trước giai đoạn tích hợp. Kiểm thử chạy liên tục trong suốt quá trình thay vì dồn về cuối. Tuần 14 được để trống làm thời gian dự phòng, và tuần 15 dành cho việc hoàn thiện báo cáo và chuẩn bị bảo vệ.
 
-\paragraph{Tiến độ.} Hình~\ref{fig:capstone-gantt} trình bày tiến độ theo tuần của các gói việc, nhóm theo bảy hướng phát triển, cùng năm mốc kiểm soát; mũi tên thể hiện các phụ thuộc chính. Bảng~\ref{tab:capstone-work-packages} ghi người phụ trách và sản phẩm bàn giao của từng hướng.
+\paragraph{Tiến độ.} Hình~\ref{fig:capstone-gantt} trình bày tiến độ theo tuần của các gói việc, nhóm theo bảy hướng phát triển, cùng năm mốc kiểm soát; mũi tên thể hiện các phụ thuộc chính. Người phụ trách từng gói việc ghi trong ngoặc sau tên gói (Tiến: Huỳnh Minh Tiến; Nghĩa: Trần Nguyễn Phú Nghĩa; Quỳnh: Nguyễn Ngọc Trúc Quỳnh). Bảng~\ref{tab:capstone-work-packages} ghi người phụ trách và sản phẩm bàn giao của từng hướng.
 
 \begin{figure}[H]
     \centering
+    \newcommand{\ganttowner}[1]{\textcolor{blue!60!black}{\itshape(#1)}}%
     \resizebox{\textwidth}{!}{%
     \begin{ganttchart}[
         hgrid, vgrid,
-        x unit=0.62cm, y unit title=0.55cm, y unit chart=0.52cm,
+        x unit=0.55cm, y unit title=0.55cm, y unit chart=0.52cm,
         title height=1, title label font=\footnotesize,
         bar height=0.5, bar top shift=0.25,
         bar/.append style={fill=green!20, draw=green!40!black},
@@ -39,32 +40,32 @@
         \gantttitle{Tuần}{15} \\
         \gantttitlelist{1,...,15}{1} \\
         \ganttgroup{Hoàn thiện nghiệp vụ}{1}{10} \\
-        \ganttbar{Đặc tả yêu cầu còn thiếu}{1}{2} \\
-        \ganttbar[name=trade]{Ba cơ chế giao dịch}{2}{6} \\
-        \ganttbar[name=post]{Các bước sau giao dịch}{6}{10} \\
-        \ganttbar{Nối giao diện với API, MinIO}{3}{10} \\
-        \ganttgroup{Cập nhật thời gian thực}{7}{11} \\
-        \ganttbar[name=events]{Luồng sự kiện tới trình duyệt}{7}{10} \\
-        \ganttbar{Nối lại và phát lại sự kiện}{10}{11} \\
-        \ganttgroup{Kiểm thử}{3}{14} \\
-        \ganttbar{Kiểm thử đơn vị, tích hợp, CI}{3}{14} \\
-        \ganttbar{Chạy bộ test case đã thiết kế}{11}{13} \\
-        \ganttgroup{Triển khai lên đám mây}{4}{13} \\
-        \ganttbar{Môi trường đám mây, CI/CD}{4}{5} \\
-        \ganttbar{Hạ tầng đầy đủ, Keycloak thật}{12}{13} \\
-        \ganttgroup{Nâng chất lượng trợ lý AI}{2}{8} \\
-        \ganttbar{So sánh mô hình ngôn ngữ}{2}{5} \\
-        \ganttbar{Đánh giá với câu hỏi thật}{6}{8} \\
+        \ganttbar{Đặc tả yêu cầu còn thiếu \ganttowner{Tiến, Quỳnh}}{1}{2} \\
+        \ganttbar[name=trade]{Ba cơ chế giao dịch \ganttowner{Tiến, Quỳnh}}{2}{6} \\
+        \ganttbar[name=post]{Các bước sau giao dịch \ganttowner{Tiến, Quỳnh}}{6}{10} \\
+        \ganttbar{Nối giao diện với API, MinIO \ganttowner{Tiến, Quỳnh}}{3}{10} \\
         \ganttgroup{Nhập liệu bằng giọng nói}{1}{6} \\
-        \ganttbar{Đưa vào AI Service chính}{1}{2} \\
-        \ganttbar{Thu âm ba miền, đo WER/CER}{2}{4} \\
-        \ganttbar{So sánh Whisper, PhoWhisper}{4}{6} \\
+        \ganttbar{Đưa vào AI Service chính \ganttowner{Nghĩa}}{1}{2} \\
+        \ganttbar{Thu âm ba miền, đo WER/CER \ganttowner{Nghĩa}}{2}{4} \\
+        \ganttbar{So sánh Whisper, PhoWhisper \ganttowner{Nghĩa}}{4}{6} \\
+        \ganttgroup{Nâng chất lượng trợ lý AI}{2}{8} \\
+        \ganttbar{So sánh mô hình ngôn ngữ \ganttowner{Nghĩa}}{2}{5} \\
+        \ganttbar{Đánh giá với câu hỏi thật \ganttowner{Nghĩa}}{6}{8} \\
+        \ganttgroup{Kiểm thử}{3}{14} \\
+        \ganttbar{Kiểm thử đơn vị, tích hợp, CI \ganttowner{Tiến, Quỳnh}}{3}{14} \\
+        \ganttbar{Chạy bộ test case đã thiết kế \ganttowner{Tiến, Quỳnh}}{11}{13} \\
+        \ganttgroup{Triển khai lên đám mây}{4}{13} \\
+        \ganttbar{Môi trường đám mây, CI/CD \ganttowner{Tiến}}{4}{5} \\
+        \ganttbar{Hạ tầng đầy đủ, Keycloak thật \ganttowner{Tiến, Quỳnh}}{12}{13} \\
+        \ganttgroup{Cập nhật thời gian thực}{7}{11} \\
+        \ganttbar[name=events]{Luồng sự kiện tới trình duyệt \ganttowner{Nghĩa}}{7}{10} \\
+        \ganttbar{Nối lại và phát lại sự kiện \ganttowner{Nghĩa}}{10}{11} \\
         \ganttgroup{Mở rộng tác tử AI}{8}{13} \\
-        \ganttbar{Tác tử tra cứu web}{8}{10} \\
-        \ganttbar[name=data]{Tác tử dữ liệu}{11}{12} \\
-        \ganttbar{Tri thức dạng đồ thị (thử nghiệm)}{11}{13} \\
+        \ganttbar{Tác tử tra cứu web \ganttowner{Nghĩa}}{8}{10} \\
+        \ganttbar[name=data]{Tác tử dữ liệu \ganttowner{Nghĩa}}{11}{12} \\
+        \ganttbar{Tri thức dạng đồ thị (thử nghiệm) \ganttowner{Nghĩa}}{11}{13} \\
         \ganttgroup{Báo cáo}{14}{15} \\
-        \ganttbar{Dự phòng, hoàn thiện báo cáo}{14}{15} \\
+        \ganttbar{Dự phòng, hoàn thiện báo cáo \ganttowner{Cả nhóm}}{14}{15} \\
         \ganttmilestone{Mốc M1--M5}{2} \ganttmilestone{}{6} \ganttmilestone{}{10} \ganttmilestone{}{13} \ganttmilestone{}{15}
         \ganttlink{trade}{post}
         \ganttlink{trade}{events}
@@ -84,15 +85,15 @@
     \endhead
     Hoàn thiện nghiệp vụ & 1--10 & Huỳnh Minh Tiến (máy chủ), Nguyễn Ngọc Trúc Quỳnh (giao diện) & Đặc tả yêu cầu còn thiếu; API và giao diện chạy với máy chủ cho ba cơ chế giao dịch và các bước sau giao dịch; giấy tờ và bằng chứng lưu trên MinIO \\
     \hline
-    Cập nhật thời gian thực & 7--11 & Trần Nguyễn Phú Nghĩa & Luồng sự kiện từ Business Service qua Kafka và Redis tới trình duyệt; cơ chế nối lại có phát lại sự kiện; số đo độ trễ và thời gian khôi phục \\
+    Nhập liệu bằng giọng nói & 1--6 & Trần Nguyễn Phú Nghĩa & Chức năng trong AI Service và ứng dụng web chính; tập âm thanh ba miền có bản chép lời; tỷ lệ lỗi theo từ và theo ký tự của từng mô hình \\
+    \hline
+    Nâng chất lượng trợ lý AI & 2--8 & Trần Nguyễn Phú Nghĩa & Bảng so sánh các mô hình ngôn ngữ; kết quả đánh giá trên bộ câu hỏi thu từ người dùng thật, chạy lặp nhiều lần \\
     \hline
     Kiểm thử & 3--14 & Huỳnh Minh Tiến, Nguyễn Ngọc Trúc Quỳnh (giao diện) & Kiểm thử đơn vị và tích hợp chạy tự động mỗi khi đẩy mã; kiểm thử các thành phần giao diện; kết quả chạy bộ test case đối chiếu với tiêu chí nghiệm thu \\
     \hline
     Triển khai lên đám mây & 4--13 & Huỳnh Minh Tiến, Nguyễn Ngọc Trúc Quỳnh (Keycloak) & Môi trường đám mây có tên miền và HTTPS; Keycloak chạy ở chế độ triển khai với thư xác thực email; quy trình dựng và triển khai tự động; sao lưu cơ sở dữ liệu hằng ngày \\
     \hline
-    Nâng chất lượng trợ lý AI & 2--8 & Trần Nguyễn Phú Nghĩa & Bảng so sánh các mô hình ngôn ngữ; kết quả đánh giá trên bộ câu hỏi thu từ người dùng thật, chạy lặp nhiều lần \\
-    \hline
-    Nhập liệu bằng giọng nói & 1--6 & Trần Nguyễn Phú Nghĩa & Chức năng trong AI Service và ứng dụng web chính; tập âm thanh ba miền có bản chép lời; tỷ lệ lỗi theo từ và theo ký tự của từng mô hình \\
+    Cập nhật thời gian thực & 7--11 & Trần Nguyễn Phú Nghĩa & Luồng sự kiện từ Business Service qua Kafka và Redis tới trình duyệt; cơ chế nối lại có phát lại sự kiện; số đo độ trễ và thời gian khôi phục \\
     \hline
     Mở rộng tác tử AI & 8--13 & Trần Nguyễn Phú Nghĩa & Tác tử tra cứu web và tác tử dữ liệu; kết quả thử nghiệm tri thức dạng đồ thị so với truy xuất hiện tại \\
     \hline

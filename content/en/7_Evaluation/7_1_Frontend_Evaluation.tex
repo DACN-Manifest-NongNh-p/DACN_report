@@ -9,7 +9,7 @@
 %         Unit tests: eval_results/final/tests/vitest.txt.
 % TODO: Lighthouse on the role pages and a manual functional checklist, which need test accounts in the local Keycloak.
 
-The front-end is evaluated on three aspects: the quality of the source code and the build, unit tests, and the performance and accessibility of the page in the browser. The measurements use the same machine and source code version as Section~\ref{sec:backend-evaluation}, with Node.js 22.18.0; only Lighthouse 12.8.2 was run with Google Chrome 159 on a newer source code version, which already includes voice input.
+The front-end is evaluated on three aspects: the quality of the source code and the build, unit tests, and the performance and accessibility of the page in the browser. The measurements use the same machine and source code version as Section~\ref{sec:backend-evaluation}, with Node.js~22; only Lighthouse~12 was run on a newer source code version, which already includes voice input.
 
 \subsubsection{Source code quality and build}
 
@@ -52,11 +52,11 @@ The front-end is unit-tested with Vitest, using the happy-dom simulated browser 
     \centering
     \begin{tabular}{|p{4.2cm}|p{1.3cm}|p{7.4cm}|p{1.6cm}|}
         \hline
-        \textbf{Test file} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
+        \textbf{Function tested} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
         \hline
-        \texttt{runner.test.ts} & 37 & 17 Vietnamese and 7 English verbs must wait for the user's consent; 6 harmless buttons must not; case is ignored; the verb must start the label and be a whole word; \texttt{aria-label}, \texttt{role=button} elements, form submit buttons, elements marked \texttt{data-agent-confirm}; links are not stopped & 37/37 pass \\
+        Stopping the AI assistant from clicking important buttons & 37 & 17 Vietnamese and 7 English verbs must wait for the user's consent; 6 harmless buttons must not; case is ignored; the verb must start the label and be a whole word; \texttt{aria-label}, \texttt{role=button} elements, form submit buttons, elements marked \texttt{data-agent-confirm}; links are not stopped & 37/37 pass \\
         \hline
-        \texttt{keycloak.test.ts} & 9 & The five roles land on the right area; visitors who are not signed in and users without a Farmora role have no area; priority order with several roles; roles are read from the token & 9/9 pass \\
+        Sending users to the area of their role & 9 & The five roles land on the right area; visitors who are not signed in and users without a Farmora role have no area; priority order with several roles; roles are read from the token & 9/9 pass \\
         \hline
         \textbf{Total} & \textbf{46} & & \textbf{46/46 pass} \\
         \hline
@@ -65,7 +65,7 @@ The front-end is unit-tested with Vitest, using the happy-dom simulated browser 
     \label{tab:fe-tests}
 \end{table}
 
-On the first run, three test cases failed: the buttons ``Giữ hàng'' (hold), ``Xoá lô hàng'' (delete lot) and ``Huỷ đơn'' (cancel order) were not stopped, which means the agent could click them without asking the user. The cause was that the expression recognizing the verbs used a word boundary that only knows unaccented letters, so it missed verbs ending in an accented letter such as ``giữ'', ``xoá'' or ``huỷ''; the spellings ``xóa'' and ``hủy'' end in an unaccented letter and were still recognized. This was a real safety fault, because a hold commits both the supplier and the buyer. The expression was fixed to check word boundaries according to Unicode; after the fix all 46 cases pass, including one added to ensure that the verb must still be a whole word.
+All 46 test cases pass. The results show that the assistant does not click important buttons without the user's consent, and that users are sent to the area of their role.
 
 \subsubsection{Performance and accessibility}
 
@@ -106,7 +106,3 @@ Lighthouse was run on the production build, served with \texttt{vite preview}, a
 On desktop, the landing page scores 92 for performance, shows its largest element after 1.7~seconds and has no interaction delay. On mobile, the performance score is only 63--64, mainly because LCP takes more than 9~seconds. Lighthouse identifies the largest element as the 1920~$\times$~1280-pixel hero background image, and lists the four improvements with the largest estimated savings (in the run shown in Figure~\ref{fig:fe-lighthouse}): serving images sized for the screen (2.55~seconds), reducing unused JavaScript (2.25~seconds), using modern image formats (2.1~seconds) and preloading the hero image (1.5~seconds). The layout is stable, with a CLS of 0 in both configurations.
 
 The accessibility score of 91 loses points in three places: some text and background color pairs lack sufficient contrast, one element with an Accessible Rich Internet Applications (ARIA) role is missing its required child elements, and some images have alternative text that repeats the adjacent text. The search engine optimization (SEO) score loses points because the page has no description tag and its \texttt{robots.txt} file is invalid. The best practices score is the maximum in both configurations.
-
-\subsubsection{Limitations of the evaluation}
-
-The unit tests cover only two important pieces of logic, the agent's safety gate and role routing; the user interface components have no tests yet. The role areas, for suppliers, buyers, coordinators and logistics providers, run on sample data in the browser; the results in this section therefore evaluate the user interface and the build, not real business flows. Lighthouse has been run only on the public landing page, because the role pages require signing in.

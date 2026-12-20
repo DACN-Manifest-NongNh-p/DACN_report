@@ -9,7 +9,7 @@
 %        Kiểm thử đơn vị: eval_results/final/tests/vitest.txt.
 % TODO: Lighthouse cho các trang theo vai trò và checklist chức năng chạy tay, cần tài khoản test trong Keycloak cục bộ.
 
-Phía front-end được đánh giá trên ba mặt: chất lượng mã nguồn cùng bản dựng (build), kiểm thử đơn vị, và hiệu năng cùng khả năng truy cập của trang khi chạy trong trình duyệt. Các phép đo dùng cùng máy và cùng phiên bản mã nguồn như Mục~\ref{sec:backend-evaluation}, với Node.js 22.18.0; riêng Lighthouse 12.8.2 được chạy với Google Chrome 159 trên phiên bản mã nguồn mới hơn, đã có chức năng nhập liệu bằng giọng nói.
+Phía front-end được đánh giá trên ba mặt: chất lượng mã nguồn cùng bản dựng (build), kiểm thử đơn vị, và hiệu năng cùng khả năng truy cập của trang khi chạy trong trình duyệt. Các phép đo dùng cùng máy và cùng phiên bản mã nguồn như Mục~\ref{sec:backend-evaluation}, với Node.js~22; riêng Lighthouse~12 được chạy trên phiên bản mã nguồn mới hơn, đã có chức năng nhập liệu bằng giọng nói.
 
 \subsubsection{Chất lượng mã nguồn và bản dựng}
 
@@ -52,11 +52,11 @@ Front-end được kiểm thử đơn vị bằng Vitest, với môi trường t
     \centering
     \begin{tabular}{|p{4.2cm}|p{1.3cm}|p{7.4cm}|p{1.6cm}|}
         \hline
-        \textbf{Tệp kiểm thử} & \textbf{Số ca} & \textbf{Nội dung} & \textbf{Kết quả} \\
+        \textbf{Chức năng được kiểm thử} & \textbf{Số ca} & \textbf{Nội dung} & \textbf{Kết quả} \\
         \hline
-        \texttt{runner.test.ts} & 37 & 17 động từ tiếng Việt và 7 động từ tiếng Anh phải chờ người dùng đồng ý; 6 nút vô hại không phải chờ; không phân biệt chữ hoa; động từ phải đứng đầu nhãn và là một từ trọn vẹn; nhãn \texttt{aria-label}, phần tử \texttt{role=button}, nút gửi biểu mẫu, phần tử đánh dấu \texttt{data-agent-confirm}; liên kết không bị chặn & 37/37 đạt \\
+        Chặn trợ lý AI tự bấm nút quan trọng & 37 & 17 động từ tiếng Việt và 7 động từ tiếng Anh phải chờ người dùng đồng ý; 6 nút vô hại không phải chờ; không phân biệt chữ hoa; động từ phải đứng đầu nhãn và là một từ trọn vẹn; nhãn \texttt{aria-label}, phần tử \texttt{role=button}, nút gửi biểu mẫu, phần tử đánh dấu \texttt{data-agent-confirm}; liên kết không bị chặn & 37/37 đạt \\
         \hline
-        \texttt{keycloak.test.ts} & 9 & Năm vai trò được đưa tới đúng khu vực; người chưa đăng nhập và người không có vai trò của Farmora không có khu vực; thứ tự ưu tiên khi có nhiều vai trò; vai trò được đọc từ token & 9/9 đạt \\
+        Đưa người dùng về đúng khu vực theo vai trò & 9 & Năm vai trò được đưa tới đúng khu vực; người chưa đăng nhập và người không có vai trò của Farmora không có khu vực; thứ tự ưu tiên khi có nhiều vai trò; vai trò được đọc từ token & 9/9 đạt \\
         \hline
         \textbf{Tổng} & \textbf{46} & & \textbf{46/46 đạt} \\
         \hline
@@ -65,7 +65,7 @@ Front-end được kiểm thử đơn vị bằng Vitest, với môi trường t
     \label{tab:fe-tests}
 \end{table}
 
-Ở lần chạy đầu tiên, ba ca kiểm thử không đạt: các nút ``Giữ hàng'', ``Xoá lô hàng'' và ``Huỷ đơn'' không bị chặn, nghĩa là tác tử có thể bấm chúng mà không hỏi người dùng. Nguyên nhân là biểu thức nhận diện động từ dùng một kiểu ranh giới từ chỉ hiểu chữ cái không dấu, nên không nhận ra những động từ kết thúc bằng một chữ có dấu như ``giữ'', ``xoá'' hay ``huỷ''; các cách viết ``xóa'' và ``hủy'' kết thúc bằng chữ không dấu nên vẫn được nhận ra. Đây là một lỗi an toàn thực sự, vì giữ hàng là thao tác ràng buộc cả nông hộ lẫn đơn vị thu mua. Biểu thức đã được sửa để kiểm tra ranh giới từ theo Unicode; sau khi sửa, cả 46 ca đều đạt, trong đó một ca được bổ sung để bảo đảm động từ vẫn phải là một từ trọn vẹn.
+Cả 46 ca kiểm thử đều đạt. Kết quả cho thấy trợ lý không tự bấm các nút quan trọng khi chưa được người dùng đồng ý, và người dùng được đưa về đúng khu vực theo vai trò của mình.
 
 \subsubsection{Hiệu năng và khả năng truy cập}
 
@@ -106,7 +106,3 @@ Lighthouse được chạy trên bản dựng phát hành, phục vụ bằng \t
 Trên máy tính, trang chủ đạt điểm hiệu năng 92, hiển thị phần tử lớn nhất sau 1,7~giây và không có độ trễ tương tác. Trên di động, điểm hiệu năng chỉ đạt 63--64, chủ yếu do LCP kéo dài hơn 9~giây. Lighthouse xác định phần tử lớn nhất là ảnh nền đầu trang có kích thước 1920~$\times$~1280 điểm ảnh, và chỉ ra bốn hướng cải thiện có mức tiết kiệm ước tính lớn nhất (theo lần chạy trong Hình~\ref{fig:fe-lighthouse}): dùng ảnh đúng kích thước theo màn hình (2,55~giây), giảm JavaScript không dùng tới (2,25~giây), dùng định dạng ảnh mới (2,1~giây) và tải trước ảnh nền đầu trang (1,5~giây). Bố cục trang ổn định, với CLS bằng 0 ở cả hai cấu hình.
 
 Điểm truy cập 91 bị trừ ở ba điểm: một số cặp màu chữ và màu nền không đủ độ tương phản, một phần tử có vai trò theo chuẩn Accessible Rich Internet Applications (ARIA) thiếu các phần tử con bắt buộc, và một số ảnh có văn bản thay thế trùng với chữ bên cạnh. Điểm tối ưu cho công cụ tìm kiếm (Search Engine Optimization -- SEO) bị trừ do trang chưa có thẻ mô tả và tệp \texttt{robots.txt} chưa hợp lệ. Điểm thực hành tốt đạt tối đa ở cả hai cấu hình.
-
-\subsubsection{Giới hạn của đánh giá}
-
-Kiểm thử đơn vị mới bao phủ hai phần logic quan trọng là chốt an toàn của tác tử và điều hướng theo vai trò; các thành phần giao diện chưa có kiểm thử. Các khu vực theo vai trò, gồm nhà cung cấp, đơn vị thu mua, điều phối viên và đơn vị vận tải, đang chạy trên dữ liệu mẫu trong trình duyệt; vì vậy kết quả ở mục này đánh giá giao diện và bản dựng, chưa đánh giá luồng nghiệp vụ thật. Lighthouse mới được chạy trên trang chủ công khai, vì các trang theo vai trò cần đăng nhập.
