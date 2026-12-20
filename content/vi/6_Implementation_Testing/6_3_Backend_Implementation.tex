@@ -54,13 +54,15 @@ Phần back-end cần Docker Desktop, JDK 21 và Maven 3.9 trở lên. Cấu hì
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \caption{Biến môi trường chính của back-end} \label{tab:backend-env} \\
+    \hline
+    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
     \hline
     \endhead
-    \caption{Biến môi trường chính của back-end}
-    \label{tab:backend-env}
-    \endlastfoot
     \texttt{APP\_DB\_URL}, \texttt{APP\_DB\_USER}, \texttt{APP\_DB\_PASSWORD} & Kết nối tới cơ sở dữ liệu ứng dụng & \texttt{jdbc:postgresql://\allowbreak localhost:5433/farmora} \\
     \hline
     \texttt{KEYCLOAK\_ISSUER\_URI} & Địa chỉ realm của Keycloak mà trình duyệt nhìn thấy & \texttt{http://localhost:8081/\allowbreak realms/agri-platform} \\

@@ -15,13 +15,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Account group} \label{tab:api-xt} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Account group}
-    \label{tab:api-xt}
-    \endlastfoot
     API-XT-01 & View my account & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}me} & User & -- & The Business Service takes the user id from the access token; if the account has no row yet it copies the details from Keycloak, then returns the account. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c1e9a-\ldots{}", "username": "hoalocfarm", "email": "lienhe@hoaloc.vn", "phone": "0901234567", "firstName": "An", "lastName": "Nguyễn", "isEmailVerified": true, "accountType": "SUPPLIER", "roles": "SUPPLIER"\}} \\
     \hline
     API-XT-02 & Update personal information & \textbf{PATCH}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}me} & User & {\scriptsize\ttfamily\frenchspacing \{"firstName": "An", "lastName": "Nguyễn", "phone": "0901234567"\}} & Checks the name and phone number, writes the change to Keycloak through its admin API, then updates the copy in the database; the email and the role cannot be changed here. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c1e9a-\ldots{}", "username": "hoalocfarm", "email": "lienhe@hoaloc.vn", "phone": "0901234567", "firstName": "An", "lastName": "Nguyễn", "isEmailVerified": true, "accountType": "SUPPLIER", "roles": "SUPPLIER"\}} \\
@@ -35,13 +37,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Party verification group} \label{tab:api-xm} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Party verification group}
-    \label{tab:api-xm}
-    \endlastfoot
     API-XM-01 & View the identity profile & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}profile} & Supplier & -- & Returns the signed-in supplier's profile, the documents required for its type, the uploaded documents and the earlier verification decisions. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c\ldots{}", "type": "COOPERATIVE", "legalName": "HTX Xoài Cát Hòa Lộc", "taxCode": "0312345678", "status": "NEEDS\_\allowbreak{}ADDITIONAL\_\allowbreak{}INFORMATION", "reviewRound": 1, "requiredDocumentTypes": ["COOPERATIVE\_\allowbreak{}CERT", "TAX\_\allowbreak{}DOCUMENT"], "documents": [\{\ldots{}\}], "decisions": [\{\ldots{}\}], \ldots{}\}} \\
     \hline
     API-XM-02 & Save the identity profile & \textbf{PUT}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}profile} & Supplier & {\scriptsize\ttfamily\frenchspacing \{"type": "COOPERATIVE", "legalName": "HTX Xoài Cát Hòa Lộc", "address": "\ldots{}", "contactName": "Nguyễn An", "contactPhone": "0901234567", "representative": "Nguyễn An", "taxCode": "0312345678", "businessRegNo": "\ldots{}", "identityDocNo": null\}} & Checks the format for the supplier type (10- or 13-digit tax code, 12-digit identity number for a farm household) and saves a draft. On a verified profile, a change to identity details sends it back to verification in a new round; a change to contact details applies at once. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c\ldots{}", "status": "NOT\_\allowbreak{}SUBMITTED", \ldots{}\}} \\
@@ -121,13 +125,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Supply management group} \label{tab:api-nc} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Supply management group}
-    \label{tab:api-nc}
-    \endlastfoot
     API-NC-01 & List production plans & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}plans} & Supplier & Query: {\scriptsize\ttfamily\frenchspacing productionAreaId, season, year, status, isUsable, page, size} & Returns the supplier's plans filtered by area, season, year and status; isUsable=true returns only plans that can still be used for a lot. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "9c31\ldots{}", "code": "PP-2026-000045", "year": 2026, "season": "HE\_\allowbreak{}THU", "product": \{"id": 3, "name": "Mango"\}, "variety": \{"id": 12, "name": "Cát Hòa Lộc"\}, "expectedQuantity": 12000, "status": "ACTIVE"\}], "page": 0, "size": 20, "total": 4\}} \\
     \hline
     API-NC-02 & View free area & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}plans/\allowbreak{}capacity} & Supplier & Query: {\scriptsize\ttfamily\frenchspacing productionAreaId, from, to, excludePlanId} & Computes the part of the area not used by other plans in the chosen period, so the plan form can limit the cultivation area. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"productionAreaId": "5b0e\ldots{}", "totalAreaHa": 2.5, "plannedAreaHa": 1.0, "freeAreaHa": 1.5\}} \\
@@ -191,13 +197,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Trade matching group} \label{tab:api-gd} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Trade matching group}
-    \label{tab:api-gd}
-    \endlastfoot
     API-GD-01 & List demands & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}buyer/\allowbreak{}demands} & Buyer & Query: {\scriptsize\ttfamily\frenchspacing status, page, size} & Returns the buyer's demands with the number of proposals received, filtered by status. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "0d7e\ldots{}", "code": "DM-2026-000010", "title": "\ldots{}", "status": "PUBLISHED", "submissionDueAt": "\ldots{}", "proposalCount": 4\}], "page": 0, "size": 20, "total": 3\}} \\
     \hline
     API-GD-02 & Create a demand & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}buyer/\allowbreak{}demands} & Buyer & {\scriptsize\ttfamily\frenchspacing \{"title": "Thu mua xoài cát Hòa Lộc tháng 8", "description": "\ldots{}", "deliveryFrom": "2026-08-10", "deliveryTo": "2026-08-20", "deliveryLocation": "Kho Bình Chánh, TP. Hồ Chí Minh", "budget": 250000000, "currencyUnitId": 20, "commercialTerms": "\ldots{}", "items": [\{"no": 1, "productId": 3, "varietyId": 12, "productDescription": "Xoài loại 1, 350-450 g/trái", "requiredQuantity": 5000, "quantityUnitId": 1, "qualityRequirements": "\ldots{}"\}]\}} & Creates a DRAFT demand with its items and a DM code; an unverified buyer may still keep drafts. & \textbf{201}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "0d7e\ldots{}", "code": "DM-2026-000010", "status": "DRAFT"\}} \\
@@ -329,13 +337,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Contract and transportation group} \label{tab:api-hd} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Contract and transportation group}
-    \label{tab:api-hd}
-    \endlastfoot
     API-HD-01 & View the term sheet & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}trades/\allowbreak{}\{id\}/\allowbreak{}term-\allowbreak{}sheet} & Supplier, Buyer & -- & Returns the transaction's term sheet: the transaction snapshot prepared by Farmora, the 8 groups of additional terms and the current version. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "71c0\ldots{}", "code": "TS-2026-000088", "status": "PENDING\_\allowbreak{}BUYER\_\allowbreak{}REVIEW", "currentVersion": 2, "transactionSnapshot": \{\ldots{}\}, "additionalTerms": \{\ldots{}\}\}} \\
     \hline
     API-HD-02 & Save a term sheet draft & \textbf{PUT}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}trades/\allowbreak{}\{id\}/\allowbreak{}term-\allowbreak{}sheet} & Supplier & {\scriptsize\ttfamily\frenchspacing \{"additionalTerms": \{"packaging": "Thùng carton 10 kg", "storage": "\ldots{}", "transportation": "\ldots{}", "inspection": "\ldots{}", "acceptance": "\ldots{}", "rejection": "\ldots{}", "settlement": "Chuyển khoản 2 đợt", "otherTerms": "\ldots{}"\}\}} & Only the transaction's supplier, while the sheet is PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT or REVISION\_\allowbreak{}REQUESTED; saves the terms being written without creating a version. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "71c0\ldots{}", "status": "PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT", \ldots{}\}} \\
@@ -411,13 +421,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Acceptance and settlement group} \label{tab:api-nt} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Acceptance and settlement group}
-    \label{tab:api-nt}
-    \endlastfoot
     API-NT-01 & Record a delivery & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}shipments/\allowbreak{}\{id\}/\allowbreak{}delivery} & Buyer & {\scriptsize\ttfamily\frenchspacing \{"deliveredAt": "\ldots{}", "receivingLocation": "Kho Bình Chánh", "receiverName": "Lê Minh", "deliveredQuantity": 598, "quantityUnitId": 1, "note": "\ldots{}"\}} & Only the transaction's buyer, once the shipment has arrived; one record per shipment. Generates a DLV code and creates a RECEIVED\_\allowbreak{}PENDING\_\allowbreak{}INSPECTION record with the caller as receiver. & \textbf{201}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "40e1\ldots{}", "code": "DLV-2026-000041", "status": "RECEIVED\_\allowbreak{}PENDING\_\allowbreak{}INSPECTION"\}} \\
     \hline
     API-NT-02 & View a delivery record & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}deliveries/\allowbreak{}\{id\}} & Supplier, Buyer, Coordinator & -- & Returns the record with its acceptance result, discrepancies and evidence. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "40e1\ldots{}", "code": "DLV-2026-000041", "deliveredQuantity": 598, "status": "INSPECTED", "acceptance": \{\ldots{}\}, "discrepancies": [\{\ldots{}\}], "evidence": [\{\ldots{}\}]\}} \\
@@ -469,13 +481,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Operations coordination group} \label{tab:api-dp} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Operations coordination group}
-    \label{tab:api-dp}
-    \endlastfoot
     API-DP-01 & Monitor matching sessions & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}coordinator/\allowbreak{}sessions} & Coordinator & Query: {\scriptsize\ttfamily\frenchspacing tradeDate, status, page, size} & Returns the sessions of a day with status, buy and sell order counts, matched volume and the failure reason if any. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "bb10\ldots{}", "code": "MS-20261215-AM", "type": "MORNING", "status": "COMPLETED", "totalBuyOrders": 48, "totalSellOrders": 31, "totalMatchedQuantity": 12000, "failureReason": null\}], "page": 0, "size": 20, "total": 3\}} \\
     \hline
     API-DP-02 & View a session & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}coordinator/\allowbreak{}sessions/\allowbreak{}\{id\}} & Coordinator & -- & Returns the session with the snapshot of its orders and its match results. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "bb10\ldots{}", "status": "COMPLETED", "orders": [\{\ldots{}\}], "matches": [\{\ldots{}\}], \ldots{}\}} \\
@@ -513,13 +527,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the System administration group} \label{tab:api-qt} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the System administration group}
-    \label{tab:api-qt}
-    \endlastfoot
     API-QT-01 & List users & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}users} & Admin & Query: {\scriptsize\ttfamily\frenchspacing role, q, page, size} & Returns the accounts copied from Keycloak with their roles, filtered by role and keyword. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "8f2c\ldots{}", "username": "hoalocfarm", "email": "\ldots{}", "accountType": "SUPPLIER", "roles": "SUPPLIER", "isEnabled": true, "lastSeenAt": "\ldots{}"\}], "page": 0, "size": 20, "total": 133\}} \\
     \hline
     API-QT-02 & Sync users & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}users/\allowbreak{}sync} & Admin & -- & Reads every user from Keycloak through its admin API and updates the copy in the database. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"total": 133, "syncedAt": "\ldots{}"\}} \\
@@ -539,13 +555,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the AI assistant group} \label{tab:api-ai} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the AI assistant group}
-    \label{tab:api-ai}
-    \endlastfoot
     API-AI-01 & Ask the assistant & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}assistant/\allowbreak{}chat} & User & {\scriptsize\ttfamily\frenchspacing \{"message": "Phiên khớp lệnh buổi sáng đóng sổ lúc mấy giờ?", "history": [\{"role": "user", "text": "\ldots{}"\}]\}} & The Business Service takes the role from the access token, applies a per-user rate limit and calls the AI Service, which searches the documents the role may read and answers with [n] citations. If the AI Service fails it returns 502. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"answer": "Sổ lệnh đóng lúc 07:50 [1].", "sources": [\{"n": 1, "title": "Quy tắc khớp lệnh", "headingPath": "\ldots{}", "text": "\ldots{}"\}]\}} \\
     \hline
     API-AI-02 & Run one assistant step & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}assistant/\allowbreak{}step} & User & {\scriptsize\ttfamily\frenchspacing \{"message": "Tạo lệnh mua 1 tấn xoài loại 1", "history": [], "turnId": null, "results": [], "page": "\ldots{}"\}} & A new turn sends the question and a page snapshot; a running turn sends its turnId and the action results. The AI Service returns actions for the browser to run with the user's own session, or the final answer; actions with consequences carry requiresConsent and run only once the user agrees. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"type": "actions", "turnId": "t-91c2", "actions": [\{"name": "fill", "args": \{\ldots{}\}, "requiresConsent": false\}, \{"name": "click", "args": \{\ldots{}\}, "requiresConsent": true\}], "plan": ["\ldots{}"], "narration": "\ldots{}"\}} \\
@@ -567,13 +585,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{API specification of the Real-time market data group} \label{tab:api-tt} \\
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Name} & \textbf{Endpoint} & \textbf{Roles} & \textbf{Request} & \textbf{Flow} & \textbf{Response} \\
     \hline
     \endhead
-    \caption{API specification of the Real-time market data group}
-    \label{tab:api-tt}
-    \endlastfoot
     API-TT-01 & Market stream & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}stream/\allowbreak{}market} & User & Query: {\scriptsize\ttfamily\frenchspacing productIds} & Opens an SSE stream for the chosen products: sends the current state first, then pushes session status, the countdown to cut-off, and the clearing price and volume after each session; resumes with Last-Event-ID. & \textbf{200} SSE: {\scriptsize\ttfamily\frenchspacing snapshot, session.status, session.result}\newline {\scriptsize\ttfamily\frenchspacing \{"productId": 3, "clearingPrice": 32000, "matchedQuantity": 12000\}} \\
     \hline
     API-TT-02 & My stream & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}stream/\allowbreak{}me} & Supplier, Buyer & -- & Only the caller's data: order status, matches to confirm, quantity holds, transactions and shipments; other users' limit prices never appear. & \textbf{200} SSE: {\scriptsize\ttfamily\frenchspacing snapshot, order.updated, match.created, hold.changed, trade.updated, shipment.updated}\newline {\scriptsize\ttfamily\frenchspacing \{"type": "match.created", "occurredAt": "\ldots{}", "payload": \{\ldots{}\}\}} \\

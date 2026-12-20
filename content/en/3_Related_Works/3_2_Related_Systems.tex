@@ -6,23 +6,17 @@ This section surveys the agricultural marketplace and digital supply-chain syste
 
 \subsubsection{Existing systems}
 
-\paragraph{eNAM (National Agriculture Market).} eNAM is an electronic agricultural market platform in India that connects and integrates agricultural markets and supports information sharing and trading between sellers and buyers. It combines market information with trading activity. Notably, it provides an Advance Demand function that lets buyers or traders publish expected demand by commodity, quantity, location and time, together with Advance Supply information, so that participants can observe expected demand and supply before trading. Its value is to extend the conventional marketplace model, which represents only the products currently available, to represent both expected demand and expected supply, improving market visibility. The limitation is that its main focus remains market integration and trading; the functions reviewed do not demonstrate a comprehensive real-time supply--demand state for detecting imbalances and supporting coordination. eNAM is an important reference for demand posting and supply--demand information management; Farmora extends this direction toward data aggregation, imbalance detection and coordination decision support.
-\nocite{enam2023advance}
+\paragraph{eNAM (National Agriculture Market).} eNAM is an electronic agricultural market platform in India that connects and integrates agricultural markets and supports information sharing and trading between sellers and buyers. It combines market information with trading activity. Notably, it provides an Advance Demand function that lets buyers or traders publish expected demand by commodity, quantity, location and time, together with Advance Supply information, so that participants can observe expected demand and supply before trading. Its value is to extend the conventional marketplace model, which represents only the products currently available, to represent both expected demand and expected supply, improving market visibility. The limitation is that its main focus remains market integration and trading; the functions reviewed do not demonstrate a comprehensive real-time supply--demand state for detecting imbalances and supporting coordination. eNAM is an important reference for demand posting and supply--demand information management; Farmora extends this direction toward data aggregation, imbalance detection and coordination decision support \cite{enam2023advance}.
 
-\paragraph{ProducePay.} ProducePay is a digital platform for the fresh-produce industry that connects growers and buyers and provides services for sourcing, trading and supply-chain visibility. It offers a marketplace and a Storefront through which growers present available commodities and interact with potential buyers; it provides product availability and grower information, supports buyer--seller communication, and gives real-time visibility into produce quality, shipment status, location and other supply-chain information. Its value is better access to trading partners and more transparency through centralized supply-chain information. The limitation is that, although it offers substantial visibility and demand--supply alignment, its main focus remains commercial sourcing, trading and supply-chain visibility; the functions reviewed do not demonstrate a market-wide analytical layer that aggregates total supply, total demand, unmet demand or surplus across several participants. ProducePay is close to Farmora in seller--buyer connectivity and real-time data sharing; Farmora focuses further on supply--demand coordination, including aggregation, matching, allocation and imbalance analysis.
-\nocite{producepay2023b2b}
+\paragraph{ProducePay.} ProducePay is a digital platform for the fresh-produce industry that connects growers and buyers and provides services for sourcing, trading and supply-chain visibility. It offers a marketplace and a Storefront through which growers present available commodities and interact with potential buyers; it provides product availability and grower information, supports buyer--seller communication, and gives real-time visibility into produce quality, shipment status, location and other supply-chain information. Its value is better access to trading partners and more transparency through centralized supply-chain information. The limitation is that, although it offers substantial visibility and demand--supply alignment, its main focus remains commercial sourcing, trading and supply-chain visibility; the functions reviewed do not demonstrate a market-wide analytical layer that aggregates total supply, total demand, unmet demand or surplus across several participants. ProducePay is close to Farmora in seller--buyer connectivity and real-time data sharing; Farmora focuses further on supply--demand coordination, including aggregation, matching, allocation and imbalance analysis \cite{producepay2023b2b}.
 
-\paragraph{Agribazaar Tradefloor.} Agribazaar Tradefloor is an agricultural-commodity auction platform operated by StarAgri (India) for institutional sellers and traders. According to the platform's own page, sellers list agricultural commodities, buyers in the platform's network place bids, and the platform collects fees and earnest money deposits, determines the winning bid, and manages payments and disbursements through its Agripay wallet; payment is released to the seller after the commodities are delivered. Releasing payment after delivery is only one aspect of post-agreement transactions; the page does not describe coordinating the whole process. The page does not describe how the winning bid is determined, or quantities or lots, and does not mention logistics or data analytics. The platform also has a separate marketplace in which the parties specify commodity type, quality, quantity and delivery location, with up to three rounds of negotiation. Unlike Farmora, this platform takes part in collecting deposits and disbursing payments.
-\nocite{staragri2026tradefloor}
+\paragraph{Agribazaar Tradefloor.} Agribazaar Tradefloor is an agricultural-commodity auction platform operated by StarAgri (India) for institutional sellers and traders. According to the platform's own page, sellers list agricultural commodities, buyers in the platform's network place bids, and the platform collects fees and earnest money deposits, determines the winning bid, and manages payments and disbursements through its Agripay wallet; payment is released to the seller after the commodities are delivered. Releasing payment after delivery is only one aspect of post-agreement transactions; the page does not describe coordinating the whole process. The page does not describe how the winning bid is determined, or quantities or lots, and does not mention logistics or data analytics. The platform also has a separate marketplace in which the parties specify commodity type, quality, quantity and delivery location, with up to three rounds of negotiation. Unlike Farmora, this platform takes part in collecting deposits and disbursing payments \cite{staragri2026tradefloor}.
 
-\paragraph{Agrigrader.} Agrigrader (Agrigrader Global Solutions Pvt Ltd, India) describes itself as a platform that helps users market their products, and states that it does not buy or sell crops and is not a broker. Its home page presents a Live Commodity Auction in which buyers place competitive bids in real time and sellers submit their best offer, with steps to create an offer or bid with a quantity and price. The home page does not describe how a winner is chosen, matching, or other functions.
-\nocite{agrigrader2024auction}
+\paragraph{Agrigrader.} Agrigrader (Agrigrader Global Solutions Pvt Ltd, India) describes itself as a platform that helps users market their products, and states that it does not buy or sell crops and is not a broker. Its home page presents a Live Commodity Auction in which buyers place competitive bids in real time and sellers submit their best offer, with steps to create an offer or bid with a quantity and price. The home page does not describe how a winner is chosen, matching, or other functions \cite{agrigrader2024auction}.
 
-\paragraph{My Grain Exchange.} My Grain Exchange (MGX) is Canada's online grain marketplace. According to its current home page, farmers list grain, identity-verified buyers bid on it, and the seller accepts, counters or declines each bid with no obligation to sell. Once both sides accept, the trade is confirmed and the two parties arrange contracting, delivery and settlement directly, with MGX stepping out. The seller thus chooses the buyer, which is close to Farmora's supplier-led auction, but the home page does not describe lot-level quantity management or allocation across several buyers. The home page also states that the contract and delivery details are confirmed in one place, with the MGX team on hand if needed, but it is unclear whether this is a platform function or only an agreement between the two parties, so C2 is not scored.
-\nocite{mygrainexchange2026marketplace}
+\paragraph{My Grain Exchange.} My Grain Exchange (MGX) is Canada's online grain marketplace. According to its current home page, farmers list grain, identity-verified buyers bid on it, and the seller accepts, counters or declines each bid with no obligation to sell. Once both sides accept, the trade is confirmed and the two parties arrange contracting, delivery and settlement directly, with MGX stepping out. The seller thus chooses the buyer, which is close to Farmora's supplier-led auction, but the home page does not describe lot-level quantity management or allocation across several buyers. The home page also states that the contract and delivery details are confirmed in one place, with the MGX team on hand if needed, but it is unclear whether this is a platform function or only an agreement between the two parties, so C2 is not scored \cite{mygrainexchange2026marketplace}.
 
-\paragraph{Royal FloraHolland.} Royal FloraHolland is the floriculture cooperative (the Netherlands) that runs auctions at the auction clock. According to its official page, auctioning is moving step by step to the Floriday platform, and buyers use two apps: RFH Pre-Auction for preparation, in which buyers view the next day's clock supply listings and mark lots of interest, and RFH Auction for buying at the clock. The older Remote Buying system (KOA) will be phased out from mid-January 2027. The page does not describe how the price, the winner or the purchased quantity is determined, and does not mention matching, reservation or data analytics. The older Remote Buying system (KOA) and RFH Auction run side by side during the transition, so the move to Floriday is not yet complete.
-\nocite{royalfloraholland2026floriday}
+\paragraph{Royal FloraHolland.} Royal FloraHolland is the floriculture cooperative (the Netherlands) that runs auctions at the auction clock. According to its official page, auctioning is moving step by step to the Floriday platform, and buyers use two apps: RFH Pre-Auction for preparation, in which buyers view the next day's clock supply listings and mark lots of interest, and RFH Auction for buying at the clock. The older Remote Buying system (KOA) will be phased out from mid-January 2027. The page does not describe how the price, the winner or the purchased quantity is determined, and does not mention matching, reservation or data analytics. The older Remote Buying system (KOA) and RFH Auction run side by side during the transition, so the move to Floriday is not yet complete \cite{royalfloraholland2026floriday}.
 % TODO: Royal FloraHolland: the page read does not say whether the auction clock price falls or rises; if an official source confirms a descending-price auction, state the difference from Farmora's ascending auction.
 % TODO: Fromyfarm and Agrodity are not included: Fromyfarm only has a general App Store description, and Agrodity returned 402.
 
@@ -32,13 +26,18 @@ The systems are assessed on the same fourteen criteria of Table~\ref{tab:compari
 \subsubsection{Comparison of the existing systems}
 Table~\ref{tab:system-comparison} compares the six systems and the Farmora design on the criteria above.
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{3.3cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|}
+{\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.9cm}|p{3.3cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|}
+    \caption{Comparison of the existing systems and the Farmora design} \label{tab:system-comparison} \\
         \hline
         \textbf{Code} & \textbf{Criterion} & \textbf{eNAM} & \textbf{Produce-Pay} & \textbf{Agribazaar Tradefloor} & \textbf{Agri-grader} & \textbf{My Grain Exchange} & \textbf{Royal Flora-Holland} & \textbf{Farmora (design)} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Criterion} & \textbf{eNAM} & \textbf{Produce-Pay} & \textbf{Agribazaar Tradefloor} & \textbf{Agri-grader} & \textbf{My Grain Exchange} & \textbf{Royal Flora-Holland} & \textbf{Farmora (design)} \\
+        \hline
+    \endhead
         A1 & Buyer-led procurement & – & – & – & – & – & – & 3 \\
         \hline
         A2 & Supplier-led auction & 1 & – & 2 & 1 & 2 & 2 & 3 \\
@@ -69,20 +68,22 @@ Table~\ref{tab:system-comparison} compares the six systems and the Farmora desig
         \hline
         & \textbf{Criteria scoring 2 or above / criteria with a score} & \textbf{3/7} & \textbf{3/3} & \textbf{2/3} & \textbf{1/2} & \textbf{2/2} & \textbf{2/3} & \textbf{11/11} \\
         \hline
-    \end{tabular}
-    \caption{Comparison of the existing systems and the Farmora design}
-    \label{tab:system-comparison}
-\end{table}
+\end{longtable}
+}
 
 Because the A2 score does not distinguish auction forms, Table~\ref{tab:auction-variants} compares the form and the way the winner is chosen separately, following each source.
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|p{3.3cm}|p{5.9cm}|p{6.1cm}|}
+{\small
+\begin{longtable}{|p{3.3cm}|p{5.9cm}|p{6.1cm}|}
+    \caption{Auction forms and how the winner is determined} \label{tab:auction-variants} \\
         \hline
         \textbf{System} & \textbf{Form stated in the source} & \textbf{How the winner or outcome is determined} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{System} & \textbf{Form stated in the source} & \textbf{How the winner or outcome is determined} \\
+        \hline
+    \endhead
         eNAM & Auction (only mentioned) & Not described \\
         \hline
         Agribazaar Tradefloor & The seller lists goods, buyers in the network place bids & The platform determines the winning bid; the method is not described \\
@@ -95,10 +96,8 @@ Because the A2 score does not distinguish auction forms, Table~\ref{tab:auction-
         \hline
         Farmora (design) & Supplier-led ascending auction & The supplier chooses the winner, the highest price does not automatically win; the supplier allocates quantities to one or more buyers and buyers confirm \\
         \hline
-    \end{tabular}
-    \caption{Auction forms and how the winner is determined}
-    \label{tab:auction-variants}
-\end{table}
+\end{longtable}
+}
 
 \subsubsection{Gaps in the existing systems}
 The existing systems address different parts of the problem: eNAM represents expected demand and supply through Advance Demand and Advance Supply; ProducePay combines marketplace functions with supply-chain visibility and real-time information; Agribazaar Tradefloor, Agrigrader, My Grain Exchange and Royal FloraHolland focus on auctions or bidding. Each system addresses its own problem, so the gaps below concern combining these functions on one platform, not shortcomings of individual systems. In the reviewed content, four gaps remain:

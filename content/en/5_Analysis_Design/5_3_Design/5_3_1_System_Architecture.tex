@@ -14,18 +14,15 @@ Table~\ref{tab:architecture-comparison} compares four common architecture styles
 {\small
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.45cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|}
+    \caption[Comparison of architecture styles against Farmora's needs]{Comparison of architecture styles against Farmora's needs \cite{microsoft2026architecture,microsoft2026ntier,microsoft2026microservices,microsoft2026event,aws2026monolithic,aws2026event,aws2026lambda,aws2026what,fowler2015monolith,fowler2015microservice,lewis2014microservices}} \label{tab:architecture-comparison} \\
     \hline
     \textbf{Criterion} & \textbf{Layered monolith} & \textbf{Microservices} & \textbf{Event-driven} & \textbf{Serverless} \\
     \hline
     \endfirsthead
-    \multicolumn{5}{l}{\textit{Comparison of architecture styles against Farmora's needs (continued)}} \\
     \hline
     \textbf{Criterion} & \textbf{Layered monolith} & \textbf{Microservices} & \textbf{Event-driven} & \textbf{Serverless} \\
     \hline
     \endhead
-    \caption{Comparison of architecture styles against Farmora's needs}
-    \label{tab:architecture-comparison}
-    \endlastfoot
     \textbf{Data consistency} & Suitable: one database, changes inside one transaction & Unsuitable: each service owns its data and must accept eventual consistency & Unsuitable: producers and consumers are only eventually consistent; compensating transactions are needed & Partly: functions keep no state between invocations, so data must live in a separate store \\
     \hline
     \textbf{Development and testing complexity} & Suitable: easy to start, one code base & Unsuitable: service boundaries must be designed up front; testing and debugging across services is hard & Partly: asynchronous flows are hard to test end to end and to debug & Partly: functions are meant for short tasks, so long business flows must be split into several functions \\
@@ -52,17 +49,6 @@ The team chose a layered monolith as the core of Farmora, with the AI service an
     \item \textit{Identity handled by Keycloak}: Farmora stores no passwords, and the API trusts only tokens issued by Keycloak.
     \item \textit{Event-driven real-time delivery}: writes still go through the API and the database, events are published only after the transaction has been committed, and the number of real-time gateways grows with the number of connected users without affecting the business core.
 \end{itemize}
-\nocite{microsoft2026architecture}
-\nocite{microsoft2026ntier}
-\nocite{microsoft2026microservices}
-\nocite{microsoft2026event}
-\nocite{aws2026monolithic}
-\nocite{aws2026event}
-\nocite{aws2026lambda}
-\nocite{aws2026what}
-\nocite{fowler2015monolith}
-\nocite{fowler2015microservice}
-\nocite{lewis2014microservices}
 
 \paragraph{Component diagram}
 
@@ -137,18 +123,15 @@ Table~\ref{tab:component-interfaces} lists the interfaces on the diagram with th
 {\small
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6.7cm}|}
+    \caption{Interfaces between Farmora's components} \label{tab:component-interfaces} \\
     \hline
     \textbf{Interface} & \textbf{Provider} & \textbf{Consumer} & \textbf{What is exchanged} \\
     \hline
     \endfirsthead
-    \multicolumn{4}{l}{\textit{Interfaces between Farmora's components (continued)}} \\
     \hline
     \textbf{Interface} & \textbf{Provider} & \textbf{Consumer} & \textbf{What is exchanged} \\
     \hline
     \endhead
-    \caption{Interfaces between Farmora's components}
-    \label{tab:component-interfaces}
-    \endlastfoot
     SMTP & Mail Service & Identity Provider & Password recovery email \\
     \hline
     SQL & Identity DB & Identity Provider & Queries on accounts, roles and sign-in sessions \\
@@ -203,22 +186,23 @@ On the write path, users place, amend or cancel orders, or submit bids, through 
 
 Events are split into three topics by who may see them, as shown in Table~\ref{tab:realtime-topics}. The partition key keeps events in order within one product, one user or one auction.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3cm}|p{2.6cm}|p{6.6cm}|p{2.4cm}|}
+\begin{longtable}{|p{3cm}|p{2.6cm}|p{6.6cm}|p{2.4cm}|}
+    \caption{Topics of the real-time architecture} \label{tab:realtime-topics} \\
         \hline
         \textbf{Topic} & \textbf{Scope} & \textbf{Content} & \textbf{Partition key} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Topic} & \textbf{Scope} & \textbf{Content} & \textbf{Partition key} \\
+        \hline
+    \endhead
         \texttt{market.session} & Public & Session status, time to cut-off, clearing price and aggregate volume after the session & Product code \\
         \hline
         \texttt{order.events} & Per user & Status of the user's own orders, match results to confirm, holds & User id \\
         \hline
         \texttt{auction.events} & Per auction & Remaining time, bids & Auction id \\
         \hline
-    \end{tabular}
-    \caption{Topics of the real-time architecture}
-    \label{tab:realtime-topics}
-\end{table}
+\end{longtable}
 
 The projection worker reads the three topics and does two things in Redis: it writes the latest state of each product, user and auction, then publishes a message on the matching publish--subscribe (Pub/Sub) channel, namely \texttt{public:market:\{product\}}, \texttt{user:\{userId\}} or \texttt{auction:\{auctionId\}}. Redis runs in Sentinel mode with one master node, two replica nodes and three sentinel nodes; when the master fails, the sentinels vote to promote a replica in its place.
 

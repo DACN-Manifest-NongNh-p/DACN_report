@@ -4,31 +4,29 @@
 \subsection{Business context}
 \label{sec:business-context}
 
-The domain of this project is business-to-business (B2B) agricultural trade, from the growing area until the seller receives payment. This section describes that domain as it operates today: the supply chain context, the participants, the current business process, and the business rules, legal framework and ethical issues involved.
+Building on the macro context and loss bottlenecks in Vietnam presented in Chapter~\ref{sec:introduction}, this section examines the operational domain of B2B agricultural trade in practice, from the growing area until the seller receives payment: the supply chain context, the participants, the current business process, and the business rules, legal framework and ethical issues involved.
 
 \subsubsection{Agricultural supply chain context}
 \label{sec:supply-chain-context}
 
-Agricultural products differ from industrial goods in four ways that shape how they are traded. First, supply is tied to seasons and growing areas, so it is available only at certain times and places. Second, the yield is only an estimate until harvest, while buyers need volume commitments in advance. Third, the same product comes in several grades and certifications, such as VietGAP, GlobalG.A.P. or organic, so both sides must agree on the specification and quality standard of each lot. Fourth, agricultural products lose weight, get damaged or change in quality during handling and transport. Food loss occurs along the supply chain from harvest up to, but not including, retail, which is exactly where B2B transactions take place.
-\nocite{fao2019state}
+Agricultural products differ from industrial goods in four ways that shape how they are traded. First, supply is tied to seasons and growing areas, so it is available only at certain times and places. Second, the yield is only an estimate until harvest, while buyers need volume commitments in advance. Third, the same product comes in several grades and certifications, such as VietGAP, GlobalG.A.P. or organic, so both sides must agree on the specification and quality standard of each lot. Fourth, agricultural products lose weight, get damaged or change in quality during handling and transport. Food loss occurs along the supply chain from harvest up to, but not including, retail, which is exactly where B2B transactions take place \cite{fao2019state}.
 
-In Vietnam, the agricultural supply chain has many layers of intermediaries. Direct links between farm households and processors or exporters are uncommon; rice, for example, passes through local assemblers, first-stage millers, and traders and brokers before reaching exporters. Commercially oriented cooperatives are very few: less than 1\% of coffee smallholders are cooperative members. Weak cooperatives raise transaction costs and post-harvest losses and weaken the bargaining power of farm households. Contract farming is also underdeveloped: for export rice, direct contracts cover only about 3--6\% of supply. Because goods change hands many times without accompanying records, sellers find it hard to trace their supply, make forward delivery commitments and prove origin to buyers.
-\nocite{worldbank2016vietnam}
+In Vietnam, the agricultural supply chain has many layers of intermediaries. Direct links between farm households and processors or exporters are uncommon; rice, for example, passes through local assemblers, first-stage millers, and traders and brokers before reaching exporters. Commercially oriented cooperatives are very few: less than 1\% of coffee smallholders are cooperative members. Weak cooperatives raise transaction costs and post-harvest losses and weaken the bargaining power of farm households. Contract farming is also underdeveloped: for export rice, direct contracts cover only about 3--6\% of supply. Because goods change hands many times without accompanying records, sellers find it hard to trace their supply, make forward delivery commitments and prove origin to buyers \cite{worldbank2016vietnam}.
 
-B2B agricultural trade takes several forms, which differ in who initiates the deal and how the price is formed (Table~\ref{tab:trading-forms}). In Vietnam, the most common channel is still trading through traders and collectors, with prices negotiated for each consignment. Alongside it, the State encourages linkages in the production and consumption of agricultural products, in which enterprises and farm households sign contracts before the season. This corresponds to contract farming, for which the Food and Agriculture Organization of the United Nations (FAO) has issued guiding principles for both buyers and farmers. Abroad, there are also seller-initiated forms, such as the descending-price clock auction for flowers in the Netherlands, and electronic exchanges, such as India's electronic National Agriculture Market (e-NAM), where produce is graded and assayed before being traded online.
-\nocite{chinhphu2018nghidinh}
-\nocite{pultrone2012guiding}
-\nocite{royalflorahollandndbuying}
-\nocite{ministry2023revised}
+B2B agricultural trade takes several forms, which differ in who initiates the deal and how the price is formed (Table~\ref{tab:trading-forms}). In Vietnam, the most common channel is still trading through traders and collectors, with prices negotiated for each consignment. Alongside it, the State encourages linkages in the production and consumption of agricultural products, in which enterprises and farm households sign contracts before the season. This corresponds to contract farming, for which the Food and Agriculture Organization of the United Nations (FAO) has issued guiding principles for both buyers and farmers. Abroad, there are also seller-initiated forms, such as the descending-price clock auction for flowers in the Netherlands, and electronic exchanges, such as India's e-NAM, where produce is graded and assayed before being traded online \cite{chinhphu2018nghidinh,pultrone2012guiding,royalflorahollandndbuying,ministry2023revised}.
 
 {
 \renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{4cm}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{4cm}|}
+    \caption{Forms of B2B agricultural trade} \label{tab:trading-forms} \\
         \hline
         \textbf{Form} & \textbf{Initiator} & \textbf{Price formation} & \textbf{Example} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Form} & \textbf{Initiator} & \textbf{Price formation} & \textbf{Example} \\
+        \hline
+    \endhead
         Trading through intermediaries & Traders and collectors approach the seller & Direct negotiation for each consignment & The trader channel common in Vietnam \\
         \hline
         Contract farming & The buyer contracts the seller before the season & Agreed in the contract before production & Production--consumption linkages in Vietnam; FAO principles \\
@@ -37,15 +35,12 @@ B2B agricultural trade takes several forms, which differ in who initiates the de
         \hline
         Electronic exchange & Both sellers and buyers & Competitive online bidding on graded produce & e-NAM (India) \\
         \hline
-    \end{tabular}
-    \caption{Forms of B2B agricultural trade}
-    \label{tab:trading-forms}
-\end{table}
+\end{longtable}
 }
 
-Given these characteristics, coordinating agricultural supply and demand is complex for three reasons. Supply and demand are mismatched in time, place, volume and quality: the seller has an estimated seasonal yield in one growing area, while the buyer needs a specific volume of a given grade, delivered to one place at one time. Information between the two sides is asymmetric: the buyer can hardly verify the seller's legal standing, actual growing area and farming history before ordering. Finally, a transaction spans many stages and parties, from negotiation, transport and delivery to payment, so a break in information at one stage affects all later stages.
-\nocite{worldbank2016vietnam}
+Given these characteristics, coordinating agricultural supply and demand is complex for three reasons. Supply and demand are mismatched in time, place, volume and quality: the seller has an estimated seasonal yield in one growing area, while the buyer needs a specific volume of a given grade, delivered to one place at one time. Information between the two sides is asymmetric: the buyer can hardly verify the seller's legal standing, actual growing area and farming history before ordering. Finally, a transaction spans many stages and parties, from negotiation, transport and delivery to payment, so a break in information at one stage affects all later stages \cite{worldbank2016vietnam}.
 
+\Needspace{0.63\textheight}
 \subsubsection{Participants and business roles}
 \label{sec:business-participants}
 
@@ -53,22 +48,25 @@ Figure~\ref{fig:business-context} shows the parties to a B2B agricultural transa
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{image/chapter4/business-context-en.png}
+    \includegraphics[width=0.72\textwidth]{image/chapter4/business-context-en.png}
     \caption{Parties to a B2B agricultural transaction}
     \label{fig:business-context}
 \end{figure}
 
-Table~\ref{tab:business-participants} describes the real-world representatives and business role of each party. Suppliers vary greatly in size, from small farm households to agricultural enterprises; most small farm households do not sell directly to buyers but through intermediaries. Logistics partners, inspectors and banks are service providers that take part only in specific stages of a transaction.
-\nocite{worldbank2016vietnam}
+Table~\ref{tab:business-participants} describes the real-world representatives and business role of each party. Suppliers vary greatly in size, from small farm households to agricultural enterprises; most small farm households do not sell directly to buyers but through intermediaries. Logistics partners, inspectors and banks are service providers that take part only in specific stages of a transaction \cite{worldbank2016vietnam}.
 
 {
 \renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{6.6cm}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{6.6cm}|}
+    \caption{Real-world representatives and business roles of the participants} \label{tab:business-participants} \\
         \hline
         \textbf{Party} & \textbf{Real-world representatives} & \textbf{Business role} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Party} & \textbf{Real-world representatives} & \textbf{Business role} \\
+        \hline
+    \endhead
         Supplier & Farm households, household businesses, cooperatives, agricultural enterprises & Produces, prepares and sells lots; is responsible for the committed origin, quantity and quality \\
         \hline
         Buyer & Processors, exporters, retail chains, distributors & Defines needs, buys at the agreed grade, accepts the goods and pays \\
@@ -83,12 +81,10 @@ Table~\ref{tab:business-participants} describes the real-world representatives a
         \hline
         Regulator & State agencies for crop production & Issues production unit codes and manages production and export conditions \\
         \hline
-    \end{tabular}
-    \caption{Real-world representatives and business roles of the participants}
-    \label{tab:business-participants}
-\end{table}
+\end{longtable}
 }
 
+\Needspace{0.84\textheight}
 \subsubsection{Current business process}
 \label{sec:as-is-process}
 
@@ -96,7 +92,7 @@ Figure~\ref{fig:as-is-process} shows the current process of a B2B agricultural t
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{image/chapter4/as-is-process-en.png}
+    \includegraphics[width=0.64\textwidth]{image/chapter4/as-is-process-en.png}
     \caption{Current business process of a B2B agricultural transaction}
     \label{fig:as-is-process}
 \end{figure}
@@ -105,8 +101,7 @@ Figure~\ref{fig:as-is-process} shows the current process of a B2B agricultural t
 The supplier prepares lots for the season based on the estimated yield; the buyer defines its need in terms of product, volume, grade and delivery time. Information on the growing area, the production unit code and quality certificates is scattered across the supplier's paperwork and not standardized per lot, so the buyer can hardly verify it before ordering.
 
 \paragraph{Step 2. Sourcing and connecting the two sides}
-The two sides usually meet through intermediaries or personal acquaintances. Each layer of intermediaries aggregates goods from many sources, so origin information is gradually lost as goods move along the chain. With no central record of the quantity left in a lot, the same lot can be offered to several buyers.
-\nocite{worldbank2016vietnam}
+The two sides usually meet through intermediaries or personal acquaintances. Each layer of intermediaries aggregates goods from many sources, so origin information is gradually lost as goods move along the chain. With no central record of the quantity left in a lot, the same lot can be offered to several buyers \cite{worldbank2016vietnam}.
 
 \paragraph{Step 3. Negotiating and closing the order}
 The two sides agree on price, quantity and delivery time, usually by phone or messages. Detailed terms such as packaging, storage conditions, acceptance criteria and payment schedule are often not recorded in full in a single record, which makes them hard to check when disputes arise later.
@@ -134,13 +129,6 @@ Whatever the channel, a B2B agricultural transaction follows several common busi
     \item The payment amount is based on the accepted quantity and the adjustments agreed by both sides.
 \end{itemize}
 
-Legally, sales between traders, including contracts for the sale of goods, are governed by the Commercial Law of 2005. Decree 98/2018/NĐ-CP sets out policies encouraging linkages in the production and consumption of agricultural products. The Law on Crop Production of 2018 regulates the production unit code, which is issued to a growing area for a defined crop and is a condition for exporting to markets that require it. The Law on Electronic Transactions of 2023, in force since 1 July 2024, recognizes the legal validity of data messages and electronic contracts, giving the parties a basis for recording their agreements electronically.
-\nocite{quochoi2005luat}
-\nocite{chinhphu2018nghidinh}
-\nocite{quochoi2018luat}
-\nocite{quochoi2023luat}
+Legally, sales between traders, including contracts for the sale of goods, are governed by the Commercial Law of 2005. Decree 98/2018/NĐ-CP sets out policies encouraging linkages in the production and consumption of agricultural products. The Law on Crop Production of 2018 regulates the production unit code, which is issued to a growing area for a defined crop and is a condition for exporting to markets that require it. The Law on Electronic Transactions of 2023, in force since 1 July 2024, recognizes the legal validity of data messages and electronic contracts, giving the parties a basis for recording their agreements electronically \cite{quochoi2005luat,chinhphu2018nghidinh,quochoi2018luat,quochoi2023luat}.
 
-Ethically, small farm households are often in a weak position when negotiating with larger buyers. FAO's principles for contract farming stress transparency and clearly recorded terms, so that the contractual relationship does not favor one side. In addition, transactions use the personal data of farm households and their representatives, such as identity, growing-area location and payment account, along with business data such as prices and volumes. Collecting and processing personal data must comply with the Law on Personal Data Protection of 2025, in force since 1 January 2026.
-\nocite{worldbank2016vietnam}
-\nocite{pultrone2012guiding}
-\nocite{quochoi2025luat}
+Ethically, small farm households are often in a weak position when negotiating with larger buyers. FAO's principles for contract farming stress transparency and clearly recorded terms, so that the contractual relationship does not favor one side. In addition, transactions use the personal data of farm households and their representatives, such as identity, growing-area location and payment account, along with business data such as prices and volumes. Collecting and processing personal data must comply with the Law on Personal Data Protection of 2025, in force since 1 January 2026 \cite{worldbank2016vietnam,pultrone2012guiding,quochoi2025luat}.

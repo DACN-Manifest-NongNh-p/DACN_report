@@ -9,13 +9,17 @@
 The Farmora interface is a single-page web application that serves four roles: suppliers, buyers, coordinators and administrators. Its users range from farming households on mobile phones to company staff on desktop computers. Table~\ref{tab:frontend-technologies} lists the technologies the team chose for the interface layer.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+{\small
+\begin{longtable}{|p{3cm}|p{4cm}|p{8cm}|}
+    \caption{Technologies chosen for the interface layer} \label{tab:frontend-technologies} \\
         \hline
         \textbf{Component} & \textbf{Technology} & \textbf{Role in Farmora} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Component} & \textbf{Technology} & \textbf{Role in Farmora} \\
+        \hline
+    \endhead
         UI library & React 19.2 & Builds the interface from components shared by the four role areas \\
         \hline
         Language & TypeScript 6 & Declares types for the data received from and sent to the API \\
@@ -32,10 +36,8 @@ The Farmora interface is a single-page web application that serves four roles: s
         \hline
         Icons & lucide-react & Provides one shared icon set for the interface \\
         \hline
-    \end{tabular}
-    \caption{Technologies chosen for the interface layer}
-    \label{tab:frontend-technologies}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Selection criteria}
@@ -54,13 +56,17 @@ The team chose the interface technologies against the following criteria:
 Table~\ref{tab:frontend-framework-comparison} compares React with Angular and Vue against these criteria.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+{\small
+\begin{longtable}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+    \caption[Comparison of UI libraries and frameworks]{Comparison of UI libraries and frameworks \cite{react2026quick,angular2026what,vue2026introduction,vue2026using,keycloak2026javascript,vite2026getting}} \label{tab:frontend-framework-comparison} \\
         \hline
         \textbf{Criterion} & \textbf{React} & \textbf{Angular} & \textbf{Vue} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Criterion} & \textbf{React} & \textbf{Angular} & \textbf{Vue} \\
+        \hline
+    \endhead
         Reuse across roles & Fits: the interface is composed of components, functions that return markup & Fits: full framework with built-in routing and forms & Fits: framework that can be adopted step by step \\
         \hline
         Integration with Keycloak & Fits: keycloak-js does not depend on a framework & Fits, as React & Fits, as React \\
@@ -71,17 +77,9 @@ Table~\ref{tab:frontend-framework-comparison} compares React with Angular and Vu
         \hline
         Team familiarity & High & Low & Low \\
         \hline
-    \end{tabular}
-    \caption{Comparison of UI libraries and frameworks}
-    \label{tab:frontend-framework-comparison}
-\end{table}
+\end{longtable}
 }
-\nocite{react2026quick}
-\nocite{angular2026what}
-\nocite{vue2026introduction}
-\nocite{vue2026using}
-\nocite{keycloak2026javascript}
-\nocite{vite2026getting}
+}
 
 \subsubsection{Back-end}
 % Sources: S2 farmora-backend (pom.xml, compose.yml, application.yml, .env.example, db/migration/V1–V5, repository/, service/).
@@ -89,13 +87,17 @@ Table~\ref{tab:frontend-framework-comparison} compares React with Angular and Vu
 The business layer of Farmora has to keep quantities correct when several parties act on the same lot at once, let each role do only its own work, and run both on the team's machines and in the cloud. Table~\ref{tab:backend-technologies} lists the technologies the team chose for this layer.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+{\small
+\begin{longtable}{|p{3cm}|p{4cm}|p{8cm}|}
+    \caption{Technologies chosen for the business layer} \label{tab:backend-technologies} \\
         \hline
         \textbf{Component} & \textbf{Technology} & \textbf{Role in Farmora} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Component} & \textbf{Technology} & \textbf{Role in Farmora} \\
+        \hline
+    \endhead
         API platform & Java 21, Spring Boot 3.5.6 & Provides the REST API for the interface and validates input data \\
         \hline
         Security & Spring Security, OAuth2 Resource Server & Validates JWTs issued by Keycloak and enforces role-based access \\
@@ -112,10 +114,8 @@ The business layer of Farmora has to keep quantities correct when several partie
         \hline
         Start-up & Docker Compose & Runs Keycloak, the two databases and the API together \\
         \hline
-    \end{tabular}
-    \caption{Technologies chosen for the business layer}
-    \label{tab:backend-technologies}
-\end{table}
+\end{longtable}
+}
 }
 
 The cache and the event queue in the architecture design are not part of this phase.
@@ -137,13 +137,17 @@ The team chose the business-layer technologies against the following criteria:
 Table~\ref{tab:backend-framework-comparison} compares Spring Boot with NestJS, Django and FastAPI; Table~\ref{tab:database-comparison} compares PostgreSQL with MySQL and MongoDB.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+{\small
+\begin{longtable}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+    \caption[Comparison of API platforms]{Comparison of API platforms \cite{springboot2026spring,spring2026declarative,springsecurity2026oauth,nestjs2026documentation,django2026web,fastapi2026fastapi}} \label{tab:backend-framework-comparison} \\
         \hline
         \textbf{Criterion} & \textbf{Spring Boot} & \textbf{NestJS} & \textbf{Django / FastAPI} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Criterion} & \textbf{Spring Boot} & \textbf{NestJS} & \textbf{Django / FastAPI} \\
+        \hline
+    \endhead
         Data integrity & Fits: transactions are declared with annotations on the service layer & Partly: depends on the data access library added & Partly: depends on the data access library \\
         \hline
         Token-based access control & Fits: built-in Resource Server, configured with the token issuer address only & Partly: needs an extra authentication library & Partly: needs an extra authentication library \\
@@ -152,20 +156,22 @@ Table~\ref{tab:backend-framework-comparison} compares Spring Boot with NestJS, D
         \hline
         Team familiarity & High & Low & Low; FastAPI is used for the AI service \\
         \hline
-    \end{tabular}
-    \caption{Comparison of API platforms}
-    \label{tab:backend-framework-comparison}
-\end{table}
+\end{longtable}
+}
 }
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+{\small
+\begin{longtable}{|p{3.2cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+    \caption[Comparison of database management systems]{Comparison of database management systems \cite{postgresql2026constraints,postgresql2026explicit,postgresql2026partial,mysql2026check,mysql2026create,mongodb2026transactions}} \label{tab:database-comparison} \\
         \hline
         \textbf{Criterion} & \textbf{PostgreSQL} & \textbf{MySQL} & \textbf{MongoDB} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Criterion} & \textbf{PostgreSQL} & \textbf{MySQL} & \textbf{MongoDB} \\
+        \hline
+    \endhead
         Fit for relational data & Fits: relational data with many foreign keys & Fits: relational data & Poor fit: document data, while Farmora data has many cross-references \\
         \hline
         CHECK constraints & Fits: used for the quantity counters and statuses & Fits from version 8.0.16 & Not considered \\
@@ -176,23 +182,9 @@ Table~\ref{tab:backend-framework-comparison} compares Spring Boot with NestJS, D
         \hline
         Flexible deployment & Fits: already runs on Neon & Fits & Fits \\
         \hline
-    \end{tabular}
-    \caption{Comparison of database management systems}
-    \label{tab:database-comparison}
-\end{table}
+\end{longtable}
 }
-\nocite{springboot2026spring}
-\nocite{spring2026declarative}
-\nocite{springsecurity2026oauth}
-\nocite{nestjs2026documentation}
-\nocite{django2026web}
-\nocite{fastapi2026fastapi}
-\nocite{postgresql2026constraints}
-\nocite{postgresql2026explicit}
-\nocite{postgresql2026partial}
-\nocite{mysql2026check}
-\nocite{mysql2026create}
-\nocite{mongodb2026transactions}
+}
 
 \subsubsection{AI algorithms, technologies and models}
 \label{sec:ai-technologies}
@@ -202,12 +194,16 @@ Table~\ref{tab:backend-framework-comparison} compares Spring Boot with NestJS, D
 
 The design in Section~\ref{sec:ai-model-design} defines the kinds of artificial intelligence (AI) components Farmora needs, but apart from Kafka the diagrams do not name specific products. In the specialized project phase, the team first implemented an assistant that answers questions about the platform's policies and acts on the page for the user, following the retrieval-augmented generation (RAG) approach. The assistant accepts questions both typed and spoken. Specific technologies were chosen for the components this problem needs; the other components remain at the design level. Table~\ref{tab:ai-design-technologies} places each choice next to the corresponding design component.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4cm}|p{11cm}|}
+\begin{longtable}{|p{4cm}|p{11cm}|}
+    \caption{AI components in the design and the technologies chosen} \label{tab:ai-design-technologies} \\
         \hline
         \textbf{Design component} & \textbf{Technology in the specialized project phase} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Design component} & \textbf{Technology in the specialized project phase} \\
+        \hline
+    \endhead
         AI service & Python 3.12, FastAPI 0.115 \\
         \hline
         Large language model & Google Gemini, model \texttt{gemini-3.5-flash-lite}, library \texttt{google-genai} 2.33 \\
@@ -230,10 +226,7 @@ The design in Section~\ref{sec:ai-model-design} defines the kinds of artificial 
         \hline
         Speech-to-text & Whisper small model running locally on the CPU through \texttt{faster-whisper} 1.2.1, with int8-quantized weights \\
         \hline
-    \end{tabular}
-    \caption{AI components in the design and the technologies chosen}
-    \label{tab:ai-design-technologies}
-\end{table}
+\end{longtable}
 
 \paragraph{Selection criteria}
 
@@ -247,23 +240,25 @@ For the initial testing phase, the team chose Gemini 3.5 Flash-Lite. To place th
 
 {\renewcommand{\arraystretch}{1.2}
 \setlength{\tabcolsep}{3pt}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|p{2.4cm}|p{2.1cm}|p{1.4cm}|p{1.6cm}|p{1.6cm}|p{3.4cm}|}
+{\small
+\begin{longtable}{|p{2.4cm}|p{2.1cm}|p{1.4cm}|p{1.6cm}|p{1.6cm}|p{3.4cm}|}
+    \caption{Published specifications and prices of selected Gemini models} \label{tab:llm-model-comparison} \\
         \hline
         \textbf{Model} & \textbf{Input / output token limits} & \textbf{Function calling} & \textbf{Input price (USD/1 million tokens)} & \textbf{Output price (USD/1 million tokens)} & \textbf{Provider's stated positioning} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Model} & \textbf{Input / output token limits} & \textbf{Function calling} & \textbf{Input price (USD/1 million tokens)} & \textbf{Output price (USD/1 million tokens)} & \textbf{Provider's stated positioning} \\
+        \hline
+    \endhead
         Gemini 3.5 Flash-Lite & 1,048,576 / 65,536 & Yes & 0.30 & 2.50 & Optimized for cost, low latency and high-volume agent tasks \\
         \hline
         Gemini 3.8 Flash & 1,048,576 / 65,536 & Yes & 0.75 through Dec. 31, 2026; 1.50 from Jan. 1, 2027 & 3.75 through Dec. 31, 2026; 7.50 from Jan. 1, 2027 & Flash model for agent tasks and complex workflows \\
         \hline
         Gemini 4 Hydrogen & 1,048,576 unified context; max 65,536 output in synchronous mode & Yes & 1.50 & 7.50 & Oriented toward performance and everyday agent workflows \\
         \hline
-    \end{tabular}
-    \caption{Published specifications and prices of selected Gemini models}
-    \label{tab:llm-model-comparison}
-\end{table}
+\end{longtable}
+}
 }
 
 The prices in the table are paid-tier Standard rates from the official documentation checked on December 17, 2026; the published Gemini 3.8 Flash rates through December 31, 2026 increase on January 1, 2027. Prices are per million tokens, not a fixed cost per question. For a model with input price $P_{\mathrm{in}}$ and output price $P_{\mathrm{out}}$ per million tokens, the estimated token cost of an agent turn with $J$ model calls is:
@@ -272,9 +267,7 @@ The prices in the table are paid-tier Standard rates from the official documenta
     \sum_{j=1}^{J}
     \frac{T_{\mathrm{in},j}P_{\mathrm{in}} + T_{\mathrm{out},j}P_{\mathrm{out}}}{10^6},
 \end{equation}
-where $T_{\mathrm{in},j}$ and $T_{\mathrm{out},j}$ are the input and output token counts for call $j$. The estimate must include system prompts, conversation history, retrieved results, tool declarations and billable thinking/output tokens. Every model in the table has a context window substantially larger than the context Farmora currently sends, so context capacity alone does not create a meaningful distinction for the prototype. \nocite{google2026gemini35flashlite}
-\nocite{google2026gemini38flash}
-\nocite{google2026gemini4hydrogen}
+where $T_{\mathrm{in},j}$ and $T_{\mathrm{out},j}$ are the input and output token counts for call $j$. The estimate must include system prompts, conversation history, retrieved results, tool declarations and billable thinking/output tokens. Every model in the table has a context window substantially larger than the context Farmora currently sends, so context capacity alone does not create a meaningful distinction for the prototype \cite{google2026gemini35flashlite,google2026gemini38flash,google2026gemini4hydrogen}.
 
 Gemini 3.5 Flash-Lite remains the current choice because it supports the function calling used by the orchestrator, has sufficient context capacity for the system's prompts, history and retrieved results, and has lower token prices than the two comparison models at the time checked. This lets the team first validate the RAG and tool-use flows without optimizing model quality for production. However, published specifications and prices do not show that Flash-Lite answers more accurately or calls tools more reliably. In phase 2, the team will benchmark models with the same question set, prompt and tool configuration, measuring answer correctness/completeness, citation accuracy, appropriate refusal rate, successful tool-call rate, p50/p95 latency, errors, and average tokens/cost per task. The team will then decide whether to retain the model or switch.
 

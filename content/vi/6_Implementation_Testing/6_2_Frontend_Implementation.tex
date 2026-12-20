@@ -53,13 +53,15 @@ Vai trò của từng thành phần:
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \caption{Biến môi trường của ứng dụng web} \label{tab:frontend-env} \\
+    \hline
+    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
     \hline
     \endhead
-    \caption{Biến môi trường của ứng dụng web}
-    \label{tab:frontend-env}
-    \endlastfoot
     \texttt{VITE\_API\_URL} & Địa chỉ Spring Boot API mà trình duyệt gọi tới & \texttt{http://localhost:8082} \\
     \hline
     \texttt{VITE\_KEYCLOAK\_URL} & Địa chỉ Keycloak mà trình duyệt gọi tới & \texttt{http://localhost:8081} \\

@@ -17,13 +17,15 @@ Farmora kết nối hai bên và ghi nhận toàn bộ quá trình giao dịch, 
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{8.4cm}|}
+    \caption{Thời hạn và ngưỡng xử lý nghiệp vụ} \label{tab:policy-deadlines} \\
+    \hline
+    \textbf{Chính sách} & \textbf{Giá trị} & \textbf{Nội dung} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Chính sách} & \textbf{Giá trị} & \textbf{Nội dung} \\
     \hline
     \endhead
-    \caption{Thời hạn và ngưỡng xử lý nghiệp vụ}
-    \label{tab:policy-deadlines}
-    \endlastfoot
     Phiên khớp lệnh và giờ đóng sổ & Ba phiên mỗi ngày lúc 08:00, 11:00, 14:00; đóng sổ trước giờ khớp 10~phút & Lệnh đặt hoặc sửa sau giờ đóng sổ chờ phiên kế tiếp; lệnh đã vào phiên không sửa, không hủy được cho tới khi phiên chạy xong. \\
     \hline
     Xác nhận kết quả giao dịch & 24~giờ & Áp dụng cho kết quả trao thầu, phân bổ đấu giá và kết quả khớp; kết quả bị từ chối hoặc hết hạn thì hết hiệu lực và số lượng tạm giữ trở về lô hàng. \\
@@ -55,18 +57,19 @@ Farmora kết nối hai bên và ghi nhận toàn bộ quá trình giao dịch, 
 
 \subsubsubsection{Chính sách dữ liệu và quyền riêng tư}
 
-Danh tính và vai trò của người gọi chỉ được lấy từ phiên đăng nhập, không lấy từ dữ liệu gửi lên; mật khẩu chỉ được Keycloak lưu ở dạng băm và mọi dữ liệu trao đổi với trình duyệt đều đi qua HTTPS. Dữ liệu cá nhân của nông hộ và người đại diện, như danh tính, vị trí vùng trồng và thông tin liên hệ, chỉ được dùng cho việc xác minh và thực hiện giao dịch, và được xử lý theo Luật Bảo vệ dữ liệu cá nhân năm 2025. Giấy tờ, bằng chứng và chứng từ được lưu ở kho đối tượng MinIO, không có địa chỉ công khai và chỉ tải được sau khi Business Service kiểm tra quyền. Lịch sử xác minh, phiên bản điều khoản, xác nhận hợp đồng, cập nhật vận chuyển, nghiệm thu, đối soát và khai báo thanh toán được giữ lại, không bị sửa hay xóa, để đối chiếu khi có tranh chấp. Bảng~\ref{tab:policy-data-access} nêu ai được xem từng loại dữ liệu nhạy cảm.
-\nocite{quochoi2025luat}
+Danh tính và vai trò của người gọi chỉ được lấy từ phiên đăng nhập, không lấy từ dữ liệu gửi lên; mật khẩu chỉ được Keycloak lưu ở dạng băm và mọi dữ liệu trao đổi với trình duyệt đều đi qua HTTPS. Dữ liệu cá nhân của nông hộ và người đại diện, như danh tính, vị trí vùng trồng và thông tin liên hệ, chỉ được dùng cho việc xác minh và thực hiện giao dịch, và được xử lý theo Luật Bảo vệ dữ liệu cá nhân năm 2025. Giấy tờ, bằng chứng và chứng từ được lưu ở kho đối tượng MinIO, không có địa chỉ công khai và chỉ tải được sau khi Business Service kiểm tra quyền. Lịch sử xác minh, phiên bản điều khoản, xác nhận hợp đồng, cập nhật vận chuyển, nghiệm thu, đối soát và khai báo thanh toán được giữ lại, không bị sửa hay xóa, để đối chiếu khi có tranh chấp. Bảng~\ref{tab:policy-data-access} nêu ai được xem từng loại dữ liệu nhạy cảm \cite{quochoi2025luat}.
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
+    \caption{Quyền xem dữ liệu nhạy cảm} \label{tab:policy-data-access} \\
+    \hline
+    \textbf{Dữ liệu} & \textbf{Người được xem} & \textbf{Điều kiện} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Dữ liệu} & \textbf{Người được xem} & \textbf{Điều kiện} \\
     \hline
     \endhead
-    \caption{Quyền xem dữ liệu nhạy cảm}
-    \label{tab:policy-data-access}
-    \endlastfoot
     Hồ sơ và giấy tờ xác minh & Chủ hồ sơ; điều phối viên & Quyết định xác minh đã lưu không sửa, không xóa được. \\
     \hline
     Lô hàng đang chào bán & Mọi người dùng đã đăng nhập & Chỉ hiện lô của chủ thể và vùng sản xuất đã xác minh; thông tin chất lượng tự khai báo được gắn nhãn riêng. \\
@@ -94,13 +97,15 @@ Farmora dùng các dịch vụ kỹ thuật trong Bảng~\ref{tab:policy-third-p
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \caption{Dịch vụ kỹ thuật của bên thứ ba} \label{tab:policy-third-party-services} \\
+    \hline
+    \textbf{Dịch vụ} & \textbf{Dùng cho} & \textbf{Dữ liệu nhận từ Farmora} & \textbf{Ràng buộc} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Dịch vụ} & \textbf{Dùng cho} & \textbf{Dữ liệu nhận từ Farmora} & \textbf{Ràng buộc} \\
     \hline
     \endhead
-    \caption{Dịch vụ kỹ thuật của bên thứ ba}
-    \label{tab:policy-third-party-services}
-    \endlastfoot
     Keycloak & Đăng ký, đăng nhập, khôi phục và đổi mật khẩu; cấp mã truy cập & Tên đăng nhập, email, họ tên, số điện thoại, vai trò, mật khẩu & Vận hành cùng hệ thống; mật khẩu chỉ lưu ở dạng băm; khóa tạm tài khoản sau 5 lần đăng nhập sai; phiên hết hạn sau 30 phút không hoạt động. \\
     \hline
     Dịch vụ gửi thư điện tử & Thư xác thực email và đặt lại mật khẩu & Địa chỉ email và liên kết xác thực & Chỉ Keycloak sử dụng, cho thư về tài khoản. \\

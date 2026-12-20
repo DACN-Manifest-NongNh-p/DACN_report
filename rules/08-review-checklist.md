@@ -23,8 +23,8 @@ The PR author goes through this list before opening a PR; the reviewer goes thro
 ## Formatting
 
 - [ ] Every figure and table has a caption and label and is referred to before it appears (`03`).
-- [ ] Table captions are below the tables (`03`).
-- [ ] No inline citation markers; sources registered with `\nocite` and present in `references.bib` in APA form (`05`).
+- [ ] Table captions are above the tables (`03`).
+- [ ] Every part taken from a source carries a numbered `\cite{key}`; no `\nocite`, no hand-typed `[n]`; every key exists in `references.bib` (`05`).
 - [ ] `latexmk` builds both versions with no errors and no `Overfull \hbox` warnings.
 - [ ] No `??` in the PDF (broken references) and no leftover template comments in finished sections.
 

@@ -56,7 +56,7 @@ Paths are relative to `content/<vi|en>/`. Both versions use the same file names.
 | Part | File |
 |---|---|
 | Capstone project plan (15 weeks) | `9_Capstone_Plan.tex` |
-| References (APA) | generated from `references.bib` |
+| References (IEEE, numbered) | generated from `references.bib` |
 | Appendices 1, 2, ...: one appendix per topic of detailed material moved out of the main body | `Appendix/Appendix_<n>.tex` |
 
 ## Main body vs. appendices

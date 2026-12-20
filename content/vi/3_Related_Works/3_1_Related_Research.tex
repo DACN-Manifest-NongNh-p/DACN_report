@@ -9,6 +9,11 @@ Mục này khảo sát các công trình khoa học đã được rà soát và 
 Các công trình khoa học và hệ thống phần mềm được đối sánh theo mười bốn tiêu chí, chia thành bốn nhóm gắn với phạm vi nghiệp vụ của Farmora: cơ chế giao dịch, kết nối, ghép nối và phân bổ, giữ hàng và điều phối, dữ liệu và quyết định. Bảng~\ref{tab:comparison-criteria} liệt kê các tiêu chí. Việc đối sánh chỉ dựa trên những gì mỗi công trình hoặc hệ thống mô tả; đề tài không giả định mọi công trình hay hệ thống đều phải có đủ các chức năng này.
 
 \begin{longtable}{|p{3cm}|p{5.6cm}|p{7.2cm}|}
+    \caption{Tiêu chí đối sánh} \label{tab:comparison-criteria} \\
+    \hline
+    \textbf{Nhóm} & \textbf{Tiêu chí} & \textbf{Nội dung xét} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Nhóm} & \textbf{Tiêu chí} & \textbf{Nội dung xét} \\
     \hline
@@ -41,8 +46,6 @@ Các công trình khoa học và hệ thống phần mềm được đối sánh
     \hline
      & D4. Hỗ trợ ra quyết định & Cung cấp thông tin, phân tích hoặc đề xuất để hỗ trợ quyết định \\
     \hline
-    \caption{Tiêu chí đối sánh}
-    \label{tab:comparison-criteria}\\
 \end{longtable}
 
 Quy ước chấm điểm áp dụng cho cả công trình khoa học và hệ thống phần mềm:
@@ -57,34 +60,33 @@ Báo cáo không cộng tổng điểm. Mỗi cột chỉ nêu số tiêu chí �
 \subsubsection{Các công trình khoa học được khảo sát}
 Sáu công trình sau được khảo sát.
 
-\paragraph{Kamble, Gunasekaran và Gawankar (2020): chuỗi cung ứng nông nghiệp dựa trên dữ liệu.} Nhóm tác giả tổng quan 84 công trình khoa học về việc ứng dụng dữ liệu trong chuỗi cung ứng nông nghiệp và phân tích ba dạng phân tích dữ liệu: phân tích mô tả, mô tả và đánh giá trạng thái hiện tại của chuỗi cung ứng; phân tích dự báo, dùng dữ liệu lịch sử để dự đoán xu hướng hoặc trạng thái tương lai; và phân tích đề xuất, dùng kết quả phân tích để hỗ trợ chọn hành động phù hợp. Nghiên cứu nhấn mạnh vai trò của khả năng quan sát chuỗi cung ứng và dữ liệu trong việc nâng cao năng lực phân tích và hỗ trợ quyết định. Đối với đề tài, nghiên cứu cung cấp cơ sở cho chuỗi dữ liệu, quan sát trạng thái, phân tích, hỗ trợ quyết định; trong Farmora, dữ liệu cung và cầu từ nhiều người bán và người mua có thể được tổng hợp thành trạng thái cung -- cầu của thị trường thay vì chỉ phục vụ từng giao dịch riêng lẻ.
-\nocite{kamble2020achieving}
+\paragraph{Kamble, Gunasekaran và Gawankar (2020): chuỗi cung ứng nông nghiệp dựa trên dữ liệu.} Nhóm tác giả tổng quan 84 công trình khoa học về việc ứng dụng dữ liệu trong chuỗi cung ứng nông nghiệp và phân tích ba dạng phân tích dữ liệu: phân tích mô tả, mô tả và đánh giá trạng thái hiện tại của chuỗi cung ứng; phân tích dự báo, dùng dữ liệu lịch sử để dự đoán xu hướng hoặc trạng thái tương lai; và phân tích đề xuất, dùng kết quả phân tích để hỗ trợ chọn hành động phù hợp. Nghiên cứu nhấn mạnh vai trò của khả năng quan sát chuỗi cung ứng và dữ liệu trong việc nâng cao năng lực phân tích và hỗ trợ quyết định. Đối với đề tài, nghiên cứu cung cấp cơ sở cho chuỗi dữ liệu, quan sát trạng thái, phân tích, hỗ trợ quyết định; trong Farmora, dữ liệu cung và cầu từ nhiều người bán và người mua có thể được tổng hợp thành trạng thái cung -- cầu của thị trường thay vì chỉ phục vụ từng giao dịch riêng lẻ \cite{kamble2020achieving}.
 
-\paragraph{Villalobos và cộng sự (2019): hướng nghiên cứu về dữ liệu thời gian thực.} Nghiên cứu \emph{Research directions in technology development to support real-time decisions of fresh produce logistics} xây dựng một chương trình nghiên cứu về việc dùng công nghệ thông tin và dữ liệu thời gian thực để hỗ trợ ra quyết định trong chuỗi cung ứng nông sản tươi. Nghiên cứu phân tích vai trò của dữ liệu thu từ công nghệ thông tin và cảm biến trong các quyết định vận hành, và cho thấy dữ liệu được cập nhật kịp thời giúp ra quyết định đúng thời điểm hơn và cải thiện phối hợp giữa sản xuất và nhu cầu. Nghiên cứu là cơ sở cho việc duy trì trạng thái cung -- cầu hiện tại thay vì chỉ dựa vào dữ liệu giao dịch lịch sử. Khoảng trống là nghiên cứu tập trung vào công nghệ và ra quyết định trong hậu cần nông sản tươi, trong khi Farmora hướng tới một nền tảng số kết nối người bán và người mua và điều phối cung -- cầu dựa trên dữ liệu thời gian thực.
-\nocite{villalobos2019research}
+\paragraph{Villalobos và cộng sự (2019): hướng nghiên cứu về dữ liệu thời gian thực.} Nghiên cứu \emph{Research directions in technology development to support real-time decisions of fresh produce logistics} xây dựng một chương trình nghiên cứu về việc dùng công nghệ thông tin và dữ liệu thời gian thực để hỗ trợ ra quyết định trong chuỗi cung ứng nông sản tươi. Nghiên cứu phân tích vai trò của dữ liệu thu từ công nghệ thông tin và cảm biến trong các quyết định vận hành, và cho thấy dữ liệu được cập nhật kịp thời giúp ra quyết định đúng thời điểm hơn và cải thiện phối hợp giữa sản xuất và nhu cầu. Nghiên cứu là cơ sở cho việc duy trì trạng thái cung -- cầu hiện tại thay vì chỉ dựa vào dữ liệu giao dịch lịch sử. Khoảng trống là nghiên cứu tập trung vào công nghệ và ra quyết định trong hậu cần nông sản tươi, trong khi Farmora hướng tới một nền tảng số kết nối người bán và người mua và điều phối cung -- cầu dựa trên dữ liệu thời gian thực \cite{villalobos2019research}.
 
-\paragraph{Glaros và cộng sự (2023): công nghệ số trong hệ thống nông -- thực phẩm địa phương.} Nghiên cứu xem xét vai trò của công nghệ số và nền tảng thương mại điện tử trong các hệ thống nông -- thực phẩm địa phương, phân tích các nền tảng kết nối nông dân, chợ nông sản, trung tâm thực phẩm và các bên khác. Kết quả cho thấy nền tảng số có thể tăng kết nối trực tiếp giữa người sản xuất và người mua, nhưng sự phân mảnh thị trường và khả năng liên thông hạn chế giữa các nền tảng vẫn là thách thức. Điều này cho thấy số hóa giao dịch chưa chắc tạo ra khả năng quan sát cung -- cầu dùng chung, vì dữ liệu vẫn có thể phân tán giữa các bên và nền tảng. Khoảng trống là nghiên cứu chưa đi sâu vào cơ chế tổng hợp và điều phối cung -- cầu thời gian thực giữa người bán và người mua.
-\nocite{glaros2023digital}
+\paragraph{Glaros và cộng sự (2023): công nghệ số trong hệ thống nông -- thực phẩm địa phương.} Nghiên cứu xem xét vai trò của công nghệ số và nền tảng thương mại điện tử trong các hệ thống nông -- thực phẩm địa phương, phân tích các nền tảng kết nối nông dân, chợ nông sản, trung tâm thực phẩm và các bên khác. Kết quả cho thấy nền tảng số có thể tăng kết nối trực tiếp giữa người sản xuất và người mua, nhưng sự phân mảnh thị trường và khả năng liên thông hạn chế giữa các nền tảng vẫn là thách thức. Điều này cho thấy số hóa giao dịch chưa chắc tạo ra khả năng quan sát cung -- cầu dùng chung, vì dữ liệu vẫn có thể phân tán giữa các bên và nền tảng. Khoảng trống là nghiên cứu chưa đi sâu vào cơ chế tổng hợp và điều phối cung -- cầu thời gian thực giữa người bán và người mua \cite{glaros2023digital}.
 
-\paragraph{Cheng, Xu và Huang (2016): đấu giá hai phía nhiều thuộc tính cho hàng dễ hư hỏng.} Nghiên cứu \emph{Truthful multi-unit multi-attribute double auctions for perishable supply chain trading} đề xuất các cơ chế đấu giá hai phía nhiều thuộc tính cho giao dịch trong chuỗi cung ứng hàng dễ hư hỏng. Trong mô hình, có nhiều nhà cung cấp, nhiều người mua và một đơn vị trung gian thị trường; nhà cung cấp chào một hoặc nhiều đơn vị của một mặt hàng, người mua đặt giá mua nhiều đơn vị, và khi quá trình đặt giá kết thúc, đơn vị trung gian xác định giao dịch dựa trên các giá đặt tích lũy theo thời gian. Các thuộc tính ngoài giá được mô hình hóa như ràng buộc cứng hoặc mềm để ghép nhà cung cấp với người mua. Nhóm tác giả trước hết xây dựng cơ chế trong đó mỗi nhà cung cấp chào một đơn vị hàng, sau đó mở rộng sang trường hợp mỗi nhà cung cấp chào nhiều đơn vị. Theo phần tóm tắt, các cơ chế thỏa mãn tính tương thích khuyến khích, hợp lý cá nhân, cân bằng ngân sách và hiệu quả tính toán, và nghiên cứu tính toán cho thấy hiệu quả phân bổ cao. Nghiên cứu cũng nêu rằng các nghiên cứu về đấu giá hai phía cho hàng dễ hư hỏng còn hạn chế. Trong mô hình, đơn vị trung gian thu tiền của người mua và trả cho nhà cung cấp, khác với Farmora không xử lý thanh toán. Đây là đấu giá hai phía, không phải đấu giá tăng dần do nhà cung cấp tổ chức như Farmora, nên nghiên cứu là cơ sở tham khảo cho ghép nối theo nhiều thuộc tính chứ không phải bằng chứng cho tiêu chí đấu giá do bên bán tổ chức. Khoảng trống là nghiên cứu tập trung vào thiết kế cơ chế, chưa đề cập quản lý lô, giữ hàng hay kết hợp với các cơ chế giao dịch khác.
-\nocite{cheng2016truthful}
+\paragraph{Cheng, Xu và Huang (2016): đấu giá hai phía nhiều thuộc tính cho hàng dễ hư hỏng.} Nghiên cứu \emph{Truthful multi-unit multi-attribute double auctions for perishable supply chain trading} đề xuất các cơ chế đấu giá hai phía nhiều thuộc tính cho giao dịch trong chuỗi cung ứng hàng dễ hư hỏng. Trong mô hình, có nhiều nhà cung cấp, nhiều người mua và một đơn vị trung gian thị trường; nhà cung cấp chào một hoặc nhiều đơn vị của một mặt hàng, người mua đặt giá mua nhiều đơn vị, và khi quá trình đặt giá kết thúc, đơn vị trung gian xác định giao dịch dựa trên các giá đặt tích lũy theo thời gian. Các thuộc tính ngoài giá được mô hình hóa như ràng buộc cứng hoặc mềm để ghép nhà cung cấp với người mua. Nhóm tác giả trước hết xây dựng cơ chế trong đó mỗi nhà cung cấp chào một đơn vị hàng, sau đó mở rộng sang trường hợp mỗi nhà cung cấp chào nhiều đơn vị. Theo phần tóm tắt, các cơ chế thỏa mãn tính tương thích khuyến khích, hợp lý cá nhân, cân bằng ngân sách và hiệu quả tính toán, và nghiên cứu tính toán cho thấy hiệu quả phân bổ cao. Nghiên cứu cũng nêu rằng các nghiên cứu về đấu giá hai phía cho hàng dễ hư hỏng còn hạn chế. Trong mô hình, đơn vị trung gian thu tiền của người mua và trả cho nhà cung cấp, khác với Farmora không xử lý thanh toán. Đây là đấu giá hai phía, không phải đấu giá tăng dần do nhà cung cấp tổ chức như Farmora, nên nghiên cứu là cơ sở tham khảo cho ghép nối theo nhiều thuộc tính chứ không phải bằng chứng cho tiêu chí đấu giá do bên bán tổ chức. Khoảng trống là nghiên cứu tập trung vào thiết kế cơ chế, chưa đề cập quản lý lô, giữ hàng hay kết hợp với các cơ chế giao dịch khác \cite{cheng2016truthful}.
 
-\paragraph{Irman và cộng sự (2025): lựa chọn nhà cung cấp cho mạng lưới agro-hub.} Nghiên cứu xây dựng mô hình quy hoạch tuyến tính nguyên hỗn hợp nhằm giảm tổng chi phí vận hành của chuỗi cung ứng agro-hub, đồng thời tối ưu việc chọn nhà cung cấp, lượng thu mua và phân bổ sản phẩm giữa nhiều nhà cung cấp, mặt hàng và kênh phân phối, kèm một thuật toán heuristic bổ trợ. Mô hình được áp dụng cho mạng lưới agro-hub tại tỉnh Banten, Indonesia. Theo phần tóm tắt, nghiên cứu hướng tới lập kế hoạch vận hành tối ưu chi phí, chưa đề cập cơ chế giao dịch giữa các bên hay giữ hàng.
-\nocite{irman2025development}
+\paragraph{Irman và cộng sự (2025): lựa chọn nhà cung cấp cho mạng lưới agro-hub.} Nghiên cứu xây dựng mô hình quy hoạch tuyến tính nguyên hỗn hợp nhằm giảm tổng chi phí vận hành của chuỗi cung ứng agro-hub, đồng thời tối ưu việc chọn nhà cung cấp, lượng thu mua và phân bổ sản phẩm giữa nhiều nhà cung cấp, mặt hàng và kênh phân phối, kèm một thuật toán heuristic bổ trợ. Mô hình được áp dụng cho mạng lưới agro-hub tại tỉnh Banten, Indonesia. Theo phần tóm tắt, nghiên cứu hướng tới lập kế hoạch vận hành tối ưu chi phí, chưa đề cập cơ chế giao dịch giữa các bên hay giữ hàng \cite{irman2025development}.
 
-\paragraph{Patel và cộng sự (2024): quyết định tuần tự thích ứng cho thực phẩm dễ hư hỏng.} Nghiên cứu đề xuất cách tiếp cận tối ưu tuần tự thích ứng cho việc thu mua, lưu kho và phân phối thực phẩm dễ hư hỏng tới chuỗi nhà hàng nhiều đơn vị ở cấp vùng, trong mô hình hậu cần siêu kết nối. Nhóm tác giả xây dựng ba mô hình quy hoạch tuyến tính nguyên hỗn hợp, gồm một mô hình chọn nhà cung cấp theo hạn sử dụng và một mô hình tích hợp thu mua với phân phối trong ràng buộc tổng hạn sử dụng; thực nghiệm số dùng dữ liệu thực tế để xem ảnh hưởng của giá, hạn sử dụng và nhu cầu. Nghiên cứu tập trung vào quyết định của một chuỗi cung ứng, không phải nền tảng giao dịch nhiều bên.
-\nocite{patel2024adaptive}
+\paragraph{Patel và cộng sự (2024): quyết định tuần tự thích ứng cho thực phẩm dễ hư hỏng.} Nghiên cứu đề xuất cách tiếp cận tối ưu tuần tự thích ứng cho việc thu mua, lưu kho và phân phối thực phẩm dễ hư hỏng tới chuỗi nhà hàng nhiều đơn vị ở cấp vùng, trong mô hình hậu cần siêu kết nối. Nhóm tác giả xây dựng ba mô hình quy hoạch tuyến tính nguyên hỗn hợp, gồm một mô hình chọn nhà cung cấp theo hạn sử dụng và một mô hình tích hợp thu mua với phân phối trong ràng buộc tổng hạn sử dụng; thực nghiệm số dùng dữ liệu thực tế để xem ảnh hưởng của giá, hạn sử dụng và nhu cầu. Nghiên cứu tập trung vào quyết định của một chuỗi cung ứng, không phải nền tảng giao dịch nhiều bên \cite{patel2024adaptive}.
 
 \subsubsection{Đối sánh các công trình khoa học}
 Bảng~\ref{tab:research-comparison} đối sánh sáu công trình theo các tiêu chí ở Bảng~\ref{tab:comparison-criteria}, dựa trên nội dung đã trình bày ở Mục~3.1.2.
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|p{3.6cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.9cm}|p{3.6cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|}
+    \caption{Đối sánh các công trình khoa học} \label{tab:research-comparison} \\
         \hline
         \textbf{Mã} & \textbf{Tiêu chí} & \textbf{Kamble và cs. (2020)} & \textbf{Villalobos và cs. (2019)} & \textbf{Glaros và cs. (2023)} & \textbf{Cheng và cs. (2016)} & \textbf{Irman và cs. (2025)} & \textbf{Patel và cs. (2024)} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Mã} & \textbf{Tiêu chí} & \textbf{Kamble và cs. (2020)} & \textbf{Villalobos và cs. (2019)} & \textbf{Glaros và cs. (2023)} & \textbf{Cheng và cs. (2016)} & \textbf{Irman và cs. (2025)} & \textbf{Patel và cs. (2024)} \\
+        \hline
+    \endhead
         B1 & Kết nối bên bán -- bên mua & – & – & 3 & – & – & – \\
         \hline
         B2 & Ghép nối theo nhiều thuộc tính & – & – & – & 3 & – & – \\
@@ -101,10 +103,8 @@ Bảng~\ref{tab:research-comparison} đối sánh sáu công trình theo các ti
         \hline
         & \textbf{Số tiêu chí đạt từ 2 trở lên / số tiêu chí có điểm} & \textbf{2/3} & \textbf{3/4} & \textbf{1/1} & \textbf{1/1} & \textbf{2/2} & \textbf{1/1} \\
         \hline
-    \end{tabular}
-    \caption{Đối sánh các công trình khoa học}
-    \label{tab:research-comparison}
-\end{table}
+\end{longtable}
+}
 
 Các tiêu chí không có trong bảng (A1--A3, B4, C1--C3) không được công trình nào trong sáu công trình đề cập.
 

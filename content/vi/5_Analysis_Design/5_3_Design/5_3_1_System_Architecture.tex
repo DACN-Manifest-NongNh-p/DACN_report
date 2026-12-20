@@ -14,18 +14,15 @@ Bảng~\ref{tab:architecture-comparison} so sánh bốn kiểu kiến trúc ph�
 {\small
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.45cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|}
+    \caption[So sánh các kiểu kiến trúc theo nhu cầu của Farmora]{So sánh các kiểu kiến trúc theo nhu cầu của Farmora \cite{microsoft2026architecture,microsoft2026ntier,microsoft2026microservices,microsoft2026event,aws2026monolithic,aws2026event,aws2026lambda,aws2026what,fowler2015monolith,fowler2015microservice,lewis2014microservices}} \label{tab:architecture-comparison} \\
     \hline
     \textbf{Tiêu chí} & \textbf{Nguyên khối phân lớp} & \textbf{Vi dịch vụ} & \textbf{Hướng sự kiện} & \textbf{Phi máy chủ} \\
     \hline
     \endfirsthead
-    \multicolumn{5}{l}{\textit{So sánh các kiểu kiến trúc theo nhu cầu của Farmora (tiếp theo)}} \\
     \hline
     \textbf{Tiêu chí} & \textbf{Nguyên khối phân lớp} & \textbf{Vi dịch vụ} & \textbf{Hướng sự kiện} & \textbf{Phi máy chủ} \\
     \hline
     \endhead
-    \caption{So sánh các kiểu kiến trúc theo nhu cầu của Farmora}
-    \label{tab:architecture-comparison}
-    \endlastfoot
     \textbf{Nhất quán dữ liệu} & Phù hợp: một cơ sở dữ liệu, thay đổi nằm trong một giao dịch & Kém phù hợp: mỗi dịch vụ giữ dữ liệu riêng, phải chấp nhận nhất quán sau cùng & Kém phù hợp: bên phát và bên nhận chỉ nhất quán sau cùng, cần giao dịch bù & Một phần: hàm không giữ trạng thái giữa các lần gọi, dữ liệu phải nằm ở kho riêng \\
     \hline
     \textbf{Độ phức tạp phát triển và kiểm thử} & Phù hợp: dễ bắt đầu, một mã nguồn & Kém phù hợp: cần thiết kế trước ranh giới dịch vụ; khó kiểm thử và gỡ lỗi qua nhiều dịch vụ & Một phần: luồng bất đồng bộ khó kiểm thử đầu cuối và khó gỡ lỗi & Một phần: hàm dành cho tác vụ ngắn, luồng nghiệp vụ dài phải tách thành nhiều hàm \\
@@ -52,17 +49,6 @@ Nhóm chọn kiến trúc nguyên khối phân lớp làm lõi của Farmora, t�
     \item \textit{Định danh giao cho Keycloak}: Farmora không lưu mật khẩu, và API chỉ tin token do Keycloak cấp.
     \item \textit{Hướng sự kiện cho thời gian thực}: thao tác ghi vẫn đi qua API và cơ sở dữ liệu, sự kiện chỉ được phát sau khi giao dịch đã được xác nhận, và số cổng thời gian thực tăng theo số người kết nối mà không ảnh hưởng tới lõi nghiệp vụ.
 \end{itemize}
-\nocite{microsoft2026architecture}
-\nocite{microsoft2026ntier}
-\nocite{microsoft2026microservices}
-\nocite{microsoft2026event}
-\nocite{aws2026monolithic}
-\nocite{aws2026event}
-\nocite{aws2026lambda}
-\nocite{aws2026what}
-\nocite{fowler2015monolith}
-\nocite{fowler2015microservice}
-\nocite{lewis2014microservices}
 
 \paragraph{Lược đồ thành phần}
 
@@ -137,18 +123,15 @@ Bảng~\ref{tab:component-interfaces} liệt kê các giao diện trên lược 
 {\small
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6.7cm}|}
+    \caption{Các giao diện giữa các thành phần của Farmora} \label{tab:component-interfaces} \\
     \hline
     \textbf{Giao diện} & \textbf{Bên cung cấp} & \textbf{Bên sử dụng} & \textbf{Nội dung trao đổi} \\
     \hline
     \endfirsthead
-    \multicolumn{4}{l}{\textit{Các giao diện giữa các thành phần của Farmora (tiếp theo)}} \\
     \hline
     \textbf{Giao diện} & \textbf{Bên cung cấp} & \textbf{Bên sử dụng} & \textbf{Nội dung trao đổi} \\
     \hline
     \endhead
-    \caption{Các giao diện giữa các thành phần của Farmora}
-    \label{tab:component-interfaces}
-    \endlastfoot
     SMTP & Mail Service & Identity Provider & Email khôi phục mật khẩu \\
     \hline
     SQL & Identity DB & Identity Provider & Truy vấn tài khoản, vai trò và phiên đăng nhập \\
@@ -203,22 +186,23 @@ Trong ba cơ chế giao dịch của Farmora, khớp lệnh nông sản theo phi
 
 Sự kiện được chia thành ba topic theo phạm vi được xem, như trình bày trong Bảng~\ref{tab:realtime-topics}. Khóa phân vùng giữ thứ tự sự kiện trong cùng một mặt hàng, một người dùng hoặc một phiên đấu giá.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3cm}|p{2.6cm}|p{6.6cm}|p{2.4cm}|}
+\begin{longtable}{|p{3cm}|p{2.6cm}|p{6.6cm}|p{2.4cm}|}
+    \caption{Các topic của kiến trúc thời gian thực} \label{tab:realtime-topics} \\
         \hline
         \textbf{Topic} & \textbf{Phạm vi} & \textbf{Nội dung} & \textbf{Khóa phân vùng} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Topic} & \textbf{Phạm vi} & \textbf{Nội dung} & \textbf{Khóa phân vùng} \\
+        \hline
+    \endhead
         \texttt{market.session} & Công khai & Trạng thái phiên, thời gian tới giờ đóng sổ, giá khớp và khối lượng tổng hợp sau phiên & Mã mặt hàng \\
         \hline
         \texttt{order.events} & Riêng từng người & Trạng thái lệnh của chính người dùng, kết quả khớp cần xác nhận, giữ chỗ & Mã người dùng \\
         \hline
         \texttt{auction.events} & Theo phiên đấu giá & Thời gian còn lại, các giá đặt & Mã phiên đấu giá \\
         \hline
-    \end{tabular}
-    \caption{Các topic của kiến trúc thời gian thực}
-    \label{tab:realtime-topics}
-\end{table}
+\end{longtable}
 
 Tiến trình cập nhật trạng thái (projection worker) đọc ba topic và làm hai việc trên Redis: ghi trạng thái mới nhất của từng mặt hàng, người dùng và phiên đấu giá, rồi phát thông báo trên kênh phát--nhận (Pub/Sub) tương ứng, gồm \texttt{public:market:\{product\}}, \texttt{user:\{userId\}} và \texttt{auction:\{auctionId\}}. Redis chạy theo mô hình Sentinel với một nút chính, hai nút bản sao và ba nút giám sát; khi nút chính gặp sự cố, các nút giám sát bỏ phiếu để nâng một nút bản sao lên thay.
 

@@ -19,8 +19,8 @@
 \listoftables
 
 % ---- Nội dung chính ----
-% Every source used (including AI assistance) must be registered with \nocite{key}
-% in the file where it is used, from Chapter 1 to the end. No inline [1]/(Author, Year) markers.
+% Every source used (including AI assistance) must be cited inline with \cite{key}
+% where it is used, from Chapter 1 to the end; it prints as a numbered marker [1], [2]...
 \include{\ContentDir/1_Introduction}
 \include{\ContentDir/2_Background}
 \include{\ContentDir/3_Related_Works}
@@ -33,7 +33,7 @@
 
 % ---- Tài liệu tham khảo ----
 \cleardoublepage
-% Only sources registered with \nocite{key} in the content files are listed (APA, alphabetical).
+% Only sources cited with \cite{key} in the content files are listed, numbered in order of first citation.
 \printbibliography[heading=bibintoc,title={\LblReferences}]
 
 % ---- Phụ lục ----

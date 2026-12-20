@@ -13,6 +13,11 @@ Phụ lục này bổ sung cho Mục~\ref{sec:ai-agent-implementation}: vai trò
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{5.5cm}|p{9.5cm}|}
+    \caption{Vai trò của các tệp trong thành phần AI} \label{tab:ai-files} \\
+    \hline
+    \textbf{Tệp} & \textbf{Vai trò} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Tệp} & \textbf{Vai trò} \\
     \hline
@@ -62,22 +67,23 @@ Phụ lục này bổ sung cho Mục~\ref{sec:ai-agent-implementation}: vai trò
     \texttt{docs/policy/*.md} & Bảy tài liệu quy định dành cho người dùng \\
     \hline
     \texttt{docs/policy/business/} & Mười bốn tài liệu nghiệp vụ được đồng bộ, dành cho điều phối viên và quản trị viên \\
-    \hline
-    \caption{Vai trò của các tệp trong thành phần AI}
-    \label{tab:ai-files}
-\end{longtable}
+    \hline\end{longtable}
 }
 
 \subsection*{Các điểm cuối của dịch vụ AI}
 
 Dịch vụ AI chỉ được API Spring Boot gọi tới. Bảng~\ref{tab:ai-endpoints} liệt kê các điểm cuối của dịch vụ.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+\begin{longtable}{|p{3.2cm}|p{11.8cm}|}
+    \caption{Các điểm cuối của dịch vụ AI} \label{tab:ai-endpoints} \\
         \hline
         \textbf{Điểm cuối} & \textbf{Chức năng} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Điểm cuối} & \textbf{Chức năng} \\
+        \hline
+    \endhead
         \texttt{GET /health} & Trạng thái Elasticsearch, chỉ mục, các mô hình và lần nạp tự động \\
         \hline
         \texttt{POST /ingest} & Nạp lại kho tri thức; trả mã 422 khi một tài liệu sai định dạng \\
@@ -90,10 +96,7 @@ Dịch vụ AI chỉ được API Spring Boot gọi tới. Bảng~\ref{tab:ai-en
         \hline
         \texttt{POST /transcribe} & Chuyển một câu nói thành văn bản; tệp tối đa 2~MB (mã 413), câu nói dài 0,3--30~giây (mã 422) \\
         \hline
-    \end{tabular}
-    \caption{Các điểm cuối của dịch vụ AI}
-    \label{tab:ai-endpoints}
-\end{table}
+\end{longtable}
 
 \subsection*{Biến môi trường}
 
@@ -102,6 +105,11 @@ Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột gi�
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{4.6cm}|p{4.6cm}|p{5.8cm}|}
+    \caption{Các biến môi trường của thành phần AI} \label{tab:ai-environment} \\
+    \hline
+    \textbf{Biến} & \textbf{Mặc định} & \textbf{Ý nghĩa} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Biến} & \textbf{Mặc định} & \textbf{Ý nghĩa} \\
     \hline
@@ -139,10 +147,7 @@ Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột gi�
     \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & \texttt{10} & Số lượt mỗi người dùng được bắt đầu trong một phút, phía Spring Boot \\
     \hline
     \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} & \texttt{20} & Số bản ghi âm mỗi người dùng được gửi trong một phút, phía Spring Boot \\
-    \hline
-    \caption{Các biến môi trường của thành phần AI}
-    \label{tab:ai-environment}
-\end{longtable}
+    \hline\end{longtable}
 }
 
 \subsection*{Các giới hạn trong mã nguồn}
@@ -150,6 +155,11 @@ Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột gi�
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{7cm}|p{3cm}|p{5cm}|}
+    \caption{Các giới hạn của trợ lý trong mã nguồn} \label{tab:ai-limits} \\
+    \hline
+    \textbf{Giới hạn} & \textbf{Giá trị} & \textbf{Tệp} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Giới hạn} & \textbf{Giá trị} & \textbf{Tệp} \\
     \hline
@@ -201,8 +211,5 @@ Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột gi�
     Độ dài tối đa của tiếng nói & 29~giây & \texttt{listen.ts} \\
     \hline
     Thời gian chờ khi không có tiếng nói & 8~giây & \texttt{listen.ts} \\
-    \hline
-    \caption{Các giới hạn của trợ lý trong mã nguồn}
-    \label{tab:ai-limits}
-\end{longtable}
+    \hline\end{longtable}
 }

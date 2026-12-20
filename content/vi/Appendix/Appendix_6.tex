@@ -15,13 +15,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Tài khoản} \label{tab:api-xt} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Tài khoản}
-    \label{tab:api-xt}
-    \endlastfoot
     API-XT-01 & Xem tài khoản của tôi & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}me} & Người dùng & -- & Business Service lấy mã người dùng từ mã truy cập; nếu chưa có bản ghi tài khoản thì chép thông tin từ Keycloak sang, rồi trả thông tin tài khoản. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c1e9a-\ldots{}", "username": "hoalocfarm", "email": "lienhe@hoaloc.vn", "phone": "0901234567", "firstName": "An", "lastName": "Nguyễn", "isEmailVerified": true, "accountType": "SUPPLIER", "roles": "SUPPLIER"\}} \\
     \hline
     API-XT-02 & Cập nhật thông tin cá nhân & \textbf{PATCH}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}me} & Người dùng & {\scriptsize\ttfamily\frenchspacing \{"firstName": "An", "lastName": "Nguyễn", "phone": "0901234567"\}} & Kiểm tra họ tên và số điện thoại, ghi thay đổi vào Keycloak qua API quản trị rồi cập nhật bản sao trong cơ sở dữ liệu; email và vai trò không sửa được ở đây. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c1e9a-\ldots{}", "username": "hoalocfarm", "email": "lienhe@hoaloc.vn", "phone": "0901234567", "firstName": "An", "lastName": "Nguyễn", "isEmailVerified": true, "accountType": "SUPPLIER", "roles": "SUPPLIER"\}} \\
@@ -35,13 +37,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Xác minh chủ thể} \label{tab:api-xm} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Xác minh chủ thể}
-    \label{tab:api-xm}
-    \endlastfoot
     API-XM-01 & Xem hồ sơ danh tính & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}profile} & Nhà cung cấp & -- & Trả hồ sơ của nhà cung cấp đang đăng nhập, danh sách giấy tờ bắt buộc theo loại hình, giấy tờ đã tải và các quyết định xác minh trước đó. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c\ldots{}", "type": "COOPERATIVE", "legalName": "HTX Xoài Cát Hòa Lộc", "taxCode": "0312345678", "status": "NEEDS\_\allowbreak{}ADDITIONAL\_\allowbreak{}INFORMATION", "reviewRound": 1, "requiredDocumentTypes": ["COOPERATIVE\_\allowbreak{}CERT", "TAX\_\allowbreak{}DOCUMENT"], "documents": [\{\ldots{}\}], "decisions": [\{\ldots{}\}], \ldots{}\}} \\
     \hline
     API-XM-02 & Lưu hồ sơ danh tính & \textbf{PUT}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}profile} & Nhà cung cấp & {\scriptsize\ttfamily\frenchspacing \{"type": "COOPERATIVE", "legalName": "HTX Xoài Cát Hòa Lộc", "address": "\ldots{}", "contactName": "Nguyễn An", "contactPhone": "0901234567", "representative": "Nguyễn An", "taxCode": "0312345678", "businessRegNo": "\ldots{}", "identityDocNo": null\}} & Kiểm tra định dạng theo loại hình (mã số thuế 10 hoặc 13 số, số căn cước 12 số với nông hộ) và lưu nháp. Với hồ sơ đã xác minh, đổi thông tin định danh đưa hồ sơ về chờ xác minh ở vòng mới; đổi thông tin liên hệ thì cập nhật ngay. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "8f2c\ldots{}", "status": "NOT\_\allowbreak{}SUBMITTED", \ldots{}\}} \\
@@ -121,13 +125,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Quản lý nguồn cung} \label{tab:api-nc} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Quản lý nguồn cung}
-    \label{tab:api-nc}
-    \endlastfoot
     API-NC-01 & Danh sách kế hoạch sản xuất & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}plans} & Nhà cung cấp & Truy vấn: {\scriptsize\ttfamily\frenchspacing productionAreaId, season, year, status, isUsable, page, size} & Trả kế hoạch của nhà cung cấp, lọc theo vùng, mùa vụ, năm, trạng thái; isUsable=true chỉ trả kế hoạch còn dùng được để tạo lô. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "9c31\ldots{}", "code": "PP-2026-000045", "year": 2026, "season": "HE\_\allowbreak{}THU", "product": \{"id": 3, "name": "Mango"\}, "variety": \{"id": 12, "name": "Cát Hòa Lộc"\}, "expectedQuantity": 12000, "status": "ACTIVE"\}], "page": 0, "size": 20, "total": 4\}} \\
     \hline
     API-NC-02 & Xem diện tích còn trống & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}plans/\allowbreak{}capacity} & Nhà cung cấp & Truy vấn: {\scriptsize\ttfamily\frenchspacing productionAreaId, from, to, excludePlanId} & Tính diện tích của vùng chưa được các kế hoạch khác dùng trong khoảng thời gian đã chọn, để biểu mẫu kế hoạch giới hạn diện tích canh tác. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"productionAreaId": "5b0e\ldots{}", "totalAreaHa": 2.5, "plannedAreaHa": 1.0, "freeAreaHa": 1.5\}} \\
@@ -191,13 +197,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Kết nối giao dịch} \label{tab:api-gd} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Kết nối giao dịch}
-    \label{tab:api-gd}
-    \endlastfoot
     API-GD-01 & Danh sách nhu cầu thu mua & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}buyer/\allowbreak{}demands} & Đơn vị thu mua & Truy vấn: {\scriptsize\ttfamily\frenchspacing status, page, size} & Trả các nhu cầu của đơn vị thu mua kèm số đề xuất đã nhận, lọc theo trạng thái. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "0d7e\ldots{}", "code": "DM-2026-000010", "title": "\ldots{}", "status": "PUBLISHED", "submissionDueAt": "\ldots{}", "proposalCount": 4\}], "page": 0, "size": 20, "total": 3\}} \\
     \hline
     API-GD-02 & Tạo nhu cầu thu mua & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}buyer/\allowbreak{}demands} & Đơn vị thu mua & {\scriptsize\ttfamily\frenchspacing \{"title": "Thu mua xoài cát Hòa Lộc tháng 8", "description": "\ldots{}", "deliveryFrom": "2026-08-10", "deliveryTo": "2026-08-20", "deliveryLocation": "Kho Bình Chánh, TP. Hồ Chí Minh", "budget": 250000000, "currencyUnitId": 20, "commercialTerms": "\ldots{}", "items": [\{"no": 1, "productId": 3, "varietyId": 12, "productDescription": "Xoài loại 1, 350-450 g/trái", "requiredQuantity": 5000, "quantityUnitId": 1, "qualityRequirements": "\ldots{}"\}]\}} & Tạo nhu cầu DRAFT kèm danh sách mặt hàng, sinh mã DM; đơn vị chưa xác minh vẫn được lưu nháp. & \textbf{201}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "0d7e\ldots{}", "code": "DM-2026-000010", "status": "DRAFT"\}} \\
@@ -329,13 +337,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Hợp đồng và vận chuyển} \label{tab:api-hd} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Hợp đồng và vận chuyển}
-    \label{tab:api-hd}
-    \endlastfoot
     API-HD-01 & Xem bảng điều khoản & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}trades/\allowbreak{}\{id\}/\allowbreak{}term-\allowbreak{}sheet} & Nhà cung cấp, Đơn vị thu mua & -- & Trả bảng điều khoản của giao dịch: ảnh chụp dữ liệu giao dịch do Farmora lập sẵn, 8 nhóm điều khoản bổ sung và phiên bản hiện hành. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "71c0\ldots{}", "code": "TS-2026-000088", "status": "PENDING\_\allowbreak{}BUYER\_\allowbreak{}REVIEW", "currentVersion": 2, "transactionSnapshot": \{\ldots{}\}, "additionalTerms": \{\ldots{}\}\}} \\
     \hline
     API-HD-02 & Lưu nháp bảng điều khoản & \textbf{PUT}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}trades/\allowbreak{}\{id\}/\allowbreak{}term-\allowbreak{}sheet} & Nhà cung cấp & {\scriptsize\ttfamily\frenchspacing \{"additionalTerms": \{"packaging": "Thùng carton 10 kg", "storage": "\ldots{}", "transportation": "\ldots{}", "inspection": "\ldots{}", "acceptance": "\ldots{}", "rejection": "\ldots{}", "settlement": "Chuyển khoản 2 đợt", "otherTerms": "\ldots{}"\}\}} & Chỉ nhà cung cấp của giao dịch, khi bảng ở PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT hoặc REVISION\_\allowbreak{}REQUESTED; lưu điều khoản đang soạn, chưa tạo phiên bản. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "71c0\ldots{}", "status": "PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT", \ldots{}\}} \\
@@ -411,13 +421,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Nghiệm thu và đối soát} \label{tab:api-nt} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Nghiệm thu và đối soát}
-    \label{tab:api-nt}
-    \endlastfoot
     API-NT-01 & Ghi nhận giao nhận & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}shipments/\allowbreak{}\{id\}/\allowbreak{}delivery} & Đơn vị thu mua & {\scriptsize\ttfamily\frenchspacing \{"deliveredAt": "\ldots{}", "receivingLocation": "Kho Bình Chánh", "receiverName": "Lê Minh", "deliveredQuantity": 598, "quantityUnitId": 1, "note": "\ldots{}"\}} & Chỉ đơn vị thu mua của giao dịch, khi chuyến hàng đã đến; mỗi chuyến một biên bản. Sinh mã DLV, tạo biên bản RECEIVED\_\allowbreak{}PENDING\_\allowbreak{}INSPECTION với người nhận là người gọi. & \textbf{201}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "40e1\ldots{}", "code": "DLV-2026-000041", "status": "RECEIVED\_\allowbreak{}PENDING\_\allowbreak{}INSPECTION"\}} \\
     \hline
     API-NT-02 & Xem biên bản giao nhận & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}deliveries/\allowbreak{}\{id\}} & Nhà cung cấp, Đơn vị thu mua, Điều phối viên & -- & Trả biên bản kèm kết quả nghiệm thu, các sai lệch và bằng chứng. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "40e1\ldots{}", "code": "DLV-2026-000041", "deliveredQuantity": 598, "status": "INSPECTED", "acceptance": \{\ldots{}\}, "discrepancies": [\{\ldots{}\}], "evidence": [\{\ldots{}\}]\}} \\
@@ -469,13 +481,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Điều phối vận hành} \label{tab:api-dp} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Điều phối vận hành}
-    \label{tab:api-dp}
-    \endlastfoot
     API-DP-01 & Giám sát phiên khớp lệnh & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}coordinator/\allowbreak{}sessions} & Điều phối viên & Truy vấn: {\scriptsize\ttfamily\frenchspacing tradeDate, status, page, size} & Trả các phiên theo ngày với trạng thái, số lệnh mua, lệnh bán, khối lượng khớp và lý do lỗi nếu có. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "bb10\ldots{}", "code": "MS-20261215-AM", "type": "MORNING", "status": "COMPLETED", "totalBuyOrders": 48, "totalSellOrders": 31, "totalMatchedQuantity": 12000, "failureReason": null\}], "page": 0, "size": 20, "total": 3\}} \\
     \hline
     API-DP-02 & Xem chi tiết phiên & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}coordinator/\allowbreak{}sessions/\allowbreak{}\{id\}} & Điều phối viên & -- & Trả phiên kèm ảnh chụp các lệnh tham gia và các kết quả khớp. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"id": "bb10\ldots{}", "status": "COMPLETED", "orders": [\{\ldots{}\}], "matches": [\{\ldots{}\}], \ldots{}\}} \\
@@ -513,13 +527,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Quản trị hệ thống} \label{tab:api-qt} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Quản trị hệ thống}
-    \label{tab:api-qt}
-    \endlastfoot
     API-QT-01 & Danh sách người dùng & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}users} & Quản trị viên & Truy vấn: {\scriptsize\ttfamily\frenchspacing role, q, page, size} & Trả các tài khoản đã chép từ Keycloak kèm vai trò, lọc theo vai trò và từ khóa. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"items": [\{"id": "8f2c\ldots{}", "username": "hoalocfarm", "email": "\ldots{}", "accountType": "SUPPLIER", "roles": "SUPPLIER", "isEnabled": true, "lastSeenAt": "\ldots{}"\}], "page": 0, "size": 20, "total": 133\}} \\
     \hline
     API-QT-02 & Đồng bộ danh sách người dùng & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}users/\allowbreak{}sync} & Quản trị viên & -- & Đọc toàn bộ người dùng từ Keycloak qua API quản trị và cập nhật bản sao trong cơ sở dữ liệu. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"total": 133, "syncedAt": "\ldots{}"\}} \\
@@ -539,13 +555,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Trợ lý AI} \label{tab:api-ai} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Trợ lý AI}
-    \label{tab:api-ai}
-    \endlastfoot
     API-AI-01 & Hỏi trợ lý & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}assistant/\allowbreak{}chat} & Người dùng & {\scriptsize\ttfamily\frenchspacing \{"message": "Phiên khớp lệnh buổi sáng đóng sổ lúc mấy giờ?", "history": [\{"role": "user", "text": "\ldots{}"\}]\}} & Business Service lấy vai trò từ mã truy cập, giới hạn tần suất theo người dùng rồi gọi AI Service; AI Service tìm trong tài liệu mà vai trò được xem và trả lời kèm trích dẫn [n]. AI Service lỗi thì trả 502. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"answer": "Sổ lệnh đóng lúc 07:50 [1].", "sources": [\{"n": 1, "title": "Quy tắc khớp lệnh", "headingPath": "\ldots{}", "text": "\ldots{}"\}]\}} \\
     \hline
     API-AI-02 & Một bước trợ lý thao tác & \textbf{POST}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}assistant/\allowbreak{}step} & Người dùng & {\scriptsize\ttfamily\frenchspacing \{"message": "Tạo lệnh mua 1 tấn xoài loại 1", "history": [], "turnId": null, "results": [], "page": "\ldots{}"\}} & Lượt mới gửi câu hỏi và ảnh chụp trang; lượt đang chạy gửi turnId và kết quả các thao tác. AI Service trả các thao tác để trình duyệt chạy bằng phiên của chính người dùng, hoặc câu trả lời cuối; thao tác có hệ quả mang requiresConsent và chỉ chạy khi người dùng đồng ý. & \textbf{200}\newline {\scriptsize\ttfamily\frenchspacing \{"type": "actions", "turnId": "t-91c2", "actions": [\{"name": "fill", "args": \{\ldots{}\}, "requiresConsent": false\}, \{"name": "click", "args": \{\ldots{}\}, "requiresConsent": true\}], "plan": ["\ldots{}"], "narration": "\ldots{}"\}} \\
@@ -567,13 +585,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.55cm}|>{\raggedright\arraybackslash}p{4.4cm}|}
+    \caption{Đặc tả API của nhóm Dữ liệu thị trường thời gian thực} \label{tab:api-tt} \\
+    \hline
+    \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã} & \textbf{Tên} & \textbf{Endpoint} & \textbf{Vai trò} & \textbf{Yêu cầu} & \textbf{Luồng xử lý} & \textbf{Phản hồi} \\
     \hline
     \endhead
-    \caption{Đặc tả API của nhóm Dữ liệu thị trường thời gian thực}
-    \label{tab:api-tt}
-    \endlastfoot
     API-TT-01 & Luồng dữ liệu thị trường & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}stream/\allowbreak{}market} & Người dùng & Truy vấn: {\scriptsize\ttfamily\frenchspacing productIds} & Mở luồng SSE cho các mặt hàng đã chọn: gửi trạng thái hiện tại trước, rồi đẩy trạng thái phiên, đếm ngược tới giờ đóng sổ, giá khớp chung và khối lượng khớp sau mỗi phiên; nối lại bằng Last-Event-ID. & \textbf{200} SSE: {\scriptsize\ttfamily\frenchspacing snapshot, session.status, session.result}\newline {\scriptsize\ttfamily\frenchspacing \{"productId": 3, "clearingPrice": 32000, "matchedQuantity": 12000\}} \\
     \hline
     API-TT-02 & Luồng dữ liệu của tôi & \textbf{GET}\newline \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}stream/\allowbreak{}me} & Nhà cung cấp, Đơn vị thu mua & -- & Chỉ dữ liệu của người gọi: trạng thái lệnh, kết quả khớp cần xác nhận, giữ chỗ số lượng, giao dịch và chuyến hàng; giá giới hạn của người khác không bao giờ có trong luồng. & \textbf{200} SSE: {\scriptsize\ttfamily\frenchspacing snapshot, order.updated, match.created, hold.changed, trade.updated, shipment.updated}\newline {\scriptsize\ttfamily\frenchspacing \{"type": "match.created", "occurredAt": "\ldots{}", "payload": \{\ldots{}\}\}} \\

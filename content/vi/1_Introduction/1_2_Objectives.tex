@@ -4,66 +4,51 @@
 \subsection{Mục tiêu của đề tài}
 
 \subsubsection{Mục tiêu tổng quát}
-Mục tiêu tổng quát của đề tài là xây dựng một nền tảng chuỗi cung ứng nông sản kết nối và điều phối nguồn cung và nhu cầu nông sản tươi đang phân tán, đồng thời hỗ trợ bằng dữ liệu trong suốt quá trình ghép nối, phân bổ, điều phối vận chuyển, giám sát và phát hiện sớm rủi ro.
+Mục tiêu tổng quát của đề tài là phân tích, thiết kế và xây dựng nền tảng điều phối cung -- cầu và quản lý vòng đời giao dịch nông sản B2B, giúp kết nối các nhà cung cấp và đơn vị thu mua đã xác minh, chuẩn hóa nguồn cung theo từng lô hàng gắn với vùng trồng, đa dạng hóa cơ chế hình thành giá và phân bổ nguồn hàng không trùng lặp, đồng thời liên thông hồ sơ thực hiện từ hợp đồng, vận chuyển, nghiệm thu đến đối soát với cơ chế cập nhật thời gian thực và hỗ trợ từ dữ liệu, AI.
 
 \subsubsection{Mục tiêu cụ thể}
-Các mục tiêu cụ thể được chia thành tám nhóm, bao quát các hoạt động từ quản lý thông tin cung -- cầu, ghép nối và phân bổ nguồn hàng đến điều phối vận chuyển, giám sát và hỗ trợ ra quyết định.
+Các mục tiêu cụ thể của đề tài được chia thành bảy nhóm, bao quát trọn luồng nghiệp vụ B2B của nền tảng cùng các định hướng hỗ trợ quyết định và kỹ thuật phần mềm.
 
-\textbf{Quản lý cung và cầu.} Xây dựng hệ thống quản lý tập trung thông tin nguồn cung và nhu cầu nông sản tươi, trong đó:
+\textbf{Xác minh chủ thể và chuẩn hóa nguồn cung -- nhu cầu.} Xây dựng quy trình số hóa và kiểm chứng thông tin đầu vào của chuỗi cung ứng, gồm:
 \begin{itemize}
-    \item quản lý nguồn cung theo từng lô hàng, gồm loại nông sản, số lượng, địa điểm, thời điểm thu hoạch, chất lượng và thời gian bảo quản dự kiến;
-    \item quản lý nhu cầu thu mua với các thông tin cụ thể về loại nông sản, số lượng, yêu cầu chất lượng, địa điểm nhận hàng và thời gian mong muốn nhận hàng;
-    \item hỗ trợ cập nhật và theo dõi thông tin cung -- cầu trong quá trình hoạt động, tạo cơ sở dữ liệu phục vụ việc ghép nối, phân bổ và điều phối.
+    \item hỗ trợ tiếp nhận hồ sơ và xác minh danh tính pháp lý của nhà cung cấp, vùng sản xuất, mã số vùng trồng, cũng như tư cách pháp nhân và quyền đại diện của đơn vị thu mua;
+    \item quản lý nguồn cung theo chuỗi liên kết từ vùng sản xuất đã xác minh đến kế hoạch sản xuất theo mùa vụ và từng lô hàng cung ứng, ghi nhận đầy đủ loại nông sản, sản lượng, phẩm cấp, thời điểm thu hoạch, thời gian bảo quản dự kiến, bằng chứng chất lượng và lịch sử phiên bản;
+    \item quản lý nhu cầu thu mua có cấu trúc theo mặt hàng, khối lượng, tiêu chuẩn chất lượng, khu vực và khung thời gian nhận hàng làm cơ sở đối chiếu khả năng cung ứng.
 \end{itemize}
 
-\textbf{Ghép nối và đề xuất cung -- cầu.} Xây dựng cơ chế hỗ trợ tìm kiếm và đề xuất phương án kết nối nguồn cung với nhu cầu thu mua dựa trên các tiêu chí về đặc điểm hàng hóa và điều kiện cung ứng, gồm loại nông sản, chất lượng, số lượng, vị trí địa lý, thời điểm thu hoạch, thời điểm cần hàng, thời gian bảo quản còn lại và khả năng vận chuyển.
-
-Đối với những nhu cầu không thể được đáp ứng từ một nguồn cung duy nhất, hệ thống hướng đến khả năng kết hợp nhiều lô hàng từ các nhà cung cấp khác nhau. Mỗi phương án ghép nối có điểm đánh giá và giải thích kết quả theo từng tiêu chí, giúp người dùng và điều phối viên hiểu được cơ sở của đề xuất.
-
-Hệ thống cũng hướng đến cơ chế xử lý khác nhau tùy theo mức độ phù hợp và rủi ro của phương án. Những trường hợp đáp ứng các điều kiện an toàn có thể được tự động giữ hàng theo ngưỡng cấu hình; các trường hợp ngoại lệ như điểm đánh giá thấp, đơn hàng lớn, đơn xuất khẩu, lô hàng gặp sự cố hoặc nhà cung cấp chưa được xác minh được chuyển cho điều phối viên xem xét.
-
-\textbf{Phân bổ và giữ hàng.} Xây dựng cơ chế phân bổ số lượng hàng hóa từ các lô cung ứng cho từng nhu cầu thu mua, trong đó:
+\textbf{Cơ chế giao dịch, ghép nối và chống cam kết trùng.} Xây dựng cơ chế kết nối cung -- cầu linh hoạt, minh bạch cho nhiều kịch bản mua bán nông sản B2B:
 \begin{itemize}
-    \item xác định số lượng cần lấy từ từng lô hàng, kể cả trường hợp một nhu cầu được đáp ứng bởi nhiều lô từ các nhà cung cấp khác nhau;
-    \item hỗ trợ giữ số lượng hàng đã được phân bổ trong quá trình xác nhận và thực hiện giao dịch;
-    \item theo dõi riêng số lượng khả dụng và số lượng đã phân bổ của từng lô, hạn chế tình trạng một lượng hàng được cam kết với nhiều người mua hoặc phân bổ vượt quá sản lượng thực tế.
+    \item khớp lệnh nông sản theo phiên: cho phép đơn vị thu mua đặt lệnh mua, nhà cung cấp đặt lệnh bán đối với nông sản đã chuẩn hóa để khớp định kỳ trong ngày với một mức giá khớp chung theo ưu tiên giá và thời gian, hỗ trợ khớp một phần và chuyển lệnh sang phiên kế tiếp;
+    \item thu mua do đơn vị thu mua khởi xướng: hỗ trợ đăng nhu cầu, tiếp nhận đề xuất cung ứng kèm điểm đánh giá đa tiêu chí có giải thích mang tính tham khảo (xét phẩm cấp, khối lượng, vị trí, thời gian đáp ứng và thời hạn bảo quản còn lại), thương lượng và phân bổ đơn hàng cho một hoặc nhiều nhà cung cấp;
+    \item đấu giá do nhà cung cấp tổ chức: hỗ trợ mở phiên đấu giá trả giá tăng dần trên lô hàng, cho phép nhà cung cấp lựa chọn bên mua và phân bổ số lượng cho một hoặc nhiều đơn vị thu mua;
+    \item bộ đếm tồn kho dùng chung và xác nhận hai bên: duy trì một bộ đếm số lượng nguyên tử duy nhất cho mỗi lô hàng (khả dụng, đang giữ chỗ, đang trong giao dịch) trên cả ba cơ chế để chống cam kết vượt sản lượng thực có; chỉ xác lập bản ghi giao dịch khi hai bên cùng xác nhận và kiểm soát quyền xem dữ liệu nhạy cảm như tọa độ vùng trồng theo trạng thái giao dịch.
 \end{itemize}
 
-\textbf{Cơ chế giao dịch.} Xây dựng ba cơ chế giao dịch phù hợp với đặc điểm của hoạt động thu mua nông sản, đồng thời tăng tính minh bạch giữa các bên tham gia, gồm:
+\textbf{Quản lý điều khoản, hợp đồng và điều phối vận chuyển.} Chuẩn hóa các bước chuyển giao từ thỏa thuận sang lưu thông hàng hóa:
 \begin{itemize}
-    \item khớp lệnh theo phiên (kênh chính): người mua và nhà cung cấp đặt lệnh, hệ thống khớp theo các phiên định kỳ với mức giá khớp thống nhất, theo thứ tự ưu tiên giá và thời gian, cho phép khớp một phần và chuyển lệnh chưa khớp sang phiên sau;
-    \item thu mua do bên mua khởi xướng: người mua đăng nhu cầu, các nhà cung cấp gửi đề xuất, người mua đánh giá và chọn một hoặc nhiều nhà cung cấp, thương lượng điều khoản rồi trao thầu; nhà cung cấp xác nhận kết quả; điểm đánh giá đề xuất chỉ mang tính tham khảo;
-    \item đấu giá do nhà cung cấp tổ chức: nhà cung cấp mở đấu giá tăng dần cho một lô hàng, chọn bên thắng (mức giá cao nhất không mặc nhiên thắng) và phân bổ số lượng cho một hoặc nhiều người mua; người mua xác nhận phần được phân bổ;
-    \item giữ hàng và xác nhận hai bên: cả ba cơ chế dùng chung một bộ đếm số lượng của mỗi lô (khả dụng, đã giữ, đang trong giao dịch) để tránh cam kết trùng lặp; giao dịch chỉ hình thành sau khi hai bên xác nhận, rồi chuyển sang điều khoản, hợp đồng và theo dõi thực hiện;
-    \item bảo vệ thông tin: kiểm soát quyền truy cập đối với thông tin nhạy cảm, chẳng hạn vị trí chính xác của vùng trồng, chỉ cung cấp khi giao dịch đạt đến trạng thái xác nhận phù hợp.
-\end{itemize}
-Farmora không xử lý thanh toán, đặt cọc hay ký quỹ; hệ thống chỉ theo dõi tình trạng thanh toán và không trực tiếp nắm giữ tiền của người dùng.
-% TODO: S1 v1.2 không có đặt cọc, điểm uy tín, đấu giá giảm giá, đấu giá lô chưa thu hoạch, cổng thanh toán đối tác; S2 (docs/policy, mã AI) còn mô tả. Chờ nhóm thống nhất.
-
-\textbf{Điều phối vận chuyển.} Xây dựng các chức năng hỗ trợ điều phối hoạt động giao nhận sau khi nguồn cung được phân bổ cho nhu cầu thu mua. Hệ thống hướng đến việc tổng hợp và liên kết thông tin hàng hóa với thông tin vận chuyển tương ứng, đồng thời hỗ trợ đánh giá khả năng thực hiện giao hàng dựa trên địa điểm lấy hàng, địa điểm giao hàng, khối lượng, thời điểm hàng sẵn sàng, khung giờ nhận hàng và thời gian vận chuyển dự kiến.
-
-Thông qua đó, các bên tham gia có thể theo dõi mối liên hệ giữa phương án phân bổ hàng hóa và kế hoạch giao nhận, chủ động phối hợp khi có thay đổi hoặc phát sinh sự cố. Farmora hỗ trợ lập kế hoạch và điều phối thông tin vận chuyển, không trực tiếp vận hành phương tiện hoặc cung cấp dịch vụ vận tải.
-
-\textbf{Giám sát và cảnh báo sớm.} Xây dựng cơ chế theo dõi tình trạng nguồn cung, nhu cầu và quá trình giao nhận nhằm phát hiện sớm những rủi ro có thể ảnh hưởng đến chất lượng hàng hóa và khả năng đáp ứng nhu cầu, gồm:
-\begin{itemize}
-    \item theo dõi số lượng còn lại của từng lô hàng, thời điểm thu hoạch, thời gian bảo quản còn lại, tình trạng phân bổ, mức độ tiêu thụ và tiến độ giao hàng;
-    \item nhận diện nguy cơ dư thừa nguồn cung tại một khu vực, tiêu thụ chậm hoặc hàng hóa có khả năng không được tiêu thụ trước khi hết thời hạn bảo quản;
-    \item xây dựng chỉ số rủi ro hư hỏng dựa trên các quy tắc có thể giải thích, xét đến thời gian bảo quản còn lại và khả năng tìm được người mua cho lô hàng;
-    \item gửi cảnh báo đến điều phối viên khi phát hiện dấu hiệu rủi ro, tạo điều kiện để can thiệp trước khi hàng hóa bị tồn đọng hoặc suy giảm chất lượng nghiêm trọng;
-    \item đề xuất phương án xử lý đối với lô hàng có nguy cơ cao, chẳng hạn tìm người mua khác ở khu vực lân cận, chuyển đến cơ sở chế biến hoặc kênh từ thiện; các phương án này cần được điều phối viên xem xét và phê duyệt trước khi thực hiện;
-    \item hỗ trợ theo dõi nhiệt độ trong quá trình bảo quản và vận chuyển lạnh, cũng như ghi nhận các sự cố phát sinh trên đường giao hàng.
+    \item tự động sinh bảng điều khoản giao dịch kế thừa bất biến đơn giá và số lượng đã chốt, quản lý các phiên bản thương lượng trên tám nhóm điều khoản thương mại và xác lập hợp đồng điện tử cùng phụ lục sửa đổi khi hai bên xác nhận;
+    \item hỗ trợ lập và xác nhận kế hoạch vận chuyển cho từng chuyến hàng, cung cấp danh bạ đơn vị vận tải tham khảo, đồng thời ghi nhận các mốc hành trình và bằng chứng sự cố trên đường giao hàng mà không can thiệp vào việc điều xe vật lý hay định vị phần cứng.
 \end{itemize}
 
-\textbf{Hỗ trợ ra quyết định bằng AI.} Nghiên cứu và ứng dụng các kỹ thuật trí tuệ nhân tạo (Artificial Intelligence -- AI) và học máy phù hợp nhằm khai thác dữ liệu cung -- cầu, hỗ trợ các hoạt động điều phối và quản lý rủi ro. Các định hướng ứng dụng gồm phân tích tình hình cung -- cầu, nhận diện nguy cơ mất cân đối, đề xuất và xếp hạng phương án ghép nối -- phân bổ, cũng như phát hiện sớm những lô hàng có nguy cơ dư thừa hoặc tiêu thụ chậm.
-
-Ngoài ra, đề tài hướng đến xây dựng trợ lý AI có khả năng giải đáp thắc mắc về quy định và chính sách của nền tảng theo vai trò người dùng, đồng thời hỗ trợ người dùng thực hiện các thao tác trên giao diện. AI đóng vai trò cung cấp thông tin và đề xuất phương án; quyền quyết định cuối cùng vẫn thuộc về người dùng hoặc điều phối viên có thẩm quyền.
-
-\textbf{Mục tiêu kỹ thuật phần mềm.} Áp dụng các nguyên lý và quy trình kỹ thuật phần mềm trong suốt quá trình phân tích, thiết kế, xây dựng và đánh giá hệ thống, gồm:
+\textbf{Giao nhận, nghiệm thu, đối soát và theo dõi thanh toán.} Giảm thiểu rủi ro thương mại và khép kín hồ sơ tài chính ở khâu cuối vòng đời giao dịch:
 \begin{itemize}
-    \item phân tích và đặc tả yêu cầu, xác định các nhóm người dùng và quy trình nghiệp vụ của nền tảng;
-    \item mô hình hóa các quy trình nghiệp vụ và thiết kế kiến trúc hệ thống phù hợp với yêu cầu vận hành;
-    \item thiết kế cơ sở dữ liệu và giao diện lập trình ứng dụng (Application Programming Interface -- API) phục vụ việc quản lý, trao đổi và xử lý dữ liệu;
-    \item xây dựng giao diện người dùng, hiện thực các chức năng và tích hợp các thành phần của hệ thống;
-    \item thực hiện kiểm thử và đánh giá nhằm kiểm tra tính đúng đắn, khả năng đáp ứng yêu cầu và mức độ ổn định của hệ thống;
-    \item khảo sát và đánh giá khả năng ứng dụng các kỹ thuật AI và mô hình ngôn ngữ lớn (Large Language Model -- LLM) để hỗ trợ một số hoạt động trong quy trình phát triển phần mềm.
+    \item kế thừa tiêu chí nghiệm thu từ hợp đồng để ghi nhận khối lượng thực giao, kết quả kiểm tra chất lượng, chứng thư giám định độc lập (khi có) và quy trình thương lượng xử lý sai lệch giao nhận;
+    \item tính giá trị đối soát dựa trên khối lượng được nghiệm thu và các khoản điều chỉnh đã thống nhất, theo dõi nghĩa vụ thanh toán theo đợt, lưu khai báo chuyển khoản kèm chứng từ và xác nhận hoàn tất mà không trực tiếp nắm giữ tiền hay ký quỹ.
+\end{itemize}
+
+\textbf{Cập nhật thời gian thực, giám sát vận hành và cảnh báo rủi ro.} Bảo đảm tính kịp thời của thông tin và khả năng can thiệp vận hành:
+\begin{itemize}
+    \item chủ động đẩy dữ liệu thời gian thực tới đúng người dùng được phân quyền đối với giá khớp sau mỗi phiên, thời gian đếm ngược và giá đặt đấu giá, trạng thái lệnh, giao dịch, chuyến hàng cùng thông báo nghiệm thu mà không cần tải lại trang;
+    \item cung cấp công cụ cho điều phối viên giám sát phiên khớp lệnh, theo dõi giao dịch đang thực hiện và tiếp nhận, hỗ trợ xử lý các vụ việc ngoại lệ hoặc tranh chấp phát sinh;
+    \item khảo sát và thiết kế các quy tắc đánh giá rủi ro có thể giải thích đối với lô nông sản tươi dựa trên thời gian bảo quản còn lại, tiến độ tiêu thụ và biến động cung -- cầu nhằm định hướng cảnh báo sớm nguy cơ tồn đọng.
+\end{itemize}
+
+\textbf{Hỗ trợ người dùng và định hướng ra quyết định bằng AI.} Thiết kế kiến trúc AI cho nền tảng và hiện thực trợ lý AI hội thoại có kiểm soát quyền theo vai trò, giúp người dùng tra cứu quy định, chính sách vận hành có trích dẫn nguồn và hỗ trợ thực hiện thao tác trên giao diện với cơ chế xin xác nhận trước các hành động có hệ quả; đồng thời khảo sát hướng mở rộng tác tử tra cứu dữ liệu giao dịch cá nhân và ứng dụng học máy (Machine Learning, ML) trong phân tích mất cân đối cung -- cầu.
+
+\textbf{Mục tiêu kỹ thuật phần mềm.} Vận dụng bài bản quy trình và phương pháp kỹ thuật phần mềm trong suốt đề tài:
+\begin{itemize}
+    \item phân tích, đặc tả yêu cầu chức năng, phi chức năng và dữ liệu theo từng nhóm vai trò; mô hình hóa quy trình nghiệp vụ và tương tác người dùng;
+    \item so sánh, lựa chọn giải pháp công nghệ và thiết kế kiến trúc hệ thống, cơ sở dữ liệu, giao diện lập trình ứng dụng (Application Programming Interface, API), luồng sự kiện thời gian thực và thành phần AI;
+    \item hiện thực, tích hợp, kiểm thử và đánh giá định lượng hiệu năng giao diện, dịch vụ máy chủ và chất lượng truy xuất -- sinh câu trả lời của trợ lý AI;
+    \item vận dụng phân tích ảnh hưởng của thay đổi và khảo sát vai trò của mô hình ngôn ngữ lớn (Large Language Model, LLM) trong việc hỗ trợ quy trình phát triển phần mềm.
 \end{itemize}

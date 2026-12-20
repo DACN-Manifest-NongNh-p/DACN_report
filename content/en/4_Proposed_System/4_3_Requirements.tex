@@ -16,13 +16,17 @@
 This group ensures that only verified parties take part in trading. Table~\ref{tab:fr-xm} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: party verification} \label{tab:fr-xm} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-01 & Allow the supplier to register as one of four types, submit identity documents and declare its production areas with their production unit codes, if any. & Supplier \\
         \hline
         FR-02 & Allow the buyer to submit the legal records of the business and its representative with supporting documents. & Buyer \\
@@ -35,23 +39,25 @@ This group ensures that only verified parties take part in trading. Table~\ref{t
         \hline
         FR-06 & Allow the supplier and the buyer to follow the status and history of their verification records. & Supplier, buyer \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: party verification}
-    \label{tab:fr-xm}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Supply management}
 This group digitizes supply into lots that can be traced back to their production areas. Table~\ref{tab:fr-nc} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: supply management} \label{tab:fr-nc} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-07 & Allow the supplier to create seasonal production plans on verified production areas. & Supplier \\
         \hline
         FR-08 & Allow the supplier to create a lot from a production plan, declare its quantity, quality attributes, evidence and delivery conditions, and publish it. & Supplier \\
@@ -62,23 +68,25 @@ This group digitizes supply into lots that can be traced back to their productio
         \hline
         FR-11 & Allow the buyer to search and filter the lots on offer. & Buyer \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: supply management}
-    \label{tab:fr-nc}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Trade matching}
 This group offers three mechanisms for buyers and sellers to meet, all leading to one transaction. Table~\ref{tab:fr-gd} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: trade matching} \label{tab:fr-gd} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-12 & Allow the buyer to post a purchase demand and suppliers to send supply proposals before the deadline. & Supplier, buyer \\
         \hline
         FR-13 & Allow the buyer to compare proposals with an advisory ranking score, negotiate and choose one or more suppliers. & Supplier, buyer \\
@@ -93,23 +101,25 @@ This group offers three mechanisms for buyers and sellers to meet, all leading t
         \hline
         FR-18 & Allow both sides to confirm the result of a trading mechanism within the deadline to create a transaction recording the agreed lot, counterparties, unit price and quantity. & Supplier, buyer \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: trade matching}
-    \label{tab:fr-gd}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Contract and transport}
 This group turns a closed transaction into a contract and tracks the delivery of the goods to the buyer. Table~\ref{tab:fr-hd} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: contract and transport} \label{tab:fr-hd} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-19 & Allow the supplier to add execution terms to the term sheet prepared from the transaction, in which the unit price, quantity, lot and counterparties stay unchanged. & Supplier \\
         \hline
         FR-20 & Allow the buyer to confirm the term sheet or ask for changes; each submission is saved as a version. & Supplier, buyer \\
@@ -120,23 +130,25 @@ This group turns a closed transaction into a contract and tracks the delivery of
         \hline
         FR-23 & Allow the parties to update the milestones of each shipment and report incidents with evidence. & Supplier, buyer, coordinator \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: contract and transport}
-    \label{tab:fr-hd}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Acceptance and settlement}
 This group fixes the quantity actually received and the final value of the transaction, and tracks payment. Table~\ref{tab:fr-nt} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: acceptance and settlement} \label{tab:fr-nt} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-24 & Allow the buyer to record the quantity received and the acceptance result against the criteria in the contract, with evidence. & Buyer \\
         \hline
         FR-25 & Allow the supplier to respond to a discrepancy and both sides to agree on how to handle it. & Supplier, buyer, coordinator \\
@@ -147,23 +159,25 @@ This group fixes the quantity actually received and the final value of the trans
         \hline
         FR-28 & Allow both sides to receive reminders for payments coming due and to follow overdue payments. & Supplier, buyer \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: acceptance and settlement}
-    \label{tab:fr-nt}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Operations coordination}
 This group serves Farmora's staff in monitoring the platform and managing shared settings. Table~\ref{tab:fr-dp} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: operations coordination} \label{tab:fr-dp} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-29 & Allow the coordinator to monitor matching sessions and handle sessions that fail. & Coordinator \\
         \hline
         FR-30 & Allow the coordinator to follow ongoing transactions and to receive and handle cases and disputes. & Coordinator \\
@@ -176,23 +190,25 @@ This group serves Farmora's staff in monitoring the platform and managing shared
         \hline
         FR-34 & Allow the admin to manage page content and announcements. & Admin \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: operations coordination}
-    \label{tab:fr-dp}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{AI assistant}
 This group helps users find information about the platform and about their own trades through questions and answers, and lets them ask the assistant to act on the page for them. Table~\ref{tab:fr-ai} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: AI assistant} \label{tab:fr-ai} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-35 & Allow users to ask about the platform's processes, rules and policies. & All users \\
         \hline
         FR-36 & Allow users to ask about their own trading data, within the permissions of their role. & All users \\
@@ -201,56 +217,58 @@ This group helps users find information about the platform and about their own t
         \hline
         FR-38 & Allow users to ask the assistant to carry out actions on the page they are viewing; actions with consequences are carried out only with the user's consent. & All users \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: AI assistant}
-    \label{tab:fr-ai}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Real-time market data}
 This group delivers changes to users as soon as they happen, without reloading the page. Table~\ref{tab:fr-tt} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: real-time market data} \label{tab:fr-tt} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-39 & Allow users to view the market board with the clearing price and matched quantity of each product, updated right after each matching session. & All users \\
         \hline
         FR-40 & Allow auction participants to follow the time remaining, and the supplier to follow new bids, without reloading the page. & Supplier, buyer \\
         \hline
         FR-41 & Allow suppliers and buyers to follow the status of their orders, transactions and shipments, updated as soon as it changes. & Supplier, buyer \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: real-time market data}
-    \label{tab:fr-tt}
-\end{table}
+\end{longtable}
+}
 }
 
 \paragraph{Messaging and notifications}
 This group helps the parties communicate and not miss the steps they need to act on. Table~\ref{tab:fr-tb} lists its requirements.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{9.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \caption{Functional requirements: messaging and notifications} \label{tab:fr-tb} \\
         \hline
         \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Code} & \textbf{Description} & \textbf{Parties involved} \\
+        \hline
+    \endhead
         FR-42 & Allow the parties to a transaction to message each other and the coordinator. & Supplier, buyer, coordinator \\
         \hline
         FR-43 & Allow users to receive notifications when there is something to act on and reminders of deadlines. & All users \\
         \hline
         FR-44 & Allow users to choose how they receive notifications. & All users \\
         \hline
-    \end{tabular}
-    \caption{Functional requirements: messaging and notifications}
-    \label{tab:fr-tb}
-\end{table}
+\end{longtable}
+}
 }
 
 \subsubsection{Non-functional requirements}

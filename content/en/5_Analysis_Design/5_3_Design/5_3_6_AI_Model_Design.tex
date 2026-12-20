@@ -35,12 +35,16 @@ In the knowledge building stage, the ingestion orchestrator splits the flow into
 
 In the release stage, the two branches meet at the cross-reference step, where entities are linked to the passages they were extracted from. Versioning creates a new index version, named after the embedding model and the time of creation. Before the new version is put into use, the quality gate runs the evaluation question set; if the retrieval hit rate does not reach the threshold, the version in use is kept. When it passes, knowledge version activation switches to the new version in a single operation, writes it to the graph database and the vector database, and keeps the previous version for rollback. The local data store keeps a snapshot of the documents of each version, for rollback and later checks. Table~\ref{tab:ai-ingestion-stages} summarizes the four stages of the architecture.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+\begin{longtable}{|p{3.2cm}|p{11.8cm}|}
+    \caption{Stages of the ingestion architecture} \label{tab:ai-ingestion-stages} \\
         \hline
         \textbf{Stage} & \textbf{Components in the diagram} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Stage} & \textbf{Components in the diagram} \\
+        \hline
+    \endhead
         Intake & Data sources (policy documents, business documents, operating parameters), ingestion trigger, ingestion gateway, validation, deduplication and change detection, Kafka (Processing Document, Dead-letter Topic) \\
         \hline
         Document processing & Parallel workers, each performing clean, chunk and metadata enrichment (roles allowed to read, heading path, version) \\
@@ -49,10 +53,7 @@ In the release stage, the two branches meet at the cross-reference step, where e
         \hline
         Release & Cross reference, versioning, quality gate, knowledge version activation; graph database, vector database, local data \\
         \hline
-    \end{tabular}
-    \caption{Stages of the ingestion architecture}
-    \label{tab:ai-ingestion-stages}
-\end{table}
+\end{longtable}
 
 \paragraph{Agent architecture}
 % Source: farmora_docs/AI Architecture/Agent Architecture.drawio (redrawn, with the orchestrator opened up);
@@ -72,12 +73,16 @@ Figure~\ref{fig:ai-agent-architecture} shows the agent architecture. The user se
 
 The orchestrator's tool selector dispatches requests to four agents, divided by kind of source: the knowledge agent retrieves policies and business documents; the UI action agent navigates, clicks, types, selects and scrolls on the page; the data agent reads the user's own data, such as lots, orders or bids, through the platform's APIs, because this data is never indexed; and the web research agent fetches external information. The output of all four agents goes into the permission filter, which filters by role and data owner; no agent accesses a data source directly. Behind the permission filter, each kind of source has its own access path: web interaction, which runs in the user's browser, goes through a risk assessment step, meaning that consequential actions need the user's consent; the vector database and the graph database are accessed through a retrieval and reranking step; local data and web search are accessed directly. These sources sit inside an MCP server. Access rights are therefore checked at one common point in front of every data source, while risk is assessed separately for page actions. Table~\ref{tab:ai-agent-components} groups the components of the agent architecture by function.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+\begin{longtable}{|p{3.2cm}|p{11.8cm}|}
+    \caption{Component groups of the agent architecture} \label{tab:ai-agent-components} \\
         \hline
         \textbf{Group} & \textbf{Components in the diagram} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Group} & \textbf{Components in the diagram} \\
+        \hline
+    \endhead
         Interaction & User, chatbox, forwarding component in the business module \\
         \hline
         Orchestration & Agent orchestrator: input guard, context builder, intent router, planner, tool dispatcher, loop controller, response composer, state manager \\
@@ -92,21 +97,22 @@ The orchestrator's tool selector dispatches requests to four agents, divided by 
         \hline
         Data sources & MCP server: web interaction, local data, vector database, graph database, web search; retrieval and reranking \\
         \hline
-    \end{tabular}
-    \caption{Component groups of the agent architecture}
-    \label{tab:ai-agent-components}
-\end{table}
+\end{longtable}
 
 \paragraph{Agent orchestrator}
 
 The orchestrator consists of seven steps and a state manager, shown in the central frame of Figure~\ref{fig:ai-agent-architecture}; Table~\ref{tab:ai-orchestrator-steps} summarizes the task of each step.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+\begin{longtable}{|p{4.3cm}|p{10.7cm}|}
+    \caption{Steps of the agent orchestrator} \label{tab:ai-orchestrator-steps} \\
         \hline
         \textbf{Step} & \textbf{Task} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Step} & \textbf{Task} \\
+        \hline
+    \endhead
         1. Input guard & Limits message length; treats tool output as data, not instructions \\
         \hline
         2. Context builder & Conversation management: combines the role-specific system prompt, the result template, the page snapshot, short-term memory, long-term memory and the new message \\
@@ -123,10 +129,7 @@ The orchestrator consists of seven steps and a state manager, shown in the centr
         \hline
         State manager & Keeps the conversation, pending calls, plan and step counters between round trips; only the user who started a turn may resume it \\
         \hline
-    \end{tabular}
-    \caption{Steps of the agent orchestrator}
-    \label{tab:ai-orchestrator-steps}
-\end{table}
+\end{longtable}
 
 The first three steps prepare the input. The context builder handles conversation management: the user's query is enriched with context made of the role-specific system prompt, the result template that sets the answer format, the current page snapshot, short-term memory holding the most recent messages, and long-term memory. The intent router then classifies the request into one of four types: simple question answering (SimpleQA), composite request (Composite), summarization (Summarization) and search (Search). Every type of request is answered by the LLM; the intent only decides which tools the LLM may use. For a simple question, the LLM is called once without tools, but still writes the answer following the result template; for search and summarization, the LLM may use the knowledge agent; for a composite request, the LLM makes a multi-step plan and may use every tool. Simple questions therefore cost no extra retrieval rounds, while every answer keeps the same format.
 
@@ -149,12 +152,16 @@ Besides the two architectures above, the assistant has a path for asking questio
 
 The diagram is divided into three regions matching the three places where code runs: the browser, the business module and the AI service. Table~\ref{tab:ai-speech-components} summarizes the role of each component.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+\begin{longtable}{|p{4.3cm}|p{10.7cm}|}
+    \caption{Components of the voice input architecture} \label{tab:ai-speech-components} \\
         \hline
         \textbf{Component} & \textbf{Role} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Component} & \textbf{Role} \\
+        \hline
+    \endhead
         \multicolumn{2}{|l|}{\textit{Browser}} \\
         \hline
         Microphone & Captures audio after the user presses the microphone button \\
@@ -185,10 +192,7 @@ The diagram is divided into three regions matching the three places where code r
         \hline
         faster-whisper (small) & Transcribes Vietnamese speech on the CPU, with a prompt containing domain terms \\
         \hline
-    \end{tabular}
-    \caption{Components of the voice input architecture}
-    \label{tab:ai-speech-components}
-\end{table}
+\end{longtable}
 
 The flow runs from left to right. After the user presses the microphone button, the browser reads the audio, splits it into frames and passes them through the voice activity detector. The utterance buffer always keeps a short stretch from before the moment speech is detected, so that the first syllable is not cut off. An utterance ends when the user has been silent long enough, when the user presses stop, or when the utterance reaches the length limit. The utterance is packed into a WAV file and sent to the business module in a multipart request; the business module checks the file and forwards it to the AI service. The transcript comes back along the same path in reverse, together with the length of the utterance, and is placed in the chatbox input.
 

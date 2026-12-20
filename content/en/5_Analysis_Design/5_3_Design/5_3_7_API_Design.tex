@@ -16,13 +16,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+    \caption{Roles calling the APIs and their path areas} \label{tab:api-roles} \\
+    \hline
+    \textbf{Role} & \textbf{Identification} & \textbf{Path area} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Role} & \textbf{Identification} & \textbf{Path area} & \textbf{Constraint} \\
     \hline
     \endhead
-    \caption{Roles calling the APIs and their path areas}
-    \label{tab:api-roles}
-    \endlastfoot
     Guest & No access token & \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}public} & Reads the public product catalog only. \\
     \hline
     Signed-in user & A valid access token issued by Keycloak, any role & \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}me}, \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}market}, \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}geo}, \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}assistant}, \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}stream} & Reads public market data and their own data; uses the AI assistant and the real-time streams. \\
@@ -53,13 +55,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{7.9cm}|>{\raggedright\arraybackslash}p{4.9cm}|}
+    \caption{API naming conventions} \label{tab:api-naming} \\
+    \hline
+    \textbf{Kind} & \textbf{Convention} & \textbf{Example} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Kind} & \textbf{Convention} & \textbf{Example} \\
     \hline
     \endhead
-    \caption{API naming conventions}
-    \label{tab:api-naming}
-    \endlastfoot
     Prefix, version & Every business API starts with \texttt{\frenchspacing /\allowbreak{}api}; paths carry no version, and an incompatible change uses \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}v2} for that resource only. & \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier/\allowbreak{}lots} \\
     \hline
     Path area & The first segment after \texttt{\frenchspacing /\allowbreak{}api} is a role area (\texttt{\frenchspacing supplier}, \texttt{\frenchspacing buyer}, \texttt{\frenchspacing coordinator}, \texttt{\frenchspacing admin}, \texttt{\frenchspacing public}) or a shared area (\texttt{\frenchspacing me}, \texttt{\frenchspacing market}, \texttt{\frenchspacing trades}, \texttt{\frenchspacing stream}, \texttt{\frenchspacing assistant}, \texttt{\frenchspacing geo}). & \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}coordinator/\allowbreak{}sessions} \\
@@ -102,13 +106,15 @@ Table~\ref{tab:api-status} lists the HTTP status codes the APIs return.
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{13.6cm}|}
+    \caption{HTTP status codes of the APIs} \label{tab:api-status} \\
+    \hline
+    \textbf{Code} & \textbf{Used when} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Code} & \textbf{Used when} \\
     \hline
     \endhead
-    \caption{HTTP status codes of the APIs}
-    \label{tab:api-status}
-    \endlastfoot
     \texttt{\frenchspacing 200} & Read or action succeeded, with a response body. \\
     \hline
     \texttt{\frenchspacing 201} & A new resource was created. \\
@@ -150,13 +156,15 @@ Table~\ref{tab:api-ai-service} lists the internal APIs of the AI Service.
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \caption{Internal APIs of the AI Service} \label{tab:api-ai-service} \\
+    \hline
+    \textbf{Endpoint} & \textbf{Function} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Endpoint} & \textbf{Function} \\
     \hline
     \endhead
-    \caption{Internal APIs of the AI Service}
-    \label{tab:api-ai-service}
-    \endlastfoot
     \textbf{POST} \texttt{\frenchspacing /\allowbreak{}chat} & Finds matching passages in the knowledge index for the role, calls the language model and returns the answer with its sources. \\
     \hline
     \textbf{POST} \texttt{\frenchspacing /\allowbreak{}agent/\allowbreak{}step} & Starts or continues an agent turn that belongs to one user; caps the number of actions per turn. \\
@@ -183,13 +191,15 @@ Table~\ref{tab:api-events} lists the event types of the three streams.
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{8.2cm}|}
+    \caption{Event types of the real-time streams} \label{tab:api-events} \\
+    \hline
+    \textbf{Event} & \textbf{Stream} & \textbf{Content} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Event} & \textbf{Stream} & \textbf{Content} \\
     \hline
     \endhead
-    \caption{Event types of the real-time streams}
-    \label{tab:api-events}
-    \endlastfoot
     \texttt{\frenchspacing snapshot} & \texttt{\frenchspacing market, me, auctions} & The current state on connection or reconnection. \\
     \hline
     \texttt{\frenchspacing session.status} & \texttt{\frenchspacing market} & Matching session status and the time left before cut-off. \\
@@ -221,13 +231,15 @@ The system has 216 APIs, grouped by functional module in Table~\ref{tab:api-modu
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{6.6cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
+    \caption{APIs per functional module} \label{tab:api-modules} \\
+    \hline
+    \textbf{Functional module} & \textbf{APIs} & \textbf{Path areas} & \textbf{Specification} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Functional module} & \textbf{APIs} & \textbf{Path areas} & \textbf{Specification} \\
     \hline
     \endhead
-    \caption{APIs per functional module}
-    \label{tab:api-modules}
-    \endlastfoot
     Account & 3 & \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}me} & Table~\ref{tab:api-xt} \\
     \hline
     Party verification & 36 & \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}supplier}, \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}buyer}, \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}coordinator}, \texttt{\frenchspacing /\allowbreak{}api/\allowbreak{}geo} & Table~\ref{tab:api-xm} \\

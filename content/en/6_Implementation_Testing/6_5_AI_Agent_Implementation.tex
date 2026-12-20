@@ -16,6 +16,11 @@ Table~\ref{tab:ai-design-vs-implementation} compares the components of the desig
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{5cm}|p{10cm}|}
+    \caption{Design and implementation of the AI component} \label{tab:ai-design-vs-implementation} \\
+    \hline
+    \textbf{Design component} & \textbf{What has been implemented} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Design component} & \textbf{What has been implemented} \\
     \hline
@@ -57,10 +62,7 @@ Table~\ref{tab:ai-design-vs-implementation} compares the components of the desig
     MCP server, web search, local data & Not yet \\
     \hline
     Voice input & Implemented as in Figure~\ref{fig:ai-speech-architecture}, with an additional fallback recording mode for when the voice activity detector cannot load \\
-    \hline
-    \caption{Design and implementation of the AI component}
-    \label{tab:ai-design-vs-implementation}
-\end{longtable}
+    \hline\end{longtable}
 }
 
 \subsubsection{Directory structure}

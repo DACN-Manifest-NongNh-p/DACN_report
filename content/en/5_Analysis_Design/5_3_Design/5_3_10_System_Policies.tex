@@ -17,13 +17,15 @@ In the steps after a transaction is confirmed, a missed deadline only leads to a
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{8.4cm}|}
+    \caption{Business processing deadlines and thresholds} \label{tab:policy-deadlines} \\
+    \hline
+    \textbf{Policy} & \textbf{Value} & \textbf{Content} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Policy} & \textbf{Value} & \textbf{Content} \\
     \hline
     \endhead
-    \caption{Business processing deadlines and thresholds}
-    \label{tab:policy-deadlines}
-    \endlastfoot
     Matching sessions and cut-off & Three sessions a day at 08:00, 11:00 and 14:00; the book closes 10~minutes before & Orders placed or edited after the cut-off wait for the next session; orders in a running session cannot be edited or cancelled until it finishes. \\
     \hline
     Confirming a trade result & 24~hours & Applies to awards, auction allocations and matches; a declined or expired result lapses and its held quantity returns to the lot. \\
@@ -55,18 +57,19 @@ In the steps after a transaction is confirmed, a missed deadline only leads to a
 
 \subsubsubsection{Data and privacy policies}
 
-The caller's identity and role come only from the sign-in session, never from data sent in a request; passwords are stored only as hashes by Keycloak, and all data exchanged with the browser goes over HTTPS. Personal data of farm households and representatives, such as identity, growing area location and contact details, is used only to verify parties and carry out transactions, and is processed under the 2025 Law on Personal Data Protection. Documents, evidence and receipts are kept in MinIO object storage, have no public address and can be downloaded only after the Business Service checks access. The history of verification, term sheet versions, contract confirmations, transport updates, acceptance, settlement and payment records is kept and never edited or deleted, so it can be checked in a dispute. Table~\ref{tab:policy-data-access} lists who may see each kind of sensitive data.
-\nocite{quochoi2025luat}
+The caller's identity and role come only from the sign-in session, never from data sent in a request; passwords are stored only as hashes by Keycloak, and all data exchanged with the browser goes over HTTPS. Personal data of farm households and representatives, such as identity, growing area location and contact details, is used only to verify parties and carry out transactions, and is processed under the 2025 Law on Personal Data Protection. Documents, evidence and receipts are kept in MinIO object storage, have no public address and can be downloaded only after the Business Service checks access. The history of verification, term sheet versions, contract confirmations, transport updates, acceptance, settlement and payment records is kept and never edited or deleted, so it can be checked in a dispute. Table~\ref{tab:policy-data-access} lists who may see each kind of sensitive data \cite{quochoi2025luat}.
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
+    \caption{Access to sensitive data} \label{tab:policy-data-access} \\
+    \hline
+    \textbf{Data} & \textbf{Who may see it} & \textbf{Condition} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Data} & \textbf{Who may see it} & \textbf{Condition} \\
     \hline
     \endhead
-    \caption{Access to sensitive data}
-    \label{tab:policy-data-access}
-    \endlastfoot
     Verification profiles and documents & The profile owner; coordinators & A stored verification decision cannot be edited or deleted. \\
     \hline
     Lots on offer & Every signed-in user & Only lots of verified parties and production areas are shown; self-declared quality data is labelled apart. \\
@@ -94,13 +97,15 @@ Farmora uses the technical services in Table~\ref{tab:policy-third-party-service
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \caption{Third-party technical services} \label{tab:policy-third-party-services} \\
+    \hline
+    \textbf{Service} & \textbf{Used for} & \textbf{Data received from Farmora} & \textbf{Constraints} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Service} & \textbf{Used for} & \textbf{Data received from Farmora} & \textbf{Constraints} \\
     \hline
     \endhead
-    \caption{Third-party technical services}
-    \label{tab:policy-third-party-services}
-    \endlastfoot
     Keycloak & Sign-up, sign-in, password recovery and change; issuing access tokens & Username, email, name, phone number, role, password & Runs with the system; passwords stored only as hashes; accounts locked for a while after 5 failed sign-ins; sessions expire after 30 idle minutes. \\
     \hline
     Email delivery service & Email verification and password reset messages & Email address and verification link & Used only by Keycloak, for account messages. \\

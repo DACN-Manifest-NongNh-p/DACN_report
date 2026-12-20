@@ -53,13 +53,15 @@ The application needs Node.js 20.19 or later (or 22.12 or later), and \texttt{fa
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \caption{Environment variables of the web application} \label{tab:frontend-env} \\
+    \hline
+    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
     \hline
     \endhead
-    \caption{Environment variables of the web application}
-    \label{tab:frontend-env}
-    \endlastfoot
     \texttt{VITE\_API\_URL} & Spring Boot API address, as the browser reaches it & \texttt{http://localhost:8082} \\
     \hline
     \texttt{VITE\_KEYCLOAK\_URL} & Keycloak address, as the browser reaches it & \texttt{http://localhost:8081} \\

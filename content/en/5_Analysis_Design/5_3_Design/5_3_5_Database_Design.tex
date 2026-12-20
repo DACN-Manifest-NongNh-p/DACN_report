@@ -14,13 +14,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \caption{Database design conventions for the data requirements} \label{tab:db-requirement-rules} \\
+    \hline
+    \textbf{Requirement} & \textbf{Design convention} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Requirement} & \textbf{Design convention} \\
     \hline
     \endhead
-    \caption{Database design conventions for the data requirements}
-    \label{tab:db-requirement-rules}
-    \endlastfoot
     Each user has exactly one role & Disjoint, total specialization: \texttt{app\_\allowbreak{}user} is the superclass; \texttt{supplier}, \texttt{buyer} and \texttt{coordinator} are subclasses sharing the key \texttt{id}. Buy and sell orders are likewise two subclasses (\texttt{buy\_\allowbreak{}order}, \texttt{sell\_\allowbreak{}order}) of \texttt{trade\_\allowbreak{}order}. \\
     \hline
     Only verified parties and production areas create data in later stages & The verification status is the \texttt{status} column of \texttt{supplier}, \texttt{buyer} and \texttt{production\_\allowbreak{}area}. Each coordinator decision adds a row to \texttt{verification\_\allowbreak{}record} or \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}; the steps of the verification are recorded in \texttt{verification\_\allowbreak{}event}. \\
@@ -46,13 +48,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{7.8cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \caption{Naming conventions of the database} \label{tab:db-naming} \\
+    \hline
+    \textbf{Kind} & \textbf{Convention} & \textbf{Example} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Kind} & \textbf{Convention} & \textbf{Example} \\
     \hline
     \endhead
-    \caption{Naming conventions of the database}
-    \label{tab:db-naming}
-    \endlastfoot
     Entity, table & Singular English noun, upper case in the diagrams. A name that is an SQL keyword gets a business prefix. & \texttt{SUPPLY\_\allowbreak{}LOT}, \texttt{TRADE\_\allowbreak{}ORDER} \\
     \hline
     Relationship & Upper-case verb phrase. & \texttt{HAS\_\allowbreak{}VERSION} \\
@@ -205,13 +209,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{9.0cm}|}
+    \caption{Mapping of logical data types to PostgreSQL} \label{tab:db-type-mapping} \\
+    \hline
+    \textbf{Logical type} & \textbf{PostgreSQL type} & \textbf{Used for} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Logical type} & \textbf{PostgreSQL type} & \textbf{Used for} \\
     \hline
     \endhead
-    \caption{Mapping of logical data types to PostgreSQL}
-    \label{tab:db-type-mapping}
-    \endlastfoot
     \texttt{UUID} & \texttt{uuid} & Primary key of business tables and foreign keys to them \\
     \hline
     \texttt{SERIAL} & \texttt{bigserial / bigint} & Primary key of catalog and log tables; foreign keys to them are bigint \\
@@ -259,13 +265,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{6.3cm}|}
+    \caption{Audit columns common to every table} \label{tab:db-audit-columns} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Audit columns common to every table}
-    \label{tab:db-audit-columns}
-    \endlastfoot
     \texttt{created\_\allowbreak{}at} & \texttt{timestamptz} & NOT NULL; DEFAULT now() & Time the row was created \\
     \hline
     \texttt{created\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(id)} & User who created the row (NULL: the system) \\
@@ -279,13 +287,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{11.8cm}|}
+    \caption{Notation of the Constraint column} \label{tab:db-constraint-notation} \\
+    \hline
+    \textbf{Notation} & \textbf{Meaning} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Notation} & \textbf{Meaning} \\
     \hline
     \endhead
-    \caption{Notation of the Constraint column}
-    \label{tab:db-constraint-notation}
-    \endlastfoot
     PK & Primary key (written on each column of a multi-column key) \\
     \hline
     FK $\rightarrow$ \texttt{table(column)} & Foreign key referencing a column of another table \\

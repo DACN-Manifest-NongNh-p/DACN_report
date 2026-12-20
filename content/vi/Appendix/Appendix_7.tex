@@ -14,13 +14,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Xác thực và tài khoản} \label{tab:tc-xt} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Xác thực và tài khoản}
-    \label{tab:tc-xt}
-    \endlastfoot
     TC-XT-01 & UC-XT-01\newline UC-XT-02 & Khách đăng ký tài khoản nhà cung cấp với thông tin hợp lệ và kích hoạt tài khoản qua email. & Chưa đăng nhập; email lienhe@hoaloc.vn chưa được dùng cho tài khoản nào. & Loại tài khoản: nhà cung cấp, loại hình hợp tác xã; họ tên Nguyễn An; email lienhe@hoaloc.vn; số điện thoại 0901234567; mật khẩu dài 12 ký tự. & 1.~Mở trang chủ và chọn Đăng ký.\newline 2.~Chọn loại tài khoản, loại hình và nhập các thông tin trên.\newline 3.~Gửi biểu mẫu.\newline 4.~Mở thư xác thực trong hộp thư và bấm liên kết. & Tài khoản được tạo với đúng một vai trò nhà cung cấp và được kích hoạt sau khi xác thực email; người dùng vào không gian của nhà cung cấp, được nhắc hoàn tất xác minh; hồ sơ xác minh ở trạng thái chưa nộp với biểu mẫu của hợp tác xã. \\
     \hline
     TC-XT-02 & UC-XT-01 & Đăng ký bằng email đã có tài khoản thì không tạo tài khoản mới. & Email lienhe@hoaloc.vn đã thuộc một tài khoản đã kích hoạt. & Email lienhe@hoaloc.vn; các trường khác hợp lệ. & 1.~Mở trang đăng ký.\newline 2.~Nhập thông tin với email trên và gửi. & Hệ thống báo email đã tồn tại, giữ lại dữ liệu đã nhập; không có tài khoản mới nào được tạo. \\
@@ -40,13 +42,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Xác minh chủ thể} \label{tab:tc-xm} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Xác minh chủ thể}
-    \label{tab:tc-xm}
-    \endlastfoot
     TC-XM-01 & UC-XM-01 & Nhà cung cấp loại hình hợp tác xã lưu nháp hồ sơ danh tính. & Đăng nhập bằng tài khoản hoalocfarm (nhà cung cấp, hợp tác xã); hồ sơ danh tính chưa nộp. & Tên HTX Xoài Cát Hòa Lộc; mã số thuế 0312345678; mã số đăng ký 5401000123; người đại diện Nguyễn An. & 1.~Mở trang xác minh.\newline 2.~Nhập các thông tin trên.\newline 3.~Chọn lưu nháp, rồi tải lại trang. & Biểu mẫu và danh sách giấy tờ cần nộp hiển thị theo loại hình hợp tác xã; thông tin được lưu và còn nguyên sau khi tải lại; hồ sơ vẫn ở trạng thái chưa nộp. \\
     \hline
     TC-XM-02 & UC-XM-02\newline UC-XM-03 & Nhà cung cấp đã xác minh danh tính thêm một vùng sản xuất hợp lệ. & Danh tính của HTX Xoài Cát Hòa Lộc đã được xác minh. & Tên vùng Vườn xoài Hòa Lộc; tổng diện tích 5 ha; tự sở hữu; địa chỉ chọn trong danh sách gợi ý; cây trồng xoài cát Hòa Lộc, diện tích canh tác 4,5 ha; không khai báo mã số vùng trồng. & 1.~Mở mục vùng sản xuất và chọn thêm vùng.\newline 2.~Nhập thông tin vùng, gõ địa chỉ và chọn một gợi ý.\newline 3.~Khai báo cây trồng và lưu. & Vùng được lưu với mã vùng mới, trạng thái chưa gửi, và xuất hiện trong danh sách vùng sản xuất. \\
@@ -74,13 +78,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Quản lý nguồn cung} \label{tab:tc-nc} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Quản lý nguồn cung}
-    \label{tab:tc-nc}
-    \endlastfoot
     TC-NC-01 & UC-NC-01\newline UC-NC-02 & Nhà cung cấp tạo kế hoạch sản xuất hợp lệ trên vùng đã xác minh. & HTX Xoài Cát Hòa Lộc và vùng Vườn xoài Hòa Lộc (5 ha, xoài cát Hòa Lộc 4,5 ha) đã được xác minh; vùng chưa có kế hoạch nào trong năm 2027. & Năm 2027, vụ chính; sản xuất từ 01/02/2027 đến 31/08/2027; gieo trồng 15/02/2027; thu hoạch từ 01/07/2027 đến 10/08/2027; diện tích canh tác 4 ha; sản lượng dự kiến 40.000 kg. & 1.~Mở mục kế hoạch sản xuất và chọn tạo kế hoạch.\newline 2.~Chọn vùng Vườn xoài Hòa Lộc, cây xoài, giống cát Hòa Lộc.\newline 3.~Nhập các thông tin trên và lưu. & Kế hoạch được lưu với mã kế hoạch mới ở trạng thái đang hiệu lực (ACTIVE); diện tích còn trống của vùng trong thời gian này còn 1 ha. \\
     \hline
     TC-NC-02 & UC-NC-02 & Diện tích canh tác vượt diện tích còn trống của vùng thì kế hoạch không được lưu. & Vùng Vườn xoài Hòa Lộc đã có kế hoạch 4 ha trong năm 2027 (còn trống 1 ha). & Kế hoạch mới cùng thời gian với diện tích canh tác 2 ha; các trường khác hợp lệ. & 1.~Chọn tạo kế hoạch và chọn vùng Vườn xoài Hòa Lộc.\newline 2.~Nhập thông tin và lưu. & Hệ thống không lưu, báo lỗi tại trường diện tích canh tác kèm diện tích còn trống 1 ha và giữ dữ liệu đã nhập. \\
@@ -110,13 +116,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Kết nối giao dịch} \label{tab:tc-gd} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Kết nối giao dịch}
-    \label{tab:tc-gd}
-    \endlastfoot
     TC-GD-01 & UC-GD-01\newline UC-GD-02\newline UC-GD-04 & Đơn vị thu mua tạo và công bố nhu cầu thu mua với tiêu chí có trọng số. & Công ty Nông sản Xanh đã được xác minh; HTX Xoài Cát Hòa Lộc đã được xác minh. & Tiêu đề "Thu mua xoài cát Hòa Lộc tháng 7"; xoài cát Hòa Lộc 3.000 kg; nhận hàng 15–20/07/2027 tại kho Bình Chánh, TP. Hồ Chí Minh; hạn nhận đề xuất 05/07/2027; phạm vi: mọi nhà cung cấp đã xác minh; tiêu chí giá 50\%, chất lượng 30\%, thời gian giao 20\%. & 1.~Chọn tạo nhu cầu thu mua, nhập sản phẩm, số lượng, thời gian và địa điểm nhận hàng rồi lưu.\newline 2.~Đặt tiêu đề, phạm vi, hạn nhận đề xuất, tiêu chí và chọn công bố.\newline 3.~Đăng nhập bằng tài khoản HTX Xoài Cát Hòa Lộc và mở danh sách nhu cầu đang mở. & Nhu cầu được lưu với mã nhu cầu mới, sau đó chuyển sang đã công bố; nhà cung cấp thấy nhu cầu trong danh sách. Sau khi công bố, số lượng, yêu cầu chất lượng và tiêu chí không sửa được. \\
     \hline
     TC-GD-02 & UC-GD-04 & Tổng trọng số tiêu chí khác 100\% thì nhu cầu không được công bố. & Nhu cầu nháp "Thu mua xoài cát Hòa Lộc tháng 7" đã đủ thông tin bắt buộc. & Tiêu chí giá 50\%, chất lượng 30\%, thời gian giao 10\% (tổng 90\%). & 1.~Mở nhu cầu nháp, nhập tiêu chí và chọn công bố. & Hệ thống báo tổng trọng số phải bằng 100\% và không công bố; nhu cầu vẫn là bản nháp. \\
@@ -152,13 +160,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Hợp đồng và vận chuyển} \label{tab:tc-hd} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Hợp đồng và vận chuyển}
-    \label{tab:tc-hd}
-    \endlastfoot
     TC-HD-01 & UC-HD-01 & Nhà cung cấp hoàn thiện bảng điều khoản và gửi đơn vị thu mua. & Giao dịch TX-2027-000088 giữa HTX Xoài Cát Hòa Lộc và Công ty Nông sản Xanh: 3.000 kg xoài cát Hòa Lộc, 31.500 đồng/kg; bảng điều khoản đang chờ nhà cung cấp bổ sung. & Đóng gói thùng carton 10 kg; bảo quản 10–13 °C; nhà cung cấp lo vận chuyển; nghiệm thu theo độ ngọt và tỷ lệ dập, dung sai 5\%; thanh toán chuyển khoản hai đợt 30\% và 70\%; các nhóm còn lại điền đủ. & 1.~Mở bảng điều khoản của giao dịch.\newline 2.~Kiểm tra phần dữ liệu giao dịch và nhập các nhóm điều khoản.\newline 3.~Chọn gửi cho đơn vị thu mua. & Đơn giá, số lượng, lô và hai bên chỉ đọc; bảng được lưu thành phiên bản 1, chuyển sang chờ đơn vị thu mua xem xét và đơn vị thu mua được thông báo. \\
     \hline
     TC-HD-02 & UC-HD-01\newline UC-HD-02 & Tổng các đợt thanh toán khác 100\% thì bảng điều khoản không được gửi. & Giao dịch TX-2027-000088 giữa HTX Xoài Cát Hòa Lộc và Công ty Nông sản Xanh: 3.000 kg xoài cát Hòa Lộc, 31.500 đồng/kg; bảng điều khoản đang chờ nhà cung cấp bổ sung. & Hai đợt thanh toán 30\% và 60\%; các nhóm khác hợp lệ. & 1.~Nhập điều khoản và chọn lưu nháp.\newline 2.~Chọn gửi cho đơn vị thu mua. & Lưu nháp thành công và không tạo phiên bản; khi gửi, hệ thống báo tổng các đợt phải bằng 100\% và không gửi. \\
@@ -188,13 +198,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Nghiệm thu và đối soát} \label{tab:tc-nt} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Nghiệm thu và đối soát}
-    \label{tab:tc-nt}
-    \endlastfoot
     TC-NT-01 & UC-NT-01 & Đơn vị thu mua ghi nhận giao nhận cho chuyến hàng đã đến nơi. & Chuyến hàng 600 kg của TX-2027-000088 đã được xác nhận đến nơi, số lượng báo đến 598 kg. & Nhận lúc 06:50 ngày 17/07/2027 tại kho Bình Chánh; người nhận Lê Minh; khối lượng thực nhận 597 kg; phiếu cân phieu-can.pdf. & 1.~Mở chuyến hàng đã đến nơi và chọn ghi nhận giao nhận.\newline 2.~Nhập các thông tin trên, đính kèm phiếu cân và lưu. & Hệ thống hiển thị số liệu đối chiếu từ giao dịch, kế hoạch và chuyến hàng; bản ghi giao nhận được tạo với khối lượng 597 kg do người dùng nhập (không lấy 598 kg báo đến) và chuyển sang chờ kiểm tra. \\
     \hline
     TC-NT-02 & UC-NT-01 & Không tạo được bản ghi giao nhận cho chuyến hàng chưa đến nơi. & Chuyến hàng thứ hai của TX-2027-000088 đang trên đường. & Không có. & 1.~Mở chuyến hàng đang trên đường và tìm chức năng ghi nhận giao nhận. & Hệ thống không cho tạo bản ghi giao nhận vì chuyến hàng chưa đến nơi. \\
@@ -220,13 +232,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Điều phối vận hành} \label{tab:tc-dp} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Điều phối vận hành}
-    \label{tab:tc-dp}
-    \endlastfoot
     TC-DP-01 & UC-DP-01\newline UC-DP-02 & Điều phối viên chạy lại phiên khớp lệnh bị lỗi. & Phiên 08:00 ngày 16/07/2027 ở trạng thái lỗi; các kết quả chưa hoàn tất của phiên đã bị hủy. & Lý do "Mất kết nối cơ sở dữ liệu lúc 08:00". & 1.~Mở danh sách phiên trong ngày và mở phiên lỗi.\newline 2.~Chọn chạy lại, nhập lý do và xác nhận. & Phiên được khớp lại từ ảnh chụp lệnh đã lưu và chuyển sang hoàn tất; kết quả giống một lần chạy đúng; lý do, người thực hiện và thời điểm được ghi; hai bên của mỗi kết quả khớp được thông báo. \\
     \hline
     TC-DP-02 & UC-DP-03 & Không hủy được kết quả khớp đã được hai bên xác nhận. & Kết quả khớp 500 kg của phiên 11:00 đã được hai bên xác nhận và đã tạo giao dịch. & Lý do "Giá khớp nghi sai do dữ liệu đơn vị". & 1.~Mở chi tiết phiên 11:00 và chọn hủy kết quả khớp.\newline 2.~Nhập lý do và xác nhận. & Hệ thống từ chối vì kết quả đã được hai bên xác nhận; giao dịch và số lượng không thay đổi. \\
@@ -242,13 +256,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Quản trị hệ thống} \label{tab:tc-qt} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Quản trị hệ thống}
-    \label{tab:tc-qt}
-    \endlastfoot
     TC-QT-01 & UC-QT-01\newline UC-QT-02\newline UC-QT-03 & Quản trị viên đồng bộ danh sách người dùng và cấp vai trò điều phối viên cho một tài khoản nội bộ. & Tài khoản nội bộ dieuphoi.minh đã được tạo trong dịch vụ định danh nhưng chưa có trong danh sách. & Tài khoản dieuphoi.minh; vai trò điều phối viên. & 1.~Mở mục người dùng và chọn đồng bộ.\newline 2.~Chọn tài khoản dieuphoi.minh, cấp vai trò điều phối viên và lưu.\newline 3.~Đăng nhập bằng tài khoản dieuphoi.minh. & Tài khoản xuất hiện trong danh sách sau khi đồng bộ; vai trò mới được lưu; khi đăng nhập, người dùng vào không gian của điều phối viên. \\
     \hline
     TC-QT-02 & UC-QT-01 & Người không phải quản trị viên không vào được mục quản lý người dùng. & Đăng nhập bằng tài khoản nhà cung cấp hoalocfarm. & Địa chỉ trang quản lý người dùng. & 1.~Gõ trực tiếp địa chỉ trang quản lý người dùng vào trình duyệt. & Hệ thống từ chối truy cập; không có dữ liệu người dùng nào được trả về. \\
@@ -262,13 +278,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Trợ lý AI} \label{tab:tc-ai} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Trợ lý AI}
-    \label{tab:tc-ai}
-    \endlastfoot
     TC-AI-01 & UC-AI-01\newline UC-AI-02 & Người dùng hỏi về quy tắc khớp lệnh và nhận câu trả lời có trích dẫn nguồn. & Đăng nhập bằng tài khoản Công ty Nông sản Xanh; kho tri thức đã có tài liệu quy tắc khớp lệnh. & Câu hỏi "Phiên khớp lệnh buổi sáng đóng sổ lúc mấy giờ?". & 1.~Mở khung trò chuyện và gửi câu hỏi.\newline 2.~Mở nguồn [1] trong câu trả lời. & Trợ lý trả lời sổ lệnh đóng lúc 07:50 kèm trích dẫn [1] và danh sách nguồn; nguồn [1] mở ra đoạn tài liệu quy tắc khớp lệnh được dẫn. \\
     \hline
     TC-AI-02 & UC-AI-01 & Gửi quá số tin nhắn cho phép trong một phút thì hệ thống tạm không nhận thêm. & Đăng nhập bằng tài khoản Công ty Nông sản Xanh; chưa gửi tin nào trong phút này. & Các câu hỏi ngắn gửi liên tiếp, nhiều hơn giới hạn số tin nhắn mỗi phút. & 1.~Gửi liên tiếp các câu hỏi trong vòng một phút.\newline 2.~Chờ hết một phút rồi gửi lại một câu hỏi. & Các tin trong giới hạn được trả lời; tin vượt giới hạn bị từ chối (mã 429) với thông báo chờ rồi hỏi lại; sau một phút, câu hỏi mới được trả lời bình thường. \\
@@ -284,13 +302,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Đặc tả test case của nhóm Dữ liệu thị trường thời gian thực} \label{tab:tc-tt} \\
+    \hline
+    \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mã TC} & \textbf{Mã UC} & \textbf{Mô tả} & \textbf{Điều kiện trước} & \textbf{Đầu vào} & \textbf{Các bước} & \textbf{Kết quả mong đợi} \\
     \hline
     \endhead
-    \caption{Đặc tả test case của nhóm Dữ liệu thị trường thời gian thực}
-    \label{tab:tc-tt}
-    \endlastfoot
     TC-TT-01 & UC-TT-01 & Bảng giá thị trường hiện giá khớp và khối lượng khớp ngay sau phiên mà không cần tải lại. & Đăng nhập bằng tài khoản HTX Xoài Cát Hòa Lộc; phiên 11:00 có lệnh mua và lệnh bán xoài cát Hòa Lộc khớp được. & Mặt hàng xoài cát Hòa Lộc. & 1.~Mở bảng giá thị trường trước 11:00 và chọn mặt hàng.\newline 2.~Để nguyên trang qua thời điểm phiên khớp xong. & Bảng giá hiện trạng thái và thời gian còn lại tới giờ đóng sổ; sau phiên, giá khớp chung và tổng khối lượng khớp tự hiện mà không cần tải lại; không có giá giới hạn hay danh tính bên đặt lệnh nào xuất hiện. \\
     \hline
     TC-TT-02 & UC-TT-02 & Người tham gia phiên đấu giá thấy thời gian còn lại và giá cao nhất thay đổi trực tiếp. & Phiên AU-2027-000007 đang diễn ra; Công ty Nông sản Xanh đã đặt giá 34.000 đồng/kg; đơn vị thu mua B chuẩn bị đặt giá. & Giá đặt của đơn vị thu mua B: 35.000 đồng/kg $\times$ 1.000 kg. & 1.~Nhà cung cấp và Công ty Nông sản Xanh cùng mở trang phiên đấu giá.\newline 2.~Đơn vị thu mua B gửi giá đặt. & Trên cả hai trang, giá cao nhất đổi thành 35.000 đồng/kg và thời gian còn lại đếm ngược mà không cần tải lại; chỉ trang của nhà cung cấp hiện chi tiết giá đặt mới. \\

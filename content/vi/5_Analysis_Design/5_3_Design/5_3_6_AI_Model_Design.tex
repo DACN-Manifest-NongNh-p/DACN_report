@@ -35,12 +35,16 @@ Tri thức đến từ ba nguồn: các tài liệu quy định dành cho ngư�
 
 Ở chặng phát hành, hai nhánh hội tụ tại bước đối chiếu chéo (cross reference), nơi các thực thể được liên kết với các đoạn văn mà chúng được trích ra. Bước quản lý phiên bản (versioning) tạo một phiên bản chỉ mục mới, đặt tên theo mô hình nhúng và thời điểm tạo. Trước khi phiên bản mới được đưa vào sử dụng, cổng chất lượng (quality gate) chạy bộ câu hỏi đánh giá; nếu tỷ lệ truy xuất đúng không đạt ngưỡng, phiên bản đang dùng được giữ nguyên. Khi đạt, bước kích hoạt phiên bản tri thức (activate knowledge version) chuyển sang phiên bản mới trong một thao tác duy nhất, ghi vào cơ sở dữ liệu đồ thị và cơ sở dữ liệu vector, và giữ phiên bản trước để khôi phục khi cần. Kho dữ liệu cục bộ lưu bản chụp tài liệu của mỗi phiên bản, phục vụ khôi phục và kiểm tra lại. Bảng~\ref{tab:ai-ingestion-stages} tóm tắt bốn chặng của kiến trúc.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+\begin{longtable}{|p{3.2cm}|p{11.8cm}|}
+    \caption{Các chặng của kiến trúc nạp tri thức} \label{tab:ai-ingestion-stages} \\
         \hline
         \textbf{Chặng} & \textbf{Thành phần trong sơ đồ} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Chặng} & \textbf{Thành phần trong sơ đồ} \\
+        \hline
+    \endhead
         Tiếp nhận & Nguồn dữ liệu (tài liệu quy định, tài liệu nghiệp vụ, thông số vận hành), kích hoạt nạp, cổng tiếp nhận, kiểm tra hợp lệ, khử trùng lặp và phát hiện thay đổi, Kafka (Processing Document, Dead-letter Topic) \\
         \hline
         Xử lý tài liệu & Các tiến trình xử lý song song, mỗi tiến trình gồm làm sạch, phân đoạn, bổ sung siêu dữ liệu (vai trò được đọc, đường dẫn tiêu đề, phiên bản) \\
@@ -49,10 +53,7 @@ Tri thức đến từ ba nguồn: các tài liệu quy định dành cho ngư�
         \hline
         Phát hành & Đối chiếu chéo, quản lý phiên bản, cổng chất lượng, kích hoạt phiên bản tri thức; cơ sở dữ liệu đồ thị, cơ sở dữ liệu vector, kho dữ liệu cục bộ \\
         \hline
-    \end{tabular}
-    \caption{Các chặng của kiến trúc nạp tri thức}
-    \label{tab:ai-ingestion-stages}
-\end{table}
+\end{longtable}
 
 \paragraph{Kiến trúc tác tử}
 % Nguồn: farmora_docs/AI Architecture/Agent Architecture.drawio (vẽ lại, bộ điều phối được mở rộng);
@@ -72,12 +73,16 @@ Hình~\ref{fig:ai-agent-architecture} mô tả kiến trúc tác tử (agent). N
 
 Bộ chọn công cụ (tool selector) của bộ điều phối phân yêu cầu tới bốn tác tử, chia theo loại nguồn: tác tử tri thức truy xuất quy định và tài liệu nghiệp vụ; tác tử thao tác giao diện chuyển trang, nhấp, gõ chữ, chọn và cuộn trên trang; tác tử dữ liệu đọc dữ liệu riêng của người dùng, như lô hàng, lệnh hay giá đặt, qua API của nền tảng, vì dữ liệu này không được đưa vào chỉ mục; tác tử tra cứu web lấy thông tin bên ngoài. Đầu ra của cả bốn tác tử đều đi vào bộ lọc quyền, lọc theo vai trò và chủ sở hữu dữ liệu; không tác tử nào truy cập trực tiếp nguồn dữ liệu. Sau bộ lọc quyền, mỗi loại nguồn có cách truy cập riêng: tương tác web (web interaction), chạy trong trình duyệt của người dùng, phải qua bước đánh giá rủi ro (risk assessment), tức là các thao tác có hệ quả cần người dùng đồng ý; cơ sở dữ liệu vector và cơ sở dữ liệu đồ thị được truy cập qua bước truy xuất và xếp hạng lại (retrieve and rerank); kho dữ liệu cục bộ và tìm kiếm web (web search) được truy cập trực tiếp. Các nguồn này được đặt trong một máy chủ MCP. Như vậy, quyền truy cập được kiểm soát tại một điểm chung trước mọi nguồn dữ liệu, còn rủi ro được đánh giá riêng cho thao tác trên trang. Bảng~\ref{tab:ai-agent-components} nhóm các thành phần của kiến trúc tác tử theo chức năng.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+\begin{longtable}{|p{3.2cm}|p{11.8cm}|}
+    \caption{Các nhóm thành phần của kiến trúc tác tử} \label{tab:ai-agent-components} \\
         \hline
         \textbf{Nhóm} & \textbf{Thành phần trong sơ đồ} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Nhóm} & \textbf{Thành phần trong sơ đồ} \\
+        \hline
+    \endhead
         Giao tiếp & Người dùng, khung trò chuyện, thành phần chuyển tiếp trong mô-đun nghiệp vụ \\
         \hline
         Điều phối & Bộ điều phối tác tử: kiểm tra đầu vào, dựng ngữ cảnh, định tuyến ý định, lập kế hoạch, điều phối công cụ, kiểm soát vòng lặp, tổng hợp kết quả, quản lý trạng thái \\
@@ -92,21 +97,22 @@ Bộ chọn công cụ (tool selector) của bộ điều phối phân yêu cầ
         \hline
         Nguồn dữ liệu & Máy chủ MCP: tương tác web, kho dữ liệu cục bộ, cơ sở dữ liệu vector, cơ sở dữ liệu đồ thị, tìm kiếm web; truy xuất và xếp hạng lại \\
         \hline
-    \end{tabular}
-    \caption{Các nhóm thành phần của kiến trúc tác tử}
-    \label{tab:ai-agent-components}
-\end{table}
+\end{longtable}
 
 \paragraph{Bộ điều phối tác tử}
 
 Bộ điều phối gồm bảy bước và một thành phần quản lý trạng thái, được trình bày trong khung giữa của Hình~\ref{fig:ai-agent-architecture}; Bảng~\ref{tab:ai-orchestrator-steps} tóm tắt nhiệm vụ của từng bước.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+\begin{longtable}{|p{4.3cm}|p{10.7cm}|}
+    \caption{Các bước của bộ điều phối tác tử} \label{tab:ai-orchestrator-steps} \\
         \hline
         \textbf{Bước} & \textbf{Nhiệm vụ} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Bước} & \textbf{Nhiệm vụ} \\
+        \hline
+    \endhead
         1. Kiểm tra đầu vào & Giới hạn độ dài tin nhắn; coi nội dung do công cụ trả về là dữ liệu, không phải mệnh lệnh \\
         \hline
         2. Dựng ngữ cảnh & Quản lý hội thoại: ghép lời nhắc hệ thống theo vai trò, khuôn mẫu kết quả, ảnh chụp trang, bộ nhớ ngắn hạn, bộ nhớ dài hạn và tin nhắn mới \\
@@ -123,10 +129,7 @@ Bộ điều phối gồm bảy bước và một thành phần quản lý trạ
         \hline
         Quản lý trạng thái & Giữ hội thoại, các lời gọi đang chờ, kế hoạch và bộ đếm bước giữa các vòng trao đổi; chỉ người bắt đầu lượt được tiếp tục lượt đó \\
         \hline
-    \end{tabular}
-    \caption{Các bước của bộ điều phối tác tử}
-    \label{tab:ai-orchestrator-steps}
-\end{table}
+\end{longtable}
 
 Ba bước đầu chuẩn bị đầu vào. Bước dựng ngữ cảnh đảm nhận việc quản lý hội thoại (conversation management): truy vấn của người dùng được bổ sung ngữ cảnh gồm lời nhắc hệ thống (system prompt) theo vai trò, khuôn mẫu kết quả (result template) quy định định dạng câu trả lời, ảnh chụp trang hiện tại, bộ nhớ ngắn hạn (short-term memory) chứa các tin nhắn gần nhất và bộ nhớ dài hạn (long-term memory). Sau đó, bộ định tuyến ý định (intent router) phân loại yêu cầu thành bốn loại: hỏi đáp đơn giản (SimpleQA), yêu cầu phức hợp (Composite), tóm tắt (Summarization) và tìm kiếm (Search). Mọi loại yêu cầu đều được LLM trả lời; loại ý định chỉ quyết định LLM được dùng những công cụ nào. Với câu hỏi đơn giản, LLM được gọi một lần và không kèm công cụ, nhưng vẫn viết câu trả lời theo khuôn mẫu kết quả; với tìm kiếm và tóm tắt, LLM được dùng tác tử tri thức; với yêu cầu phức hợp, LLM lập kế hoạch nhiều bước và được dùng mọi công cụ. Nhờ vậy, câu hỏi đơn giản không tốn thêm các lượt truy xuất, còn mọi câu trả lời vẫn có cùng một định dạng.
 
@@ -149,12 +152,16 @@ Ngoài hai kiến trúc trên, trợ lý có thêm một đường nhập câu h
 
 Sơ đồ chia thành ba vùng ứng với ba nơi chạy: trình duyệt, mô-đun nghiệp vụ và dịch vụ AI. Bảng~\ref{tab:ai-speech-components} tóm tắt vai trò của từng thành phần.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.3cm}|p{10.7cm}|}
+\begin{longtable}{|p{4.3cm}|p{10.7cm}|}
+    \caption{Các thành phần của kiến trúc nhập liệu bằng giọng nói} \label{tab:ai-speech-components} \\
         \hline
         \textbf{Thành phần} & \textbf{Vai trò} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Thành phần} & \textbf{Vai trò} \\
+        \hline
+    \endhead
         \multicolumn{2}{|l|}{\textit{Trình duyệt}} \\
         \hline
         Micro & Thu âm thanh sau khi người dùng bấm nút micro \\
@@ -185,10 +192,7 @@ Sơ đồ chia thành ba vùng ứng với ba nơi chạy: trình duyệt, mô-�
         \hline
         faster-whisper (small) & Chuyển giọng nói thành văn bản tiếng Việt trên CPU, với lời nhắc chứa các từ chuyên ngành \\
         \hline
-    \end{tabular}
-    \caption{Các thành phần của kiến trúc nhập liệu bằng giọng nói}
-    \label{tab:ai-speech-components}
-\end{table}
+\end{longtable}
 
 Luồng xử lý đi từ trái sang phải. Sau khi người dùng bấm nút micro, trình duyệt đọc âm thanh, chia thành từng khung và đưa qua bộ phát hiện tiếng nói. Bộ đệm câu nói luôn giữ lại một đoạn ngắn trước thời điểm phát hiện tiếng nói, để âm tiết đầu tiên không bị cắt. Một câu nói kết thúc khi người dùng im lặng đủ lâu, khi người dùng bấm dừng, hoặc khi câu nói chạm giới hạn độ dài. Câu nói được đóng thành một tệp WAV và gửi tới mô-đun nghiệp vụ trong một yêu cầu nhiều phần (multipart); mô-đun nghiệp vụ kiểm tra tệp rồi chuyển sang dịch vụ AI. Văn bản nhận dạng được trả về theo đường ngược lại, kèm độ dài câu nói, và được đặt vào ô nhập của khung chat.
 

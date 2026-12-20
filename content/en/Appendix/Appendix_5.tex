@@ -12,13 +12,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{app\_\allowbreak{}user}} \label{tab:db-app-user} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{app\_\allowbreak{}user}}
-    \label{tab:db-app-user}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK & User id in Keycloak \\
     \hline
     \texttt{username} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Username \\
@@ -52,13 +54,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{coordinator}} \label{tab:db-coordinator} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{coordinator}}
-    \label{tab:db-coordinator}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Coordinator id \\
     \hline
 \end{longtable}
@@ -66,13 +70,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{crop\_\allowbreak{}category}} \label{tab:db-crop-category} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{crop\_\allowbreak{}category}}
-    \label{tab:db-crop-category}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Category code \\
@@ -90,13 +96,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{product}} \label{tab:db-product} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{product}}
-    \label{tab:db-product}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{name} & \texttt{varchar(\allowbreak{}80)} & NOT NULL; UNIQUE & Product name (English) \\
@@ -122,13 +130,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{variety}} \label{tab:db-variety} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{variety}}
-    \label{tab:db-variety}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Product (crop type) \\
@@ -150,13 +160,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{quality\_\allowbreak{}attribute}} \label{tab:db-quality-attribute} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{quality\_\allowbreak{}attribute}}
-    \label{tab:db-quality-attribute}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Product (crop type) \\
@@ -182,13 +194,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{quality\_\allowbreak{}standard}} \label{tab:db-quality-standard} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{quality\_\allowbreak{}standard}}
-    \label{tab:db-quality-standard}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Standard code \\
@@ -210,13 +224,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{quality\_\allowbreak{}grade}} \label{tab:db-quality-grade} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{quality\_\allowbreak{}grade}}
-    \label{tab:db-quality-grade}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Product (crop type) \\
@@ -242,13 +258,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{measurement\_\allowbreak{}unit}} \label{tab:db-measurement-unit} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{measurement\_\allowbreak{}unit}}
-    \label{tab:db-measurement-unit}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Unit code \\
@@ -274,13 +292,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{delivery\_\allowbreak{}zone}} \label{tab:db-delivery-zone} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{delivery\_\allowbreak{}zone}}
-    \label{tab:db-delivery-zone}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Zone code \\
@@ -302,13 +322,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{product\_\allowbreak{}standard}} \label{tab:db-product-standard} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{product\_\allowbreak{}standard}}
-    \label{tab:db-product-standard}
-    \endlastfoot
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Product \\
     \hline
     \texttt{quality\_\allowbreak{}standard\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{quality\_\allowbreak{}standard(\allowbreak{}id)}; NOT NULL & Quality standard \\
@@ -320,13 +342,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{product\_\allowbreak{}zone}} \label{tab:db-product-zone} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{product\_\allowbreak{}zone}}
-    \label{tab:db-product-zone}
-    \endlastfoot
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Product \\
     \hline
     \texttt{delivery\_\allowbreak{}zone\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{delivery\_\allowbreak{}zone(\allowbreak{}id)}; NOT NULL & Delivery zone \\
@@ -340,13 +364,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supplier}} \label{tab:db-supplier} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supplier}}
-    \label{tab:db-supplier}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Supplier id \\
     \hline
     \texttt{type} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{INDIVIDUAL\_\allowbreak{}FARMER,\allowbreak{} \allowbreak{}HOUSEHOLD\_\allowbreak{}BUSINESS,\allowbreak{} \allowbreak{}COOPERATIVE,\allowbreak{} \allowbreak{}ENTERPRISE}\} & Supplier type \\
@@ -390,13 +416,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{production\_\allowbreak{}area}} \label{tab:db-production-area} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{production\_\allowbreak{}area}}
-    \label{tab:db-production-area}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (generated code) & Farmora area code \\
@@ -458,13 +486,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{production\_\allowbreak{}area\_\allowbreak{}crop}} \label{tab:db-production-area-crop} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{production\_\allowbreak{}area\_\allowbreak{}crop}}
-    \label{tab:db-production-area-crop}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{production\_\allowbreak{}area\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}area(\allowbreak{}id)}; NOT NULL & Production area \\
@@ -492,13 +522,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{verification\_\allowbreak{}document}} \label{tab:db-verification-document} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{verification\_\allowbreak{}document}}
-    \label{tab:db-verification-document}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)} & Linked supplier \\
@@ -536,13 +568,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{verification\_\allowbreak{}record}} \label{tab:db-verification-record} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{verification\_\allowbreak{}record}}
-    \label{tab:db-verification-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)} & Verified supplier \\
@@ -576,13 +610,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{verification\_\allowbreak{}record\_\allowbreak{}document}} \label{tab:db-verification-record-document} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{verification\_\allowbreak{}record\_\allowbreak{}document}}
-    \label{tab:db-verification-record-document}
-    \endlastfoot
     \texttt{verification\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{verification\_\allowbreak{}record(\allowbreak{}id)}; NOT NULL & Review record \\
     \hline
     \texttt{verification\_\allowbreak{}document\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{verification\_\allowbreak{}document(\allowbreak{}id)}; NOT NULL & Verification document \\
@@ -594,13 +630,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buyer}} \label{tab:db-buyer} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buyer}}
-    \label{tab:db-buyer}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Buyer id \\
     \hline
     \texttt{business\_\allowbreak{}name} & \texttt{varchar(\allowbreak{}255)} &  & Business name \\
@@ -668,13 +706,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buyer\_\allowbreak{}procurement\_\allowbreak{}category}} \label{tab:db-buyer-procurement-category} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buyer\_\allowbreak{}procurement\_\allowbreak{}category}}
-    \label{tab:db-buyer-procurement-category}
-    \endlastfoot
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Buyer \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Product usually bought \\
@@ -686,13 +726,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buyer\_\allowbreak{}preferred\_\allowbreak{}region}} \label{tab:db-buyer-preferred-region} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buyer\_\allowbreak{}preferred\_\allowbreak{}region}}
-    \label{tab:db-buyer-preferred-region}
-    \endlastfoot
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Buyer \\
     \hline
     \texttt{province} & \texttt{varchar(\allowbreak{}100)} & PK; NOT NULL & Preferred supply region \\
@@ -704,13 +746,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document}} \label{tab:db-buyer-verification-document} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document}}
-    \label{tab:db-buyer-verification-document}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Buyer \\
@@ -748,13 +792,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}} \label{tab:db-buyer-verification-record} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}}
-    \label{tab:db-buyer-verification-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Buyer \\
@@ -780,13 +826,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record\_\allowbreak{}document}} \label{tab:db-buyer-verification-record-document} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record\_\allowbreak{}document}}
-    \label{tab:db-buyer-verification-record-document}
-    \endlastfoot
     \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record(\allowbreak{}id)}; NOT NULL & Review record \\
     \hline
     \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document(\allowbreak{}id)}; NOT NULL & Verification document \\
@@ -798,13 +846,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{verification\_\allowbreak{}event}} \label{tab:db-verification-event} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{verification\_\allowbreak{}event}}
-    \label{tab:db-verification-event}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{subject\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{SUPPLIER\_\allowbreak{}IDENTITY,\allowbreak{} \allowbreak{}PRODUCTION\_\allowbreak{}AREA,\allowbreak{} \allowbreak{}BUYER}\} & Subject type \\
@@ -828,13 +878,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{production\_\allowbreak{}plan}} \label{tab:db-production-plan} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{production\_\allowbreak{}plan}}
-    \label{tab:db-production-plan}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (generated code) & Plan code \\
@@ -892,13 +944,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{production\_\allowbreak{}plan\_\allowbreak{}change}} \label{tab:db-production-plan-change} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{production\_\allowbreak{}plan\_\allowbreak{}change}}
-    \label{tab:db-production-plan-change}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{production\_\allowbreak{}plan\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}plan(\allowbreak{}id)}; NOT NULL & Production plan \\
@@ -914,13 +968,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot}} \label{tab:db-supply-lot} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot}}
-    \label{tab:db-supply-lot}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (generated code) & Internal lot code \\
@@ -998,13 +1054,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quality}} \label{tab:db-supply-lot-quality} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quality}}
-    \label{tab:db-supply-lot-quality}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lot \\
@@ -1022,13 +1080,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}standard}} \label{tab:db-supply-lot-standard} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}standard}}
-    \label{tab:db-supply-lot-standard}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Supply lot \\
@@ -1046,13 +1106,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}evidence}} \label{tab:db-supply-lot-evidence} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}evidence}}
-    \label{tab:db-supply-lot-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lot \\
@@ -1080,13 +1142,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}terms}} \label{tab:db-supply-lot-terms} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}terms}}
-    \label{tab:db-supply-lot-terms}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL; UNIQUE & Lot \\
@@ -1134,13 +1198,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}} \label{tab:db-supply-lot-version} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}}
-    \label{tab:db-supply-lot-version}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Primary key \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lot \\
@@ -1158,13 +1224,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quantity\_\allowbreak{}event}} \label{tab:db-supply-lot-quantity-event} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quantity\_\allowbreak{}event}}
-    \label{tab:db-supply-lot-quantity-event}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Primary key \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Supply lot \\
@@ -1194,13 +1262,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{demand}} \label{tab:db-demand} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{demand}}
-    \label{tab:db-demand}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Demand id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Demand code \\
@@ -1244,13 +1314,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{demand\_\allowbreak{}item}} \label{tab:db-demand-item} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{demand\_\allowbreak{}item}}
-    \label{tab:db-demand-item}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Item id \\
     \hline
     \texttt{demand\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{demand(\allowbreak{}id)}; NOT NULL & Demand \\
@@ -1276,13 +1348,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{demand\_\allowbreak{}evaluation\_\allowbreak{}criteria}} \label{tab:db-demand-evaluation-criteria} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{demand\_\allowbreak{}evaluation\_\allowbreak{}criteria}}
-    \label{tab:db-demand-evaluation-criteria}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Criterion id \\
     \hline
     \texttt{demand\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{demand(\allowbreak{}id)}; NOT NULL & Demand \\
@@ -1300,13 +1374,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{supplier\_\allowbreak{}proposal}} \label{tab:db-supplier-proposal} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{supplier\_\allowbreak{}proposal}}
-    \label{tab:db-supplier-proposal}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Proposal id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Proposal code \\
@@ -1350,13 +1426,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{proposal\_\allowbreak{}evidence}} \label{tab:db-proposal-evidence} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{proposal\_\allowbreak{}evidence}}
-    \label{tab:db-proposal-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Evidence id \\
     \hline
     \texttt{supplier\_\allowbreak{}proposal\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supplier\_\allowbreak{}proposal(\allowbreak{}id)}; NOT NULL & Proposal \\
@@ -1376,13 +1454,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{proposal\_\allowbreak{}evaluation}} \label{tab:db-proposal-evaluation} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{proposal\_\allowbreak{}evaluation}}
-    \label{tab:db-proposal-evaluation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Evaluation id \\
     \hline
     \texttt{supplier\_\allowbreak{}proposal\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supplier\_\allowbreak{}proposal(\allowbreak{}id)}; NOT NULL; UNIQUE & Proposal \\
@@ -1398,13 +1478,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{proposal\_\allowbreak{}criteria\_\allowbreak{}score}} \label{tab:db-proposal-criteria-score} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{proposal\_\allowbreak{}criteria\_\allowbreak{}score}}
-    \label{tab:db-proposal-criteria-score}
-    \endlastfoot
     \texttt{proposal\_\allowbreak{}evaluation\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{proposal\_\allowbreak{}evaluation(\allowbreak{}id)} & Evaluation \\
     \hline
     \texttt{criteria\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & PK & Evaluation criterion \\
@@ -1418,13 +1500,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{proposal\_\allowbreak{}negotiation}} \label{tab:db-proposal-negotiation} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{proposal\_\allowbreak{}negotiation}}
-    \label{tab:db-proposal-negotiation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Round id \\
     \hline
     \texttt{supplier\_\allowbreak{}proposal\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supplier\_\allowbreak{}proposal(\allowbreak{}id)}; NOT NULL & Proposal \\
@@ -1452,13 +1536,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{award}} \label{tab:db-award} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{award}}
-    \label{tab:db-award}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Award id \\
     \hline
     \texttt{demand\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{demand(\allowbreak{}id)}; NOT NULL; UNIQUE & Demand \\
@@ -1474,13 +1560,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{award\_\allowbreak{}allocation}} \label{tab:db-award-allocation} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{award\_\allowbreak{}allocation}}
-    \label{tab:db-award-allocation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Allocation id \\
     \hline
     \texttt{award\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{award(\allowbreak{}id)}; NOT NULL & Award \\
@@ -1516,13 +1604,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{auction}} \label{tab:db-auction} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{auction}}
-    \label{tab:db-auction}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Auction id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Auction code \\
@@ -1572,13 +1662,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{bid}} \label{tab:db-bid} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{bid}}
-    \label{tab:db-bid}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Bid id \\
     \hline
     \texttt{auction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{auction(\allowbreak{}id)}; NOT NULL & Auction \\
@@ -1602,13 +1694,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{bid\_\allowbreak{}history}} \label{tab:db-bid-history} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{bid\_\allowbreak{}history}}
-    \label{tab:db-bid-history}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & History entry id \\
     \hline
     \texttt{bid\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{bid(\allowbreak{}id)}; NOT NULL & Bid \\
@@ -1628,13 +1722,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{auction\_\allowbreak{}allocation}} \label{tab:db-auction-allocation} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{auction\_\allowbreak{}allocation}}
-    \label{tab:db-auction-allocation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Allocation id \\
     \hline
     \texttt{bid\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{bid(\allowbreak{}id)}; NOT NULL & Selected bid \\
@@ -1660,13 +1756,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{trade\_\allowbreak{}order}} \label{tab:db-trade-order} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{trade\_\allowbreak{}order}}
-    \label{tab:db-trade-order}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Order id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Order code \\
@@ -1712,13 +1810,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buy\_\allowbreak{}order}} \label{tab:db-buy-order} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buy\_\allowbreak{}order}}
-    \label{tab:db-buy-order}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)} & Buy order id \\
     \hline
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Buyer placing the order \\
@@ -1736,13 +1836,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{buy\_\allowbreak{}order\_\allowbreak{}certification}} \label{tab:db-buy-order-certification} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{buy\_\allowbreak{}order\_\allowbreak{}certification}}
-    \label{tab:db-buy-order-certification}
-    \endlastfoot
     \texttt{buy\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{buy\_\allowbreak{}order(\allowbreak{}id)} & Buy order \\
     \hline
     \texttt{quality\_\allowbreak{}standard\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{quality\_\allowbreak{}standard(\allowbreak{}id)} & Required certification standard \\
@@ -1754,13 +1856,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{sell\_\allowbreak{}order}} \label{tab:db-sell-order} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{sell\_\allowbreak{}order}}
-    \label{tab:db-sell-order}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)} & Sell order id \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Source supply lot \\
@@ -1776,13 +1880,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{order\_\allowbreak{}history}} \label{tab:db-order-history} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{order\_\allowbreak{}history}}
-    \label{tab:db-order-history}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & History id \\
     \hline
     \texttt{trade\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)}; NOT NULL & Order \\
@@ -1806,13 +1912,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{order\_\allowbreak{}execution}} \label{tab:db-order-execution} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{order\_\allowbreak{}execution}}
-    \label{tab:db-order-execution}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Execution id \\
     \hline
     \texttt{trade\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)}; NOT NULL & Executed order \\
@@ -1834,13 +1942,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{matching\_\allowbreak{}session}} \label{tab:db-matching-session} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{matching\_\allowbreak{}session}}
-    \label{tab:db-matching-session}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Session id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Session code \\
@@ -1874,13 +1984,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{matching\_\allowbreak{}session\_\allowbreak{}order}} \label{tab:db-matching-session-order} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{matching\_\allowbreak{}session\_\allowbreak{}order}}
-    \label{tab:db-matching-session-order}
-    \endlastfoot
     \texttt{matching\_\allowbreak{}session\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{matching\_\allowbreak{}session(\allowbreak{}id)} & Matching session \\
     \hline
     \texttt{trade\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)} & Participating order \\
@@ -1898,13 +2010,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{match\_\allowbreak{}result}} \label{tab:db-match-result} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{match\_\allowbreak{}result}}
-    \label{tab:db-match-result}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Match result id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Match code \\
@@ -1946,13 +2060,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{trade\_\allowbreak{}transaction}} \label{tab:db-trade-transaction} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{trade\_\allowbreak{}transaction}}
-    \label{tab:db-trade-transaction}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Transaction id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Transaction code \\
@@ -2002,13 +2118,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet}} \label{tab:db-term-sheet} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet}}
-    \label{tab:db-term-sheet}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Term sheet id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Term sheet code \\
@@ -2034,13 +2152,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}} \label{tab:db-term-sheet-version} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}}
-    \label{tab:db-term-sheet-version}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Version id \\
     \hline
     \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL & Term sheet \\
@@ -2064,13 +2184,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet\_\allowbreak{}review}} \label{tab:db-term-sheet-review} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet\_\allowbreak{}review}}
-    \label{tab:db-term-sheet-review}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Review id \\
     \hline
     \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version(\allowbreak{}id)}; NOT NULL & Reviewed version \\
@@ -2090,13 +2212,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{contract}} \label{tab:db-contract} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{contract}}
-    \label{tab:db-contract}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Contract id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Contract code \\
@@ -2124,13 +2248,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{contract\_\allowbreak{}signing}} \label{tab:db-contract-signing} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{contract\_\allowbreak{}signing}}
-    \label{tab:db-contract-signing}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Signing record id \\
     \hline
     \texttt{contract\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{contract(\allowbreak{}id)}; NOT NULL & Contract \\
@@ -2156,13 +2282,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{contract\_\allowbreak{}amendment}} \label{tab:db-contract-amendment} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{contract\_\allowbreak{}amendment}}
-    \label{tab:db-contract-amendment}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Amendment id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Amendment code \\
@@ -2184,13 +2312,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{transportation\_\allowbreak{}plan}} \label{tab:db-transportation-plan} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{transportation\_\allowbreak{}plan}}
-    \label{tab:db-transportation-plan}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Transportation plan id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Transportation plan code \\
@@ -2236,13 +2366,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{logistics\_\allowbreak{}partner}} \label{tab:db-logistics-partner} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{logistics\_\allowbreak{}partner}}
-    \label{tab:db-logistics-partner}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Logistics partner id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Partner code \\
@@ -2274,13 +2406,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability}} \label{tab:db-logistics-service-capability} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability}}
-    \label{tab:db-logistics-service-capability}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Service capability id \\
     \hline
     \texttt{logistics\_\allowbreak{}partner\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{logistics\_\allowbreak{}partner(\allowbreak{}id)}; NOT NULL & Logistics partner \\
@@ -2300,13 +2434,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{capability\_\allowbreak{}vehicle\_\allowbreak{}type}} \label{tab:db-capability-vehicle-type} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{capability\_\allowbreak{}vehicle\_\allowbreak{}type}}
-    \label{tab:db-capability-vehicle-type}
-    \endlastfoot
     \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability(\allowbreak{}id)} & Service capability \\
     \hline
     \texttt{vehicle\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}30)} & PK; Lookup \texttt{VEHICLE\_\allowbreak{}TYPE} & Vehicle type \\
@@ -2318,13 +2454,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{capability\_\allowbreak{}cargo\_\allowbreak{}category}} \label{tab:db-capability-cargo-category} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{capability\_\allowbreak{}cargo\_\allowbreak{}category}}
-    \label{tab:db-capability-cargo-category}
-    \endlastfoot
     \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability(\allowbreak{}id)} & Service capability \\
     \hline
     \texttt{cargo\_\allowbreak{}category} & \texttt{varchar(\allowbreak{}30)} & PK; Lookup \texttt{CARGO\_\allowbreak{}CATEGORY} & Cargo category \\
@@ -2336,13 +2474,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{capability\_\allowbreak{}service\_\allowbreak{}region}} \label{tab:db-capability-service-region} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{capability\_\allowbreak{}service\_\allowbreak{}region}}
-    \label{tab:db-capability-service-region}
-    \endlastfoot
     \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability(\allowbreak{}id)} & Service capability \\
     \hline
     \texttt{province} & \texttt{varchar(\allowbreak{}30)} & PK; Lookup \texttt{PROVINCE} & Province served \\
@@ -2354,13 +2494,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{shipment\_\allowbreak{}tracking}} \label{tab:db-shipment-tracking} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{shipment\_\allowbreak{}tracking}}
-    \label{tab:db-shipment-tracking}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Tracking id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Shipment reference \\
@@ -2396,13 +2538,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{transportation\_\allowbreak{}event}} \label{tab:db-transportation-event} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{transportation\_\allowbreak{}event}}
-    \label{tab:db-transportation-event}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Event id \\
     \hline
     \texttt{shipment\_\allowbreak{}tracking\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{shipment\_\allowbreak{}tracking(\allowbreak{}id)}; NOT NULL & Shipment tracking \\
@@ -2422,13 +2566,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{transportation\_\allowbreak{}incident}} \label{tab:db-transportation-incident} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{transportation\_\allowbreak{}incident}}
-    \label{tab:db-transportation-incident}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Incident id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Incident code \\
@@ -2458,13 +2604,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{incident\_\allowbreak{}evidence}} \label{tab:db-incident-evidence} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{incident\_\allowbreak{}evidence}}
-    \label{tab:db-incident-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Evidence id \\
     \hline
     \texttt{transportation\_\allowbreak{}incident\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{transportation\_\allowbreak{}incident(\allowbreak{}id)}; NOT NULL & Related incident \\
@@ -2488,13 +2636,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{acceptance\_\allowbreak{}criteria}} \label{tab:db-acceptance-criteria} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{acceptance\_\allowbreak{}criteria}}
-    \label{tab:db-acceptance-criteria}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Acceptance criterion id \\
     \hline
     \texttt{trade\_\allowbreak{}transaction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}transaction(\allowbreak{}id)}; NOT NULL & Related transaction \\
@@ -2520,13 +2670,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{delivery\_\allowbreak{}record}} \label{tab:db-delivery-record} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{delivery\_\allowbreak{}record}}
-    \label{tab:db-delivery-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Delivery id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Delivery code \\
@@ -2560,13 +2712,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{acceptance\_\allowbreak{}record}} \label{tab:db-acceptance-record} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{acceptance\_\allowbreak{}record}}
-    \label{tab:db-acceptance-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Acceptance record id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Acceptance code \\
@@ -2596,13 +2750,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{delivery\_\allowbreak{}discrepancy}} \label{tab:db-delivery-discrepancy} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{delivery\_\allowbreak{}discrepancy}}
-    \label{tab:db-delivery-discrepancy}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Discrepancy id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Discrepancy code \\
@@ -2640,13 +2796,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{delivery\_\allowbreak{}evidence}} \label{tab:db-delivery-evidence} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{delivery\_\allowbreak{}evidence}}
-    \label{tab:db-delivery-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Evidence id \\
     \hline
     \texttt{delivery\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{delivery\_\allowbreak{}record(\allowbreak{}id)} & Related delivery \\
@@ -2676,13 +2834,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{settlement}} \label{tab:db-settlement} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{settlement}}
-    \label{tab:db-settlement}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Settlement id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Settlement code \\
@@ -2716,13 +2876,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{settlement\_\allowbreak{}adjustment}} \label{tab:db-settlement-adjustment} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{settlement\_\allowbreak{}adjustment}}
-    \label{tab:db-settlement-adjustment}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Adjustment id \\
     \hline
     \texttt{settlement\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{settlement(\allowbreak{}id)}; NOT NULL & Related settlement \\
@@ -2748,13 +2910,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{payment\_\allowbreak{}obligation}} \label{tab:db-payment-obligation} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{payment\_\allowbreak{}obligation}}
-    \label{tab:db-payment-obligation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Payment obligation id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Obligation code \\
@@ -2788,13 +2952,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{payment\_\allowbreak{}record}} \label{tab:db-payment-record} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{payment\_\allowbreak{}record}}
-    \label{tab:db-payment-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Payment record id \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Payment code \\
@@ -2824,13 +2990,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Physical design of table \texttt{payment\_\allowbreak{}evidence}} \label{tab:db-payment-evidence} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
     \hline
     \endhead
-    \caption{Physical design of table \texttt{payment\_\allowbreak{}evidence}}
-    \label{tab:db-payment-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Payment evidence id \\
     \hline
     \texttt{payment\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{payment\_\allowbreak{}record(\allowbreak{}id)}; NOT NULL & Related payment record \\

@@ -14,13 +14,15 @@ Farmora's application database runs on PostgreSQL 16 and has 38 tables in the \t
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \caption{Tables of the application database} \label{tab:db-implemented-tables} \\
+    \hline
+    \textbf{Group} & \textbf{Tables} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Group} & \textbf{Tables} \\
     \hline
     \endhead
-    \caption{Tables of the application database}
-    \label{tab:db-implemented-tables}
-    \endlastfoot
     Accounts and site content (4) & \texttt{app\_user}, \texttt{site\_content}, \texttt{announcement}, \texttt{platform\_setting} \\
     \hline
     Catalogs (10) & \texttt{crop\_category}, \texttt{measurement\_unit}, \texttt{product}, \texttt{variety}, \texttt{quality\_standard}, \texttt{product\_standard}, \texttt{quality\_grade}, \texttt{quality\_attribute}, \texttt{delivery\_zone}, \texttt{product\_zone} \\
@@ -34,12 +36,13 @@ Farmora's application database runs on PostgreSQL 16 and has 38 tables in the \t
 \end{longtable}
 }
 
+\Needspace{0.46\textheight}
 Figure~\ref{fig:dbeaver-tables} shows the tables of the \texttt{public} schema after creation, viewed in DBeaver.
 
 \begin{figure}[H]
     \centering
     % Replace the box below with: 
-    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-tables.png}
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-tables.png}
     \fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering [Insert DBeaver screenshot: the 38 tables of the \texttt{public} schema]}}
     \caption{Tables of the application database in DBeaver}
     \label{fig:dbeaver-tables}
@@ -51,13 +54,15 @@ The seed data has three parts. Catalog data, covering crop categories, measureme
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6.0cm}|}
+    \caption{Number of seed rows of each table} \label{tab:db-seed-records} \\
+    \hline
+    \textbf{Table} & \textbf{Rows} & \textbf{Content} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Table} & \textbf{Rows} & \textbf{Content} \\
     \hline
     \endhead
-    \caption{Number of seed rows of each table}
-    \label{tab:db-seed-records}
-    \endlastfoot
     \multicolumn{3}{|l|}{\textbf{Catalog data (169 rows)}} \\
     \hline
     \texttt{crop\_category} & 5 & Crop categories \\
@@ -119,20 +124,22 @@ The seed data has three parts. Catalog data, covering crop categories, measureme
 \end{longtable}
 }
 
+\Needspace{0.46\textheight}
 Figure~\ref{fig:dbeaver-product} and Figure~\ref{fig:dbeaver-supplier} show the data of the \texttt{product} and \texttt{supplier} tables after loading, viewed in DBeaver.
 
 \begin{figure}[H]
     \centering
     % Replace the box below with: 
-    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-product.png}
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-product.png}
     \caption{Product catalog data in DBeaver}
     \label{fig:dbeaver-product}
 \end{figure}
 
+\Needspace{0.41\textheight}
 \begin{figure}[H]
     \centering
     % Replace the box below with: 
-    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-supplier.png}
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-supplier.png}
     \caption{Supplier demo data in DBeaver}
     \label{fig:dbeaver-supplier}
 \end{figure}

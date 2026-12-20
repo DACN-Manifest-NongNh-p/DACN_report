@@ -41,19 +41,20 @@ Bộ kiểm thử của back-end gồm 44 ca kiểm thử trong chín lớp, ch�
         \hline
         \textbf{Tổng} & \textbf{44} & & \textbf{44/44 đạt} \\
         \hline
-    \end{tabular}
-    \caption{Kết quả kiểm thử tự động phía back-end}
-    \label{tab:be-tests}
-\end{table}
+\end{longtable}
 
 Trọng tâm của bộ kiểm thử là phân quyền, vì đây là quy tắc chung của toàn bộ API: chỉ tin vào token, và các API quản trị phải được kiểm tra quyền. Bảng~\ref{tab:be-security-cases} liệt kê các trường hợp phân quyền đã được kiểm thử.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.6cm}|p{4.2cm}|p{3.3cm}|p{2.4cm}|}
+\begin{longtable}{|p{4.6cm}|p{4.2cm}|p{3.3cm}|p{2.4cm}|}
+    \caption{Các trường hợp phân quyền được kiểm thử} \label{tab:be-security-cases} \\
         \hline
         \textbf{API} & \textbf{Người gọi} & \textbf{Kết quả mong đợi} & \textbf{Thực tế} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{API} & \textbf{Người gọi} & \textbf{Kết quả mong đợi} & \textbf{Thực tế} \\
+        \hline
+    \endhead
         \texttt{GET /api/public/site} & Chưa đăng nhập & 200 & 200 \\
         \hline
         \texttt{PUT /api/admin/rules} & Chưa đăng nhập & 401 & 401 \\
@@ -72,29 +73,27 @@ Trọng tâm của bộ kiểm thử là phân quyền, vì đây là quy tắc 
         \hline
         \texttt{POST /api/assistant/chat} & Đơn vị thu mua, tin nhắn rỗng & 400 & 400 \\
         \hline
-    \end{tabular}
-    \caption{Các trường hợp phân quyền được kiểm thử}
-    \label{tab:be-security-cases}
-\end{table}
+\end{longtable}
 
 Độ phủ của bộ kiểm thử được đo bằng JaCoCo. Bộ kiểm thử ban đầu gồm 23 ca chỉ tập trung vào phân quyền, thông số vận hành và thành phần chuyển tiếp trợ lý; 21 ca được bổ sung để kiểm thử các dịch vụ còn lại đã hiện thực, gồm thông báo, danh mục sản phẩm, nội dung trang và người dùng. Bảng~\ref{tab:be-coverage} cho thấy độ phủ tăng từ 40,5\% lên 71,9\% số dòng lệnh, và từ 31,2\% lên 60,4\% số nhánh.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{5.2cm}|p{4.4cm}|p{4.4cm}|}
+\begin{longtable}{|p{5.2cm}|p{4.4cm}|p{4.4cm}|}
+    \caption{Độ phủ của bộ kiểm thử back-end} \label{tab:be-coverage} \\
         \hline
         \textbf{Chỉ số} & \textbf{23 ca ban đầu} & \textbf{44 ca} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Chỉ số} & \textbf{23 ca ban đầu} & \textbf{44 ca} \\
+        \hline
+    \endhead
         Dòng lệnh & 40,5\% (203/501) & 71,9\% (360/501) \\
         \hline
         Nhánh & 31,2\% (48/154) & 60,4\% (93/154) \\
         \hline
         Dòng lệnh của tầng dịch vụ & 35,2\% (88/250) & 69,6\% (174/250) \\
         \hline
-    \end{tabular}
-    \caption{Độ phủ của bộ kiểm thử back-end}
-    \label{tab:be-coverage}
-\end{table}
+\end{longtable}
 
 Phần chưa được phủ lớn nhất là lớp đọc danh sách tài khoản từ Keycloak, vì lớp này gọi giao diện quản trị của Keycloak qua mạng và cần một máy chủ Keycloak giả lập để kiểm thử. Ngoài ra, chưa có kiểm thử tích hợp với cơ sở dữ liệu thật, và các mô-đun nghiệp vụ B0--B8 chưa có kiểm thử vì chưa được hiện thực.
 
@@ -102,42 +101,44 @@ Phần chưa được phủ lớn nhất là lớp đọc danh sách tài khoả
 
 Để kiểm tra lược đồ có thể dựng lại từ đầu, API được khởi động trên một cơ sở dữ liệu PostgreSQL 16 hoàn toàn trống, chạy trong một container tạm. Flyway áp dụng lần lượt ba tệp di trú như trong Bảng~\ref{tab:be-migrations}; sau đó Hibernate kiểm tra lược đồ khớp với các thực thể, và API khởi động xong trong 3,35~giây. Bảng \texttt{product} chứa 11 sản phẩm mẫu từ tệp di trú đầu tiên.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{1.6cm}|p{6.4cm}|p{3.2cm}|p{2.6cm}|}
+\begin{longtable}{|p{1.6cm}|p{6.4cm}|p{3.2cm}|p{2.6cm}|}
+    \caption{Kết quả di trú lược đồ trên cơ sở dữ liệu trống} \label{tab:be-migrations} \\
         \hline
         \textbf{Phiên bản} & \textbf{Nội dung} & \textbf{Thời gian} & \textbf{Kết quả} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Phiên bản} & \textbf{Nội dung} & \textbf{Thời gian} & \textbf{Kết quả} \\
+        \hline
+    \endhead
         V1 & Cấu hình trang, thông báo, thông số vận hành, danh mục sản phẩm & 17~ms & Thành công \\
         \hline
         V2 & Bảng người dùng & 5~ms & Thành công \\
         \hline
         V3 & Đồng bộ người dùng từ Keycloak & 2~ms & Thành công \\
         \hline
-    \end{tabular}
-    \caption{Kết quả di trú lược đồ trên cơ sở dữ liệu trống}
-    \label{tab:be-migrations}
-\end{table}
+\end{longtable}
 
 \subsubsection{Thời gian phản hồi}
 
 Thời gian phản hồi được đo trên cùng API và cơ sở dữ liệu ở trên, với máy khách chạy trên cùng máy. Mỗi API được gọi 30 lần để khởi động, rồi 300 lần tuần tự để lấy các phân vị thứ 50, 95 và 99 (p50, p95, p99), sau đó 1000 lần với 10 luồng đồng thời để đo thông lượng. Bảng~\ref{tab:be-latency} trình bày kết quả.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.9cm}|p{1.2cm}|p{1.3cm}|p{1.3cm}|p{1.3cm}|p{2.3cm}|p{2.2cm}|}
+\begin{longtable}{|p{3.9cm}|p{1.2cm}|p{1.3cm}|p{1.3cm}|p{1.3cm}|p{2.3cm}|p{2.2cm}|}
+    \caption{Thời gian phản hồi của API} \label{tab:be-latency} \\
         \hline
         \textbf{API} & \textbf{Mã} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{p95, 10 luồng (ms)} & \textbf{Thông lượng (yêu cầu/s)} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{API} & \textbf{Mã} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{p95, 10 luồng (ms)} & \textbf{Thông lượng (yêu cầu/s)} \\
+        \hline
+    \endhead
         \texttt{GET /api/health} & 200 & 0,8 & 1,0 & 1,2 & 4,1 & 3958 \\
         \hline
         \texttt{GET /api/public/site} & 200 & 3,7 & 6,6 & 8,3 & 12,3 & 1189 \\
         \hline
         \texttt{GET /api/me} (không token) & 401 & 0,3 & 0,4 & 0,5 & 2,9 & 5368 \\
         \hline
-    \end{tabular}
-    \caption{Thời gian phản hồi của API}
-    \label{tab:be-latency}
-\end{table}
+\end{longtable}
 
 API \texttt{/api/public/site} chậm hơn \texttt{/api/health} vì nó đọc nội dung trang, thông báo, thông số vận hành và danh mục sản phẩm từ cơ sở dữ liệu, nhưng vẫn giữ p95 dưới 7~ms khi gọi tuần tự và dưới 13~ms với 10 luồng đồng thời; không có yêu cầu nào lỗi. Yêu cầu không có token bị lớp bảo mật từ chối trước khi tới tầng điều khiển, nên được trả về nhanh nhất. Vì máy khách, API và cơ sở dữ liệu chạy trên cùng một máy, các số liệu này chưa gồm độ trễ mạng và chỉ phản ánh thời gian xử lý của API.

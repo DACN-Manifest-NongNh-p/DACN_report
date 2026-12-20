@@ -1,9 +1,20 @@
 % ============ LAYOUT (dùng các nhãn \Lbl... trong lang/<ngôn ngữ>.tex) ============
-% References follow APA 7 (biblatex-apa). Sources are not cited inline in the text;
-% they are registered with \nocite{key} in the file where they are used (see rules/05-references.md).
+% References use numbered citations [1], [2]... (biblatex-ieee), numbered in order of first citation.
+% Every source is cited inline with \cite{key} where it is used (see rules/05-references.md).
 \usepackage{csquotes}
-\usepackage[backend=biber, style=apa]{biblatex}
-\DeclareLanguageMapping{vietnamese}{english-apa}
+\usepackage[backend=biber, style=ieee]{biblatex}
+% Vietnamese has no biblatex localization: print the entries with the English IEEE strings
+% (as ieee.bbx defines them for english) and English quotation marks.
+\DeclareLanguageMapping{vietnamese}{english}
+\DefineBibliographyStrings{vietnamese}{%
+  artno = Art\adddot\addspace no\adddot, chapter = ch\adddot,
+  editor = Ed\adddot, editors = Eds\adddot,
+  mathesis = M\adddot S\adddot\addspace thesis, phdthesis = Ph\adddot D\adddot\addspace dissertation,
+  presentedat = presented at the\addspace, standard = Standard,
+  techreport = Tech\adddot\addspace Rep\adddot,
+  url = [Online]\adddot\addspace Available, urlseen = Accessed\addcolon,
+  june = Jun\adddot, july = Jul\adddot, september = Sep\adddot}
+\DeclareQuoteStyle{vietnamese}{\textquotedblleft}{\textquotedblright}{\textquoteleft}{\textquoteright}
 \addbibresource{references.bib}
 
 % ---- Tên hình/bảng/mục lục theo ngôn ngữ (đặt sau babel để không bị ghi đè) ----
@@ -16,8 +27,8 @@
 }
 \captionsetup{font=small,labelfont=bf}
 \captionsetup[figure]{labelsep=space}
-% Table captions go BELOW the table: put \caption after the tabular.
-\captionsetup[table]{position=bottom}
+% Table captions go ABOVE the table: in a longtable, the first row is \caption{...}\label{...}\\ before \endfirsthead.
+\captionsetup[table]{position=top}
 
 \newtheorem{theorem}{\LblTheorem}[section]
 \newtheorem{defn}{\LblDefinition}[section]

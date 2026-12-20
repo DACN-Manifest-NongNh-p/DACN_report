@@ -128,7 +128,7 @@ The report follows the department template:
 | Chapter 7 | Đánh giá hệ thống | System evaluation |
 | Chapter 8 | Tổng kết | Conclusion |
 | Plan | Kế hoạch thực hiện Đồ án tốt nghiệp | Capstone Project Plan |
-| End matter | Tài liệu tham khảo (APA), Phụ lục | References (APA), Appendices |
+| End matter | Tài liệu tham khảo (IEEE), Phụ lục | References (IEEE), Appendices |
 
 ## Writing the report
 
@@ -137,8 +137,8 @@ The writing rules in [`rules/`](rules/README.md) are **mandatory** for every mem
 - **Sources:** write only from the sources of truth, selectively and without inference. External material needs the section writer's approval; conflicting sources are confirmed with the writer before writing.
 - **Length:** 50–150 A4 pages per version, with group content and each student's individual content clearly identified.
 - **Style:** clear, formal and concise; no mixing of English and Vietnamese, no overuse of English terms.
-- **References:** no inline citations such as `[1]`; sources are registered with `\nocite{key}` and listed in **APA 7** style.
-- **Tables:** caption **below** the table.
+- **References:** every source is cited inline with `\cite{key}`, printed as a numbered marker `[1]`, `[2]`...; the list is numbered in order of first citation (**IEEE** style).
+- **Tables:** caption **above** the table.
 - **Appendices:** sections overloaded with description, design detail or diagrams keep the essentials in the body; the detail moves to a dedicated appendix (`\AppendixSection{...}`).
 - **Both versions:** every file in `content/vi/` has a counterpart in `content/en/` with the same headings and `\label`s; paths use `\ContentDir`.
 - Unfinished places are marked `% TODO`.
@@ -164,5 +164,5 @@ Details: [`rules/07-git-workflow.md`](rules/07-git-workflow.md).
 | `minted v3 ... could not find output directory` | Build with `latexmk`, which sets `TEXMF_OUTPUT_DIRECTORY` |
 | `I can't write on file 'content/....aux'` | Build with `latexmk`, which creates `build/content/<lang>/` |
 | `Undefined control sequence \ContentDir` | A sub-file was compiled on its own: check its `% !TEX root` line |
-| References section is missing or incomplete | Rebuild so `biber` runs; only sources registered with `\nocite{key}` are listed |
+| References section is missing or incomplete | Rebuild so `biber` runs; only sources cited with `\cite{key}` are listed |
 | `??` in the table of contents or references | Build once more |

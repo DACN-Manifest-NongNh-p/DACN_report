@@ -4,66 +4,51 @@
 \subsection{Objectives}
 
 \subsubsection{General objective}
-The general objective of this project is to build an agricultural supply-chain platform that connects and coordinates the fragmented supply and demand of fresh agricultural products, while providing data-driven support throughout matching, allocation, logistics coordination, monitoring and early risk detection.
+The general objective of this project is to analyze, design and build a platform for coordinating B2B agricultural supply and demand and managing the transaction lifecycle, connecting verified suppliers and buyers, standardizing lot-level supply traceable to growing areas, diversifying price-formation mechanisms and non-overlapping lot allocation, and maintaining a continuous shared record from contract formation, transport coordination and acceptance to settlement, supported by real-time updates, data analytics and AI.
 
 \subsubsection{Specific objectives}
-The specific objectives fall into eight groups, covering activities from managing supply and demand information, matching and allocating supply, to logistics coordination, monitoring and decision support.
+The specific objectives fall into seven groups covering the platform's end-to-end B2B business flow alongside its decision-support directions and software-engineering goals.
 
-\textbf{Supply and demand management.} Build a centralized system for managing information on the supply of and demand for fresh agricultural products, in which the system aims to:
+\textbf{Party verification and supply--demand standardization.} Build workflows for digitizing and verifying upstream supply-chain inputs, aiming to:
 \begin{itemize}
-    \item manage supply at the batch level, including product type, quantity, location, harvest time, quality and expected shelf life;
-    \item manage purchasing demand with specific information on product type, quantity, quality requirements, receiving location and desired receiving time;
-    \item support updating and tracking supply and demand information during operation, providing the data foundation for matching, allocation and coordination.
+    \item receive dossiers and verify the legal identity of suppliers, production areas and production unit codes, as well as the corporate legal status and representative authority of buyers;
+    \item manage supply along a traceable chain from verified production areas to seasonal production plans and individual supply lots, recording product type, quantity, quality grade, harvest time, expected shelf life, quality evidence and version history;
+    \item manage structured purchasing demands defined by product, volume, quality standard, delivery region and receiving window as the basis for evaluating fulfillment capability.
 \end{itemize}
 
-\textbf{Supply--demand matching and recommendation.} Build a mechanism that supports finding and recommending ways to connect supply with purchasing demand based on criteria describing the goods and the supply conditions: product type, quality, quantity, geographic location, harvest time, required delivery time, remaining shelf life and delivery capability.
-
-When a demand cannot be fulfilled by a single source, the system aims to combine batches from different suppliers. Each matching option carries a score and an explanation per criterion, so that users and coordinators can understand the basis of the recommendation.
-
-The system also aims to handle options differently according to their suitability and risk. Options that meet safe conditions may be held automatically under configurable thresholds; exceptions such as a low score, a large order, an export order, a batch with a reported problem or an unverified supplier are referred to a coordinator for review.
-
-\textbf{Allocation and reservation.} Build a mechanism that allocates quantities from supply batches to each purchasing demand, in which the system aims to:
+\textbf{Trading mechanisms, matching and double-commitment prevention.} Build flexible, transparent supply--demand connection mechanisms suited to diverse B2B agricultural trading scenarios:
 \begin{itemize}
-    \item determine the quantity to take from each batch, including when a demand is fulfilled by several batches from different suppliers;
-    \item support reserving the allocated quantities while a transaction is confirmed and carried out;
-    \item track the available and the allocated quantity of each batch separately, to limit the risk that the same quantity is committed to several buyers or allocated beyond actual output.
+    \item session-based agricultural order matching: enable buyers and suppliers to place buy and sell orders on standardized produce for periodic daily matching at one uniform clearing price under price--time priority, supporting partial fills and order carry-forward across sessions;
+    \item buyer-led procurement: support posting demands, receiving supplier proposals accompanied by explainable multi-criteria advisory scores (considering grade, volume, location, fulfillment window and remaining shelf life), negotiating terms and allocating volume across one or multiple suppliers;
+    \item supplier-led auction: support opening ascending-price auctions on supply lots, allowing the supplier to select winning bids and allocate quantities to one or multiple buyers;
+    \item shared inventory counter and two-sided confirmation: maintain one atomic quantity counter per supply lot (available, reserved, in transaction) shared across all three mechanisms to prevent over-commitment beyond actual output; establish a transaction record only after both sides confirm, while restricting sensitive data such as exact growing-area coordinates according to transaction status.
 \end{itemize}
 
-\textbf{Trading mechanisms.} Build three trading mechanisms suited to agricultural purchasing, while increasing transparency among the parties:
+\textbf{Term sheet, contract management and transport coordination.} Standardize the transition from deal closure to physical circulation:
 \begin{itemize}
-    \item session-based order matching (main channel): buyers and suppliers place orders and the system matches them in periodic sessions at one uniform clearing price, with price--time priority, partial fills and carry-forward of unmatched orders to later sessions;
-    \item buyer-led procurement: a buyer posts a demand, suppliers submit proposals, and the buyer evaluates and selects one or more suppliers, negotiates terms and awards; the supplier confirms the result; the proposal score is advisory only;
-    \item supplier-led auction: a supplier opens an ascending auction for a lot and chooses the winner (the highest price does not automatically win) and allocates quantities to one or more buyers; buyers confirm the allocated part;
-    \item reservation and two-sided confirmation: all three mechanisms share one quantity counter per lot (available, reserved, in transaction) to avoid double commitment; a transaction is created only after both sides confirm, then moves on to terms, contract and fulfillment tracking;
-    \item information protection: control access to sensitive information, such as the exact location of a growing area, which is released only when a transaction reaches a suitable confirmed status.
-\end{itemize}
-Farmora does not process payments, deposits or escrow; the system only tracks payment status and does not directly hold users' money.
-% TODO: S1 v1.2 has no deposit, reputation score, price-decay auction, auction of unharvested lots or partner payment gateway; S2 (docs/policy, AI code) still describes them. Wait for the team to agree.
-
-\textbf{Logistics coordination.} Build functions that support coordinating delivery and receiving after supply is allocated to a purchasing demand. The system aims to consolidate and link goods information with the corresponding logistics information, and to support evaluating delivery feasibility based on pickup location, delivery location, quantity, readiness time, receiving window and expected transport duration.
-
-In this way, the parties can follow the relationship between the allocation plan and the delivery plan, and coordinate proactively when changes or incidents occur. Farmora supports planning and coordinating logistics information; it does not directly operate vehicles or provide transport services.
-
-\textbf{Monitoring and early warning.} Build mechanisms that monitor supply, demand and delivery in order to detect early the risks that may affect goods quality and the ability to meet demand. The system aims to:
-\begin{itemize}
-    \item monitor the remaining quantity of each batch, harvest time, remaining shelf life, allocation status, consumption and delivery progress;
-    \item identify the risk of oversupply in an area, delayed consumption, or goods that may not be consumed before the end of their shelf life;
-    \item build a spoilage-risk index based on explainable rules that consider remaining shelf life and the likelihood of finding a buyer for the batch;
-    \item send warnings to coordinators when risk signs are detected, so that they can intervene before goods stagnate or seriously degrade;
-    \item propose handling options for high-risk batches, such as finding another buyer nearby or transferring the batch to a processing facility or a charity channel; a coordinator must review and approve these options before they are carried out;
-    \item support monitoring temperature during storage and cold transport, and recording incidents that occur on the way.
+    \item generate a Term Sheet that immutably inherits the agreed unit price and quantity, manage negotiation versions across eight groups of commercial terms, and establish an electronic contract and amendments upon two-sided confirmation;
+    \item support creating and confirming shipment transportation plans, provide a reference directory of logistics partners, and log journey milestones and incident evidence in transit without intervening in physical vehicle dispatch or hardware tracking.
 \end{itemize}
 
-\textbf{AI-supported decision making.} Research and apply suitable artificial intelligence (AI) and machine-learning techniques to exploit supply--demand data and support coordination and risk management. The intended applications include analyzing supply--demand conditions, identifying the risk of imbalance, recommending and ranking matching and allocation options, and detecting early the batches at risk of surplus or delayed consumption.
-
-The project also aims to build an AI assistant that answers questions about platform rules and policies according to the user's role and helps users carry out actions on the interface. AI provides information and recommends options; the final decision remains with the user or the authorized coordinator.
-
-\textbf{Software engineering objectives.} Apply software engineering principles and processes throughout the analysis, design, implementation and evaluation of the system:
+\textbf{Delivery, acceptance, settlement and payment tracking.} Reduce commercial risk and close the financial audit trail at the end of the transaction lifecycle:
 \begin{itemize}
-    \item analyze and specify requirements, and identify the user groups and business processes of the platform;
-    \item model business processes and design a system architecture suited to operational requirements;
-    \item design the database and the application programming interface (API) for managing, exchanging and processing data;
-    \item build the user interface, implement the functions and integrate the system components;
-    \item test and evaluate the system to check its correctness, its ability to meet requirements and its stability;
-    \item investigate and evaluate how AI and large language model (LLM) techniques can support some activities of the software development process.
+    \item inherit acceptance criteria from the contract to record actual delivered quantities, quality inspection outcomes, independent inspection certificates (when applicable) and structured negotiation of delivery discrepancies;
+    \item compute settlement amounts from accepted quantities and mutually agreed adjustments, track installment payment obligations, and record external bank-transfer declarations with supporting documents and receipt confirmations without holding user funds or escrow.
+\end{itemize}
+
+\textbf{Real-time updates, operational monitoring and risk warning.} Ensure timely visibility and operational intervention capability:
+\begin{itemize}
+    \item push real-time updates to authorized recipients for session clearing prices, auction countdowns and bids, order, transaction and shipment states, and acceptance notifications without requiring page reloads;
+    \item equip coordinators with tools to monitor matching sessions, oversee active transactions and handle exception or dispute cases;
+    \item survey and design explainable rule-based risk indicators for fresh-produce lots based on remaining shelf life, sales progress and supply--demand fluctuations to guide early warning of slow-moving stock.
+\end{itemize}
+
+\textbf{AI-assisted user support and decision-support directions.} Design the platform's AI architecture and implement a role-filtered conversational AI assistant that answers questions on operating rules and policies with source citations and performs guided interface actions subject to user confirmation for consequential steps, while surveying extensions for personal transaction-data lookup agents and machine learning (ML) models for supply--demand imbalance analysis.
+
+\textbf{Software engineering objectives.} Apply systematic software-engineering principles and processes throughout the project:
+\begin{itemize}
+    \item analyze and specify functional, non-functional and data requirements by user role, and model business processes and user interactions;
+    \item compare and justify technology choices and design the system architecture, database schema, application programming interface (API), real-time event flows and AI components;
+    \item implement, integrate, test and quantitatively evaluate front-end performance, back-end services and the retrieval and answer-generation quality of the AI assistant;
+    \item apply change impact analysis and examine how large language models (LLMs) can support activities across the software development lifecycle.
 \end{itemize}

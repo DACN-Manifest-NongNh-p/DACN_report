@@ -15,12 +15,16 @@ The front-end is evaluated on three aspects: the quality of the source code and 
 
 The front-end source code consists of 219 TypeScript files with 32,388 lines. The ESLint code checker runs over the whole code base in 8.6~seconds and reports no errors or warnings. The production build runs the TypeScript type check and then bundles with Vite; both steps succeed, taking 6.1~seconds in total, of which bundling takes only 0.4~seconds. Table~\ref{tab:fe-bundle} presents the size of the build.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{5.2cm}|p{2.6cm}|p{3cm}|p{3.4cm}|}
+\begin{longtable}{|p{5.2cm}|p{2.6cm}|p{3cm}|p{3.4cm}|}
+    \caption{Size of the front-end build (1~kB = 1000 bytes)} \label{tab:fe-bundle} \\
         \hline
         \textbf{Part} & \textbf{Size (kB)} & \textbf{Gzip-compressed (kB)} & \textbf{Loaded on the first page} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Part} & \textbf{Size (kB)} & \textbf{Gzip-compressed (kB)} & \textbf{Loaded on the first page} \\
+        \hline
+    \endhead
         All JavaScript & 3222 & 921 & \\
         \hline
         \quad \texttt{routes} bundle & 1108 & 302 & Yes \\
@@ -37,10 +41,7 @@ The front-end source code consists of 219 TypeScript files with 32,388 lines. Th
         \hline
         Images & 1518 & -- & \\
         \hline
-    \end{tabular}
-    \caption{Size of the front-end build (1~kB = 1000 bytes)}
-    \label{tab:fe-bundle}
-\end{table}
+\end{longtable}
 
 Four JavaScript bundles exceed the 500~kB threshold at which Vite issues a warning. The application's routing file imports the screens of every area directly; only the delivery and trip detail pages, the route map, the market chart and the Excel reader library are loaded on demand. As a result, as soon as the first page opens, the browser downloads the \texttt{index}, \texttt{routes} and \texttt{format} bundles, about 2072~kB in total, or 574~kB compressed, even when the user only views the landing page. This is the clearest opportunity for improvement: splitting each role area into its own bundle, loaded only when the user opens that area.
 
@@ -48,9 +49,8 @@ Four JavaScript bundles exceed the 500~kB threshold at which Vite issues a warni
 
 The front-end is unit-tested with Vitest, using the happy-dom simulated browser environment, and run with \texttt{npm test}. The tests focus on the two pieces of logic whose failure has the greatest consequences: the safety gate of the UI action agent, which decides which buttons must wait for the user's consent before being clicked; and role routing, which decides which area a user lands on after signing in. Table~\ref{tab:fe-tests} summarizes the test cases; all 46 pass.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.2cm}|p{1.3cm}|p{7.4cm}|p{1.6cm}|}
+\begin{longtable}{|p{4.2cm}|p{1.3cm}|p{7.4cm}|p{1.6cm}|}
+    \caption{Front-end unit test results} \label{tab:fe-tests} \\
         \hline
         \textbf{Function tested} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
         \hline
@@ -60,10 +60,7 @@ The front-end is unit-tested with Vitest, using the happy-dom simulated browser 
         \hline
         \textbf{Total} & \textbf{46} & & \textbf{46/46 pass} \\
         \hline
-    \end{tabular}
-    \caption{Front-end unit test results}
-    \label{tab:fe-tests}
-\end{table}
+\end{longtable}
 
 All 46 test cases pass. The results show that the assistant does not click important buttons without the user's consent, and that users are sent to the area of their role.
 
@@ -71,30 +68,31 @@ All 46 test cases pass. The results show that the assistant does not click impor
 
 Lighthouse was run on the production build, served with \texttt{vite preview}, against the public landing page, with the API and Keycloak running and no user signed in. Each configuration was run three times: the mobile configuration, which simulates a slow network and processor, and the desktop configuration. The three runs gave almost identical results; Table~\ref{tab:fe-lighthouse} presents the scores and the main metrics, namely first contentful paint (FCP), largest contentful paint (LCP), total blocking time (TBT) and cumulative layout shift (CLS). Figure~\ref{fig:fe-lighthouse} shows the Lighthouse report of the first run of each configuration.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{2.2cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.2cm}|p{1.1cm}|p{1.1cm}|p{1.3cm}|p{0.9cm}|}
+\begin{longtable}{|p{2.2cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.2cm}|p{1.1cm}|p{1.1cm}|p{1.3cm}|p{0.9cm}|}
+    \caption{Lighthouse results on the landing page} \label{tab:fe-lighthouse} \\
         \hline
         \textbf{Preset} & \textbf{Perfor\-mance} & \textbf{Access\-ibility} & \textbf{Best practices} & \textbf{SEO} & \textbf{FCP} & \textbf{LCP} & \textbf{TBT} & \textbf{CLS} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Preset} & \textbf{Perfor\-mance} & \textbf{Access\-ibility} & \textbf{Best practices} & \textbf{SEO} & \textbf{FCP} & \textbf{LCP} & \textbf{TBT} & \textbf{CLS} \\
+        \hline
+    \endhead
         Mobile & 63--64 & 91 & 100 & 83 & 4.6~s & 9.3--9.5~s & 0--10~ms & 0 \\
         \hline
         Desktop & 92 & 91 & 100 & 83 & 0.9~s & 1.7~s & 0~ms & 0 \\
         \hline
-    \end{tabular}
-    \caption{Lighthouse results on the landing page}
-    \label{tab:fe-lighthouse}
-\end{table}
+\end{longtable}
 
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.40\textwidth}
         \centering
         \includegraphics[width=\linewidth]{image/chapter7/lighthouse-mobile-report.png}
         \caption{Mobile configuration}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
+    \end{subfigure}\hspace{0.04\textwidth}
+    \begin{subfigure}[t]{0.40\textwidth}
         \centering
         \includegraphics[width=\linewidth]{image/chapter7/lighthouse-desktop-report.png}
         \caption{Desktop configuration}

@@ -26,13 +26,17 @@ Hệ thống hướng đến năm mục tiêu nghiệp vụ:
 Farmora được định vị là nền tảng điều phối thông tin, quy trình và hồ sơ giao dịch. Nền tảng không làm thay phần vận hành vật lý hay tài chính của các bên chuyên trách: không mua bán nông sản như một thương lái, không điều xe hay theo dõi xe bằng GPS, không kiểm định chất lượng tại hiện trường, và không giữ hay chuyển tiền. Bảng~\ref{tab:system-scope} tóm tắt phạm vi của hệ thống theo từng lĩnh vực.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+    \caption{Phạm vi của hệ thống Farmora} \label{tab:system-scope} \\
         \hline
         \textbf{Lĩnh vực} & \textbf{Trong phạm vi} & \textbf{Ngoài phạm vi} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Lĩnh vực} & \textbf{Trong phạm vi} & \textbf{Ngoài phạm vi} \\
+        \hline
+    \endhead
         Chủ thể và nguồn cung & Tiếp nhận hồ sơ, hỗ trợ điều phối viên xác minh chủ thể, vùng sản xuất và mã số vùng trồng; quản lý kế hoạch sản xuất, lô hàng, bằng chứng chất lượng và số lượng khả dụng & Không sở hữu vùng trồng; không mua bán nông sản như một thương lái \\
         \hline
         Giao dịch và hình thành giá & Đăng nhu cầu thu mua, nộp đề xuất và chấm điểm tham khảo; tổ chức đấu giá; khớp lệnh theo phiên; chuẩn hóa kết quả thành giao dịch & Không áp đặt giá trần, giá sàn; điểm chấm chỉ để tham khảo, quyền chọn nhà cung cấp thuộc về đơn vị thu mua \\
@@ -47,17 +51,16 @@ Farmora được định vị là nền tảng điều phối thông tin, quy tr
         \hline
         Cập nhật dữ liệu & Đẩy tới người dùng giá khớp sau mỗi phiên; thời gian còn lại và giá đặt của phiên đấu giá; trạng thái lệnh, giao dịch và chuyến hàng; thông báo nhận hàng và nghiệm thu & Thay đổi cấu hình và nội dung do quản trị viên cập nhật không được đẩy tới các trang đang mở; người dùng thấy ở lần tải trang sau \\
         \hline
-    \end{tabular}
-    \caption{Phạm vi của hệ thống Farmora}
-    \label{tab:system-scope}
-\end{table}
+\end{longtable}
+}
 }
 
+\Needspace{0.45\textheight}
 Hình~\ref{fig:functional-overview} tổng hợp chín nhóm chức năng chính của Farmora, gồm các nhóm phục vụ trực tiếp quy trình giao dịch và các nhóm chức năng dùng chung cho mọi người dùng.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{image/chapter4/functional-overview-vi.png}
+    \includegraphics[width=0.65\textwidth]{image/chapter4/functional-overview-vi.png}
     \caption{Tổng quan các nhóm chức năng của Farmora}
     \label{fig:functional-overview}
 \end{figure}
@@ -77,13 +80,17 @@ Hình~\ref{fig:functional-overview} tổng hợp chín nhóm chức năng chính
 Yếu tố thời gian thực của Farmora nằm ở cách dữ liệu đến với người dùng: khi một dữ liệu thay đổi, hệ thống chủ động đẩy thay đổi đó tới những người được phép xem, thay vì chờ người dùng tải lại trang. Nhờ vậy, các bên ra quyết định trên cùng một trạng thái mới nhất của thị trường và của giao dịch. Với khớp lệnh, các lệnh được khớp theo phiên chứ không khớp liên tục, nên thời gian thực ở đây có nghĩa là kết quả của mỗi phiên được công bố ngay khi phiên kết thúc. Mỗi người dùng chỉ nhận dữ liệu trong phạm vi được xem: dữ liệu thị trường chung được công bố cho mọi người, còn lệnh, giá đặt và giao dịch chỉ đến với các bên liên quan. Bảng~\ref{tab:realtime-data} liệt kê các dữ liệu được cập nhật theo thời gian thực.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+    \caption{Các dữ liệu được cập nhật theo thời gian thực trên Farmora} \label{tab:realtime-data} \\
         \hline
         \textbf{Dữ liệu} & \textbf{Người nhận} & \textbf{Thời điểm cập nhật} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Dữ liệu} & \textbf{Người nhận} & \textbf{Thời điểm cập nhật} \\
+        \hline
+    \endhead
         Giá khớp và khối lượng khớp của từng mặt hàng & Mọi người dùng & Ngay khi mỗi phiên khớp lệnh kết thúc \\
         \hline
         Thời gian còn lại của phiên đấu giá & Nhà cung cấp tổ chức phiên và các đơn vị thu mua tham gia & Liên tục trong suốt phiên \\
@@ -96,10 +103,8 @@ Yếu tố thời gian thực của Farmora nằm ở cách dữ liệu đến v
         \hline
         Thông báo nhận hàng, kết quả nghiệm thu và sai lệch & Nhà cung cấp & Trong vòng 5 giây kể từ khi đơn vị thu mua ghi nhận \\
         \hline
-    \end{tabular}
-    \caption{Các dữ liệu được cập nhật theo thời gian thực trên Farmora}
-    \label{tab:realtime-data}
-\end{table}
+\end{longtable}
+}
 }
 
 \subsubsection{Người dùng hệ thống}
@@ -108,13 +113,17 @@ Yếu tố thời gian thực của Farmora nằm ở cách dữ liệu đến v
 Bảng~\ref{tab:user-roles} tóm tắt bốn vai trò người dùng có tài khoản trên Farmora.
 
 {\renewcommand{\arraystretch}{1.3}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{8.6cm}|}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{8.6cm}|}
+    \caption{Các vai trò người dùng của Farmora} \label{tab:user-roles} \\
         \hline
         \textbf{Vai trò} & \textbf{Đối tượng thực tế} & \textbf{Trách nhiệm chính} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Vai trò} & \textbf{Đối tượng thực tế} & \textbf{Trách nhiệm chính} \\
+        \hline
+    \endhead
         Nhà cung cấp (Supplier) & Nông hộ, hộ kinh doanh, hợp tác xã, doanh nghiệp nông nghiệp & Hoàn tất xác minh danh tính và vùng sản xuất; lập kế hoạch sản xuất; khai báo lô hàng; bán qua đề xuất cung ứng, đấu giá hoặc lệnh bán; điền điều khoản thương mại và xác nhận hợp đồng; lập hoặc xác nhận kế hoạch vận chuyển, cập nhật hành trình và sự cố; phản hồi sai lệch nghiệm thu; xác nhận đối soát và xác nhận đã nhận tiền \\
         \hline
         Đơn vị thu mua (Buyer) & Doanh nghiệp chế biến, doanh nghiệp xuất khẩu, hệ thống bán lẻ, thương nhân & Hoàn tất xác minh hồ sơ doanh nghiệp và người đại diện; tìm lô hàng; mua qua nhu cầu thu mua, giá đặt hoặc lệnh mua; xem xét bảng điều khoản và xác nhận hợp đồng; lập hoặc xác nhận kế hoạch vận chuyển; nhận hàng và ghi nhận kết quả nghiệm thu; xác nhận đối soát và khai báo thanh toán kèm chứng từ \\
@@ -123,14 +132,13 @@ Bảng~\ref{tab:user-roles} tóm tắt bốn vai trò người dùng có tài kh
         \hline
         Quản trị viên (Admin) & Nhân sự quản trị hệ thống của Farmora & Quản lý tài khoản nội bộ và phân quyền; quản lý danh mục dùng chung; cấu hình các quy tắc vận hành; quản lý nội dung trang và thông báo chung \\
         \hline
-    \end{tabular}
-    \caption{Các vai trò người dùng của Farmora}
-    \label{tab:user-roles}
-\end{table}
+\end{longtable}
+}
 }
 
 Ngoài bốn vai trò trên, giao dịch còn có sự tham gia của các bên không có tài khoản trên hệ thống. Đơn vị vận tải (Logistics partner) thực hiện việc vận chuyển bên ngoài nền tảng và chỉ xuất hiện như một mục trong danh bạ do điều phối viên quản lý. Đơn vị kiểm định độc lập (Independent inspector) được đơn vị thu mua thuê khi cần giám định, và chứng thư giám định được người dùng tải lên làm bằng chứng nghiệm thu. Ngân hàng thực hiện việc chuyển tiền ngoài hệ thống; Farmora chỉ lưu khai báo thanh toán và chứng từ do người dùng cung cấp.
 
+\Needspace{0.66\textheight}
 \subsubsection{Luồng nghiệp vụ}
 \label{sec:business-flow}
 
@@ -138,7 +146,7 @@ Hình~\ref{fig:business-phases} trình bày luồng nghiệp vụ của Farmora 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{image/chapter4/business-phases-vi.png}
+    \includegraphics[width=0.60\textwidth]{image/chapter4/business-phases-vi.png}
     \caption{Luồng nghiệp vụ của Farmora theo năm giai đoạn}
     \label{fig:business-phases}
 \end{figure}

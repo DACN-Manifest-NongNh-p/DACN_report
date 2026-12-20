@@ -13,6 +13,11 @@ This appendix complements Section~\ref{sec:ai-agent-implementation}: the role of
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{5.5cm}|p{9.5cm}|}
+    \caption{Role of the files in the AI component} \label{tab:ai-files} \\
+    \hline
+    \textbf{File} & \textbf{Role} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{File} & \textbf{Role} \\
     \hline
@@ -62,22 +67,23 @@ This appendix complements Section~\ref{sec:ai-agent-implementation}: the role of
     \texttt{docs/policy/*.md} & Seven policy documents for users \\
     \hline
     \texttt{docs/policy/business/} & Fourteen synchronized business documents, for coordinators and admins \\
-    \hline
-    \caption{Role of the files in the AI component}
-    \label{tab:ai-files}
-\end{longtable}
+    \hline\end{longtable}
 }
 
 \subsection*{Endpoints of the AI service}
 
 The AI service is called only by the Spring Boot API. Table~\ref{tab:ai-endpoints} lists the service's endpoints.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.2cm}|p{11.8cm}|}
+\begin{longtable}{|p{3.2cm}|p{11.8cm}|}
+    \caption{Endpoints of the AI service} \label{tab:ai-endpoints} \\
         \hline
         \textbf{Endpoint} & \textbf{Function} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Endpoint} & \textbf{Function} \\
+        \hline
+    \endhead
         \texttt{GET /health} & State of Elasticsearch, the index, the models and the automatic ingestion \\
         \hline
         \texttt{POST /ingest} & Rebuilds the knowledge base; returns 422 when a document is malformed \\
@@ -90,10 +96,7 @@ The AI service is called only by the Spring Boot API. Table~\ref{tab:ai-endpoint
         \hline
         \texttt{POST /transcribe} & Transcribes one utterance; files up to 2~MB (code 413), utterances of 0.3--30~seconds (code 422) \\
         \hline
-    \end{tabular}
-    \caption{Endpoints of the AI service}
-    \label{tab:ai-endpoints}
-\end{table}
+\end{longtable}
 
 \subsection*{Environment variables}
 
@@ -102,6 +105,11 @@ Table~\ref{tab:ai-environment} lists the environment variables; the default colu
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{4.6cm}|p{4.6cm}|p{5.8cm}|}
+    \caption{Environment variables of the AI component} \label{tab:ai-environment} \\
+    \hline
+    \textbf{Variable} & \textbf{Default} & \textbf{Meaning} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Variable} & \textbf{Default} & \textbf{Meaning} \\
     \hline
@@ -139,10 +147,7 @@ Table~\ref{tab:ai-environment} lists the environment variables; the default colu
     \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & \texttt{10} & Turns each user may start per minute, on the Spring Boot side \\
     \hline
     \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} & \texttt{20} & Recordings each user may send per minute, on the Spring Boot side \\
-    \hline
-    \caption{Environment variables of the AI component}
-    \label{tab:ai-environment}
-\end{longtable}
+    \hline\end{longtable}
 }
 
 \subsection*{Limits in the source code}
@@ -150,6 +155,11 @@ Table~\ref{tab:ai-environment} lists the environment variables; the default colu
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{7cm}|p{3cm}|p{5cm}|}
+    \caption{Assistant limits in the source code} \label{tab:ai-limits} \\
+    \hline
+    \textbf{Limit} & \textbf{Value} & \textbf{File} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Limit} & \textbf{Value} & \textbf{File} \\
     \hline
@@ -201,8 +211,5 @@ Table~\ref{tab:ai-environment} lists the environment variables; the default colu
     Longest speech & 29~seconds & \texttt{listen.ts} \\
     \hline
     Wait when nobody speaks & 8~seconds & \texttt{listen.ts} \\
-    \hline
-    \caption{Assistant limits in the source code}
-    \label{tab:ai-limits}
-\end{longtable}
+    \hline\end{longtable}
 }

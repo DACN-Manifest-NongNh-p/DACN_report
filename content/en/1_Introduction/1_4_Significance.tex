@@ -4,37 +4,39 @@
 \subsection{Significance}
 
 \subsubsection{Practical significance}
-Farmora aims to improve connection and coordination among the parties in the fresh agricultural supply chain. Instead of searching for and exchanging information separately, suppliers and buyers can post, search and follow supply and demand information on one platform. Gathering the information gives the parties more basis to find suitable sources of goods, determine fulfillment capability and coordinate delivery. The value that Farmora aims to bring to each group is summarized in Table~\ref{tab:practical-value}.
+Farmora aims to overcome information fragmentation and broken transaction records among participants in B2B agricultural trade in Vietnam. Rather than relying solely on scattered phone or message negotiations and multi-tier intermediaries, verified parties can standardize lot-level supply traceable to growing areas, choose a suitable trading mechanism, and track contract execution, transport, acceptance and settlement on a single shared platform. The practical value that Farmora aims to deliver to each stakeholder group is summarized in Table~\ref{tab:practical-value}.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4cm}|p{11cm}|}
+{
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{11cm}|}
+    \caption{Practical value that Farmora aims to bring to each stakeholder group} \label{tab:practical-value} \\
         \hline
-        \textbf{Group} & \textbf{Intended value} \\
+        \textbf{Stakeholder group} & \textbf{Intended practical value} \\
         \hline
-        Farmers and producers & Wider access to buyers, finding outlets for produce, and taking a more active role in selling through session-based order matching, supplier-led auctions or proposals answering buyers' purchasing demands \\
+    \endfirsthead
         \hline
-        Buyers and businesses & Finding and choosing sources of goods that fit requirements on product type, quantity, quality, location and time of receipt \\
+        \textbf{Stakeholder group} & \textbf{Intended practical value} \\
         \hline
-        Carriers & Access to information about the volume to transport, pickup location, delivery location and delivery time in order to coordinate fulfillment \\
+    \endhead
+        Suppliers (farm households, household businesses, cooperatives, agricultural enterprises) & Standardize growing-area and lot records to reach B2B buyers directly; choose flexible selling channels across session-based agricultural order matching, supplier-led ascending auctions or proposals answering buyer demands; reduce dispute risks at delivery acceptance and payment settlement \\
         \hline
-        Agricultural market & Better connection of supply with demand across regions, helping to limit local surpluses while other regions still have unmet demand \\
+        Buyers (processors, exporters, retail chains, distributors) & Source verified lots traceable to production areas; combine and allocate volumes across multiple supply lots without double-commitment risk; manage contract terms, shipment milestones, acceptance records and payment obligations in one unified record \\
         \hline
-    \end{tabular}
-    \caption{Practical value that Farmora aims to bring to each group}
-    \label{tab:practical-value}
-\end{table}
+        Coordinators and related service providers & Centralize party verification, session monitoring and evidence-based handling of exception or dispute cases, while helping external logistics partners and independent inspectors coordinate smoothly through structured transportation plans and inherited acceptance criteria \\
+        \hline
+        B2B agricultural market & Improve price transparency through real-time session clearing data and shorten the delay in connecting supply and demand across production and consumption regions, helping lower intermediation transaction costs and post-harvest losses \\
+        \hline
+\end{longtable}
+}
 
-Besides connecting supply with current demand, Farmora also aims to help detect early the batches at risk of slow consumption or of finding no outlet within the permitted shelf life. When a risk is detected, the system can help coordinators look for replacement buyers, propose redirecting goods to regions with demand, or connect with processing facilities and produce-rescue activities. This approach gives the parties more time to handle the goods before their quality deteriorates seriously.
-
-Overall, the core practical value of Farmora lies in helping the parties connect and coordinate supply on the basis of centralized information. The ability to allocate sources of goods and recognize risk also contributes to using produce more efficiently and to limiting unsold stock and post-harvest loss. These are values expected from the solution, not results that have been verified in practice.
+Alongside standardizing the core transaction workflow, Farmora's data foundation supports early identification of slow-moving fresh-produce lots approaching shelf-life limits, giving transacting parties and coordinators time to adjust sales plans before severe quality degradation occurs. At the same time, the conversational AI assistant lowers barriers to understanding operating regulations and navigating platform workflows for agricultural users with varying levels of digital familiarity. These represent expected practical benefits based on the project's system design and prototype implementation, rather than outcomes measured from large-scale commercial deployment.
 
 \subsubsection{Scientific significance}
-From an academic and technical point of view, the project studies and applies methods of analysis, modeling and software-system construction to the problem of coordinating the fresh agricultural supply chain. The main contents are:
+From an academic and software-engineering perspective, the project contributes a complete analysis, design and implementation case study of a multi-sided platform managing the B2B fresh-produce transaction lifecycle, reflected across four aspects:
 \begin{itemize}
-    \item applying requirements analysis and specification techniques and business-process modeling to represent connection, allocation and coordination activities in the agricultural supply chain, taking time into account;
-    \item studying the design of a multi-sided platform in which suppliers, buyers, coordinators and carriers all take part in using information and coordinating supply activities;
-    \item studying how data on supply, demand and the characteristics of each batch can support matching, evaluation and allocation of sources of goods, instead of considering each purchase transaction independently;
-    \item surveying the applicability of AI and machine learning to analyzing the supply--demand situation, recognizing risk and proposing coordination plans, and studying the use of LLMs to support interaction with the system. Results provided by AI serve as a reference; the final business decision remains with humans.
+    \item applying requirements engineering and business-process modeling to represent the end-to-end B2B agricultural trade lifecycle---from party verification, production unit codes and seasonal production planning to contracts, transport, acceptance and settlement---under grade and shelf-life constraints;
+    \item designing a lot-level state model and shared atomic inventory counter across three heterogeneous trading mechanisms (session-based order matching, buyer-led procurement and ascending auctions), coupled with an event-driven architecture for real-time market and transaction updates;
+    \item designing and experimentally evaluating a conversational AI assistant architecture that combines role-filtered hybrid RAG (BM25, kNN and RRF over a versioned regulation corpus) with a risk-assessed, human-in-the-loop UI action agent;
+    \item systematically examining explainable rule-based spoilage-risk indicators for fresh-produce supply coordination, as well as change impact analysis and LLM assistance across the software engineering lifecycle.
 \end{itemize}
-Through the analysis, design and implementation of Farmora, the project helps clarify how software-engineering methods and data technologies can be applied to a real problem involving many parties, many supply sources and demands, and constraints on quantity, location and shelf life.
+By tightly coupling domain specifications of Vietnam's agricultural trade with software architecture design and empirical evaluation, the project clarifies how to construct a multi-sided B2B platform that preserves transactional data integrity while integrating controlled, trustworthy AI user assistance.

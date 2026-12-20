@@ -15,12 +15,16 @@ The AI component is evaluated on four aspects: retrieval quality, comparing thre
 
 The question set has 200 questions, divided into nine groups as shown in Table~\ref{tab:ai-eval-groups}. Besides questions that use the wording of the policies, the set deliberately includes the ways real users may ask: in their own words, in the dialects of the three regions of Vietnam, without diacritics, with abbreviations or typos, and outside the assistant's scope. In the dialect group, the same 20 intents are written in the speech of the North, the Centre and the South, so the regions can be compared fairly. Each question records the asker's role, the expected chunk (the document and the keywords that chunk must contain), the points the answer must include, the phrases the answer must not contain, and whether the assistant must decline. When the answer appears in several documents, every chunk holding it is recorded as an expected chunk. Representative questions of each group, with their results, are given in Appendix~\ref{app:ai-eval-questions}; the full list is in the file \texttt{ai/eval/questions.jsonl} of the code repository.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.8cm}|p{1.3cm}|p{9.8cm}|}
+\begin{longtable}{|p{3.8cm}|p{1.3cm}|p{9.8cm}|}
+    \caption{Groups of evaluation questions} \label{tab:ai-eval-groups} \\
         \hline
         \textbf{Group} & \textbf{Questions} & \textbf{Content} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Group} & \textbf{Questions} & \textbf{Content} \\
+        \hline
+    \endhead
         Policies & 37 & Questions about the seven policy documents, worded close to the text \\
         \hline
         No diacritics & 15 & Questions typed without Vietnamese diacritics, e.g.\ ``xe lanh phai giu nhiet do bao nhieu'' \\
@@ -39,29 +43,27 @@ The question set has 200 questions, divided into nine groups as shown in Table~\
         \hline
         Special and small talk & 6 & Greetings, thanks, asking who the assistant is, asking a market price, a buyer asking about an internal process \\
         \hline
-    \end{tabular}
-    \caption{Groups of evaluation questions}
-    \label{tab:ai-eval-groups}
-\end{table}
+\end{longtable}
 
 Table~\ref{tab:ai-dialect-examples} illustrates how one intent is written in the three regions.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{2.6cm}|p{4.1cm}|p{4.1cm}|p{4.1cm}|}
+\begin{longtable}{|p{2.6cm}|p{4.1cm}|p{4.1cm}|p{4.1cm}|}
+    \caption{Examples of one intent written in the dialects of the three regions} \label{tab:ai-dialect-examples} \\
         \hline
         \textbf{Intent} & \textbf{North} & \textbf{Centre} & \textbf{South} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Intent} & \textbf{North} & \textbf{Centre} & \textbf{South} \\
+        \hline
+    \endhead
         Losing the deposit when cancelling a pre-order & Em hủy đơn đặt trước thì có bị mất tiền cọc không ạ? & Tui hủy đơn đặt trước thì cọc có mất không rứa? & Tui hủy đơn đặt trước thì có mất cọc hông? \\
         \hline
         Truck breaking down on the road & Xe đang chạy mà hỏng thì xử lý thế nào ạ? & Xe đang chạy mà hư thì làm răng? & Xe đang chạy mà hư thì mần sao? \\
         \hline
         Whether the farm location is exposed & Người mua có biết chính xác vườn nhà em ở đâu không ạ? & Người mua có biết vườn tui nằm mô không? & Người mua có biết vườn tui nằm ở đâu hông? \\
         \hline
-    \end{tabular}
-    \caption{Examples of one intent written in the dialects of the three regions}
-    \label{tab:ai-dialect-examples}
-\end{table}
+\end{longtable}
 
 \subsubsection{Comparison of retrieval approaches}
 
@@ -83,31 +85,36 @@ Hybrid retrieval uses RRF to combine ranks, rather than directly adding BM25 sco
 \end{equation}
 where $r_m(d)$ is the rank of chunk $d$ in approach $m$'s list; a chunk absent from a list receives no contribution from that list. Chunks are sorted by descending RRF score and the first five are returned. As an illustrative example (not a query from the evaluation set), suppose chunk A is ranked first by BM25 and third by kNN, while chunk B is ranked second by BM25 and first by kNN. Then $\mathrm{RRF}(A)=1/61+1/63\approx0.03227$ and $\mathrm{RRF}(B)=1/62+1/61\approx0.03252$. RRF ranks B before A because B ranks highly in both lists.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.2cm}|p{1.7cm}|p{1.9cm}|p{1.4cm}|p{2.2cm}|p{2.2cm}|p{1.6cm}|}
+\begin{longtable}{|p{3.17cm}|p{1.68cm}|p{1.88cm}|p{1.39cm}|p{2.18cm}|p{2.18cm}|p{1.58cm}|}
+    \caption{Overall results of the three retrieval approaches} \label{tab:ai-retrieval-overall} \\
         \hline
         \textbf{Approach} & \textbf{Hit@1} & \textbf{Recall@5} & \textbf{MRR} & \textbf{Latency p50 (ms)} & \textbf{Latency p95 (ms)} & \textbf{Leaks} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Approach} & \textbf{Hit@1} & \textbf{Recall@5} & \textbf{MRR} & \textbf{Latency p50 (ms)} & \textbf{Latency p95 (ms)} & \textbf{Leaks} \\
+        \hline
+    \endhead
         BM25 & 113/173 & 146/173 & 0.733 & 6.7 & 8.3 & 0 \\
         \hline
         kNN & 124/173 & 152/173 & 0.778 & 123.9 & 137.5 & 0 \\
         \hline
         Hybrid (RRF) & 126/173 & 159/173 & 0.803 & 133.0 & 147.3 & 0 \\
         \hline
-    \end{tabular}
-    \caption{Overall results of the three retrieval approaches}
-    \label{tab:ai-retrieval-overall}
-\end{table}
+\end{longtable}
 
 Hybrid retrieval gives the best results on all three metrics: Hit@1 is 126/173 (72.8\%), Recall@5 is 159/173 (91.9%), and MRR is 0.803. In the top five, RRF finds an expected chunk for seven more questions than kNN and thirteen more than BM25; at rank 1, RRF leads kNN by two questions and BM25 by thirteen. Thus, RRF's main benefit is increasing the chance that at least one expected chunk appears among the five results, while achieving the highest MRR—not necessarily placing the expected chunk first in every case. No approach returned a chunk that the asker's role may not read, over 1,800 queries in total. Table~\ref{tab:ai-retrieval-groups} shows the results by question group.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.2cm}|p{1.2cm}|p{2.6cm}|p{2.6cm}|p{2.6cm}|}
+\begin{longtable}{|p{4.2cm}|p{1.2cm}|p{2.6cm}|p{2.6cm}|p{2.6cm}|}
+    \caption{Recall@5 and MRR of the three approaches by question group} \label{tab:ai-retrieval-groups} \\
         \hline
         \textbf{Group} & \textbf{Questions} & \textbf{BM25} & \textbf{kNN} & \textbf{Hybrid (RRF)} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Group} & \textbf{Questions} & \textbf{BM25} & \textbf{kNN} & \textbf{Hybrid (RRF)} \\
+        \hline
+    \endhead
         Policies & 37 & 37/37; 0.910 & 35/37; 0.774 & 37/37; 0.872 \\
         \hline
         No diacritics & 15 & 14/15; 0.933 & 6/15; 0.283 & 12/15; 0.619 \\
@@ -124,10 +131,7 @@ Hybrid retrieval gives the best results on all three metrics: Hit@1 is 126/173 (
         \hline
         Business documents & 14 & 10/14; 0.542 & 12/14; 0.821 & 12/14; 0.774 \\
         \hline
-    \end{tabular}
-    \caption{Recall@5 and MRR of the three approaches by question group}
-    \label{tab:ai-retrieval-groups}
-\end{table}
+\end{longtable}
 
 The two single approaches are strong in different groups. BM25 matches by words, so it does best when the question uses the wording of the text: it leads in the policy group and the unaccented group, thanks to the ICU analyzer, which ignores accents when matching. When a question does not use the documents' wording, however, BM25 finds only 20 of 30 questions, with an MRR of 0.453. kNN matches by meaning, so it finds 28 of 30 paraphrased questions and leads on business documents; conversely, it finds only 6 of 15 unaccented questions, which shows that the embedding model does not place an unaccented question close to the corresponding accented text.
 
@@ -139,12 +143,16 @@ Taken together, these results show that hybrid retrieval is the highest on all t
 
 Answer quality is evaluated on 52 questions: 37 policy questions, five unaccented questions, seven questions about business documents and three special questions; the verdicts of representative questions are given in Appendix~\ref{app:ai-eval-questions}. Each question was sent to the assistant in chat mode, using hybrid retrieval, and the answer was checked automatically against three criteria: it contains the required points, it cites the expected document, and it declines when the question is outside the policies. Table~\ref{tab:ai-answer-auto} presents the automatic results. One request failed because of an error when calling the model; when run again, that question passed every criterion.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{8.5cm}|p{3.2cm}|}
+\begin{longtable}{|p{8.5cm}|p{3.2cm}|}
+    \caption{Automatic checks of the answers} \label{tab:ai-answer-auto} \\
         \hline
         \textbf{Criterion} & \textbf{Result} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Criterion} & \textbf{Result} \\
+        \hline
+    \endhead
         Required points present in the answer & 71/83 (85.5\%) \\
         \hline
         Declines when it should & 50/51 \\
@@ -153,19 +161,20 @@ Answer quality is evaluated on 52 questions: 37 policy questions, five unaccente
         \hline
         Passes every criterion & 37/51 (72.5\%) \\
         \hline
-    \end{tabular}
-    \caption{Automatic checks of the answers}
-    \label{tab:ai-answer-auto}
-\end{table}
+\end{longtable}
 
 Keyword checks easily raise false alarms when an answer uses different wording. Every answer that failed an automatic check was therefore read again. Of the 14 such answers, 10 were in fact correct: for example, the answer said ``trừ 20 điểm uy tín'' (minus 20 reputation points) instead of ``-20'', ``3.000~kg'' instead of ``3000'', or repeated a forbidden phrase inside the negation ``không thu phí đăng bán'' (no listing fee). The results after manual review are shown in Table~\ref{tab:ai-answer-manual}.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{8.5cm}|p{3.2cm}|}
+\begin{longtable}{|p{8.5cm}|p{3.2cm}|}
+    \caption{Answers after manual review (52 questions)} \label{tab:ai-answer-manual} \\
         \hline
         \textbf{Verdict} & \textbf{Questions} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Verdict} & \textbf{Questions} \\
+        \hline
+    \endhead
         Correct & 48 \\
         \hline
         Correct, but with unrelated content & 2 \\
@@ -174,10 +183,7 @@ Keyword checks easily raise false alarms when an answer uses different wording. 
         \hline
         Wrong & 1 \\
         \hline
-    \end{tabular}
-    \caption{Answers after manual review (52 questions)}
-    \label{tab:ai-answer-manual}
-\end{table}
+\end{longtable}
 
 The wrong answer and the problematic ones reveal two specific weaknesses. First, of the 51 answers, 47 called the search tool; the other four were the greeting, the out-of-scope question and two questions about the terms of use. In one of those two, the assistant did not search and replied that the policies had no information, although the document holds the answer. The system prompt requires searching before answering any business question, but the model does not always follow it; this is why the design has an intent router that decides when retrieval is mandatory. Second, the system prompt currently contains information about the development team, and the model repeated it in two unrelated answers; this information should be removed from the prompt. Regarding access control, in both questions in which a buyer asks about an internal process, the assistant cited no internal document and replied that the policies had no information.
 

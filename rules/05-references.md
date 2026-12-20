@@ -1,17 +1,21 @@
 # 05. References
 
-## No inline citations
+## Numbered citations
 
-- The text MUST NOT contain citation markers: no `[1]`, `[2]`, no `(Author, Year)`, no `\cite{...}`.
-- **All sources are listed in the References section** at the end of the report.
-- To keep track of where each source is used, register it with `\nocite{key}` in the content file where it is used (on its own line, at the end of the paragraph that relies on it). This adds the source to the References list without printing a marker.
+- Every part taken or adapted from a source MUST carry a numbered citation in the text: `[1]`, `[2]`, `[1, 3]`.
+- Write it with `\cite{key}` (several sources: `\cite{key1,key2}`). Never type the number by hand, never use `(Author, Year)`, never use `\nocite`.
+- Place the citation right after the claim it supports, before the final punctuation of the sentence or paragraph:
 
 ```latex
-... đoạn văn sử dụng nội dung từ nguồn ...
-\nocite{fielding2000architectural}
+... đoạn văn sử dụng nội dung từ nguồn \cite{fielding2000architectural}.
 ```
 
-- Only sources registered this way appear in the References list. A source in `references.bib` that is not registered anywhere is not printed.
+- Numbers are assigned in order of first citation in the report and the References list follows the same order. Only cited sources are printed.
+- A figure or table taken from a source cites it in its caption. Give a short caption without the citation, so the List of Figures/Tables does not take the first numbers:
+
+```latex
+\caption[Tỷ lệ hộ nông nghiệp theo quy mô]{Tỷ lệ hộ nông nghiệp theo quy mô. Điều chỉnh từ \cite{worldbank2016vietnam}}
+```
 
 ## What must be referenced
 
@@ -20,9 +24,9 @@ As required by the template, from Chapter 1 to the end of the report:
 - **Every part taken or adapted from another source**: papers, books, technical documentation, websites, standards, datasets, figures and diagrams.
 - **Every part produced with AI assistance.**
 
-Figures or tables reproduced or adapted from a source MUST have that source registered with `\nocite`. The caption SHOULD say *"Adapted from <Author> (<Year>)"* (VI: *"Điều chỉnh từ <Tác giả> (<Năm>)"*), so the reader knows the figure is not the team's own.
+Figures or tables reproduced or adapted from a source MUST cite it in the caption: *"Adapted from [n]"* (VI: *"Điều chỉnh từ [n]"*), so the reader knows the figure is not the team's own.
 
-> TODO: how AI assistance is disclosed (e.g. one APA entry per AI tool with the version and the scope of use, plus a short statement in the Declaration).
+> TODO: how AI assistance is disclosed (e.g. one reference entry per AI tool with the version and the scope of use, plus a short statement in the Declaration).
 
 ## Approval
 
@@ -30,12 +34,12 @@ Figures or tables reproduced or adapted from a source MUST have that source regi
 - Only **real, verifiable** sources are allowed: each entry MUST be traceable through a DOI, ISBN or an official URL. Never add a source that cannot be found again.
 - Prefer primary and authoritative sources: peer-reviewed papers, books, official documentation of a technology. Avoid personal blogs and sources without an identifiable author.
 
-## Format: APA 7
+## Format: IEEE (numbered)
 
-- The References list is printed in **APA 7th edition** style (`biblatex` with `style=apa`, configured in `common/layout.tex`), ordered alphabetically by author.
+- The References list is printed in **IEEE** style (`biblatex` with `style=ieee`, configured in `common/layout.tex`), numbered in order of first citation.
 - `references.bib` is shared by both versions.
 - Entry keys: `<first author surname><year><first title word>`, lowercase, e.g. `fielding2000architectural`.
-- Enter titles in **sentence case** (APA): `Architectural styles and the design of network-based software architectures`. Protect proper names with braces: `{React}`, `{PostgreSQL}`.
+- Enter titles in **sentence case**: `Architectural styles and the design of network-based software architectures`. Protect proper names with braces: `{React}`, `{PostgreSQL}`.
 - Required fields by type:
 
 | Type | Fields |

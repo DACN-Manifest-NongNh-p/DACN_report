@@ -14,13 +14,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \caption{Quy ước thiết kế cơ sở dữ liệu theo yêu cầu dữ liệu} \label{tab:db-requirement-rules} \\
+    \hline
+    \textbf{Yêu cầu} & \textbf{Quy ước thiết kế} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Yêu cầu} & \textbf{Quy ước thiết kế} \\
     \hline
     \endhead
-    \caption{Quy ước thiết kế cơ sở dữ liệu theo yêu cầu dữ liệu}
-    \label{tab:db-requirement-rules}
-    \endlastfoot
     Mỗi người dùng chỉ mang một vai trò & Chuyên biệt hóa rời nhau, toàn phần: \texttt{app\_\allowbreak{}user} là lớp cha; \texttt{supplier}, \texttt{buyer}, \texttt{coordinator} là lớp con dùng chung khóa \texttt{id}. Lệnh mua và lệnh bán cũng là hai lớp con (\texttt{buy\_\allowbreak{}order}, \texttt{sell\_\allowbreak{}order}) của \texttt{trade\_\allowbreak{}order}. \\
     \hline
     Chỉ chủ thể và vùng sản xuất đã xác minh mới tạo dữ liệu ở các chặng sau & Trạng thái xác minh là cột \texttt{status} của \texttt{supplier}, \texttt{buyer} và \texttt{production\_\allowbreak{}area}. Mỗi quyết định của điều phối viên thêm một dòng vào \texttt{verification\_\allowbreak{}record} hoặc \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}; các bước của quá trình xác minh được ghi vào \texttt{verification\_\allowbreak{}event}. \\
@@ -46,13 +48,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{7.8cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \caption{Quy ước đặt tên trong cơ sở dữ liệu} \label{tab:db-naming} \\
+    \hline
+    \textbf{Loại} & \textbf{Quy ước} & \textbf{Ví dụ} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Loại} & \textbf{Quy ước} & \textbf{Ví dụ} \\
     \hline
     \endhead
-    \caption{Quy ước đặt tên trong cơ sở dữ liệu}
-    \label{tab:db-naming}
-    \endlastfoot
     Thực thể, bảng & Danh từ số ít, tiếng Anh; trên lược đồ viết hoa. Tên trùng từ khóa SQL thêm tiền tố nghiệp vụ. & \texttt{SUPPLY\_\allowbreak{}LOT}, \texttt{TRADE\_\allowbreak{}ORDER} \\
     \hline
     Mối liên kết & Cụm động từ viết hoa. & \texttt{HAS\_\allowbreak{}VERSION} \\
@@ -205,13 +209,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{9.0cm}|}
+    \caption{Ánh xạ kiểu dữ liệu logic sang PostgreSQL} \label{tab:db-type-mapping} \\
+    \hline
+    \textbf{Kiểu logic} & \textbf{Kiểu PostgreSQL} & \textbf{Dùng cho} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Kiểu logic} & \textbf{Kiểu PostgreSQL} & \textbf{Dùng cho} \\
     \hline
     \endhead
-    \caption{Ánh xạ kiểu dữ liệu logic sang PostgreSQL}
-    \label{tab:db-type-mapping}
-    \endlastfoot
     \texttt{UUID} & \texttt{uuid} & Khóa chính của bảng nghiệp vụ và khóa ngoại tới các bảng này \\
     \hline
     \texttt{SERIAL} & \texttt{bigserial / bigint} & Khóa chính của bảng danh mục và bảng nhật ký; khóa ngoại tới chúng là bigint \\
@@ -259,13 +265,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{6.3cm}|}
+    \caption{Cột kiểm toán chung của mọi bảng} \label{tab:db-audit-columns} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Cột kiểm toán chung của mọi bảng}
-    \label{tab:db-audit-columns}
-    \endlastfoot
     \texttt{created\_\allowbreak{}at} & \texttt{timestamptz} & NOT NULL; DEFAULT now() & Thời điểm tạo bản ghi \\
     \hline
     \texttt{created\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(id)} & Người tạo bản ghi (NULL: hệ thống) \\
@@ -279,13 +287,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{11.8cm}|}
+    \caption{Ký hiệu trong cột Ràng buộc} \label{tab:db-constraint-notation} \\
+    \hline
+    \textbf{Ký hiệu} & \textbf{Ý nghĩa} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Ký hiệu} & \textbf{Ý nghĩa} \\
     \hline
     \endhead
-    \caption{Ký hiệu trong cột Ràng buộc}
-    \label{tab:db-constraint-notation}
-    \endlastfoot
     PK & Khóa chính (khóa chính nhiều cột ghi PK ở từng cột) \\
     \hline
     FK $\rightarrow$ \texttt{bảng(cột)} & Khóa ngoại tham chiếu tới cột của bảng khác \\

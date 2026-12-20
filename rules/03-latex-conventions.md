@@ -47,23 +47,24 @@ Reference with the type word and a non-breaking space: `Hình~\ref{fig:erd}`, `B
 
 ## Tables
 
-- The caption MUST be placed **below the table**: write `\caption` and `\label` **after** the `tabular`.
+- The caption MUST be placed **above the table**: write `\caption` and `\label` **before** the table rows.
 - Every table MUST have a `\label` and be referred to in the text before it appears.
-- Tables longer than one page use `longtable` (caption at the end, below the table).
+- Tables longer than one page use `longtable`. The caption is the first row, `\caption{...} \label{...} \\`, inside the `\endfirsthead` block; the `\endhead` block repeats only the column headings on later pages (no caption, no "continued" note).
 
 ```latex
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|l|l|}
-        \hline
-        \textbf{Mã} & \textbf{Yêu cầu} \\
-        \hline
-        FR-01 & ... \\
-        \hline
-    \end{tabular}
-    \caption{Các yêu cầu chức năng chính}
-    \label{tab:functional-requirements}
-\end{table}
+\begin{longtable}{|l|l|}
+    \caption{Các yêu cầu chức năng chính} \label{tab:functional-requirements} \\
+    \hline
+    \textbf{Mã} & \textbf{Yêu cầu} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Mã} & \textbf{Yêu cầu} \\
+    \hline
+    \endhead
+    FR-01 & ... \\
+    \hline
+\end{longtable}
 ```
 
 > TODO: one table style for the whole report (full grid as above, or `booktabs`).
@@ -98,5 +99,5 @@ When to move material to an appendix: `01-structure.md`, "Main body vs. appendic
 
 - A space between a number and its unit: `50~ms`, `2~GB`.
 - Dashes: `--` for ranges (`2--5`), `---` for a dash within a sentence (EN).
-- No citation commands in the text: use `\nocite{key}` only (`05-references.md`).
+- Cite sources with `\cite{key}` (several keys: `\cite{a,b}`); never `\nocite` or hand-typed `[1]`. A caption with a citation needs a short caption without it, `\caption[short]{long \cite{key}}`, so the lists of figures/tables do not change the numbering (`05-references.md`).
 - After every build, there MUST be no LaTeX errors and no `Overfull \hbox` warnings in `build/*.log`.

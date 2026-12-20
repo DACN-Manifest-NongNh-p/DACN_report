@@ -4,12 +4,16 @@
 \subsection{Công nghệ sử dụng}
 Mục này giới thiệu các công nghệ và nền tảng được sử dụng trong phiên bản Farmora hiện tại, đồng thời mô tả vai trò của chúng trong kiến trúc hệ thống. Các công nghệ được phân nhóm theo từng lớp chức năng, từ giao diện người dùng, dịch vụ xử lý nghiệp vụ đến lưu trữ dữ liệu và các dịch vụ hỗ trợ AI. Việc phân tích lý do lựa chọn và so sánh với các phương án khác được trình bày tại Chương~\ref{sec:analysis-design}. Bảng~\ref{tab:technology-stack} tổng hợp các công nghệ chính đang được sử dụng trong hệ thống.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+\begin{longtable}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+    \caption{Công nghệ của Farmora theo từng lớp} \label{tab:technology-stack} \\
         \hline
         \textbf{Lớp} & \textbf{Công nghệ} & \textbf{Vai trò} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Lớp} & \textbf{Công nghệ} & \textbf{Vai trò} \\
+        \hline
+    \endhead
         Giao diện người dùng & React 19, Vite 8, TypeScript 6, React Router 7 & Xây dựng ứng dụng web một trang, tổ chức giao diện và điều hướng giữa các khu vực chức năng theo vai trò người dùng \\
         \hline
         Dịch vụ phía máy chủ (Backend) & Spring Boot 3.5, Java 21, Maven & Cung cấp REST API, xử lý xác thực token và các nghiệp vụ quản trị hệ thống \\
@@ -24,10 +28,7 @@ Mục này giới thiệu các công nghệ và nền tảng được sử dụn
         \hline
         Triển khai & Docker Compose & Khởi chạy và kết nối các dịch vụ hạ tầng, bao gồm Keycloak, cơ sở dữ liệu, Elasticsearch và dịch vụ AI \\
         \hline
-    \end{tabular}
-    \caption{Công nghệ của Farmora theo từng lớp}
-    \label{tab:technology-stack}
-\end{table}
+\end{longtable}
 
 \subsubsection{Giao diện người dùng}
 Farmora sử dụng ứng dụng web một trang (Single-Page Application -- SPA), được phát triển bằng React 19 và TypeScript 6, với Vite 8 làm công cụ xây dựng và phục vụ môi trường phát triển. React Router 7 được sử dụng để điều hướng giữa các khu vực chức năng theo vai trò người dùng. Thư viện keycloak-js tích hợp Keycloak vào giao diện, thực hiện đăng nhập thông qua giao thức OpenID Connect (OIDC) kết hợp với PKCE và cung cấp token để xác thực các yêu cầu gửi đến API. Ngoài ra, Tailwind CSS 4 được sử dụng để xây dựng giao diện, ECharts phục vụ hiển thị biểu đồ và MapLibre GL dùng để hiển thị bản đồ.

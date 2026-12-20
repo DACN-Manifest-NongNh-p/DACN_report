@@ -37,7 +37,7 @@ If a sibling repository is missing, or you cannot read a Google document, **stop
 3. **Consistency before writing.** When several sources cover the same point, identify the arguments they agree on and write from those. If sources **disagree**, or a source disagrees with the existing report, present the conflict to the writer and **wait for their decision** before writing.
 4. **Write Vietnamese and English together.** Whenever you write or edit content in one version, write or edit the matching content in the other version in the same change, so both say exactly the same thing (`rules/04-bilingual.md`). Run `python tools/check_sync.py`.
 5. **Keep the main body readable.** When a section (especially analysis and design) carries too much description, design detail or too many diagrams, keep the essentials in the body and move the detail to a dedicated appendix, with an explicit reference to it (`rules/01-structure.md`, "Main body vs. appendices").
-6. **No inline citations.** Never write `[1]`, `(Author, Year)` or `\cite{...}` in the text. Register each source with `\nocite{key}` in the file where it is used; the reference list is printed in APA style.
+6. **Numbered citations.** Cite every source inline with `\cite{key}` where it is used, so it prints as `[1]`, `[2]`...; never type numbers by hand, never use `(Author, Year)` or `\nocite`. The reference list is numbered in order of first citation (IEEE style).
 7. **Keep the department template structure.** Do not add, remove or reorder chapters and sections unless the user asks. Adding a topic appendix under rule 5 is allowed.
 8. **Git workflow.** Work on a branch, never on `main`; changes reach `main` only through a reviewed pull request. Do not commit or push unless the user asks.
 
@@ -60,7 +60,7 @@ main_vi.tex / main_en.tex  → define \ContentDir, then load:
   common/preamble.tex      → packages
   lang/<vi|en>.tex         → babel, report title, and ALL fixed strings (cover labels, CHƯƠNG/CHAPTER, Hình/Figure, ...)
   common/metadata.tex      → language-independent data (course code, committee, member names and IDs)
-  common/layout.tex        → APA bibliography, chapter format, numbering, captions, header/footer
+  common/layout.tex        → numbered (IEEE) bibliography, chapter format, numbering, captions, header/footer
   common/body.tex          → order of all parts; \include{\ContentDir/<chapter>}
 content/<vi|en>/           → content; same tree, same file names, same \labels in both versions
 image/, references.bib     → shared by both versions

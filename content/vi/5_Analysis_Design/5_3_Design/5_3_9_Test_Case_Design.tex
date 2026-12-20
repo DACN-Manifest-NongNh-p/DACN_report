@@ -17,13 +17,15 @@ Hệ thống được kiểm thử ở sáu mức trong Bảng~\ref{tab:test-lev
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{8.8cm}|}
+    \caption{Các mức kiểm thử} \label{tab:test-levels} \\
+    \hline
+    \textbf{Mức} & \textbf{Công cụ} & \textbf{Nội dung} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Mức} & \textbf{Công cụ} & \textbf{Nội dung} \\
     \hline
     \endhead
-    \caption{Các mức kiểm thử}
-    \label{tab:test-levels}
-    \endlastfoot
     Đơn vị & JUnit 5, \texttt{\frenchspacing @ParameterizedTest}, Mockito & Các lớp quy tắc nghiệp vụ và service: ràng buộc dữ liệu, chuỗi ngày, ma trận sửa lô, suy ra trạng thái; chạy theo bảng dữ liệu. \\
     \hline
     Tích hợp & Testcontainers, PostgreSQL 16, Flyway & Service chạy trên cơ sở dữ liệu thật: ràng buộc CHECK, giao dịch cơ sở dữ liệu, khóa dòng khi giữ chỗ, luồng tạo, công bố, cập nhật và hết hạn lô. \\
@@ -47,13 +49,15 @@ Hệ thống có 75 test case, chia theo nhóm chức năng ở Bảng~\ref{tab:
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
+    \caption{Số test case theo nhóm chức năng} \label{tab:test-modules} \\
+    \hline
+    \textbf{Nhóm chức năng} & \textbf{Số test case} & \textbf{Số use case được kiểm thử} & \textbf{Đặc tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Nhóm chức năng} & \textbf{Số test case} & \textbf{Số use case được kiểm thử} & \textbf{Đặc tả} \\
     \hline
     \endhead
-    \caption{Số test case theo nhóm chức năng}
-    \label{tab:test-modules}
-    \endlastfoot
     Xác thực và tài khoản & 6 & 7 & Bảng~\ref{tab:tc-xt} \\
     \hline
     Xác minh chủ thể & 10 & 15 & Bảng~\ref{tab:tc-xm} \\

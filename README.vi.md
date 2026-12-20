@@ -128,7 +128,7 @@ Báo cáo theo template của khoa:
 | Chương 7 | Đánh giá hệ thống | System evaluation |
 | Chương 8 | Tổng kết | Conclusion |
 | Kế hoạch | Kế hoạch thực hiện Đồ án tốt nghiệp | Capstone Project Plan |
-| Cuối báo cáo | Tài liệu tham khảo (APA), Phụ lục | References (APA), Appendices |
+| Cuối báo cáo | Tài liệu tham khảo (IEEE), Phụ lục | References (IEEE), Appendices |
 
 ## Viết báo cáo
 
@@ -137,8 +137,8 @@ Các quy tắc trong [`rules/`](rules/README.md) là **bắt buộc** với mọ
 - **Nguồn:** chỉ viết từ các nguồn tài liệu gốc, có chọn lọc, không suy diễn. Tài liệu bên ngoài phải được người viết mục đó duyệt; các nguồn trái ý nhau phải được người viết xác nhận trước khi viết.
 - **Độ dài:** 50–150 trang A4 mỗi bản, thể hiện rõ phần nội dung chung của nhóm và phần riêng của từng sinh viên.
 - **Văn phong:** rõ ràng, chuẩn mực, ngắn gọn; không viết đan xen Việt – Anh, không lạm dụng thuật ngữ tiếng Anh.
-- **Tài liệu tham khảo:** không trích dẫn trực tiếp kiểu `[1]` trong câu; nguồn được khai báo bằng `\nocite{key}` và liệt kê theo chuẩn **APA 7**.
-- **Bảng:** caption đặt **dưới** bảng.
+- **Tài liệu tham khảo:** mọi nguồn được trích dẫn ngay trong câu bằng `\cite{key}`, hiển thị dạng số `[1]`, `[2]`...; danh mục được đánh số theo thứ tự trích dẫn đầu tiên (chuẩn **IEEE**).
+- **Bảng:** caption đặt **trên** bảng.
 - **Phụ lục:** mục nào trình bày quá nhiều mô tả, thiết kế hoặc hình vẽ thì giữ phần cốt lõi ở thân báo cáo, phần chi tiết chuyển xuống một phụ lục riêng (`\AppendixSection{...}`).
 - **Hai bản:** mỗi file trong `content/vi/` có file tương ứng trong `content/en/`, cùng tiêu đề mục và `\label`; đường dẫn dùng `\ContentDir`.
 - Chỗ chưa viết được đánh dấu `% TODO`.
@@ -164,5 +164,5 @@ Chi tiết: [`rules/07-git-workflow.md`](rules/07-git-workflow.md).
 | `minted v3 ... could not find output directory` | Build bằng `latexmk`, lệnh này đặt biến `TEXMF_OUTPUT_DIRECTORY` |
 | `I can't write on file 'content/....aux'` | Build bằng `latexmk`, lệnh này tạo `build/content/<ngôn ngữ>/` |
 | `Undefined control sequence \ContentDir` | Đang build riêng một file con: kiểm tra dòng `% !TEX root` ở đầu file |
-| Không thấy hoặc thiếu mục Tài liệu tham khảo | Build lại để `biber` chạy; chỉ các nguồn đã khai báo bằng `\nocite{key}` mới được liệt kê |
+| Không thấy hoặc thiếu mục Tài liệu tham khảo | Build lại để `biber` chạy; chỉ các nguồn được trích dẫn bằng `\cite{key}` mới được liệt kê |
 | Mục lục hoặc tham chiếu hiện `??` | Build thêm một lần nữa |

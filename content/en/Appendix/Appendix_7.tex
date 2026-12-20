@@ -14,13 +14,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Authentication and account group} \label{tab:tc-xt} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Authentication and account group}
-    \label{tab:tc-xt}
-    \endlastfoot
     TC-XT-01 & UC-XT-01\newline UC-XT-02 & A guest signs up as a supplier with valid details and activates the account by email. & Not signed in; the email lienhe@hoaloc.vn is not used by any account. & Account type: supplier, cooperative; name Nguyễn An; email lienhe@hoaloc.vn; phone 0901234567; a 12-character password. & 1.~Open the home page and choose Sign up.\newline 2.~Pick the account type and kind, enter the details.\newline 3.~Submit the form.\newline 4.~Open the verification email and click the link. & The account is created with exactly one role, supplier, and is activated after the email check; the user lands in the supplier workspace and is reminded to finish verification; the verification profile is not submitted and uses the cooperative form. \\
     \hline
     TC-XT-02 & UC-XT-01 & Signing up with an email that already has an account creates no new account. & lienhe@hoaloc.vn belongs to an active account. & Email lienhe@hoaloc.vn; other fields valid. & 1.~Open the sign-up page.\newline 2.~Enter the details with that email and submit. & The system reports that the email exists and keeps the input; no new account is created. \\
@@ -40,13 +42,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Party verification group} \label{tab:tc-xm} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Party verification group}
-    \label{tab:tc-xm}
-    \endlastfoot
     TC-XM-01 & UC-XM-01 & A cooperative supplier saves a draft identity profile. & Signed in as hoalocfarm (supplier, cooperative); identity profile not submitted. & Name HTX Xoài Cát Hòa Lộc; tax number 0312345678; registration number 5401000123; representative Nguyễn An. & 1.~Open the verification page.\newline 2.~Enter the details above.\newline 3.~Save as a draft, then reload the page. & The form and the required documents follow the cooperative type; the details are saved and still there after reloading; the profile stays not submitted. \\
     \hline
     TC-XM-02 & UC-XM-02\newline UC-XM-03 & A supplier with a verified identity adds a valid production area. & The identity of HTX Xoài Cát Hòa Lộc is verified. & Area name Vườn xoài Hòa Lộc; total 5 ha; owned; address picked from the suggestions; crop Cát Hòa Lộc mango on 4.5 ha; no production unit code. & 1.~Open production areas and choose to add one.\newline 2.~Enter the area details, type the address and pick a suggestion.\newline 3.~Declare the crop and save. & The area is saved with a new area code, not submitted, and appears in the list of areas. \\
@@ -74,13 +78,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Supply management group} \label{tab:tc-nc} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Supply management group}
-    \label{tab:tc-nc}
-    \endlastfoot
     TC-NC-01 & UC-NC-01\newline UC-NC-02 & A supplier creates a valid production plan on a verified area. & HTX Xoài Cát Hòa Lộc and the Vườn xoài Hòa Lộc area (5 ha, 4.5 ha of Cát Hòa Lộc mango) are verified; the area has no plan in 2027. & Year 2027, main season; production 01/02/2027 to 31/08/2027; sowing 15/02/2027; harvest 01/07/2027 to 10/08/2027; cultivated area 4 ha; expected yield 40,000 kg. & 1.~Open production plans and choose to create one.\newline 2.~Pick the Vườn xoài Hòa Lộc area, mango, the Cát Hòa Lộc variety.\newline 3.~Enter the values above and save. & The plan is saved with a new code as ACTIVE; the area's free area for this period drops to 1 ha. \\
     \hline
     TC-NC-02 & UC-NC-02 & A cultivated area above the area still free is refused. & Vườn xoài Hòa Lộc already has a 4 ha plan in 2027 (1 ha free). & A new plan over the same period with 2 ha; other fields valid. & 1.~Create a plan and pick Vườn xoài Hòa Lộc.\newline 2.~Enter the values and save. & Nothing is saved; the cultivated area field shows the error with the 1 ha still free, and the input is kept. \\
@@ -110,13 +116,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Trade matching group} \label{tab:tc-gd} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Trade matching group}
-    \label{tab:tc-gd}
-    \endlastfoot
     TC-GD-01 & UC-GD-01\newline UC-GD-02\newline UC-GD-04 & A buyer creates and publishes a demand with weighted criteria. & Công ty Nông sản Xanh and HTX Xoài Cát Hòa Lộc are verified. & Title "Thu mua xoài cát Hòa Lộc tháng 7"; 3,000 kg of Cát Hòa Lộc mango; delivery 15–20/07/2027 at the Bình Chánh warehouse, Ho Chi Minh City; proposal deadline 05/07/2027; scope: every verified supplier; criteria price 50\%, quality 30\%, delivery time 20\%. & 1.~Create a demand, enter the product, quantity, delivery time and place, and save.\newline 2.~Set the title, scope, deadline and criteria, and publish.\newline 3.~Sign in as HTX Xoài Cát Hòa Lộc and open the open demands. & The demand is saved with a new code, then published; the supplier sees it in the list. After publication, quantity, quality requirements and criteria can no longer be edited. \\
     \hline
     TC-GD-02 & UC-GD-04 & A demand whose criteria weights do not total 100\% is not published. & The draft demand "Thu mua xoài cát Hòa Lộc tháng 7" has every required field. & Criteria price 50\%, quality 30\%, delivery time 10\% (90\% in total). & 1.~Open the draft, enter the criteria and publish. & The system says the weights must total 100\% and does not publish; the demand stays a draft. \\
@@ -152,13 +160,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Contract and transportation group} \label{tab:tc-hd} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Contract and transportation group}
-    \label{tab:tc-hd}
-    \endlastfoot
     TC-HD-01 & UC-HD-01 & The supplier completes the term sheet and sends it to the buyer. & Transaction TX-2027-000088 between HTX Xoài Cát Hòa Lộc and Công ty Nông sản Xanh: 3,000 kg of Cát Hòa Lộc mango at VND 31,500/kg; the term sheet waits for the supplier. & 10 kg cartons; storage at 10–13 °C; transport by the supplier; acceptance by sweetness and bruising, 5\% tolerance; payment by transfer in two instalments, 30\% and 70\%; the other groups filled in. & 1.~Open the transaction's term sheet.\newline 2.~Check the transaction data and fill in the term groups.\newline 3.~Send it to the buyer. & Unit price, quantity, lot and parties are read-only; the sheet is saved as version 1, waits for the buyer's review and the buyer is notified. \\
     \hline
     TC-HD-02 & UC-HD-01\newline UC-HD-02 & A term sheet whose instalments do not total 100\% is not sent. & Transaction TX-2027-000088 between HTX Xoài Cát Hòa Lộc and Công ty Nông sản Xanh: 3,000 kg of Cát Hòa Lộc mango at VND 31,500/kg; the term sheet waits for the supplier. & Two instalments of 30\% and 60\%; other groups valid. & 1.~Enter the terms and save a draft.\newline 2.~Send it to the buyer. & The draft is saved without a version; on sending, the system says the instalments must total 100\% and does not send. \\
@@ -188,13 +198,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Acceptance and settlement group} \label{tab:tc-nt} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Acceptance and settlement group}
-    \label{tab:tc-nt}
-    \endlastfoot
     TC-NT-01 & UC-NT-01 & The buyer records the delivery of an arrived shipment. & The 600 kg shipment of TX-2027-000088 is confirmed as arrived with 598 kg reported. & Received at 06:50 on 17/07/2027 at the Bình Chánh warehouse; recipient Lê Minh; 597 kg actually received; weighing slip phieu-can.pdf. & 1.~Open the arrived shipment and choose to record the delivery.\newline 2.~Enter the values above, attach the slip and save. & Reference figures from the transaction, plan and shipment are shown; the delivery record is created with the 597 kg entered (not the 598 kg reported) and waits for inspection. \\
     \hline
     TC-NT-02 & UC-NT-01 & No delivery record can be created for a shipment not yet arrived. & The second shipment of TX-2027-000088 is on the road. & None. & 1.~Open the shipment on the road and look for the delivery recording. & The system does not allow a delivery record because the shipment has not arrived. \\
@@ -220,13 +232,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Operations coordination group} \label{tab:tc-dp} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Operations coordination group}
-    \label{tab:tc-dp}
-    \endlastfoot
     TC-DP-01 & UC-DP-01\newline UC-DP-02 & A coordinator re-runs a failed matching session. & The 08:00 session of 16/07/2027 has failed; its unfinished results were cancelled. & Reason "Database connection lost at 08:00". & 1.~Open the day's sessions and the failed one.\newline 2.~Choose re-run, enter the reason and confirm. & The session is matched again from the stored order snapshot and completes; the result equals a correct run; the reason, the actor and the time are recorded; both sides of each match are notified. \\
     \hline
     TC-DP-02 & UC-DP-03 & A match both sides confirmed cannot be cancelled. & A 500 kg match of the 11:00 session was confirmed by both sides and has a transaction. & Reason "Clearing price suspected wrong because of unit data". & 1.~Open the 11:00 session and choose to cancel the match.\newline 2.~Enter the reason and confirm. & Refused because both sides have confirmed; the transaction and quantities are unchanged. \\
@@ -242,13 +256,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the System administration group} \label{tab:tc-qt} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the System administration group}
-    \label{tab:tc-qt}
-    \endlastfoot
     TC-QT-01 & UC-QT-01\newline UC-QT-02\newline UC-QT-03 & An admin syncs the user list and grants the coordinator role to an internal account. & The internal account dieuphoi.minh exists in the identity service but not yet in the list. & Account dieuphoi.minh; role coordinator. & 1.~Open users and choose sync.\newline 2.~Pick dieuphoi.minh, grant the coordinator role and save.\newline 3.~Sign in as dieuphoi.minh. & The account appears after the sync; the new role is saved; on sign-in the user lands in the coordinator workspace. \\
     \hline
     TC-QT-02 & UC-QT-01 & A non-admin cannot open user management. & Signed in as the supplier hoalocfarm. & The user management page address. & 1.~Type the user management address into the browser. & Access is denied; no user data is returned. \\
@@ -262,13 +278,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the AI assistant group} \label{tab:tc-ai} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the AI assistant group}
-    \label{tab:tc-ai}
-    \endlastfoot
     TC-AI-01 & UC-AI-01\newline UC-AI-02 & A user asks about the matching rules and gets an answer with citations. & Signed in as Công ty Nông sản Xanh; the knowledge base holds the matching rules. & Question "When does the morning session's book close?". & 1.~Open the chat panel and send the question.\newline 2.~Open source [1] in the answer. & The assistant says the book closes at 07:50 with citation [1] and a source list; source [1] opens the cited passage of the matching rules. \\
     \hline
     TC-AI-02 & UC-AI-01 & Sending more messages than allowed per minute is refused for a while. & Signed in as Công ty Nông sản Xanh; no message sent this minute. & Short questions sent back to back, more than the per-minute limit. & 1.~Send the questions back to back within a minute.\newline 2.~Wait a minute and send one question again. & Messages within the limit are answered; the one beyond it is refused (code 429) with a message to wait; after a minute a new question is answered normally. \\
@@ -284,13 +302,15 @@
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.55cm}|}
+    \caption{Test case specification of the Real-time market data group} \label{tab:tc-tt} \\
+    \hline
+    \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{TC code} & \textbf{UC code} & \textbf{Description} & \textbf{Precondition} & \textbf{Input} & \textbf{Steps} & \textbf{Expected result} \\
     \hline
     \endhead
-    \caption{Test case specification of the Real-time market data group}
-    \label{tab:tc-tt}
-    \endlastfoot
     TC-TT-01 & UC-TT-01 & The market board shows the clearing price and volume right after a session without reloading. & Signed in as HTX Xoài Cát Hòa Lộc; the 11:00 session has matching buy and sell orders for Cát Hòa Lộc mango. & Product Cát Hòa Lộc mango. & 1.~Open the market board before 11:00 and pick the product.\newline 2.~Leave the page open until the session finishes. & The board shows the status and the time left before cutoff; after the session the clearing price and total volume appear without reloading; no limit price or trader identity is shown. \\
     \hline
     TC-TT-02 & UC-TT-02 & Auction participants see the time left and the highest price change live. & Auction AU-2027-000007 is running; Công ty Nông sản Xanh bid VND 34,000/kg; buyer B is about to bid. & Buyer B's bid: VND 35,000/kg $\times$ 1,000 kg. & 1.~The supplier and Công ty Nông sản Xanh open the auction page.\newline 2.~Buyer B places the bid. & On both pages the highest price becomes VND 35,000/kg and the countdown runs without reloading; only the supplier's page shows the new bid's details. \\

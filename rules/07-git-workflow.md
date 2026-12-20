@@ -12,7 +12,7 @@ Repository: [`DACN-Manifest-NongNh-p/DACN_report`](https://github.com/DACN-Manif
 | Writing or revising a chapter | `chapter/<N>-<short-name>` | `chapter/4-proposed-system` |
 | A single section, when a chapter is split between members | `chapter/<N>.<M>-<short-name>` | `chapter/5.3-design` |
 | Front matter, plan, appendices | `part/<short-name>` | `part/capstone-plan` |
-| Report frame (`common/`, `lang/`, build) | `frame/<short-name>` | `frame/apa-references` |
+| Report frame (`common/`, `lang/`, build) | `frame/<short-name>` | `frame/numbered-references` |
 | Rules | `rules/<short-name>` | `rules/table-style` |
 | Small fixes | `fix/<short-name>` | `fix/chapter-2-typos` |
 
@@ -32,7 +32,7 @@ git switch -c chapter/4-proposed-system
   ```
   ch4: write business context (4.1)
   ch4: translate 4.1 to English
-  frame: place table captions below tables
+  frame: place table captions above tables
   ```
 
 - MUST NOT commit secrets, personal data or files outside the report.

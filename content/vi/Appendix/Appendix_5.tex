@@ -12,13 +12,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{app\_\allowbreak{}user}} \label{tab:db-app-user} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{app\_\allowbreak{}user}}
-    \label{tab:db-app-user}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK & Mã người dùng trên Keycloak \\
     \hline
     \texttt{username} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Tên đăng nhập \\
@@ -52,13 +54,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{coordinator}} \label{tab:db-coordinator} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{coordinator}}
-    \label{tab:db-coordinator}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & ID Coordinator \\
     \hline
 \end{longtable}
@@ -66,13 +70,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{crop\_\allowbreak{}category}} \label{tab:db-crop-category} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{crop\_\allowbreak{}category}}
-    \label{tab:db-crop-category}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã nhóm ngành hàng \\
@@ -90,13 +96,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{product}} \label{tab:db-product} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{product}}
-    \label{tab:db-product}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{name} & \texttt{varchar(\allowbreak{}80)} & NOT NULL; UNIQUE & Tên loại nông sản (tiếng Anh) \\
@@ -122,13 +130,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{variety}} \label{tab:db-variety} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{variety}}
-    \label{tab:db-variety}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
@@ -150,13 +160,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}attribute}} \label{tab:db-quality-attribute} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}attribute}}
-    \label{tab:db-quality-attribute}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
@@ -182,13 +194,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}standard}} \label{tab:db-quality-standard} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}standard}}
-    \label{tab:db-quality-standard}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã tiêu chuẩn \\
@@ -210,13 +224,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}grade}} \label{tab:db-quality-grade} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}grade}}
-    \label{tab:db-quality-grade}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
@@ -242,13 +258,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{measurement\_\allowbreak{}unit}} \label{tab:db-measurement-unit} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{measurement\_\allowbreak{}unit}}
-    \label{tab:db-measurement-unit}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã đơn vị \\
@@ -274,13 +292,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}zone}} \label{tab:db-delivery-zone} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}zone}}
-    \label{tab:db-delivery-zone}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã khu vực giao nhận \\
@@ -302,13 +322,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}standard}} \label{tab:db-product-standard} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}standard}}
-    \label{tab:db-product-standard}
-    \endlastfoot
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
     \hline
     \texttt{quality\_\allowbreak{}standard\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{quality\_\allowbreak{}standard(\allowbreak{}id)}; NOT NULL & Tiêu chuẩn chất lượng \\
@@ -320,13 +342,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}zone}} \label{tab:db-product-zone} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}zone}}
-    \label{tab:db-product-zone}
-    \endlastfoot
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
     \hline
     \texttt{delivery\_\allowbreak{}zone\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{delivery\_\allowbreak{}zone(\allowbreak{}id)}; NOT NULL & Khu vực giao nhận \\
@@ -340,13 +364,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supplier}} \label{tab:db-supplier} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supplier}}
-    \label{tab:db-supplier}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & ID Supplier \\
     \hline
     \texttt{type} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{INDIVIDUAL\_\allowbreak{}FARMER,\allowbreak{} \allowbreak{}HOUSEHOLD\_\allowbreak{}BUSINESS,\allowbreak{} \allowbreak{}COOPERATIVE,\allowbreak{} \allowbreak{}ENTERPRISE}\} & Loại hình nhà cung cấp \\
@@ -390,13 +416,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}area}} \label{tab:db-production-area} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}area}}
-    \label{tab:db-production-area}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (mã tự sinh) & Mã vùng nội bộ Farmora \\
@@ -458,13 +486,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}area\_\allowbreak{}crop}} \label{tab:db-production-area-crop} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}area\_\allowbreak{}crop}}
-    \label{tab:db-production-area-crop}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{production\_\allowbreak{}area\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}area(\allowbreak{}id)}; NOT NULL & Vùng sản xuất \\
@@ -492,13 +522,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}document}} \label{tab:db-verification-document} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}document}}
-    \label{tab:db-verification-document}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)} & Supplier liên kết \\
@@ -536,13 +568,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}record}} \label{tab:db-verification-record} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}record}}
-    \label{tab:db-verification-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)} & Supplier được xác minh \\
@@ -576,13 +610,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}record\_\allowbreak{}document}} \label{tab:db-verification-record-document} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}record\_\allowbreak{}document}}
-    \label{tab:db-verification-record-document}
-    \endlastfoot
     \texttt{verification\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{verification\_\allowbreak{}record(\allowbreak{}id)}; NOT NULL & Bản ghi thẩm định \\
     \hline
     \texttt{verification\_\allowbreak{}document\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{verification\_\allowbreak{}document(\allowbreak{}id)}; NOT NULL & Tài liệu xác minh \\
@@ -594,13 +630,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buyer}} \label{tab:db-buyer} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buyer}}
-    \label{tab:db-buyer}
-    \endlastfoot
     \texttt{id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & ID Buyer \\
     \hline
     \texttt{business\_\allowbreak{}name} & \texttt{varchar(\allowbreak{}255)} &  & Tên doanh nghiệp / tổ chức \\
@@ -668,13 +706,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}procurement\_\allowbreak{}category}} \label{tab:db-buyer-procurement-category} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}procurement\_\allowbreak{}category}}
-    \label{tab:db-buyer-procurement-category}
-    \endlastfoot
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Đơn vị thu mua \\
     \hline
     \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản thường thu mua \\
@@ -686,13 +726,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}preferred\_\allowbreak{}region}} \label{tab:db-buyer-preferred-region} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}preferred\_\allowbreak{}region}}
-    \label{tab:db-buyer-preferred-region}
-    \endlastfoot
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & PK; FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Đơn vị thu mua \\
     \hline
     \texttt{province} & \texttt{varchar(\allowbreak{}100)} & PK; NOT NULL & Khu vực tìm nguồn cung \\
@@ -704,13 +746,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document}} \label{tab:db-buyer-verification-document} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document}}
-    \label{tab:db-buyer-verification-document}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Đơn vị thu mua \\
@@ -748,13 +792,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}} \label{tab:db-buyer-verification-record} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}}
-    \label{tab:db-buyer-verification-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Đơn vị thu mua \\
@@ -780,13 +826,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record\_\allowbreak{}document}} \label{tab:db-buyer-verification-record-document} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record\_\allowbreak{}document}}
-    \label{tab:db-buyer-verification-record-document}
-    \endlastfoot
     \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record(\allowbreak{}id)}; NOT NULL & Bản ghi thẩm định \\
     \hline
     \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}document(\allowbreak{}id)}; NOT NULL & Tài liệu xác minh \\
@@ -798,13 +846,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}event}} \label{tab:db-verification-event} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}event}}
-    \label{tab:db-verification-event}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{subject\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{SUPPLIER\_\allowbreak{}IDENTITY,\allowbreak{} \allowbreak{}PRODUCTION\_\allowbreak{}AREA,\allowbreak{} \allowbreak{}BUYER}\} & Loại hồ sơ \\
@@ -828,13 +878,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}plan}} \label{tab:db-production-plan} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}plan}}
-    \label{tab:db-production-plan}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (mã tự sinh) & Mã kế hoạch \\
@@ -892,13 +944,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}plan\_\allowbreak{}change}} \label{tab:db-production-plan-change} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}plan\_\allowbreak{}change}}
-    \label{tab:db-production-plan-change}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{production\_\allowbreak{}plan\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}plan(\allowbreak{}id)}; NOT NULL & Kế hoạch sản xuất \\
@@ -914,13 +968,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot}} \label{tab:db-supply-lot} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot}}
-    \label{tab:db-supply-lot}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (mã tự sinh) & Mã lô nội bộ \\
@@ -998,13 +1054,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quality}} \label{tab:db-supply-lot-quality} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quality}}
-    \label{tab:db-supply-lot-quality}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lô \\
@@ -1022,13 +1080,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}standard}} \label{tab:db-supply-lot-standard} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}standard}}
-    \label{tab:db-supply-lot-standard}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lô hàng \\
@@ -1046,13 +1106,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}evidence}} \label{tab:db-supply-lot-evidence} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}evidence}}
-    \label{tab:db-supply-lot-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lô \\
@@ -1080,13 +1142,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}terms}} \label{tab:db-supply-lot-terms} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}terms}}
-    \label{tab:db-supply-lot-terms}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL; UNIQUE & Lô \\
@@ -1134,13 +1198,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}} \label{tab:db-supply-lot-version} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}}
-    \label{tab:db-supply-lot-version}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lô \\
@@ -1158,13 +1224,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quantity\_\allowbreak{}event}} \label{tab:db-supply-lot-quantity-event} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quantity\_\allowbreak{}event}}
-    \label{tab:db-supply-lot-quantity-event}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lô hàng \\
@@ -1194,13 +1262,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{demand}} \label{tab:db-demand} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{demand}}
-    \label{tab:db-demand}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID nhu cầu \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã nhu cầu \\
@@ -1244,13 +1314,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{demand\_\allowbreak{}item}} \label{tab:db-demand-item} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{demand\_\allowbreak{}item}}
-    \label{tab:db-demand-item}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID dòng sản phẩm \\
     \hline
     \texttt{demand\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{demand(\allowbreak{}id)}; NOT NULL & Nhu cầu \\
@@ -1276,13 +1348,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{demand\_\allowbreak{}evaluation\_\allowbreak{}criteria}} \label{tab:db-demand-evaluation-criteria} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{demand\_\allowbreak{}evaluation\_\allowbreak{}criteria}}
-    \label{tab:db-demand-evaluation-criteria}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID tiêu chí \\
     \hline
     \texttt{demand\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{demand(\allowbreak{}id)}; NOT NULL & Nhu cầu \\
@@ -1300,13 +1374,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{supplier\_\allowbreak{}proposal}} \label{tab:db-supplier-proposal} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{supplier\_\allowbreak{}proposal}}
-    \label{tab:db-supplier-proposal}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID hồ sơ \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã hồ sơ \\
@@ -1350,13 +1426,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}evidence}} \label{tab:db-proposal-evidence} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}evidence}}
-    \label{tab:db-proposal-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bằng chứng \\
     \hline
     \texttt{supplier\_\allowbreak{}proposal\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supplier\_\allowbreak{}proposal(\allowbreak{}id)}; NOT NULL & Hồ sơ \\
@@ -1376,13 +1454,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}evaluation}} \label{tab:db-proposal-evaluation} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}evaluation}}
-    \label{tab:db-proposal-evaluation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID đánh giá \\
     \hline
     \texttt{supplier\_\allowbreak{}proposal\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supplier\_\allowbreak{}proposal(\allowbreak{}id)}; NOT NULL; UNIQUE & Hồ sơ \\
@@ -1398,13 +1478,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}criteria\_\allowbreak{}score}} \label{tab:db-proposal-criteria-score} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}criteria\_\allowbreak{}score}}
-    \label{tab:db-proposal-criteria-score}
-    \endlastfoot
     \texttt{proposal\_\allowbreak{}evaluation\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{proposal\_\allowbreak{}evaluation(\allowbreak{}id)} & Bản đánh giá \\
     \hline
     \texttt{criteria\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & PK & Tiêu chí đánh giá \\
@@ -1418,13 +1500,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}negotiation}} \label{tab:db-proposal-negotiation} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{proposal\_\allowbreak{}negotiation}}
-    \label{tab:db-proposal-negotiation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID lượt \\
     \hline
     \texttt{supplier\_\allowbreak{}proposal\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supplier\_\allowbreak{}proposal(\allowbreak{}id)}; NOT NULL & Hồ sơ \\
@@ -1452,13 +1536,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{award}} \label{tab:db-award} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{award}}
-    \label{tab:db-award}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID Award \\
     \hline
     \texttt{demand\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{demand(\allowbreak{}id)}; NOT NULL; UNIQUE & Nhu cầu \\
@@ -1474,13 +1560,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{award\_\allowbreak{}allocation}} \label{tab:db-award-allocation} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{award\_\allowbreak{}allocation}}
-    \label{tab:db-award-allocation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phân bổ \\
     \hline
     \texttt{award\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{award(\allowbreak{}id)}; NOT NULL & Award \\
@@ -1516,13 +1604,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{auction}} \label{tab:db-auction} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{auction}}
-    \label{tab:db-auction}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phiên đấu giá \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã phiên đấu giá \\
@@ -1572,13 +1662,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{bid}} \label{tab:db-bid} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{bid}}
-    \label{tab:db-bid}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID Bid \\
     \hline
     \texttt{auction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{auction(\allowbreak{}id)}; NOT NULL & Phiên đấu giá \\
@@ -1602,13 +1694,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{bid\_\allowbreak{}history}} \label{tab:db-bid-history} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{bid\_\allowbreak{}history}}
-    \label{tab:db-bid-history}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & ID dòng lịch sử \\
     \hline
     \texttt{bid\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{bid(\allowbreak{}id)}; NOT NULL & Bid \\
@@ -1628,13 +1722,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{auction\_\allowbreak{}allocation}} \label{tab:db-auction-allocation} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{auction\_\allowbreak{}allocation}}
-    \label{tab:db-auction-allocation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phân bổ \\
     \hline
     \texttt{bid\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{bid(\allowbreak{}id)}; NOT NULL & Bid được chọn \\
@@ -1660,13 +1756,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{trade\_\allowbreak{}order}} \label{tab:db-trade-order} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{trade\_\allowbreak{}order}}
-    \label{tab:db-trade-order}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID lệnh \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã lệnh \\
@@ -1712,13 +1810,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buy\_\allowbreak{}order}} \label{tab:db-buy-order} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buy\_\allowbreak{}order}}
-    \label{tab:db-buy-order}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)} & ID lệnh mua \\
     \hline
     \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Buyer đặt lệnh \\
@@ -1736,13 +1836,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{buy\_\allowbreak{}order\_\allowbreak{}certification}} \label{tab:db-buy-order-certification} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{buy\_\allowbreak{}order\_\allowbreak{}certification}}
-    \label{tab:db-buy-order-certification}
-    \endlastfoot
     \texttt{buy\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{buy\_\allowbreak{}order(\allowbreak{}id)} & Lệnh mua \\
     \hline
     \texttt{quality\_\allowbreak{}standard\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{quality\_\allowbreak{}standard(\allowbreak{}id)} & Tiêu chuẩn chứng nhận yêu cầu \\
@@ -1754,13 +1856,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{sell\_\allowbreak{}order}} \label{tab:db-sell-order} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{sell\_\allowbreak{}order}}
-    \label{tab:db-sell-order}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)} & ID lệnh bán \\
     \hline
     \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Supply Lot nguồn \\
@@ -1776,13 +1880,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{order\_\allowbreak{}history}} \label{tab:db-order-history} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{order\_\allowbreak{}history}}
-    \label{tab:db-order-history}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & ID lịch sử \\
     \hline
     \texttt{trade\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)}; NOT NULL & Lệnh \\
@@ -1806,13 +1912,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{order\_\allowbreak{}execution}} \label{tab:db-order-execution} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{order\_\allowbreak{}execution}}
-    \label{tab:db-order-execution}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID thực hiện \\
     \hline
     \texttt{trade\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)}; NOT NULL & Lệnh được thực hiện \\
@@ -1834,13 +1942,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{matching\_\allowbreak{}session}} \label{tab:db-matching-session} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{matching\_\allowbreak{}session}}
-    \label{tab:db-matching-session}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phiên \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã phiên \\
@@ -1874,13 +1984,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{matching\_\allowbreak{}session\_\allowbreak{}order}} \label{tab:db-matching-session-order} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{matching\_\allowbreak{}session\_\allowbreak{}order}}
-    \label{tab:db-matching-session-order}
-    \endlastfoot
     \texttt{matching\_\allowbreak{}session\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{matching\_\allowbreak{}session(\allowbreak{}id)} & Phiên khớp lệnh \\
     \hline
     \texttt{trade\_\allowbreak{}order\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{trade\_\allowbreak{}order(\allowbreak{}id)} & Lệnh tham gia \\
@@ -1898,13 +2010,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{match\_\allowbreak{}result}} \label{tab:db-match-result} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{match\_\allowbreak{}result}}
-    \label{tab:db-match-result}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID kết quả khớp \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã kết quả khớp \\
@@ -1946,13 +2060,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{trade\_\allowbreak{}transaction}} \label{tab:db-trade-transaction} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{trade\_\allowbreak{}transaction}}
-    \label{tab:db-trade-transaction}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID giao dịch \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã giao dịch \\
@@ -2002,13 +2118,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet}} \label{tab:db-term-sheet} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet}}
-    \label{tab:db-term-sheet}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID Term Sheet \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã Term Sheet \\
@@ -2034,13 +2152,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}} \label{tab:db-term-sheet-version} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}}
-    \label{tab:db-term-sheet-version}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phiên bản \\
     \hline
     \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL & Term Sheet \\
@@ -2064,13 +2184,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet\_\allowbreak{}review}} \label{tab:db-term-sheet-review} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet\_\allowbreak{}review}}
-    \label{tab:db-term-sheet-review}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID lượt đánh giá \\
     \hline
     \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version(\allowbreak{}id)}; NOT NULL & Phiên bản được đánh giá \\
@@ -2090,13 +2212,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{contract}} \label{tab:db-contract} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{contract}}
-    \label{tab:db-contract}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID hợp đồng \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã hợp đồng \\
@@ -2124,13 +2248,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{contract\_\allowbreak{}signing}} \label{tab:db-contract-signing} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{contract\_\allowbreak{}signing}}
-    \label{tab:db-contract-signing}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bản ghi xác nhận ký kết \\
     \hline
     \texttt{contract\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{contract(\allowbreak{}id)}; NOT NULL & Hợp đồng \\
@@ -2156,13 +2282,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{contract\_\allowbreak{}amendment}} \label{tab:db-contract-amendment} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{contract\_\allowbreak{}amendment}}
-    \label{tab:db-contract-amendment}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phụ lục \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã phụ lục \\
@@ -2184,13 +2312,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{transportation\_\allowbreak{}plan}} \label{tab:db-transportation-plan} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{transportation\_\allowbreak{}plan}}
-    \label{tab:db-transportation-plan}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID kế hoạch vận chuyển \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã kế hoạch vận chuyển \\
@@ -2236,13 +2366,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{logistics\_\allowbreak{}partner}} \label{tab:db-logistics-partner} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{logistics\_\allowbreak{}partner}}
-    \label{tab:db-logistics-partner}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID đơn vị vận tải \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã đơn vị vận tải \\
@@ -2274,13 +2406,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability}} \label{tab:db-logistics-service-capability} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability}}
-    \label{tab:db-logistics-service-capability}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID năng lực dịch vụ \\
     \hline
     \texttt{logistics\_\allowbreak{}partner\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{logistics\_\allowbreak{}partner(\allowbreak{}id)}; NOT NULL & Đơn vị vận tải \\
@@ -2300,13 +2434,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{capability\_\allowbreak{}vehicle\_\allowbreak{}type}} \label{tab:db-capability-vehicle-type} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{capability\_\allowbreak{}vehicle\_\allowbreak{}type}}
-    \label{tab:db-capability-vehicle-type}
-    \endlastfoot
     \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability(\allowbreak{}id)} & Năng lực vận tải \\
     \hline
     \texttt{vehicle\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}30)} & PK; Danh mục \texttt{VEHICLE\_\allowbreak{}TYPE} & Loại phương tiện \\
@@ -2318,13 +2454,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{capability\_\allowbreak{}cargo\_\allowbreak{}category}} \label{tab:db-capability-cargo-category} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{capability\_\allowbreak{}cargo\_\allowbreak{}category}}
-    \label{tab:db-capability-cargo-category}
-    \endlastfoot
     \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability(\allowbreak{}id)} & Năng lực vận tải \\
     \hline
     \texttt{cargo\_\allowbreak{}category} & \texttt{varchar(\allowbreak{}30)} & PK; Danh mục \texttt{CARGO\_\allowbreak{}CATEGORY} & Nhóm hàng hóa phục vụ \\
@@ -2336,13 +2474,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{capability\_\allowbreak{}service\_\allowbreak{}region}} \label{tab:db-capability-service-region} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{capability\_\allowbreak{}service\_\allowbreak{}region}}
-    \label{tab:db-capability-service-region}
-    \endlastfoot
     \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability\_\allowbreak{}id} & \texttt{uuid} & PK; FK $\rightarrow$ \texttt{logistics\_\allowbreak{}service\_\allowbreak{}capability(\allowbreak{}id)} & Năng lực vận tải \\
     \hline
     \texttt{province} & \texttt{varchar(\allowbreak{}30)} & PK; Danh mục \texttt{PROVINCE} & Tỉnh/thành phố phục vụ \\
@@ -2354,13 +2494,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{shipment\_\allowbreak{}tracking}} \label{tab:db-shipment-tracking} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{shipment\_\allowbreak{}tracking}}
-    \label{tab:db-shipment-tracking}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phiên theo dõi \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã tham chiếu chuyến hàng \\
@@ -2396,13 +2538,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{transportation\_\allowbreak{}event}} \label{tab:db-transportation-event} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{transportation\_\allowbreak{}event}}
-    \label{tab:db-transportation-event}
-    \endlastfoot
     \texttt{id} & \texttt{bigserial} & PK & ID sự kiện \\
     \hline
     \texttt{shipment\_\allowbreak{}tracking\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{shipment\_\allowbreak{}tracking(\allowbreak{}id)}; NOT NULL & Phiên theo dõi chuyến hàng \\
@@ -2422,13 +2566,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{transportation\_\allowbreak{}incident}} \label{tab:db-transportation-incident} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{transportation\_\allowbreak{}incident}}
-    \label{tab:db-transportation-incident}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID sự cố \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã sự cố \\
@@ -2458,13 +2604,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{incident\_\allowbreak{}evidence}} \label{tab:db-incident-evidence} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{incident\_\allowbreak{}evidence}}
-    \label{tab:db-incident-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bằng chứng \\
     \hline
     \texttt{transportation\_\allowbreak{}incident\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{transportation\_\allowbreak{}incident(\allowbreak{}id)}; NOT NULL & Sự cố liên quan \\
@@ -2488,13 +2636,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{acceptance\_\allowbreak{}criteria}} \label{tab:db-acceptance-criteria} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{acceptance\_\allowbreak{}criteria}}
-    \label{tab:db-acceptance-criteria}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID tiêu chí kiểm tra \\
     \hline
     \texttt{trade\_\allowbreak{}transaction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}transaction(\allowbreak{}id)}; NOT NULL & Giao dịch liên quan \\
@@ -2520,13 +2670,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}record}} \label{tab:db-delivery-record} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}record}}
-    \label{tab:db-delivery-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID lần giao nhận \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã lần giao nhận \\
@@ -2560,13 +2712,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{acceptance\_\allowbreak{}record}} \label{tab:db-acceptance-record} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{acceptance\_\allowbreak{}record}}
-    \label{tab:db-acceptance-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bản ghi nghiệm thu \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã bản ghi nghiệm thu \\
@@ -2596,13 +2750,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}discrepancy}} \label{tab:db-delivery-discrepancy} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}discrepancy}}
-    \label{tab:db-delivery-discrepancy}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID sai lệch \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã sai lệch \\
@@ -2640,13 +2796,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}evidence}} \label{tab:db-delivery-evidence} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}evidence}}
-    \label{tab:db-delivery-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bằng chứng \\
     \hline
     \texttt{delivery\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{delivery\_\allowbreak{}record(\allowbreak{}id)} & Lần giao nhận liên quan \\
@@ -2676,13 +2834,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{settlement}} \label{tab:db-settlement} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{settlement}}
-    \label{tab:db-settlement}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bản đối soát \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã bản đối soát \\
@@ -2716,13 +2876,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{settlement\_\allowbreak{}adjustment}} \label{tab:db-settlement-adjustment} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{settlement\_\allowbreak{}adjustment}}
-    \label{tab:db-settlement-adjustment}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID khoản điều chỉnh \\
     \hline
     \texttt{settlement\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{settlement(\allowbreak{}id)}; NOT NULL & Bản đối soát liên quan \\
@@ -2748,13 +2910,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{payment\_\allowbreak{}obligation}} \label{tab:db-payment-obligation} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{payment\_\allowbreak{}obligation}}
-    \label{tab:db-payment-obligation}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID nghĩa vụ thanh toán \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã nghĩa vụ thanh toán \\
@@ -2788,13 +2952,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{payment\_\allowbreak{}record}} \label{tab:db-payment-record} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{payment\_\allowbreak{}record}}
-    \label{tab:db-payment-record}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bản ghi thanh toán \\
     \hline
     \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã bản ghi thanh toán \\
@@ -2824,13 +2990,15 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{payment\_\allowbreak{}evidence}} \label{tab:db-payment-evidence} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
     \hline
     \endhead
-    \caption{Thiết kế vật lý bảng \texttt{payment\_\allowbreak{}evidence}}
-    \label{tab:db-payment-evidence}
-    \endlastfoot
     \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bằng chứng thanh toán \\
     \hline
     \texttt{payment\_\allowbreak{}record\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{payment\_\allowbreak{}record(\allowbreak{}id)}; NOT NULL & Bản ghi thanh toán liên quan \\

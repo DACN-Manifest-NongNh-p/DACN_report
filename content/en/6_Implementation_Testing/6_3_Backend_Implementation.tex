@@ -54,13 +54,15 @@ The back-end needs Docker Desktop, JDK 21 and Maven 3.9 or later. The configurat
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \caption{Main environment variables of the back-end} \label{tab:backend-env} \\
+    \hline
+    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
     \hline
     \endhead
-    \caption{Main environment variables of the back-end}
-    \label{tab:backend-env}
-    \endlastfoot
     \texttt{APP\_DB\_URL}, \texttt{APP\_DB\_USER}, \texttt{APP\_DB\_PASSWORD} & Connection to the application database & \texttt{jdbc:postgresql://\allowbreak localhost:5433/farmora} \\
     \hline
     \texttt{KEYCLOAK\_ISSUER\_URI} & Keycloak realm address, as the browser sees it & \texttt{http://localhost:8081/\allowbreak realms/agri-platform} \\

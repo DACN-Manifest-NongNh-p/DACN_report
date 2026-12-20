@@ -79,6 +79,11 @@ The capstone project lasts 15 weeks and builds directly on the results of the sp
 {
 \renewcommand{\arraystretch}{1.2}
 \begin{longtable}{|p{3.4cm}|p{1.4cm}|p{2.8cm}|p{7.4cm}|}
+    \caption{Owners and deliverables by direction} \label{tab:capstone-work-packages} \\
+    \hline
+    \textbf{Direction} & \textbf{Weeks} & \textbf{Owner} & \textbf{Deliverables} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Direction} & \textbf{Weeks} & \textbf{Owner} & \textbf{Deliverables} \\
     \hline
@@ -98,20 +103,21 @@ The capstone project lasts 15 weeks and builds directly on the results of the sp
     Expanding the AI agents & 8--13 & Trần Nguyễn Phú Nghĩa & Web research agent and data agent; results of the graph knowledge experiment compared with the current retrieval \\
     \hline
     Report & 14--15 & Whole team & Capstone project report and defense presentation \\
-    \hline
-    \caption{Owners and deliverables by direction}
-    \label{tab:capstone-work-packages}
-\end{longtable}
+    \hline\end{longtable}
 }
 
 \paragraph{Milestones.} Each milestone ends with a verifiable result, as listed in Table~\ref{tab:capstone-milestones}. At each milestone, the team compares actual progress with the plan and adjusts the later work packages if needed.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{1.9cm}|p{1.2cm}|p{11.9cm}|}
+\begin{longtable}{|p{1.9cm}|p{1.2cm}|p{11.9cm}|}
+    \caption{Milestones of the capstone project} \label{tab:capstone-milestones} \\
         \hline
         \textbf{Milestone} & \textbf{Week} & \textbf{Completion criteria} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Milestone} & \textbf{Week} & \textbf{Completion criteria} \\
+        \hline
+    \endhead
         M1 & 2 & The specifications of trade matching, transportation, acceptance and settlement are agreed; voice input runs in the main AI Service \\
         \hline
         M2 & 6 & A transaction goes from a published lot to confirmation through all three mechanisms, with its data stored on the server \\
@@ -122,19 +128,20 @@ The capstone project lasts 15 weeks and builds directly on the results of the sp
         \hline
         M5 & 15 & The capstone report is submitted and defended \\
         \hline
-    \end{tabular}
-    \caption{Milestones of the capstone project}
-    \label{tab:capstone-milestones}
-\end{table}
+\end{longtable}
 
 \paragraph{Risks and contingencies.} Table~\ref{tab:capstone-risks} lists the main risks, most of which were observed during the evaluation in Chapter~\ref{sec:evaluation}, together with the team's contingency for each.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.6cm}|p{10.4cm}|}
+\begin{longtable}{|p{4.6cm}|p{10.4cm}|}
+    \caption{Main risks and contingencies} \label{tab:capstone-risks} \\
         \hline
         \textbf{Risk} & \textbf{Contingency} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Risk} & \textbf{Contingency} \\
+        \hline
+    \endhead
         The business functions take more work than expected & Give priority to session-based order matching and to the main flow of each step; use week 14 as a buffer; graph knowledge is an experiment that can be postponed without affecting the milestones \\
         \hline
         Specifications change during implementation & Agree the specifications at milestone M1; record every later change and assess its impact before acting on it \\
@@ -145,7 +152,4 @@ The capstone project lasts 15 weeks and builds directly on the results of the sp
         \hline
         Cloud resources are not enough for the embedding and speech recognition models & Set up the environment from week 4 to measure the actual memory needs; size the machines from these measurements \\
         \hline
-    \end{tabular}
-    \caption{Main risks and contingencies}
-    \label{tab:capstone-risks}
-\end{table}
+\end{longtable}

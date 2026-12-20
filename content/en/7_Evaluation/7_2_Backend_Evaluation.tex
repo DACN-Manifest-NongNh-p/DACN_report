@@ -15,13 +15,17 @@ The back-end is evaluated on three aspects: automated tests, the ability to buil
 
 The back-end test suite has 44 test cases in nine classes, run with \texttt{mvn test}. Three controller-level classes run the API in Spring's test environment with simulated tokens for each role, without a database or Keycloak; the other six test the service layer directly, with the data stores replaced by mock objects. Table~\ref{tab:be-tests} summarizes the results: all 44 cases pass, and the whole run, including compilation and coverage measurement, takes about 6~seconds.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+\begin{longtable}{|p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+    \caption{Results of the back-end automated tests} \label{tab:be-tests} \\
         \hline
         \textbf{Test class} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
         \hline
-        \texttt{User\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 5 & Records users at sign-in; only admins list and synchronize users & 5/5 pass \\
+    \endfirsthead
+        \hline
+        \textbf{Test class} & \textbf{Cases} & \textbf{Content} & \textbf{Result} \\
+        \hline
+    \endhead
+        \texttt{UserControllerSecurityTest} & 5 & Records users at sign-in; only admins list and synchronize users & 5/5 pass \\
         \hline
         \texttt{Site\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 4 & Anyone can read the site content; only admins change the operating parameters & 4/4 pass \\
         \hline
@@ -41,19 +45,20 @@ The back-end test suite has 44 test cases in nine classes, run with \texttt{mvn 
         \hline
         \textbf{Total} & \textbf{44} & & \textbf{44/44 pass} \\
         \hline
-    \end{tabular}
-    \caption{Results of the back-end automated tests}
-    \label{tab:be-tests}
-\end{table}
+\end{longtable}
 
 The suite focuses on access control, because it is a rule that applies to the whole API: only the token is trusted, and the admin APIs must check permissions. Table~\ref{tab:be-security-cases} lists the access-control cases that are tested.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{4.6cm}|p{4.2cm}|p{3.3cm}|p{2.4cm}|}
+\begin{longtable}{|p{4.6cm}|p{4.2cm}|p{3.3cm}|p{2.4cm}|}
+    \caption{Access-control cases that are tested} \label{tab:be-security-cases} \\
         \hline
         \textbf{API} & \textbf{Caller} & \textbf{Expected} & \textbf{Actual} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{API} & \textbf{Caller} & \textbf{Expected} & \textbf{Actual} \\
+        \hline
+    \endhead
         \texttt{GET /api/public/site} & Not signed in & 200 & 200 \\
         \hline
         \texttt{PUT /api/admin/rules} & Not signed in & 401 & 401 \\
@@ -72,29 +77,27 @@ The suite focuses on access control, because it is a rule that applies to the wh
         \hline
         \texttt{POST /api/assistant/chat} & Buyer, empty message & 400 & 400 \\
         \hline
-    \end{tabular}
-    \caption{Access-control cases that are tested}
-    \label{tab:be-security-cases}
-\end{table}
+\end{longtable}
 
 Test coverage was measured with JaCoCo. The original suite of 23 cases focused only on access control, the operating parameters and the assistant proxy; 21 cases were added to test the remaining implemented services: announcements, the product catalog, site content and users. Table~\ref{tab:be-coverage} shows that coverage rose from 40.5\% to 71.9\% of lines, and from 31.2\% to 60.4\% of branches.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{5.2cm}|p{4.4cm}|p{4.4cm}|}
+\begin{longtable}{|p{5.2cm}|p{4.4cm}|p{4.4cm}|}
+    \caption{Coverage of the back-end test suite} \label{tab:be-coverage} \\
         \hline
         \textbf{Metric} & \textbf{Original 23 cases} & \textbf{44 cases} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Metric} & \textbf{Original 23 cases} & \textbf{44 cases} \\
+        \hline
+    \endhead
         Lines & 40.5\% (203/501) & 71.9\% (360/501) \\
         \hline
         Branches & 31.2\% (48/154) & 60.4\% (93/154) \\
         \hline
         Lines of the service layer & 35.2\% (88/250) & 69.6\% (174/250) \\
         \hline
-    \end{tabular}
-    \caption{Coverage of the back-end test suite}
-    \label{tab:be-coverage}
-\end{table}
+\end{longtable}
 
 The largest part not yet covered is the class that reads the account list from Keycloak, because it calls Keycloak's admin interface over the network and needs a simulated Keycloak server to be tested. In addition, there are no integration tests against a real database yet, and the B0--B8 business modules have no tests because they are not implemented yet.
 
@@ -102,42 +105,44 @@ The largest part not yet covered is the class that reads the account list from K
 
 To check that the schema can be rebuilt from scratch, the API was started against a completely empty PostgreSQL 16 database running in a temporary container. Flyway applied the three migration files in order, as shown in Table~\ref{tab:be-migrations}; Hibernate then validated that the schema matches the entities, and the API finished starting in 3.35~seconds. The \texttt{product} table holds 11 sample products from the first migration file.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{1.6cm}|p{6.4cm}|p{3.2cm}|p{2.6cm}|}
+\begin{longtable}{|p{1.6cm}|p{6.4cm}|p{3.2cm}|p{2.6cm}|}
+    \caption{Schema migration results on an empty database} \label{tab:be-migrations} \\
         \hline
         \textbf{Version} & \textbf{Content} & \textbf{Time} & \textbf{Result} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Version} & \textbf{Content} & \textbf{Time} & \textbf{Result} \\
+        \hline
+    \endhead
         V1 & Site configuration, announcements, operating parameters, product catalog & 17~ms & Success \\
         \hline
         V2 & User table & 5~ms & Success \\
         \hline
         V3 & User synchronization from Keycloak & 2~ms & Success \\
         \hline
-    \end{tabular}
-    \caption{Schema migration results on an empty database}
-    \label{tab:be-migrations}
-\end{table}
+\end{longtable}
 
 \subsubsection{Response time}
 
 Response times were measured on the same API and database as above, with the client running on the same machine. Each API was called 30 times to warm up, then 300 times in sequence to obtain the 50th, 95th and 99th percentiles (p50, p95, p99), and then 1000 times with 10 concurrent threads to measure throughput. Table~\ref{tab:be-latency} presents the results.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.9cm}|p{1.2cm}|p{1.3cm}|p{1.3cm}|p{1.3cm}|p{2.3cm}|p{2.2cm}|}
+\begin{longtable}{|p{3.9cm}|p{1.2cm}|p{1.3cm}|p{1.3cm}|p{1.3cm}|p{2.3cm}|p{2.2cm}|}
+    \caption{Response time of the API} \label{tab:be-latency} \\
         \hline
         \textbf{API} & \textbf{Status} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{p95, 10 threads (ms)} & \textbf{Throughput (requests/s)} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{API} & \textbf{Status} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{p95, 10 threads (ms)} & \textbf{Throughput (requests/s)} \\
+        \hline
+    \endhead
         \texttt{GET /api/health} & 200 & 0.8 & 1.0 & 1.2 & 4.1 & 3958 \\
         \hline
         \texttt{GET /api/public/site} & 200 & 3.7 & 6.6 & 8.3 & 12.3 & 1189 \\
         \hline
         \texttt{GET /api/me} (no token) & 401 & 0.3 & 0.4 & 0.5 & 2.9 & 5368 \\
         \hline
-    \end{tabular}
-    \caption{Response time of the API}
-    \label{tab:be-latency}
-\end{table}
+\end{longtable}
 
 \texttt{/api/public/site} is slower than \texttt{/api/health} because it reads the site content, announcements, operating parameters and product catalog from the database, but it keeps p95 below 7~ms in sequence and below 13~ms with 10 concurrent threads; no request failed. A request without a token is rejected by the security layer before it reaches the controller, so it returns fastest. Because the client, the API and the database run on the same machine, these figures exclude network latency and reflect only the API's processing time.

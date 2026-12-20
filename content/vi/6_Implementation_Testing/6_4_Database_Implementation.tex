@@ -14,13 +14,15 @@ Cơ sở dữ liệu ứng dụng của Farmora chạy trên PostgreSQL 16 và g
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \caption{Các bảng của cơ sở dữ liệu ứng dụng} \label{tab:db-implemented-tables} \\
+    \hline
+    \textbf{Nhóm} & \textbf{Bảng} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Nhóm} & \textbf{Bảng} \\
     \hline
     \endhead
-    \caption{Các bảng của cơ sở dữ liệu ứng dụng}
-    \label{tab:db-implemented-tables}
-    \endlastfoot
     Tài khoản và nội dung trang (4) & \texttt{app\_user}, \texttt{site\_content}, \texttt{announcement}, \texttt{platform\_setting} \\
     \hline
     Danh mục (10) & \texttt{crop\_category}, \texttt{measurement\_unit}, \texttt{product}, \texttt{variety}, \texttt{quality\_standard}, \texttt{product\_standard}, \texttt{quality\_grade}, \texttt{quality\_attribute}, \texttt{delivery\_zone}, \texttt{product\_zone} \\
@@ -34,12 +36,13 @@ Cơ sở dữ liệu ứng dụng của Farmora chạy trên PostgreSQL 16 và g
 \end{longtable}
 }
 
+\Needspace{0.43\textheight}
 Hình~\ref{fig:dbeaver-tables} là danh sách các bảng của lược đồ \texttt{public} sau khi tạo, xem bằng DBeaver.
 
 \begin{figure}[H]
     \centering
     % Thay khung bên dưới bằng: 
-    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-tables.png}
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-tables.png}
     \caption{Các bảng của cơ sở dữ liệu ứng dụng trong DBeaver}
     \label{fig:dbeaver-tables}
 \end{figure}
@@ -50,13 +53,15 @@ Dữ liệu mẫu gồm ba phần. Dữ liệu danh mục, gồm loại cây, đ
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6.0cm}|}
+    \caption{Số bản ghi mẫu của từng bảng} \label{tab:db-seed-records} \\
+    \hline
+    \textbf{Bảng} & \textbf{Số bản ghi} & \textbf{Nội dung} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Bảng} & \textbf{Số bản ghi} & \textbf{Nội dung} \\
     \hline
     \endhead
-    \caption{Số bản ghi mẫu của từng bảng}
-    \label{tab:db-seed-records}
-    \endlastfoot
     \multicolumn{3}{|l|}{\textbf{Dữ liệu danh mục (169 bản ghi)}} \\
     \hline
     \texttt{crop\_category} & 5 & Nhóm cây trồng \\
@@ -118,20 +123,22 @@ Dữ liệu mẫu gồm ba phần. Dữ liệu danh mục, gồm loại cây, đ
 \end{longtable}
 }
 
+\Needspace{0.46\textheight}
 Hình~\ref{fig:dbeaver-product} và Hình~\ref{fig:dbeaver-supplier} là dữ liệu của bảng \texttt{product} và bảng \texttt{supplier} sau khi nạp, xem bằng DBeaver.
 
 \begin{figure}[H]
     \centering
     % Thay khung bên dưới bằng: 
-    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-product.png}
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-product.png}
     \caption{Dữ liệu danh mục sản phẩm trong DBeaver}
     \label{fig:dbeaver-product}
 \end{figure}
 
+\Needspace{0.41\textheight}
 \begin{figure}[H]
     \centering
     % Thay khung bên dưới bằng: 
-    \includegraphics[width=\textwidth]{image/chapter6/dbeaver-supplier.png}
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-supplier.png}
     \caption{Dữ liệu demo của nhà cung cấp trong DBeaver}
     \label{fig:dbeaver-supplier}
 \end{figure}

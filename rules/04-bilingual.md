@@ -14,7 +14,7 @@
 - The list of files in `content/vi/` and `content/en/` (except `Summary.tex`, VI only, and `Abstract.tex`, EN only).
 - The number and order of `\section`, `\subsection` and `\subsubsection` in each file.
 - The number and order of paragraphs, figures, tables, lists and code listings in each section.
-- All `\label`s, `\ref`s and `\nocite`s.
+- All `\label`s, `\ref`s and `\cite`s.
 - Image paths (both versions share `image/`).
 - The appendices: same files, same order, same `\AppendixSection` topics.
 - The ownership header of each file.

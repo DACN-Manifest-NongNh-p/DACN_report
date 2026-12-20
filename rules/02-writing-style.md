@@ -32,4 +32,4 @@
 
 ## Citations in the text
 
-- MUST NOT put citation markers in sentences: no `[1]`, `[2]`, no `(Author, Year)`. All sources appear only in the References list (`05-references.md`).
+- MUST mark every part taken from a source with a numbered citation `\cite{key}` (printed `[1]`, `[2]`...), placed before the final punctuation of the sentence or paragraph that uses it. No `(Author, Year)` markers (`05-references.md`).

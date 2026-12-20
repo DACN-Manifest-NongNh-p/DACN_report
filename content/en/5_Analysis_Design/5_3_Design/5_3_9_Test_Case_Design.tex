@@ -17,13 +17,15 @@ The system is tested at the six levels of Table~\ref{tab:test-levels}; the test 
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{8.8cm}|}
+    \caption{Test levels} \label{tab:test-levels} \\
+    \hline
+    \textbf{Level} & \textbf{Tools} & \textbf{Scope} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Level} & \textbf{Tools} & \textbf{Scope} \\
     \hline
     \endhead
-    \caption{Test levels}
-    \label{tab:test-levels}
-    \endlastfoot
     Unit & JUnit 5, \texttt{\frenchspacing @ParameterizedTest}, Mockito & Business rule classes and services: data constraints, date chains, the lot edit matrix, status derivation; run from data tables. \\
     \hline
     Integration & Testcontainers, PostgreSQL 16, Flyway & Services on a real database: CHECK constraints, database transactions, row locks when holding quantity, the create, publish, update and expiry flow of lots. \\
@@ -47,13 +49,15 @@ The system has 75 test cases, grouped by functional module in Table~\ref{tab:tes
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
+    \caption{Test cases per functional module} \label{tab:test-modules} \\
+    \hline
+    \textbf{Functional module} & \textbf{Test cases} & \textbf{Use cases tested} & \textbf{Specification} \\
+    \hline
+    \endfirsthead
     \hline
     \textbf{Functional module} & \textbf{Test cases} & \textbf{Use cases tested} & \textbf{Specification} \\
     \hline
     \endhead
-    \caption{Test cases per functional module}
-    \label{tab:test-modules}
-    \endlastfoot
     Authentication and account & 6 & 7 & Table~\ref{tab:tc-xt} \\
     \hline
     Party verification & 10 & 15 & Table~\ref{tab:tc-xm} \\

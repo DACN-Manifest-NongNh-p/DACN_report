@@ -4,12 +4,16 @@
 \subsection{Technologies}
 This section introduces the technologies and platforms used in the current version of Farmora and describes their roles in the system architecture. The technologies are grouped by functional layer, from the user interface and the business-logic service to data storage and the services that support AI. The analysis of the reasons for choosing them and the comparison with alternatives are given in Chapter~\ref{sec:analysis-design}. Table~\ref{tab:technology-stack} summarizes the main technologies used in the system.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+\begin{longtable}{|p{3.6cm}|p{5.6cm}|p{6.1cm}|}
+    \caption{Farmora technologies by layer} \label{tab:technology-stack} \\
         \hline
         \textbf{Layer} & \textbf{Technology} & \textbf{Role} \\
         \hline
+    \endfirsthead
+        \hline
+        \textbf{Layer} & \textbf{Technology} & \textbf{Role} \\
+        \hline
+    \endhead
         User interface & React 19, Vite 8, TypeScript 6, React Router 7 & Builds the single-page web application and organizes the interface and navigation among functional areas by user role \\
         \hline
         Backend & Spring Boot 3.5, Java 21, Maven & Provides the REST API, handles token authentication and the system administration logic \\
@@ -24,10 +28,7 @@ This section introduces the technologies and platforms used in the current versi
         \hline
         Deployment & Docker Compose & Starts and connects the infrastructure services, including Keycloak, the databases, Elasticsearch and the AI service \\
         \hline
-    \end{tabular}
-    \caption{Farmora technologies by layer}
-    \label{tab:technology-stack}
-\end{table}
+\end{longtable}
 
 \subsubsection{User interface}
 Farmora uses a single-page application (SPA) developed with React 19 and TypeScript 6, with Vite 8 as the build tool and development server. React Router 7 is used to navigate among the functional areas according to the user's role. The keycloak-js library integrates Keycloak into the interface, performs sign-in through the OpenID Connect (OIDC) protocol combined with PKCE, and provides the token used to authenticate requests sent to the API. In addition, Tailwind CSS 4 is used to build the interface, ECharts to display charts and MapLibre GL to display maps.
