@@ -67,20 +67,24 @@ Table~\ref{tab:ai-design-vs-implementation} compares the components of the desig
 
 The source code of the AI component consists of the \texttt{ai/} folder and the knowledge base in \texttt{docs/policy/} of the code repository. The top-level structure is shown below; the full directory tree and the role of each file are given in Appendix~\ref{app:ai-implementation}.
 
-\begin{minted}[fontsize=\small]{text}
-ai/
-    app/
-        main.py       config.py       es.py
-        ingest/       retrieval/      agent/
-        speech/
-    scripts/
-    eval/
-    tests/
-    Dockerfile
-    requirements.txt
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
+Farmora-ai/
+|-- app/
+|   |-- main.py         # FastAPI entry point and endpoints
+|   |-- config.py       # settings from environment variables
+|   |-- es.py           # Elasticsearch connection
+|   |-- ingest/         # knowledge ingestion and indexing
+|   |-- retrieval/      # role-filtered hybrid search
+|   |-- agent/          # agent loop, tools, prompts
+|   `-- speech/         # speech-to-text
+|-- scripts/            # syncs business documents
+|-- eval/               # AI assistant evaluation
+|-- tests/              # automated tests
+|-- Dockerfile          # service image
+`-- requirements.txt    # Python libraries
 docs/policy/
-    *.md
-    business/
+|-- *.md                # policy documents
+`-- business/           # business documents
 \end{minted}
 
 \paragraph{Knowledge base}

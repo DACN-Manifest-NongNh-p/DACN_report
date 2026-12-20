@@ -67,20 +67,24 @@ Bảng~\ref{tab:ai-design-vs-implementation} đối chiếu các thành phần t
 
 Mã nguồn của thành phần AI gồm thư mục \texttt{ai/} và kho tri thức trong \texttt{docs/policy/} của kho mã nguồn. Cấu trúc cấp trên cùng như sau; cây thư mục đầy đủ và vai trò của từng tệp được trình bày tại Phụ lục~\ref{app:ai-implementation}.
 
-\begin{minted}[fontsize=\small]{text}
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
 Farmora-ai/
-    app/
-        main.py       config.py       es.py
-        ingest/       retrieval/      agent/
-        speech/
-    scripts/
-    eval/
-    tests/
-    Dockerfile
-    requirements.txt
+|-- app/
+|   |-- main.py         # điểm vào FastAPI, các API
+|   |-- config.py       # cấu hình từ biến môi trường
+|   |-- es.py           # kết nối Elasticsearch
+|   |-- ingest/         # nạp và lập chỉ mục tri thức
+|   |-- retrieval/      # tìm kiếm lai theo vai trò
+|   |-- agent/          # vòng lặp tác tử, công cụ, lời nhắc
+|   `-- speech/         # chuyển giọng nói thành văn bản
+|-- scripts/            # đồng bộ tài liệu nghiệp vụ
+|-- eval/               # đánh giá trợ lý AI
+|-- tests/              # kiểm thử tự động
+|-- Dockerfile          # đóng gói dịch vụ
+`-- requirements.txt    # thư viện Python
 docs/policy/
-    *.md
-    business/
+|-- *.md                # tài liệu quy định
+`-- business/           # tài liệu nghiệp vụ
 \end{minted}
 
 \paragraph{Kho tri thức}
