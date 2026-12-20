@@ -1,229 +1,44 @@
 % !TEX root = ../../../main_en.tex
 % Type: individual
 % Owner: Huỳnh Minh Tiến (2313425)
-% Sources: the report itself (Ch.2-7) for the research and design results; farmora-frontend and farmora-backend
-%          (feat/confirmation) and farmora-ai (main) for what runs with the server and what is a UI on sample data;
-%          agri-supply-demand-platform (dev) for voice input. Screenshots are inserted by the author: each box names
-%          the image file, the page to open and a suggested account (accounts from farmora-backend keycloak/seed).
+% Sources: the report itself (Ch.1-7: 4.2-4.3 requirements, Ch.5 design, 6.7 and 7.4 summaries); farmora-frontend and
+%          farmora-backend (feat/confirmation) and farmora-ai (main) for what runs with the server and what is a UI on
+%          sample data. Screenshots moved to 5.3.8 UI/UX design and the appendix (2026-12-20).
 \subsection{Achievements}
 \label{sec:achievements}
 
-\subsubsection{Research and design results}
+The results of the Specialized Project are summarized by part of the report.
 
-On the research side, the team surveyed how agricultural products are traded between businesses in Vietnam, identified where information breaks down between the parties, from checking who a party is and where goods come from to acceptance and settlement, and studied the rules on trade, production unit codes, electronic transactions and personal data protection that such a platform must follow. The team also studied the underlying knowledge and technologies and reviewed related research and systems, which showed the gap Farmora aims at: a multi-party trading and coordination platform for fresh produce that manages the whole life of a transaction on one source of data, rather than a conventional agricultural marketplace.
+\paragraph{Survey and background.}
+\begin{itemize}[beginpenalty=10000]
+    \item A survey of business-to-business produce trading in Vietnam identified the information gaps from checking parties and origin to acceptance and settlement, and the legal rules a platform must follow.
+    \item A comparison of related research and systems identified the gap Farmora addresses: a multi-party coordination platform that manages the whole trade life cycle on one source of data.
+\end{itemize}
 
-From this survey, the system was described with four user roles and one business flow running from party verification to settlement and payment, then made concrete as functional requirements, measurable non-functional requirements and data requirements. Alongside the report, the team built a shared set of documents: business analysis documents for each process, software requirements specifications for the party verification, supply management, and term sheet and contract modules, and a data specification; together with them comes a set of operating rules written for users, which is also the knowledge source of the AI assistant.
+\paragraph{Requirements analysis.}
+\begin{itemize}[beginpenalty=10000]
+    \item The system is described with four user roles and a five-stage business flow, from party verification to settlement and payment.
+    \item User requirements, system requirements, 44 functional requirements, 20 measurable non-functional requirements and the data requirements are specified.
+    \item A shared documentation set was built: business analysis of each process, software requirements specifications, the data specification and the operating rules, which are also the knowledge source of the AI assistant.
+\end{itemize}
 
-On the design side, business processes and user interactions are modeled with activity diagrams, use case diagrams and use case specifications. The system architecture was chosen after comparing the alternatives: a layered monolith as the core, with the AI service and the identity service kept apart and an event-driven approach for real-time data. On top of this architecture, the team designed the sitemap for each type of user, the domain class diagram, a database with conventions shared across the whole system, the ingestion and agent architectures of the AI component, an API specification organized by role area together with the real-time streams, a set of test cases for each functional group, and the policies for business processing, data protection and work with third parties. The design also covers the functions not yet implemented, so it serves directly as the basis for the next phase of development.
+\paragraph{System design.}
+\begin{itemize}[beginpenalty=10000]
+    \item Processes are modeled with activity diagrams, and interactions with 174 use cases in 11 modules, with their specifications.
+    \item After comparing the options, a layered monolith was chosen as the core, with the AI Service and the identity service separate and event-driven delivery for real-time data.
+    \item The sitemap, the domain class diagram, an 84-table database at the conceptual, logical and physical levels, 216 APIs, the interface conventions, 75 test cases and the system policies were designed; the design also covers functions not yet implemented.
+\end{itemize}
 
-For the AI assistant, the team built its own evaluation question set, including questions worded differently from the documents, written without diacritics and written in regional dialects, and used it to compare retrieval options and to assess answer quality. The results showed that hybrid retrieval, which combines keyword search with semantic search, is the most stable option across the question groups.
+\paragraph{Implementation.}
+\begin{itemize}[beginpenalty=10000]
+    \item Farmora runs locally with the web application, the Business Service, the Keycloak identity service, the PostgreSQL databases and the AI Service; each repository has its own configuration and setup guide, and the database is created automatically with catalog and sample data.
+    \item Working with the server: sign-up and sign-in by role; verification of suppliers, production areas and buyers; production plans and lots with version history and the quantity counter; the supply market; the AI assistant answering with citations and acting on the page with the user's consent.
+    \item The screens of the trading steps, namely buyer-led procurement, auctions, order matching, term sheets, contracts, transport, acceptance and settlement, cover the whole flow but still run on sample data in the browser; voice questions are available in the prototype.
+\end{itemize}
 
-\subsubsection{The system built}
-
-At the end of the specialized project, Farmora is a web platform that runs on one machine, made of the web application, the Business Service, the identity service, the database and the AI Service, and serving four roles: supplier, buyer, coordinator and admin. Its functions fall into two groups: those that run fully with the server, and the interface of the trading steps, which currently runs on sample data.
-
-\paragraph{Functions running with the server.} Guests see Farmora's landing page and sign up on their own, choosing the supplier or buyer role; after signing in, each user is taken to the workspace of their role (Figure~\ref{fig:demo-auth}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-landing.png}
-        \caption{Landing page}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-signup.png}
-        \caption{Sign-up and role choice}
-    \end{subfigure}
-    \caption{Landing page and sign-up}
-    \label{fig:demo-auth}
-\end{figure}
-
-Suppliers declare their identity profile for their type, upload documents and submit them for review; once their identity is verified, they declare production areas with an address suggested on a map, the crops and the area's documents (Figure~\ref{fig:demo-supplier-verification}). On a verified area, suppliers draw up production plans, create lots from a plan, declare quality, evidence and sale terms, and publish the lot; each edit of a published lot creates a new version, and the lot's detail page shows the available, held and traded quantities (Figure~\ref{fig:demo-supply}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-identity.png}
-        \caption{Identity profile and documents}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-area.png}
-        \caption{Production area}
-    \end{subfigure}
-    \caption{Supplier and production area verification}
-    \label{fig:demo-supplier-verification}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-plan.png}
-        \caption{Production plan}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-lot.png}
-        \caption{Lot detail}
-    \end{subfigure}
-    \caption{Production plans and supply lots}
-    \label{fig:demo-supply}
-\end{figure}
-
-Coordinators work on a shared verification queue: they filter it by profile type, claim a profile to review, compare the declared information with each document on one screen, and then approve, ask for more information or reject; a buyer profile is reviewed in two stages, the company first and then the representative (Figure~\ref{fig:demo-coordinator-verification}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-queue.png}
-        \caption{Verification queue}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-review.png}
-        \caption{Profile review}
-    \end{subfigure}
-    \caption{Profile verification by coordinators}
-    \label{fig:demo-coordinator-verification}
-\end{figure}
-
-\Needspace{0.50\textheight}
-Buyers declare their company profile to be verified, search the lots on offer in the supply market by product, region, quality grade and ready date, and open a lot's detail with its growing area origin, quality and evidence; quality data self-declared by the supplier carries its own label (Figure~\ref{fig:demo-market}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-market-lot.png}
-    \caption{Lot detail in the supply market}
-    \label{fig:demo-market}
-\end{figure}
-
-% No screenshot yet: uncomment the block below once it is taken, and add back the sentence that refers to it.
-% \begin{figure}[H]
-%     \centering
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-users.png}
-%         % Capture: /admin/users, an admin account (e.g. admin.quan).
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: user management]}}
-%         \caption{User management}
-%     \end{subfigure}\hfill
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-products.png}
-%         % Capture: /admin/products.
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: product catalog]}}
-%         \caption{Product catalog}
-%     \end{subfigure}
-%     \caption{The admin area}
-%     \label{fig:demo-admin}
-% \end{figure}
-
-On every page, users can open the AI assistant to ask about the platform's processes and rules; answers come with citations that can be opened. Users can also ask the assistant to act on the current page; the assistant announces its steps before acting and stops to ask for consent before any action with consequences (Figure~\ref{fig:demo-assistant}). In the left image, the assistant answers a question about how much bruising is allowed on delivery, attaches a citation number to each point and names the exact rule it used. In the right image, from a request to buy 500~kg of dragon fruit, the assistant makes a three-step plan, marks the step in progress and types the product name into the demand form. Asking questions by voice exists in an experimental version: users press the microphone in the assistant panel, and their speech is turned into text and placed in the question box (Figure~\ref{fig:demo-voice}); this function has not yet been moved into the main AI Service.
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{0.3\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
-        \caption{Answer with citations}
-    \end{subfigure}\hfill
-    \begin{subfigure}[b]{0.67\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
-        \caption{Acting on the page}
-    \end{subfigure}
-    \caption{The AI assistant}
-    \label{fig:demo-assistant}
-\end{figure}
-
-\Needspace{0.41\textheight}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-voice.png}
-    \caption{Asking a question by voice}
-    \label{fig:demo-voice}
-\end{figure}
-
-\Needspace{0.42\textheight}
-\paragraph{Interface of the trading steps.} The interface of the steps after a lot is published has been built with complete flows for all three business roles, but it currently runs on sample data kept in the browser and is not yet stored on the server. Buyers post demands, follow how proposals come in and choose among suppliers' proposals (Figure~\ref{fig:demo-demand}). Suppliers open an auction on a lot and choose the bids themselves when it ends, while buyers follow their own bids and the result of each auction (Figure~\ref{fig:demo-auction}). Both sides place buy and sell orders, follow the market's price board before each matching session and confirm match results (Figure~\ref{fig:demo-matching}). Once a transaction is confirmed, both sides complete the term sheet and confirm the contract (Figure~\ref{fig:demo-contract}), then follow transport, acceptance, settlement and payment on the transaction page; problems become cases for coordinators to help with.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-demand.png}
-    \caption{Buyer's demands}
-    \label{fig:demo-demand}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-auction-supplier.png}
-        \caption{The supplier chooses bids}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-auction.png}
-        \caption{The buyer's bids}
-    \end{subfigure}
-    \caption{Auctions}
-    \label{fig:demo-auction}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.png}
-        \caption{Buy orders and the next session}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-price-board.png}
-        \caption{Market price board}
-    \end{subfigure}
-    \caption{Session-based order matching}
-    \label{fig:demo-matching}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.png}
-        \caption{Term sheet}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-contract.png}
-        \caption{Contract}
-    \end{subfigure}
-    \caption{Term sheet and contract}
-    \label{fig:demo-contract}
-\end{figure}
-
-% No screenshot yet: uncomment the block below once it is taken, and add back the sentence that refers to it.
-% \begin{figure}[H]
-%     \centering
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-transaction.png}
-%         % Capture: /buyer/transactions/:code.
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: transaction detail]}}
-%         \caption{Transport, acceptance and settlement}
-%     \end{subfigure}\hfill
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Replace the box with: \includegraphics[width=\linewidth]{image/chapter8/demo-cases.png}
-%         % Capture: /coordinator/cases.
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Screenshot: cases]}}
-%         \caption{Coordinator cases}
-%     \end{subfigure}
-%     \caption{Carrying out transactions and handling cases}
-%     \label{fig:demo-fulfilment}
-% \end{figure}
+\paragraph{Evaluation.}
+\begin{itemize}[beginpenalty=10000]
+    \item Back-end: 44 out of 44 tests pass with 71.9\% line coverage; the database schema can be rebuilt from scratch.
+    \item Front-end: the code has no ESLint errors, the build succeeds and all 46 unit tests pass; the home page is still slow on mobile.
+    \item AI component: 48 of 52 questions are answered correctly and no document outside the asker's permissions is exposed; the agent picks the right page for 10 of 11 requests; hybrid retrieval is the most stable option across question groups.
+\end{itemize}

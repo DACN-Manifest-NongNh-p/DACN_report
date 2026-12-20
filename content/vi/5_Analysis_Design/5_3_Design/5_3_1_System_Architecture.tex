@@ -9,12 +9,12 @@
 
 \paragraph{Lựa chọn kiến trúc}
 
-Bảng~\ref{tab:architecture-comparison} so sánh bốn kiểu kiến trúc phổ biến là nguyên khối phân lớp (layered monolith), vi dịch vụ (microservices), hướng sự kiện (event-driven) và phi máy chủ (serverless) theo các tiêu chí thường dùng.
+Bảng~\ref{tab:architecture-comparison} so sánh bốn kiểu kiến trúc phổ biến là nguyên khối phân lớp (layered monolith), vi dịch vụ (microservices), hướng sự kiện (event-driven) và phi máy chủ (serverless) theo các tiêu chí thường dùng \cite{microsoft2026architecture}.
 
 {\small
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.45cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|}
-    \caption[So sánh các kiểu kiến trúc theo nhu cầu của Farmora]{So sánh các kiểu kiến trúc theo nhu cầu của Farmora \cite{microsoft2026architecture,microsoft2026ntier,microsoft2026microservices,microsoft2026event,aws2026monolithic,aws2026event,aws2026lambda,aws2026what,fowler2015monolith,fowler2015microservice,lewis2014microservices}} \label{tab:architecture-comparison} \\
+    \caption[So sánh các kiểu kiến trúc theo nhu cầu của Farmora]{So sánh các kiểu kiến trúc theo nhu cầu của Farmora} \label{tab:architecture-comparison} \\
     \hline
     \textbf{Tiêu chí} & \textbf{Nguyên khối phân lớp} & \textbf{Vi dịch vụ} & \textbf{Hướng sự kiện} & \textbf{Phi máy chủ} \\
     \hline
@@ -23,15 +23,15 @@ Bảng~\ref{tab:architecture-comparison} so sánh bốn kiểu kiến trúc ph�
     \textbf{Tiêu chí} & \textbf{Nguyên khối phân lớp} & \textbf{Vi dịch vụ} & \textbf{Hướng sự kiện} & \textbf{Phi máy chủ} \\
     \hline
     \endhead
-    \textbf{Nhất quán dữ liệu} & Phù hợp: một cơ sở dữ liệu, thay đổi nằm trong một giao dịch & Kém phù hợp: mỗi dịch vụ giữ dữ liệu riêng, phải chấp nhận nhất quán sau cùng & Kém phù hợp: bên phát và bên nhận chỉ nhất quán sau cùng, cần giao dịch bù & Một phần: hàm không giữ trạng thái giữa các lần gọi, dữ liệu phải nằm ở kho riêng \\
+    \textbf{Nhất quán dữ liệu} & Phù hợp: một cơ sở dữ liệu, thay đổi nằm trong một giao dịch \cite{microsoft2026ntier} & Kém phù hợp: mỗi dịch vụ giữ dữ liệu riêng, phải chấp nhận nhất quán sau cùng \cite{lewis2014microservices} & Kém phù hợp: bên phát và bên nhận chỉ nhất quán sau cùng, cần giao dịch bù & Một phần: hàm không giữ trạng thái giữa các lần gọi, dữ liệu phải nằm ở kho riêng \\
     \hline
-    \textbf{Độ phức tạp phát triển và kiểm thử} & Phù hợp: dễ bắt đầu, một mã nguồn & Kém phù hợp: cần thiết kế trước ranh giới dịch vụ; khó kiểm thử và gỡ lỗi qua nhiều dịch vụ & Một phần: luồng bất đồng bộ khó kiểm thử đầu cuối và khó gỡ lỗi & Một phần: hàm dành cho tác vụ ngắn, luồng nghiệp vụ dài phải tách thành nhiều hàm \\
+    \textbf{Độ phức tạp phát triển và kiểm thử} & Phù hợp: dễ bắt đầu, một mã nguồn & Kém phù hợp: cần thiết kế trước ranh giới dịch vụ; khó kiểm thử và gỡ lỗi qua nhiều dịch vụ \cite{fowler2015microservice} & Một phần: luồng bất đồng bộ khó kiểm thử đầu cuối và khó gỡ lỗi & Một phần: hàm dành cho tác vụ ngắn, luồng nghiệp vụ dài phải tách thành nhiều hàm \\
     \hline
-    \textbf{Triển khai và vận hành} & Phù hợp: một gói triển khai; đổi một tính năng phải triển khai lại cả khối & Kém phù hợp: nhiều dịch vụ triển khai riêng, cần bộ điều phối container và giám sát tập trung & Một phần: phải vận hành thêm bộ trung chuyển sự kiện & Một phần: nhà cung cấp lo máy chủ và co giãn, hệ thống chạy trên nền tảng của nhà cung cấp \\
+    \textbf{Triển khai và vận hành} & Phù hợp: một gói triển khai; đổi một tính năng phải triển khai lại cả khối \cite{fowler2015monolith} & Kém phù hợp: nhiều dịch vụ triển khai riêng, cần bộ điều phối container và giám sát tập trung \cite{microsoft2026microservices} & Một phần: phải vận hành thêm bộ trung chuyển sự kiện \cite{microsoft2026event} & Một phần: nhà cung cấp lo máy chủ và co giãn, hệ thống chạy trên nền tảng của nhà cung cấp \cite{aws2026what} \\
     \hline
-    \textbf{Khả năng mở rộng} & Một phần: phải nhân bản cả ứng dụng & Phù hợp: mở rộng riêng từng dịch vụ & Phù hợp: bên nhận chạy nhiều bản, mở rộng độc lập & Phù hợp: tự co giãn theo nhu cầu \\
+    \textbf{Khả năng mở rộng} & Một phần: phải nhân bản cả ứng dụng & Phù hợp: mở rộng riêng từng dịch vụ \cite{aws2026monolithic} & Phù hợp: bên nhận chạy nhiều bản, mở rộng độc lập & Phù hợp: tự co giãn theo nhu cầu \\
     \hline
-    \textbf{Cập nhật thời gian thực} & Một phần: yêu cầu đi theo chiều hỏi--đáp; muốn đẩy dữ liệu phải thêm kênh nhắn tin bất đồng bộ & Một phần: có thể dùng bộ trung chuyển tin nhắn cho giao tiếp bất đồng bộ & Phù hợp: sự kiện được đẩy tới bên nhận gần như tức thời & Kém phù hợp: mỗi lần chạy hàm bị giới hạn thời gian, khó giữ kết nối đẩy lâu dài \\
+    \textbf{Cập nhật thời gian thực} & Một phần: yêu cầu đi theo chiều hỏi--đáp; muốn đẩy dữ liệu phải thêm kênh nhắn tin bất đồng bộ & Một phần: có thể dùng bộ trung chuyển tin nhắn cho giao tiếp bất đồng bộ & Phù hợp: sự kiện được đẩy tới bên nhận gần như tức thời \cite{aws2026event} & Kém phù hợp: mỗi lần chạy hàm bị giới hạn thời gian, khó giữ kết nối đẩy lâu dài \cite{aws2026lambda} \\
     \hline
     \textbf{Cô lập lỗi} & Kém phù hợp: cả khối là một điểm lỗi duy nhất & Phù hợp: một dịch vụ lỗi, các dịch vụ khác vẫn chạy & Phù hợp: bên phát và bên nhận lỗi độc lập & Phù hợp: nền tảng lo khả năng chịu lỗi của từng hàm \\
     \hline
@@ -173,10 +173,10 @@ Bảng~\ref{tab:component-interfaces} liệt kê các giao diện trên lược 
 
 Trong ba cơ chế giao dịch của Farmora, khớp lệnh nông sản theo phiên (B3.3) được xác định là kênh chính. Đơn vị thu mua đặt lệnh mua (buy order), nhà cung cấp đặt lệnh bán (sell order) từ một Supply Lot; các lệnh được lưu trong sổ lệnh (order book) và được khớp trong ba phiên mỗi ngày, lúc 08:00, 11:00 và 14:00, với sổ lệnh đóng 10 phút trước giờ khớp. Ở cơ chế đấu giá (B3.2), thời gian còn lại của phiên phải được cập nhật cho đơn vị thu mua mà không cần tải lại trang. Các yêu cầu này đòi hỏi dữ liệu được đẩy tới người dùng khi nó thay đổi. Tuy nhiên, đặc tả B3.3 đồng thời giới hạn những gì được công khai: người dùng chỉ thấy lệnh của mình, giá giới hạn của người khác không công khai, còn giá khớp và khối lượng tổng hợp được công bố sau mỗi phiên. Vì vậy, kiến trúc thời gian thực trong Hình~\ref{fig:realtime-architecture} được thiết kế theo nguyên tắc phân loại dữ liệu theo phạm vi được xem ngay từ khi phát, thay vì phát chung cho mọi người dùng.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \IfFileExists{image/chapter5/realtime-architecture.png}{%
-        \includegraphics[width=\textwidth]{image/chapter5/realtime-architecture.png}%
+    \IfFileExists{image/chapter5/realtime-architecture.jpg}{%
+        \includegraphics[width=\textwidth]{image/chapter5/realtime-architecture.jpg}%
     }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: realtime-architecture.png}}}
     \caption{Kiến trúc thời gian thực của Farmora}
     \label{fig:realtime-architecture}

@@ -14,7 +14,7 @@
 Trong giai đoạn đồ án tốt nghiệp, nhóm sẽ phát triển Farmora theo bảy hướng sau.
 
 \paragraph{Hoàn thiện các chức năng nghiệp vụ.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Soạn các đặc tả yêu cầu còn thiếu cho kết nối giao dịch, vận chuyển, nghiệm thu và đối soát, cùng phần tổng quan dùng chung.
     \item Hiện thực phía máy chủ cho ba cơ chế giao dịch: thu mua theo nhu cầu, đấu giá và khớp lệnh theo phiên, dùng chung bộ đếm số lượng của lô hàng đã có.
     \item Hiện thực các bước sau giao dịch: bảng điều khoản và hợp đồng, kế hoạch vận chuyển và theo dõi chuyến hàng, nghiệm thu và sai lệch, đối soát và thanh toán, vụ việc và danh bạ đơn vị vận tải.
@@ -24,20 +24,20 @@ Trong giai đoạn đồ án tốt nghiệp, nhóm sẽ phát triển Farmora th
 \end{itemize}
 
 \paragraph{Cập nhật thời gian thực.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Hiện thực luồng sự kiện từ Business Service qua Kafka, Projection Worker và Redis tới Realtime Gateway, để thay đổi nghiệp vụ hiện trên giao diện mà không cần tải lại trang.
     \item Bảo đảm việc ghi dữ liệu nghiệp vụ và phát sự kiện luôn nhất quán, và chỉ đẩy mỗi loại sự kiện tới những người dùng có quyền xem.
     \item Khi mất kết nối, trình duyệt nối lại bằng mã sự kiện cuối cùng đã nhận và được phát lại đủ các cập nhật bị lỡ từ một nguồn lưu bền vững, thay vì chỉ dựa vào Redis Pub/Sub vốn không lưu sự kiện.
 \end{itemize}
 
 \paragraph{Kiểm thử.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Chạy các test case đã thiết kế cho từng nhóm chức năng và đối chiếu với tiêu chí nghiệm thu của đặc tả.
     \item Bổ sung kiểm thử đơn vị và kiểm thử tích hợp trên cơ sở dữ liệu thật cho các phần mới, và đưa chúng vào kiểm tra tự động mỗi khi đẩy mã.
 \end{itemize}
 
 \paragraph{Triển khai lên đám mây.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Đưa các ảnh Docker đã có của ứng dụng web, Business Service, Keycloak và AI Service lên một môi trường đám mây, dùng cơ sở dữ liệu PostgreSQL được quản lý như Neon.
     \item Cấu hình Keycloak cho môi trường thật: chạy ở chế độ triển khai với tên miền công khai và HTTPS, thay toàn bộ mật khẩu và khóa bí mật mặc định, và cấu hình máy chủ gửi thư để gửi thư xác thực email và đặt lại mật khẩu.
     \item Đặt AI Service và Elasticsearch trong mạng nội bộ, chỉ Business Service gọi tới được, bật bảo mật cho Elasticsearch và cấp đủ bộ nhớ cho mô hình nhúng.
@@ -46,13 +46,13 @@ Trong giai đoạn đồ án tốt nghiệp, nhóm sẽ phát triển Farmora th
 \end{itemize}
 
 \paragraph{Nâng chất lượng trợ lý AI.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item So sánh Gemini Flash-Lite với các mô hình ngôn ngữ khác trên cùng bộ câu hỏi, lời nhắc và công cụ, theo độ đúng và đầy đủ của câu trả lời, mức độ hỗ trợ của nguồn trích dẫn, tỷ lệ từ chối đúng và tỷ lệ gọi công cụ thành công.
     \item Kiểm tra lại kết quả trên bộ câu hỏi thu từ người dùng thật, và đánh giá câu trả lời trên nhiều câu hỏi hơn, mỗi câu gửi nhiều lần vì câu trả lời của mô hình có thể khác nhau giữa các lần.
 \end{itemize}
 
 \paragraph{Cải thiện nhập liệu bằng giọng nói.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Đưa chức năng từ bản thử nghiệm vào AI Service và ứng dụng web chính.
     \item Xây dựng tập âm thanh thật có bản chép lời chuẩn, gồm giọng nói ba miền, nhiều điều kiện thu âm và thuật ngữ nông nghiệp, để đo tỷ lệ lỗi theo từ và theo ký tự cho từng phương ngữ.
     \item So sánh mô hình Whisper cỡ small đang dùng với các cỡ lớn hơn và với PhoWhisper, một mô hình nhận dạng tiếng Việt, để chọn mô hình nhận dạng tốt hơn mà vẫn chạy được trong hạ tầng của nền tảng.
@@ -61,7 +61,7 @@ Trong giai đoạn đồ án tốt nghiệp, nhóm sẽ phát triển Farmora th
 \end{itemize}
 
 \paragraph{Mở rộng năng lực tác tử AI.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Tác tử tra cứu web: tìm kiếm, mở trang và trích nội dung liên quan tới câu hỏi; câu trả lời ghi tiêu đề, liên kết và thời điểm truy cập nguồn. Thông tin từ web được trình bày tách biệt với quy định của Farmora và chỉ được coi là dữ liệu tham khảo, không phải chỉ dẫn cho mô hình.
     \item Nạp tri thức dạng đồ thị: nhận diện và liên kết các thực thể, quan hệ trong tài liệu, lưu vết nguồn của từng thông tin, rồi kết hợp truy xuất theo đồ thị với truy xuất hiện tại; chỉ đưa vào hệ thống nếu đánh giá cho thấy lợi ích rõ ràng.
     \item Tác tử dữ liệu: truy vấn dữ liệu riêng của người dùng qua API nghiệp vụ có xác thực, thay vì đưa dữ liệu cá nhân vào kho tri thức dùng chung.

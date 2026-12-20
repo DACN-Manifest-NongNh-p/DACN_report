@@ -8,41 +8,7 @@
 \subsubsection{Database design}
 \label{sec:database-design}
 
-\subsubsubsection{Logical design}
-
-\paragraph{Design conventions for the data requirements.} Table~\ref{tab:db-requirement-rules} lists the design conventions of Farmora's database and the data requirement each of them meets.
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
-    \caption{Database design conventions for the data requirements} \label{tab:db-requirement-rules} \\
-    \hline
-    \textbf{Requirement} & \textbf{Design convention} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Requirement} & \textbf{Design convention} \\
-    \hline
-    \endhead
-    Each user has exactly one role & Disjoint, total specialization: \texttt{app\_\allowbreak{}user} is the superclass; \texttt{supplier}, \texttt{buyer} and \texttt{coordinator} are subclasses sharing the key \texttt{id}. Buy and sell orders are likewise two subclasses (\texttt{buy\_\allowbreak{}order}, \texttt{sell\_\allowbreak{}order}) of \texttt{trade\_\allowbreak{}order}. \\
-    \hline
-    Only verified parties and production areas create data in later stages & The verification status is the \texttt{status} column of \texttt{supplier}, \texttt{buyer} and \texttt{production\_\allowbreak{}area}. Each coordinator decision adds a row to \texttt{verification\_\allowbreak{}record} or \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}; the steps of the verification are recorded in \texttt{verification\_\allowbreak{}event}. \\
-    \hline
-    Quantities always add up; NFR-11 & \texttt{supply\_\allowbreak{}lot} stores the total quantity and three parts: available, reserved and in transactions; CHECK constraints keep the three parts equal to the total and none of them negative. Each quantity change is made in one database transaction that locks the lot row, and adds a row to \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quantity\_\allowbreak{}event}. \\
-    \hline
-    Each allocation or match result creates exactly one transaction & In \texttt{trade\_\allowbreak{}transaction} the columns \texttt{award\_\allowbreak{}allocation\_\allowbreak{}id}, \texttt{auction\_\allowbreak{}allocation\_\allowbreak{}id} and \texttt{match\_\allowbreak{}result\_\allowbreak{}id} are unique; \texttt{source\_\allowbreak{}mechanism} tells which mechanism the transaction comes from. \\
-    \hline
-    Traceability & A chain of required foreign keys \texttt{payment\_\allowbreak{}record} $\rightarrow$ \texttt{payment\_\allowbreak{}obligation} $\rightarrow$ \texttt{settlement} $\rightarrow$ \texttt{trade\_\allowbreak{}transaction} $\rightarrow$ \texttt{supply\_\allowbreak{}lot} $\rightarrow$ \texttt{production\_\allowbreak{}plan} $\rightarrow$ \texttt{production\_\allowbreak{}area} $\rightarrow$ \texttt{supplier}. Some tables also store derived foreign keys (e.g.\ \texttt{buyer\_\allowbreak{}id}, \texttt{supplier\_\allowbreak{}id} and \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} of \texttt{trade\_\allowbreak{}transaction}) for queries and access checks; their value always equals the one inferred through the chain of relationships. \\
-    \hline
-    Keep the history; NFR-17 & Rows that took part in a business process are never deleted; they move to a cancelled status through \texttt{status}. Versions and logs (\texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}, \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}, \texttt{bid\_\allowbreak{}history}, \texttt{order\_\allowbreak{}history}, \texttt{transportation\_\allowbreak{}event}\ldots) are immutable history tables that only receive new rows. Every table has audit columns recording who created and updated a row, and when. \\
-    \hline
-    Valid and consistent values; NFR-13 & Quantities, prices and areas have a CHECK constraint greater than 0 (not negative for remaining or derived values). Quantities use \texttt{numeric(18,3)} and money \texttt{numeric(18,2)}, never floating point. Units, price units and currencies are foreign keys to the \texttt{measurement\_\allowbreak{}unit} catalog. Enumerated values are limited by CHECK. Derived values (e.g.\ \texttt{available\_\allowbreak{}quantity}, \texttt{total\_\allowbreak{}amount}) are updated in the same transaction as the data they come from. Times are stored in UTC. \\
-    \hline
-    Complete and reproducible matching results; NFR-12 & Each matching session takes a snapshot of the orders it includes, with their quantity, price and priority time (\texttt{matching\_\allowbreak{}session\_\allowbreak{}order}). Match results (\texttt{match\_\allowbreak{}result}) and the executed part of each order (\texttt{order\_\allowbreak{}execution}) are written in one database transaction. \\
-    \hline
-    Protection by sensitivity; NFR-14 & The database stores no password: Keycloak handles sign-in, and \texttt{app\_\allowbreak{}user} only keeps the user id issued by Keycloak and profile data. Documents, evidence and receipts are kept in object storage; tables only store the file name and object key (\texttt{file\_\allowbreak{}url}). Each business row carries its owner's key (\texttt{supplier\_\allowbreak{}id}, \texttt{buyer\_\allowbreak{}id}) so that the Business Service can check access. \\
-    \hline
-\end{longtable}
-}
+\subsubsubsection{Conceptual design}
 
 \paragraph{Naming conventions.} Names in the diagrams and in the database follow Table~\ref{tab:db-naming}. An attribute in the diagrams and the column of its table have the same name; the diagrams capitalise the first letter, the tables use lower case.
 
@@ -86,8 +52,269 @@
 \end{longtable}
 }
 
-\paragraph{Mapping of the diagrams to tables.}
+\paragraph{Scope of the diagrams.}
+\begin{itemize}[beginpenalty=10000]
+    \item Each diagram covers one business group and uses the Chen notation (Elmasri--Navathe), as the data specification does; entities of other groups are dashed boxes without attributes.
+    \item Foreign keys are not drawn, because relationships show them, and neither are audit columns, which are the same in every table.
+    \item Values taken from the unit, quality grade and delivery zone catalogs are drawn as attributes (\texttt{Quantity\_\allowbreak{}unit}, \texttt{Quality\_\allowbreak{}grade}); in the tables they are foreign keys to the catalog tables.
+    \item Derived foreign keys are not drawn, because the other relationships give them.
+    \item A table with a business code or another unique column uses it as the key in the diagram instead of \texttt{id}.
+    \item Each relationship is drawn in the diagram of the group holding its dependent entity.
+\end{itemize}
+
+Figure~\ref{fig:erd-supply-1} and Figure~\ref{fig:erd-contract} are the two central diagrams of the database: production plans and supply lots, which hold the quantity counter shared by the three trading mechanisms; and the transaction with its term sheet and contract, which every trading mechanism leads to. The diagrams of the other groups are given in Appendix~\ref{app:physical-database-design}.
+
+\paragraph{Production plans and supply lots}
+
+Figure~\ref{fig:erd-supply-1} is the entity-relationship diagram of production plans and supply lots.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-supply-1.pdf}
+    \caption{Entity-relationship diagram of production plans and supply lots}
+    \label{fig:erd-supply-1}
+\end{figure}
+
+Attributes of the entities in Figure~\ref{fig:erd-supply-1}:
+
+\noindent\textbf{\texttt{PRODUCTION\_\allowbreak{}PLAN}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{code}: Plan code
+    \item \texttt{year}: Production year
+    \item \texttt{season}: Season
+    \item \texttt{period\_\allowbreak{}from}: Expected production start
+    \item \texttt{period\_\allowbreak{}to}: Expected production end
+    \item \texttt{sowing\_\allowbreak{}date}: Sowing date
+    \item \texttt{growth\_\allowbreak{}days}: Growth duration (days)
+    \item \texttt{harvest\_\allowbreak{}from}: Expected start of harvest
+    \item \texttt{harvest\_\allowbreak{}to}: Expected end of harvest
+    \item \texttt{cultivation\_\allowbreak{}area\_\allowbreak{}ha}: Cultivated area (ha)
+    \item \texttt{cultivation\_\allowbreak{}method}: Cultivation method
+    \item \texttt{type}: Production type
+    \item \texttt{expected\_\allowbreak{}quantity}: Expected quantity
+    \item \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id}: Quantity unit
+    \item \texttt{technical\_\allowbreak{}info}: Technical production information
+    \item \texttt{note}: Notes on production conditions
+    \item \texttt{yield\_\allowbreak{}factors}: Factors that may affect yield
+    \item \texttt{status}: Plan status
+    \item \texttt{closed\_\allowbreak{}at}: Time the plan was closed
+    \item \texttt{cancelled\_\allowbreak{}at}: Time of cancellation
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{PRODUCTION\_\allowbreak{}PLAN\_\allowbreak{}CHANGE}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{changes}: Changed fields (old and new values)
+    \item \texttt{changed\_\allowbreak{}at}: Time of the change
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{SUPPLY\_\allowbreak{}LOT}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{code}: Internal lot code
+    \item \texttt{name}: Lot name given by the supplier
+    \item \texttt{description}: Product description
+    \item \texttt{additional\_\allowbreak{}info}: Additional information
+    \item \texttt{additional\_\allowbreak{}supply}: Additional supply capacity
+    \item \texttt{harvest\_\allowbreak{}date}: Actual harvest date
+    \item \texttt{expected\_\allowbreak{}harvest\_\allowbreak{}date}: Expected harvest date
+    \item \texttt{available\_\allowbreak{}from}: Available from
+    \item \texttt{available\_\allowbreak{}to}: Available until
+    \item \texttt{total\_\allowbreak{}quantity}: Total declared quantity
+    \item \texttt{available\_\allowbreak{}quantity}: Available quantity
+    \item \texttt{reserved\_\allowbreak{}quantity}: Reserved quantity
+    \item \texttt{in\_\allowbreak{}transaction\_\allowbreak{}quantity}: Quantity in transaction
+    \item \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id}: Quantity unit
+    \item \texttt{minimum\_\allowbreak{}order\_\allowbreak{}quantity}: Minimum order quantity (MOQ)
+    \item \texttt{quality\_\allowbreak{}grade\_\allowbreak{}id}: Quality grade
+    \item \texttt{packaging\_\allowbreak{}type}: Packaging type
+    \item \texttt{packaging\_\allowbreak{}spec}: Packaging specification
+    \item \texttt{storage\_\allowbreak{}condition}: Storage conditions
+    \item \texttt{storage\_\allowbreak{}temperature}: Storage temperature
+    \item \texttt{accuracy\_\allowbreak{}confirmed\_\allowbreak{}at}: Time accuracy was confirmed
+    \item \texttt{over\_\allowbreak{}plan\_\allowbreak{}reason}: Reason for exceeding the planned quantity
+    \item \texttt{status}: Lot status
+    \item \texttt{is\_\allowbreak{}transactions\_\allowbreak{}completed}: All transactions of the lot completed
+    \item \texttt{current\_\allowbreak{}version}: Current published version
+    \item \texttt{published\_\allowbreak{}at}: Publication time
+    \item \texttt{cancelled\_\allowbreak{}at}: Time of cancellation
+    \item \texttt{cancel\_\allowbreak{}reason}: Reason for cancellation
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}TERMS}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{asking\_\allowbreak{}price}: Asking price
+    \item \texttt{currency\_\allowbreak{}unit\_\allowbreak{}id}: Currency
+    \item \texttt{price\_\allowbreak{}unit\_\allowbreak{}id}: Price unit
+    \item \texttt{price\_\allowbreak{}note}: Pricing note
+    \item \texttt{delivery\_\allowbreak{}province}: Delivery province
+    \item \texttt{delivery\_\allowbreak{}ward}: Delivery ward
+    \item \texttt{delivery\_\allowbreak{}address}: Delivery address
+    \item \texttt{delivery\_\allowbreak{}location\_\allowbreak{}source}: How the delivery location was entered
+    \item \texttt{delivery\_\allowbreak{}place\_\allowbreak{}ref}: Place reference of the delivery location
+    \item \texttt{delivery\_\allowbreak{}latitude}: Delivery latitude
+    \item \texttt{delivery\_\allowbreak{}longitude}: Delivery longitude
+    \item \texttt{delivery\_\allowbreak{}zone\_\allowbreak{}id}: Delivery zone
+    \item \texttt{delivery\_\allowbreak{}method}: Delivery method
+    \item \texttt{transport\_\allowbreak{}conditions}: Transport conditions and vehicle requirements
+    \item \texttt{transit\_\allowbreak{}storage\_\allowbreak{}conditions}: Storage conditions in transit
+    \item \texttt{is\_\allowbreak{}partial\_\allowbreak{}supply\_\allowbreak{}allowed}: Partial supply allowed
+    \item \texttt{offer\_\allowbreak{}expiry\_\allowbreak{}date}: Offer valid until
+    \item \texttt{description}: Other specific conditions
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}VERSION}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{version\_\allowbreak{}no}: Version number
+    \item \texttt{snapshot}: Snapshot of the lot when published
+    \item \texttt{change\_\allowbreak{}reason}: Reason for the update
+\end{itemize}
+\end{multicols}
+
+Relationships between the entities in Figure~\ref{fig:erd-supply-1}:
 \begin{itemize}
+    \item \texttt{CREATES\_\allowbreak{}PLAN} (1:N): Each \texttt{SUPPLIER} has zero or more \texttt{PRODUCTION\_\allowbreak{}PLAN}; each \texttt{PRODUCTION\_\allowbreak{}PLAN} belongs to exactly one \texttt{SUPPLIER}.
+    \item \texttt{PLANNED\_\allowbreak{}ON} (1:N): Each \texttt{PRODUCTION\_\allowbreak{}AREA} has zero or more \texttt{PRODUCTION\_\allowbreak{}PLAN}; each \texttt{PRODUCTION\_\allowbreak{}PLAN} belongs to exactly one \texttt{PRODUCTION\_\allowbreak{}AREA}.
+    \item \texttt{PLANS\_\allowbreak{}VARIETY} (1:N): Each \texttt{VARIETY} has zero or more \texttt{PRODUCTION\_\allowbreak{}PLAN}; each \texttt{PRODUCTION\_\allowbreak{}PLAN} belongs to exactly one \texttt{VARIETY}.
+    \item \texttt{YIELDS} (1:N): Each \texttt{PRODUCTION\_\allowbreak{}PLAN} has zero or more \texttt{SUPPLY\_\allowbreak{}LOT}; each \texttt{SUPPLY\_\allowbreak{}LOT} belongs to exactly one \texttt{PRODUCTION\_\allowbreak{}PLAN}.
+    \item \texttt{HAS\_\allowbreak{}TERMS} (1:1): Each \texttt{SUPPLY\_\allowbreak{}LOT} has at most one \texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}TERMS}; each \texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}TERMS} belongs to exactly one \texttt{SUPPLY\_\allowbreak{}LOT}. \texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}TERMS} is a weak entity identified through \texttt{SUPPLY\_\allowbreak{}LOT}.
+    \item \texttt{HAS\_\allowbreak{}VERSION} (1:N): Each \texttt{SUPPLY\_\allowbreak{}LOT} has zero or more \texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}VERSION}; each \texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}VERSION} belongs to exactly one \texttt{SUPPLY\_\allowbreak{}LOT}. \texttt{SUPPLY\_\allowbreak{}LOT\_\allowbreak{}VERSION} is a weak entity identified through \texttt{SUPPLY\_\allowbreak{}LOT}.
+    \item \texttt{RECORDS\_\allowbreak{}CHANGE} (1:N): Each \texttt{PRODUCTION\_\allowbreak{}PLAN} has zero or more \texttt{PRODUCTION\_\allowbreak{}PLAN\_\allowbreak{}CHANGE}; each \texttt{PRODUCTION\_\allowbreak{}PLAN\_\allowbreak{}CHANGE} belongs to exactly one \texttt{PRODUCTION\_\allowbreak{}PLAN}.
+    \item \texttt{MAKES\_\allowbreak{}PLAN\_\allowbreak{}CHANGE} (1:N): Each \texttt{APP\_\allowbreak{}USER} has zero or more \texttt{PRODUCTION\_\allowbreak{}PLAN\_\allowbreak{}CHANGE}; each \texttt{PRODUCTION\_\allowbreak{}PLAN\_\allowbreak{}CHANGE} belongs to exactly one \texttt{APP\_\allowbreak{}USER}.
+    \item \texttt{CONFIRMS\_\allowbreak{}LOT\_\allowbreak{}ACCURACY} (1:N): Each \texttt{APP\_\allowbreak{}USER} has zero or more \texttt{SUPPLY\_\allowbreak{}LOT}; each \texttt{SUPPLY\_\allowbreak{}LOT} belongs to at most one \texttt{APP\_\allowbreak{}USER}.
+\end{itemize}
+
+\paragraph{Transactions, term sheets and contracts}
+
+Figure~\ref{fig:erd-contract} is the entity-relationship diagram of transactions, term sheets and contracts.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-contract.pdf}
+    \caption{Entity-relationship diagram of transactions, term sheets and contracts}
+    \label{fig:erd-contract}
+\end{figure}
+
+Attributes of the entities in Figure~\ref{fig:erd-contract}:
+
+\noindent\textbf{\texttt{TRADE\_\allowbreak{}TRANSACTION}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{code}: Transaction code
+    \item \texttt{source\_\allowbreak{}mechanism}: Source trading mechanism
+    \item \texttt{quantity}: Transaction quantity
+    \item \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id}: Quantity unit
+    \item \texttt{agreed\_\allowbreak{}price}: Agreed unit price
+    \item \texttt{price\_\allowbreak{}unit\_\allowbreak{}id}: Price unit
+    \item \texttt{currency\_\allowbreak{}unit\_\allowbreak{}id}: Currency
+    \item \texttt{total\_\allowbreak{}amount}: Total transaction amount
+    \item \texttt{quality\_\allowbreak{}terms}: Quality terms
+    \item \texttt{delivery\_\allowbreak{}terms}: Delivery terms (time, place, method)
+    \item \texttt{additional\_\allowbreak{}terms}: Additional conditions
+    \item \texttt{buyer\_\allowbreak{}confirmed\_\allowbreak{}at}: Time the buyer confirmed the source result
+    \item \texttt{supplier\_\allowbreak{}confirmed\_\allowbreak{}at}: Time the supplier confirmed the source result
+    \item \texttt{status}: Transaction status
+    \item \texttt{confirmed\_\allowbreak{}at}: Time the transaction was formed
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{TERM\_\allowbreak{}SHEET}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{code}: Term sheet code
+    \item \texttt{current\_\allowbreak{}version}: Current version number
+    \item \texttt{transaction\_\allowbreak{}snapshot}: Snapshot of the core transaction data
+    \item \texttt{additional\_\allowbreak{}terms}: Additional commercial and operating terms
+    \item \texttt{status}: Term sheet status
+    \item \texttt{generated\_\allowbreak{}at}: Time generated automatically
+    \item \texttt{submitted\_\allowbreak{}at}: Time last sent to the buyer
+    \item \texttt{confirmed\_\allowbreak{}at}: Time the buyer confirmed
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{version\_\allowbreak{}no}: Version number
+    \item \texttt{transaction\_\allowbreak{}snapshot}: Snapshot of the transaction data in this version
+    \item \texttt{additional\_\allowbreak{}terms}: Additional terms of the version
+    \item \texttt{change\_\allowbreak{}reason}: Reason for the change
+    \item \texttt{status}: Version status
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}REVIEW}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{result}: Review result
+    \item \texttt{comment}: Review comment or revision request
+    \item \texttt{reviewed\_\allowbreak{}at}: Evaluation time
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{CONTRACT}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{code}: Contract code
+    \item \texttt{type}: Contract type
+    \item \texttt{file\_\allowbreak{}url}: Generated contract file link
+    \item \texttt{effective\_\allowbreak{}date}: Effective date
+    \item \texttt{expiry\_\allowbreak{}date}: Expiry date
+    \item \texttt{status}: Contract status
+    \item \texttt{activated\_\allowbreak{}at}: Time the contract took effect
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{CONTRACT\_\allowbreak{}SIGNING}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{party\_\allowbreak{}role}: Role of the signing party
+    \item \texttt{method}: Signing method
+    \item \texttt{signed\_\allowbreak{}document\_\allowbreak{}url}: Attached document link
+    \item \texttt{status}: Signing status
+    \item \texttt{signed\_\allowbreak{}at}: Time of confirmation
+    \item \texttt{confirmed\_\allowbreak{}at}: Time confirmation was completed
+\end{itemize}
+\end{multicols}
+
+\noindent\textbf{\texttt{CONTRACT\_\allowbreak{}AMENDMENT}}
+\begin{multicols}{2}\small
+\begin{itemize}[beginpenalty=10000]
+    \item \texttt{code}: Amendment code
+    \item \texttt{description}: Amendment content and reason
+    \item \texttt{document\_\allowbreak{}url}: Amendment document link
+    \item \texttt{status}: Amendment status
+    \item \texttt{approved\_\allowbreak{}at}: Time both parties confirmed the amendment
+\end{itemize}
+\end{multicols}
+
+Relationships between the entities in Figure~\ref{fig:erd-contract}:
+\begin{itemize}
+    \item \texttt{CONFIRMS\_\allowbreak{}AWARD} (1:1): Each \texttt{AWARD\_\allowbreak{}ALLOCATION} has at most one \texttt{TRADE\_\allowbreak{}TRANSACTION}; each \texttt{TRADE\_\allowbreak{}TRANSACTION} belongs to at most one \texttt{AWARD\_\allowbreak{}ALLOCATION}.
+    \item \texttt{CONFIRMS\_\allowbreak{}AUCTION} (1:1): Each \texttt{AUCTION\_\allowbreak{}ALLOCATION} has at most one \texttt{TRADE\_\allowbreak{}TRANSACTION}; each \texttt{TRADE\_\allowbreak{}TRANSACTION} belongs to at most one \texttt{AUCTION\_\allowbreak{}ALLOCATION}.
+    \item \texttt{CONFIRMS\_\allowbreak{}MATCH} (1:1): Each \texttt{MATCH\_\allowbreak{}RESULT} has at most one \texttt{TRADE\_\allowbreak{}TRANSACTION}; each \texttt{TRADE\_\allowbreak{}TRANSACTION} belongs to at most one \texttt{MATCH\_\allowbreak{}RESULT}.
+    \item \texttt{GENERATES\_\allowbreak{}TERM\_\allowbreak{}SHEET} (1:1): Each \texttt{TRADE\_\allowbreak{}TRANSACTION} has at most one \texttt{TERM\_\allowbreak{}SHEET}; each \texttt{TERM\_\allowbreak{}SHEET} belongs to exactly one \texttt{TRADE\_\allowbreak{}TRANSACTION}.
+    \item \texttt{HAS\_\allowbreak{}TS\_\allowbreak{}VERSION} (1:N): Each \texttt{TERM\_\allowbreak{}SHEET} has zero or more \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION}; each \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION} belongs to exactly one \texttt{TERM\_\allowbreak{}SHEET}. \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION} is a weak entity identified through \texttt{TERM\_\allowbreak{}SHEET}.
+    \item \texttt{SUBMITTED\_\allowbreak{}BY\_\allowbreak{}SUPPLIER} (1:N): Each \texttt{SUPPLIER} has zero or more \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION}; each \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION} belongs to exactly one \texttt{SUPPLIER}.
+    \item \texttt{REVIEWED\_\allowbreak{}IN} (1:N): Each \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION} has zero or more \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}REVIEW}; each \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}REVIEW} belongs to exactly one \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION}.
+    \item \texttt{REVIEWS\_\allowbreak{}TS\_\allowbreak{}BY} (1:N): Each \texttt{BUYER} has zero or more \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}REVIEW}; each \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}REVIEW} belongs to exactly one \texttt{BUYER}.
+    \item \texttt{BASED\_\allowbreak{}ON\_\allowbreak{}TS\_\allowbreak{}VERSION} (1:1): Each \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION} has at most one \texttt{CONTRACT}; each \texttt{CONTRACT} belongs to exactly one \texttt{TERM\_\allowbreak{}SHEET\_\allowbreak{}VERSION}.
+    \item \texttt{HAS\_\allowbreak{}CONTRACT\_\allowbreak{}SIGNING} (1:N): Each \texttt{CONTRACT} has one or more \texttt{CONTRACT\_\allowbreak{}SIGNING}; each \texttt{CONTRACT\_\allowbreak{}SIGNING} belongs to exactly one \texttt{CONTRACT}. \texttt{CONTRACT\_\allowbreak{}SIGNING} is a weak entity identified through \texttt{CONTRACT}.
+    \item \texttt{CONFIRMED\_\allowbreak{}SIGNING\_\allowbreak{}BY} (1:N): Each \texttt{APP\_\allowbreak{}USER} has zero or more \texttt{CONTRACT\_\allowbreak{}SIGNING}; each \texttt{CONTRACT\_\allowbreak{}SIGNING} belongs to at most one \texttt{APP\_\allowbreak{}USER}.
+    \item \texttt{AMENDED\_\allowbreak{}BY} (1:N): Each \texttt{CONTRACT} has zero or more \texttt{CONTRACT\_\allowbreak{}AMENDMENT}; each \texttt{CONTRACT\_\allowbreak{}AMENDMENT} belongs to exactly one \texttt{CONTRACT}.
+\end{itemize}
+
+\subsubsubsection{Logical design}
+
+\paragraph{Mapping of the diagrams to tables.}
+\begin{itemize}[beginpenalty=10000]
     \item Each entity becomes a table with the primary key \texttt{id}.
     \item A weak entity also has a unique constraint made of the foreign key to its owner and its partial key, e.g.\ \texttt{demand\_\allowbreak{}item} has UNIQUE (\texttt{demand\_\allowbreak{}id}, \texttt{no}).
     \item A 1:N relationship puts the foreign key in the table of the N side; a 1:1 relationship puts it in the table with total participation, with a unique constraint (\texttt{term\_\allowbreak{}sheet.trade\_\allowbreak{}transaction\_\allowbreak{}id}).
@@ -96,221 +323,530 @@
     \item Composite attributes only store their components (\texttt{period\_\allowbreak{}from}, \texttt{period\_\allowbreak{}to}); derived attributes are stored as columns (\texttt{available\_\allowbreak{}quantity}).
 \end{itemize}
 
-\paragraph{Scope of the diagrams.}
-\begin{itemize}
-    \item Each diagram covers one business group and uses the Chen notation (Elmasri--Navathe), as the data specification does; entities of other groups are dashed boxes without attributes.
-    \item Foreign keys are not drawn, because relationships show them, and neither are audit columns, which are the same in every table and are described in the physical design.
-    \item Values taken from the unit, quality grade and delivery zone catalogs are drawn as attributes (\texttt{Quantity\_\allowbreak{}unit}, \texttt{Quality\_\allowbreak{}grade}); in the tables they are foreign keys to the catalog tables.
-    \item Derived foreign keys are not drawn, because the other relationships give them.
-    \item A table with a business code or another unique column uses it as the key in the diagram instead of \texttt{id}.
-    \item Each relationship is drawn in the diagram of the group holding its dependent entity.
-\end{itemize}
+Figure~\ref{fig:rel-supply-1} and Figure~\ref{fig:rel-contract} are the relational schemas mapped from the two diagrams above by these rules. Each relation lists its primary key first, underlined, then its foreign keys and its other attributes; an arrow goes from a foreign key to the key it references; relations of other groups are grey and show only the referenced key.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-account.pdf}
-    \caption{Entity-relationship diagram of user accounts}
-    \label{fig:erd-account}
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-supply-1.pdf}
+    \caption{Relational schema of production plans and supply lots}
+    \label{fig:rel-supply-1}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-catalog.pdf}
-    \caption{Entity-relationship diagram of the product, quality, unit and delivery zone catalogs}
-    \label{fig:erd-catalog}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-verification-1.pdf}
-    \caption{Entity-relationship diagram of Supplier and production area verification}
-    \label{fig:erd-verification-1}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-verification-2.pdf}
-    \caption{Entity-relationship diagram of Buyer verification}
-    \label{fig:erd-verification-2}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-supply-1.pdf}
-    \caption{Entity-relationship diagram of production plans and supply lots}
-    \label{fig:erd-supply-1}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-supply-2.pdf}
-    \caption{Entity-relationship diagram of supply lot quality, standards, evidence and quantity changes}
-    \label{fig:erd-supply-2}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-procurement.pdf}
-    \caption{Entity-relationship diagram of Buyer-led procurement}
-    \label{fig:erd-procurement}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-auction.pdf}
-    \caption{Entity-relationship diagram of auctions}
-    \label{fig:erd-auction}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-matching.pdf}
-    \caption{Entity-relationship diagram of order matching}
-    \label{fig:erd-matching}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-contract.pdf}
-    \caption{Entity-relationship diagram of transactions, term sheets and contracts}
-    \label{fig:erd-contract}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-transport.pdf}
-    \caption{Entity-relationship diagram of transportation plans, the logistics directory and shipment tracking}
-    \label{fig:erd-transport}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-acceptance.pdf}
-    \caption{Entity-relationship diagram of delivery and acceptance}
-    \label{fig:erd-acceptance}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-settlement.pdf}
-    \caption{Entity-relationship diagram of settlement and payment}
-    \label{fig:erd-settlement}
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-contract.pdf}
+    \caption{Relational schema of transactions, term sheets and contracts}
+    \label{fig:rel-contract}
 \end{figure}
 
 \subsubsubsection{Physical design}
 
-\paragraph{Conventions.} Appendix~\ref{app:physical-database-design} gives the physical design of every table: attribute, PostgreSQL data type, constraint and description. The tables follow these conventions:
-\begin{itemize}\raggedright
-    \item \textit{Key types}: business tables use \texttt{uuid} keys generated by \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid()}; catalog and log tables use \texttt{bigserial}; \texttt{app\_\allowbreak{}user} and its subclasses use the user id issued by Keycloak; a foreign key has the type of the referenced key (\texttt{bigint} for a \texttt{bigserial} key).
-    \item \textit{Data types}: as in Table~\ref{tab:db-type-mapping}.
-    \item \textit{Audit columns}: every table has the columns of Table~\ref{tab:db-audit-columns}; they are not repeated in each table of the appendix. Immutable history tables only have \texttt{created\_\allowbreak{}at} and \texttt{created\_\allowbreak{}by}, and their rows are never updated or deleted: \texttt{bid\_\allowbreak{}history}, \texttt{buyer\_\allowbreak{}verification\_\allowbreak{}record}, \texttt{match\_\allowbreak{}result}, \texttt{matching\_\allowbreak{}session\_\allowbreak{}order}, \texttt{order\_\allowbreak{}execution}, \texttt{order\_\allowbreak{}history}, \texttt{production\_\allowbreak{}plan\_\allowbreak{}change}, \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quantity\_\allowbreak{}event}, \texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}, \texttt{term\_\allowbreak{}sheet\_\allowbreak{}review}, \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}, \texttt{transportation\_\allowbreak{}event}, \texttt{verification\_\allowbreak{}event}, \texttt{verification\_\allowbreak{}record}.
-    \item \textit{Constraints}: the Constraint column uses the notation of Table~\ref{tab:db-constraint-notation}; constraints over several columns are written in the last row of the table.
-\end{itemize}
+The tables below are the physical design of the relations of the two groups above, with the PostgreSQL data type and the constraints of each attribute; the audit columns common to every table are not repeated in each table.
 
 {\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{9.0cm}|}
-    \caption{Mapping of logical data types to PostgreSQL} \label{tab:db-type-mapping} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{production\_\allowbreak{}plan}} \label{tab:db-production-plan} \\
     \hline
-    \textbf{Logical type} & \textbf{PostgreSQL type} & \textbf{Used for} \\
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Logical type} & \textbf{PostgreSQL type} & \textbf{Used for} \\
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
     \hline
     \endhead
-    \texttt{UUID} & \texttt{uuid} & Primary key of business tables and foreign keys to them \\
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
     \hline
-    \texttt{SERIAL} & \texttt{bigserial / bigint} & Primary key of catalog and log tables; foreign keys to them are bigint \\
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (generated code) \\
     \hline
-    \texttt{USER\_\allowbreak{}ID} & \texttt{varchar(36)} & User id issued by Keycloak, key of app\_\allowbreak{}user and its subclasses \\
+    \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)}; NOT NULL \\
     \hline
-    \texttt{CODE} & \texttt{varchar(30)} & Business code generated by the system \\
+    \texttt{production\_\allowbreak{}area\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}area(\allowbreak{}id)}; NOT NULL \\
     \hline
-    \texttt{VARCHAR(n)} & \texttt{varchar(n)} & Short bounded string \\
+    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL \\
     \hline
-    \texttt{TEXT} & \texttt{text} & Description, note, free-text condition \\
+    \texttt{variety\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{variety(\allowbreak{}id)}; NOT NULL \\
     \hline
-    \texttt{ENUM} & \texttt{varchar(40) + CHECK} & Fixed set of values \\
+    \texttt{year} & \texttt{smallint} & NOT NULL \\
     \hline
-    \texttt{LOOKUP} & \texttt{varchar(30)} & Value of a reference list without its own table (province, vehicle type, cargo category) \\
+    \texttt{season} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{DONG\_\allowbreak{}XUAN,\allowbreak{} \allowbreak{}HE\_\allowbreak{}THU,\allowbreak{} \allowbreak{}THU\_\allowbreak{}DONG,\allowbreak{} \allowbreak{}MUA\_\allowbreak{}KHO,\allowbreak{} \allowbreak{}MUA\_\allowbreak{}MUA,\allowbreak{} \allowbreak{}QUANH\_\allowbreak{}NAM}\} \\
     \hline
-    \texttt{QTY} & \texttt{numeric(18,3)} & Produce quantity \\
+    \texttt{period\_\allowbreak{}from} & \texttt{date} & NOT NULL \\
     \hline
-    \texttt{MONEY} & \texttt{numeric(18,2)} & Price, budget, amount \\
+    \texttt{period\_\allowbreak{}to} & \texttt{date} & NOT NULL \\
     \hline
-    \texttt{AREA} & \texttt{numeric(12,4)} & Area (ha) \\
+    \texttt{sowing\_\allowbreak{}date} & \texttt{date} & NOT NULL \\
     \hline
-    \texttt{PERCENT} & \texttt{numeric(5,2)} & Weight, rate (0--100) \\
+    \texttt{growth\_\allowbreak{}days} & \texttt{integer} & CHECK \texttt{(\allowbreak{}growth\_\allowbreak{}days \allowbreak{}\textgreater{} \allowbreak{}0)} \\
     \hline
-    \texttt{SCORE} & \texttt{numeric(6,2)} & Evaluation score (0--100) \\
+    \texttt{harvest\_\allowbreak{}from} & \texttt{date} & NOT NULL \\
     \hline
-    \texttt{COORD} & \texttt{numeric(9,6)} & Latitude, longitude (WGS84) \\
+    \texttt{harvest\_\allowbreak{}to} & \texttt{date} & NOT NULL \\
     \hline
-    \texttt{COUNTRY} & \texttt{char(2)} & ISO 3166-1 country code \\
+    \texttt{cultivation\_\allowbreak{}area\_\allowbreak{}ha} & \texttt{numeric(\allowbreak{}12,4)} & NOT NULL; CHECK \texttt{(\allowbreak{}cultivation\_\allowbreak{}area\_\allowbreak{}ha \allowbreak{}\textgreater{} \allowbreak{}0)} \\
     \hline
-    \texttt{JSON} & \texttt{jsonb} & Snapshot, old and new values \\
+    \texttt{cultivation\_\allowbreak{}method} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{CONVENTIONAL,\allowbreak{} \allowbreak{}VIETGAP,\allowbreak{} \allowbreak{}GLOBALGAP,\allowbreak{} \allowbreak{}ORGANIC}\} \\
     \hline
-    \texttt{BOOLEAN} & \texttt{boolean} & True/false flag \\
+    \texttt{type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{OUTDOOR,\allowbreak{} \allowbreak{}GREENHOUSE,\allowbreak{} \allowbreak{}OTHER}\} \\
     \hline
-    \texttt{INT, SMALLINT} & \texttt{integer, smallint} & Sequence number, count \\
+    \texttt{expected\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; CHECK \texttt{(\allowbreak{}expected\_\allowbreak{}quantity \allowbreak{}\textgreater{} \allowbreak{}0)} \\
     \hline
-    \texttt{DATE} & \texttt{date} & Business date \\
+    \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)}; NOT NULL \\
     \hline
-    \texttt{TIMESTAMP} & \texttt{timestamptz} & Point in time (stored in UTC) \\
+    \texttt{technical\_\allowbreak{}info} & \texttt{text} &  \\
     \hline
-    \texttt{URL} & \texttt{varchar(1000)} & Path or object key of a file \\
+    \texttt{note} & \texttt{text} &  \\
+    \hline
+    \texttt{yield\_\allowbreak{}factors} & \texttt{text} &  \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}ACTIVE\textquotesingle{}}; CHECK $\in$ \{\texttt{ACTIVE,\allowbreak{} \allowbreak{}CLOSED,\allowbreak{} \allowbreak{}CANCELLED}\} \\
+    \hline
+    \texttt{closed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{cancelled\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \multicolumn{3}{|p{16.2cm}|}{\raggedright \textbf{Table constraints:} \texttt{CHECK \allowbreak{}(\allowbreak{}period\_\allowbreak{}to \allowbreak{}\textgreater{} \allowbreak{}period\_\allowbreak{}from)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}period\_\allowbreak{}from \allowbreak{}\textless{}= \allowbreak{}sowing\_\allowbreak{}date \allowbreak{}AND \allowbreak{}sowing\_\allowbreak{}date \allowbreak{}\textless{}= \allowbreak{}harvest\_\allowbreak{}from \allowbreak{}AND \allowbreak{}harvest\_\allowbreak{}from \allowbreak{}\textless{}= \allowbreak{}harvest\_\allowbreak{}to \allowbreak{}AND \allowbreak{}harvest\_\allowbreak{}to \allowbreak{}\textless{}= \allowbreak{}period\_\allowbreak{}to)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CLOSED\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}closed\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}cancelled\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}} \\
     \hline
 \end{longtable}
 }
 
 {\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{6.3cm}|}
-    \caption{Audit columns common to every table} \label{tab:db-audit-columns} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{production\_\allowbreak{}plan\_\allowbreak{}change}} \label{tab:db-production-plan-change} \\
     \hline
-    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} & \textbf{Description} \\
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
     \hline
     \endhead
-    \texttt{created\_\allowbreak{}at} & \texttt{timestamptz} & NOT NULL; DEFAULT now() & Time the row was created \\
+    \texttt{id} & \texttt{bigserial} & PK \\
     \hline
-    \texttt{created\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(id)} & User who created the row (NULL: the system) \\
+    \texttt{production\_\allowbreak{}plan\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}plan(\allowbreak{}id)}; NOT NULL \\
     \hline
-    \texttt{updated\_\allowbreak{}at} & \texttt{timestamptz} & NOT NULL; DEFAULT now() & Time of the last update \\
+    \texttt{changes} & \texttt{jsonb} & NOT NULL \\
     \hline
-    \texttt{updated\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(id)} & User who made the last update (NULL: the system) \\
+    \texttt{changed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{changed\_\allowbreak{}at} & \texttt{timestamptz} & NOT NULL; DEFAULT \texttt{now(\allowbreak{})} \\
     \hline
 \end{longtable}
 }
 
 {\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{11.8cm}|}
-    \caption{Notation of the Constraint column} \label{tab:db-constraint-notation} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot}} \label{tab:db-supply-lot} \\
     \hline
-    \textbf{Notation} & \textbf{Meaning} \\
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Notation} & \textbf{Meaning} \\
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
     \hline
     \endhead
-    PK & Primary key (written on each column of a multi-column key) \\
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
     \hline
-    FK $\rightarrow$ \texttt{table(column)} & Foreign key referencing a column of another table \\
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (generated code) \\
     \hline
-    NOT NULL & Value required \\
+    \texttt{production\_\allowbreak{}plan\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}plan(\allowbreak{}id)}; NOT NULL \\
     \hline
-    UNIQUE & Value unique across rows \\
+    \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)}; NOT NULL \\
     \hline
-    DEFAULT \texttt{v} & Default value when none is given \\
+    \texttt{production\_\allowbreak{}area\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}area(\allowbreak{}id)}; NOT NULL \\
     \hline
-    CHECK $\in$ \{\ldots\} & Value in the listed set \\
+    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL \\
     \hline
-    CHECK \texttt{(expression)} & Condition the value must meet \\
+    \texttt{variety\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{variety(\allowbreak{}id)}; NOT NULL \\
     \hline
-    Lookup \texttt{X} & Value taken from the reference list \texttt{X} \\
+    \texttt{name} & \texttt{varchar(\allowbreak{}255)} &  \\
+    \hline
+    \texttt{description} & \texttt{text} &  \\
+    \hline
+    \texttt{additional\_\allowbreak{}info} & \texttt{text} &  \\
+    \hline
+    \texttt{additional\_\allowbreak{}supply} & \texttt{text} &  \\
+    \hline
+    \texttt{harvest\_\allowbreak{}date} & \texttt{date} &  \\
+    \hline
+    \texttt{expected\_\allowbreak{}harvest\_\allowbreak{}date} & \texttt{date} &  \\
+    \hline
+    \texttt{available\_\allowbreak{}from} & \texttt{date} &  \\
+    \hline
+    \texttt{available\_\allowbreak{}to} & \texttt{date} &  \\
+    \hline
+    \texttt{total\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; CHECK \texttt{(\allowbreak{}total\_\allowbreak{}quantity \allowbreak{}\textgreater{} \allowbreak{}0)} \\
+    \hline
+    \texttt{available\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; CHECK \texttt{(\allowbreak{}available\_\allowbreak{}quantity \allowbreak{}\textgreater{}= \allowbreak{}0)} \\
+    \hline
+    \texttt{reserved\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; DEFAULT \texttt{0}; CHECK \texttt{(\allowbreak{}reserved\_\allowbreak{}quantity \allowbreak{}\textgreater{}= \allowbreak{}0)} \\
+    \hline
+    \texttt{in\_\allowbreak{}transaction\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; DEFAULT \texttt{0}; CHECK \texttt{(\allowbreak{}in\_\allowbreak{}transaction\_\allowbreak{}quantity \allowbreak{}\textgreater{}= \allowbreak{}0)} \\
+    \hline
+    \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{minimum\_\allowbreak{}order\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & CHECK \texttt{(\allowbreak{}minimum\_\allowbreak{}order\_\allowbreak{}quantity \allowbreak{}\textgreater{} \allowbreak{}0)} \\
+    \hline
+    \texttt{quality\_\allowbreak{}grade\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{quality\_\allowbreak{}grade(\allowbreak{}id)} \\
+    \hline
+    \texttt{packaging\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{CARTON,\allowbreak{} \allowbreak{}CRATE,\allowbreak{} \allowbreak{}BAG,\allowbreak{} \allowbreak{}BASKET,\allowbreak{} \allowbreak{}BULK,\allowbreak{} \allowbreak{}OTHER}\} \\
+    \hline
+    \texttt{packaging\_\allowbreak{}spec} & \texttt{varchar(\allowbreak{}255)} &  \\
+    \hline
+    \texttt{storage\_\allowbreak{}condition} & \texttt{varchar(\allowbreak{}255)} &  \\
+    \hline
+    \texttt{storage\_\allowbreak{}temperature} & \texttt{varchar(\allowbreak{}50)} &  \\
+    \hline
+    \texttt{accuracy\_\allowbreak{}confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{accuracy\_\allowbreak{}confirmed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} \\
+    \hline
+    \texttt{over\_\allowbreak{}plan\_\allowbreak{}reason} & \texttt{text} &  \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}DRAFT\textquotesingle{}}; CHECK $\in$ \{\texttt{DRAFT,\allowbreak{} \allowbreak{}PUBLISHED,\allowbreak{} \allowbreak{}PARTIALLY\_\allowbreak{}RESERVED,\allowbreak{} \allowbreak{}FULLY\_\allowbreak{}RESERVED,\allowbreak{} \allowbreak{}IN\_\allowbreak{}TRANSACTION,\allowbreak{} \allowbreak{}COMPLETED,\allowbreak{} \allowbreak{}CANCELLED,\allowbreak{} \allowbreak{}EXPIRED}\} \\
+    \hline
+    \texttt{is\_\allowbreak{}transactions\_\allowbreak{}completed} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{FALSE} \\
+    \hline
+    \texttt{current\_\allowbreak{}version} & \texttt{integer} & NOT NULL; DEFAULT \texttt{0}; CHECK \texttt{(\allowbreak{}current\_\allowbreak{}version \allowbreak{}\textgreater{}= \allowbreak{}0)} \\
+    \hline
+    \texttt{published\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{cancelled\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{cancel\_\allowbreak{}reason} & \texttt{text} &  \\
+    \hline
+    \multicolumn{3}{|p{16.2cm}|}{\raggedright \textbf{Table constraints:} \texttt{CHECK \allowbreak{}(\allowbreak{}available\_\allowbreak{}quantity \allowbreak{}+ \allowbreak{}reserved\_\allowbreak{}quantity \allowbreak{}+ \allowbreak{}in\_\allowbreak{}transaction\_\allowbreak{}quantity \allowbreak{}= \allowbreak{}total\_\allowbreak{}quantity)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}available\_\allowbreak{}from \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}available\_\allowbreak{}to \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}available\_\allowbreak{}from \allowbreak{}\textless{}= \allowbreak{}available\_\allowbreak{}to)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}accuracy\_\allowbreak{}confirmed\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NULL) \allowbreak{}= \allowbreak{}(\allowbreak{}accuracy\_\allowbreak{}confirmed\_\allowbreak{}by \allowbreak{}IS \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}DRAFT\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}published\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NULL) \allowbreak{}OR \allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{})}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}cancelled\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}DRAFT\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}current\_\allowbreak{}version \allowbreak{}= \allowbreak{}0) \allowbreak{}OR \allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{})}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}terms}} \label{tab:db-supply-lot-terms} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL; UNIQUE \\
+    \hline
+    \texttt{asking\_\allowbreak{}price} & \texttt{numeric(\allowbreak{}18,2)} & CHECK \texttt{(\allowbreak{}asking\_\allowbreak{}price \allowbreak{}\textgreater{} \allowbreak{}0)} \\
+    \hline
+    \texttt{currency\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} \\
+    \hline
+    \texttt{price\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} \\
+    \hline
+    \texttt{price\_\allowbreak{}note} & \texttt{text} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}province} & \texttt{varchar(\allowbreak{}100)} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}ward} & \texttt{varchar(\allowbreak{}100)} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}address} & \texttt{varchar(\allowbreak{}500)} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}location\_\allowbreak{}source} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{SUGGESTION,\allowbreak{} \allowbreak{}MANUAL}\} \\
+    \hline
+    \texttt{delivery\_\allowbreak{}place\_\allowbreak{}ref} & \texttt{varchar(\allowbreak{}255)} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}latitude} & \texttt{numeric(\allowbreak{}9,6)} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}longitude} & \texttt{numeric(\allowbreak{}9,6)} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}zone\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{delivery\_\allowbreak{}zone(\allowbreak{}id)} \\
+    \hline
+    \texttt{delivery\_\allowbreak{}method} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{SUPPLIER\_\allowbreak{}DELIVERY,\allowbreak{} \allowbreak{}BUYER\_\allowbreak{}PICKUP,\allowbreak{} \allowbreak{}THIRD\_\allowbreak{}PARTY\_\allowbreak{}LOGISTICS}\} \\
+    \hline
+    \texttt{transport\_\allowbreak{}conditions} & \texttt{text} &  \\
+    \hline
+    \texttt{transit\_\allowbreak{}storage\_\allowbreak{}conditions} & \texttt{text} &  \\
+    \hline
+    \texttt{is\_\allowbreak{}partial\_\allowbreak{}supply\_\allowbreak{}allowed} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} \\
+    \hline
+    \texttt{offer\_\allowbreak{}expiry\_\allowbreak{}date} & \texttt{date} &  \\
+    \hline
+    \texttt{description} & \texttt{text} &  \\
+    \hline
+    \multicolumn{3}{|p{16.2cm}|}{\raggedright \textbf{Table constraints:} \texttt{CHECK \allowbreak{}(\allowbreak{}asking\_\allowbreak{}price \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}(\allowbreak{}currency\_\allowbreak{}unit\_\allowbreak{}id \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL \allowbreak{}AND \allowbreak{}price\_\allowbreak{}unit\_\allowbreak{}id \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}delivery\_\allowbreak{}latitude \allowbreak{}IS \allowbreak{}NULL) \allowbreak{}= \allowbreak{}(\allowbreak{}delivery\_\allowbreak{}longitude \allowbreak{}IS \allowbreak{}NULL))}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}} \label{tab:db-supply-lot-version} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{version\_\allowbreak{}no} & \texttt{integer} & NOT NULL; CHECK \texttt{(\allowbreak{}version\_\allowbreak{}no \allowbreak{}\textgreater{} \allowbreak{}0)} \\
+    \hline
+    \texttt{snapshot} & \texttt{jsonb} & NOT NULL \\
+    \hline
+    \texttt{change\_\allowbreak{}reason} & \texttt{text} &  \\
+    \hline
+    \multicolumn{3}{|p{16.2cm}|}{\raggedright \textbf{Table constraints:} \texttt{CHECK \allowbreak{}(\allowbreak{}version\_\allowbreak{}no \allowbreak{}= \allowbreak{}1 \allowbreak{}OR \allowbreak{}change\_\allowbreak{}reason \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL)}; \newline \texttt{UNIQUE \allowbreak{}(\allowbreak{}supply\_\allowbreak{}lot\_\allowbreak{}id,\allowbreak{} \allowbreak{}version\_\allowbreak{}no)}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{trade\_\allowbreak{}transaction}} \label{tab:db-trade-transaction} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE \\
+    \hline
+    \texttt{source\_\allowbreak{}mechanism} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{BUYER\_\allowbreak{}LED\_\allowbreak{}PROCUREMENT,\allowbreak{} \allowbreak{}SUPPLIER\_\allowbreak{}LED\_\allowbreak{}AUCTION,\allowbreak{} \allowbreak{}ORDER\_\allowbreak{}MATCHING}\} \\
+    \hline
+    \texttt{award\_\allowbreak{}allocation\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{award\_\allowbreak{}allocation(\allowbreak{}id)}; UNIQUE \\
+    \hline
+    \texttt{auction\_\allowbreak{}allocation\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{auction\_\allowbreak{}allocation(\allowbreak{}id)}; UNIQUE \\
+    \hline
+    \texttt{match\_\allowbreak{}result\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{match\_\allowbreak{}result(\allowbreak{}id)}; UNIQUE \\
+    \hline
+    \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{quantity} & \texttt{numeric(\allowbreak{}18,3)} & CHECK \texttt{(\allowbreak{}quantity \allowbreak{}\textgreater{}0)} \\
+    \hline
+    \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} \\
+    \hline
+    \texttt{agreed\_\allowbreak{}price} & \texttt{numeric(\allowbreak{}18,2)} & CHECK \texttt{(\allowbreak{}agreed\_\allowbreak{}price \allowbreak{}\textgreater{}0)} \\
+    \hline
+    \texttt{price\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} \\
+    \hline
+    \texttt{currency\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} \\
+    \hline
+    \texttt{total\_\allowbreak{}amount} & \texttt{numeric(\allowbreak{}18,2)} & CHECK \texttt{(\allowbreak{}total\_\allowbreak{}amount \allowbreak{}\textgreater{}= \allowbreak{}0)} \\
+    \hline
+    \texttt{quality\_\allowbreak{}terms} & \texttt{text} &  \\
+    \hline
+    \texttt{delivery\_\allowbreak{}terms} & \texttt{text} & NOT NULL \\
+    \hline
+    \texttt{additional\_\allowbreak{}terms} & \texttt{text} &  \\
+    \hline
+    \texttt{buyer\_\allowbreak{}confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{supplier\_\allowbreak{}confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{CONFIRMED}\}; DEFAULT \texttt{\textquotesingle{}CONFIRMED\textquotesingle{}} \\
+    \hline
+    \texttt{confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet}} \label{tab:db-term-sheet} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE \\
+    \hline
+    \texttt{trade\_\allowbreak{}transaction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}transaction(\allowbreak{}id)}; NOT NULL; UNIQUE \\
+    \hline
+    \texttt{current\_\allowbreak{}version} & \texttt{integer} &  \\
+    \hline
+    \texttt{transaction\_\allowbreak{}snapshot} & \texttt{jsonb} &  \\
+    \hline
+    \texttt{additional\_\allowbreak{}terms} & \texttt{jsonb} &  \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT,\allowbreak{} \allowbreak{}PENDING\_\allowbreak{}BUYER\_\allowbreak{}REVIEW,\allowbreak{} \allowbreak{}REVISION\_\allowbreak{}REQUESTED,\allowbreak{} \allowbreak{}CONFIRMED,\allowbreak{} \allowbreak{}CANCELLED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT\textquotesingle{}} \\
+    \hline
+    \texttt{generated\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{submitted\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}} \label{tab:db-term-sheet-version} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{version\_\allowbreak{}no} & \texttt{integer} & NOT NULL \\
+    \hline
+    \texttt{transaction\_\allowbreak{}snapshot} & \texttt{jsonb} &  \\
+    \hline
+    \texttt{additional\_\allowbreak{}terms} & \texttt{jsonb} &  \\
+    \hline
+    \texttt{change\_\allowbreak{}reason} & \texttt{text} &  \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{SUBMITTED,\allowbreak{} \allowbreak{}SUPERSEDED,\allowbreak{} \allowbreak{}CONFIRMED}\}; DEFAULT \texttt{\textquotesingle{}SUBMITTED\textquotesingle{}} \\
+    \hline
+    \texttt{submitted\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)} \\
+    \hline
+    \multicolumn{3}{|p{16.2cm}|}{\raggedright \textbf{Table constraints:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}term\_\allowbreak{}sheet\_\allowbreak{}id,\allowbreak{} \allowbreak{}version\_\allowbreak{}no)}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{term\_\allowbreak{}sheet\_\allowbreak{}review}} \label{tab:db-term-sheet-review} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{reviewed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)} \\
+    \hline
+    \texttt{result} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{CONFIRMED,\allowbreak{} \allowbreak{}REVISION\_\allowbreak{}REQUESTED}\} \\
+    \hline
+    \texttt{comment} & \texttt{text} &  \\
+    \hline
+    \texttt{reviewed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{contract}} \label{tab:db-contract} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE \\
+    \hline
+    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version(\allowbreak{}id)}; NOT NULL; UNIQUE \\
+    \hline
+    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL; UNIQUE \\
+    \hline
+    \texttt{trade\_\allowbreak{}transaction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}transaction(\allowbreak{}id)}; NOT NULL; UNIQUE \\
+    \hline
+    \texttt{type} & \texttt{varchar(\allowbreak{}50)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}SPOT\_\allowbreak{}SUPPLY\_\allowbreak{}CONTRACT\textquotesingle{}} \\
+    \hline
+    \texttt{file\_\allowbreak{}url} & \texttt{varchar(\allowbreak{}1000)} & NOT NULL \\
+    \hline
+    \texttt{effective\_\allowbreak{}date} & \texttt{date} & NOT NULL \\
+    \hline
+    \texttt{expiry\_\allowbreak{}date} & \texttt{date} & NOT NULL \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PENDING\_\allowbreak{}REVIEW,\allowbreak{} \allowbreak{}PENDING\_\allowbreak{}SIGNING,\allowbreak{} \allowbreak{}PARTIALLY\_\allowbreak{}SIGNED,\allowbreak{} \allowbreak{}ACTIVE,\allowbreak{} \allowbreak{}EXPIRED,\allowbreak{} \allowbreak{}TERMINATED,\allowbreak{} \allowbreak{}CANCELLED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\_\allowbreak{}REVIEW\textquotesingle{}} \\
+    \hline
+    \texttt{activated\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{contract\_\allowbreak{}signing}} \label{tab:db-contract-signing} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{contract\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{contract(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{party\_\allowbreak{}role} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{BUYER,\allowbreak{} \allowbreak{}SUPPLIER}\} \\
+    \hline
+    \texttt{signed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} \\
+    \hline
+    \texttt{method} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PLATFORM\_\allowbreak{}CONFIRMATION}\}; DEFAULT \texttt{\textquotesingle{}PLATFORM\_\allowbreak{}CONFIRMATION\textquotesingle{}} \\
+    \hline
+    \texttt{signed\_\allowbreak{}document\_\allowbreak{}url} & \texttt{varchar(\allowbreak{}1000)} &  \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PENDING,\allowbreak{} \allowbreak{}SIGNED,\allowbreak{} \allowbreak{}REJECTED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\textquotesingle{}} \\
+    \hline
+    \texttt{signed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \texttt{confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  \\
+    \hline
+    \multicolumn{3}{|p{16.2cm}|}{\raggedright \textbf{Table constraints:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}contract\_\allowbreak{}id,\allowbreak{} \allowbreak{}party\_\allowbreak{}role)}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{7.97cm}|}
+    \caption{Physical design of table \texttt{contract\_\allowbreak{}amendment}} \label{tab:db-contract-amendment} \\
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Attribute} & \textbf{Data type} & \textbf{Constraint} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE \\
+    \hline
+    \texttt{contract\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{contract(\allowbreak{}id)}; NOT NULL \\
+    \hline
+    \texttt{description} & \texttt{text} & NOT NULL \\
+    \hline
+    \texttt{document\_\allowbreak{}url} & \texttt{varchar(\allowbreak{}1000)} &  \\
+    \hline
+    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{DRAFT,\allowbreak{} \allowbreak{}PENDING\_\allowbreak{}APPROVAL,\allowbreak{} \allowbreak{}APPROVED,\allowbreak{} \allowbreak{}REJECTED,\allowbreak{} \allowbreak{}CANCELLED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\_\allowbreak{}APPROVAL\textquotesingle{}} \\
+    \hline
+    \texttt{approved\_\allowbreak{}at} & \texttt{timestamptz} &  \\
     \hline
 \end{longtable}
 }

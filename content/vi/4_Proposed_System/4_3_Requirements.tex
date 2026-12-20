@@ -1,13 +1,83 @@
 % !TEX root = ../../../main_vi.tex
 % Type: individual
 % Owner: Huỳnh Minh Tiến (2313425)
-% Sources: S1 docs/analysis (FR, NFR of B0--B8), docs/srd/01 (SRD-01), docs/data-specification (M01--M15);
+% Sources: S1 docs/README.md (sections 1--3: objectives, scope, actors) for user and system requirements;
+%          S1 docs/analysis (actors, FR, NFR of B0--B8), docs/srd/01 (SRD-01), docs/data-specification (M01--M15);
 %          S2 docs/admin, ai/README.md.
 % TODO: NFR target values proposed by the writer, not in S1, to be confirmed by the team:
 %       NFR-01, NFR-06, NFR-07, NFR-08, NFR-10, NFR-11, NFR-14, NFR-15, NFR-18, NFR-19, NFR-20.
 %       NFR-02 (lots), NFR-05 (5 minutes is the example given in NFR-B3.3-02).
 \subsection{Yêu cầu}
 \label{sec:requirements}
+
+\subsubsection{Yêu cầu người dùng}
+\label{sec:user-requirements}
+
+Yêu cầu người dùng nêu những điều mỗi vai trò cần đạt được trên Farmora, theo trách nhiệm của vai trò đó trong giao dịch.
+
+\paragraph{Nhà cung cấp}
+\begin{itemize}[beginpenalty=10000]
+    \item Được xác minh danh tính và vùng sản xuất, theo dõi trạng thái hồ sơ, để được chào bán hàng trên nền tảng.
+    \item Lập kế hoạch sản xuất theo mùa vụ và khai báo lô hàng kèm chỉ tiêu chất lượng, bằng chứng và điều kiện giao hàng.
+    \item Biết chính xác lượng hàng còn bán được của từng lô, để không cam kết một lô cho nhiều bên mua vượt quá số lượng.
+    \item Chọn cách bán phù hợp với từng lô: gửi đề xuất cung ứng cho nhu cầu thu mua, tổ chức đấu giá hoặc đặt lệnh bán.
+    \item Bổ sung điều khoản thực hiện và xác nhận hợp đồng mà giá, số lượng đã chốt không bị thay đổi.
+    \item Lập hoặc xác nhận kế hoạch vận chuyển, cập nhật hành trình và báo cáo sự cố.
+    \item Được báo ngay khi đơn vị thu mua ghi nhận đã nhận hàng, công bố kết quả nghiệm thu hoặc báo sai lệch, và phản hồi sai lệch.
+    \item Xác nhận bản đối soát, xác nhận đã nhận tiền và theo dõi số tiền còn lại.
+\end{itemize}
+
+\paragraph{Đơn vị thu mua}
+\begin{itemize}[beginpenalty=10000]
+    \item Được xác minh hồ sơ doanh nghiệp và người đại diện, theo dõi trạng thái hồ sơ, để được tạo cam kết mua.
+    \item Tìm và lọc các lô hàng đang chào bán, và biết mỗi lô truy về vùng sản xuất và nhà cung cấp đã được xác minh.
+    \item Chọn cách mua phù hợp: đăng nhu cầu thu mua rồi so sánh đề xuất cùng điểm xếp hạng tham khảo, trả giá trong phiên đấu giá hoặc đặt lệnh mua.
+    \item Theo dõi giá thị trường, thời gian còn lại của phiên đấu giá và trạng thái lệnh mà không cần tải lại trang.
+    \item Xem xét, yêu cầu chỉnh sửa bảng điều khoản và xác nhận hợp đồng.
+    \item Lập hoặc xác nhận kế hoạch vận chuyển và theo dõi chuyến hàng.
+    \item Ghi nhận khối lượng thực nhận và kết quả nghiệm thu theo tiêu chí trong hợp đồng, kèm bằng chứng.
+    \item Chỉ thanh toán theo khối lượng thực tế được nghiệm thu; khai báo từng đợt thanh toán kèm chứng từ và được nhắc hạn.
+\end{itemize}
+
+\paragraph{Điều phối viên}
+\begin{itemize}[beginpenalty=10000]
+    \item Có danh sách hồ sơ chờ xác minh để xem xét, yêu cầu bổ sung, chấp thuận hoặc từ chối, và chỉ định kiểm tra thực tế khi cần.
+    \item Giám sát các phiên khớp lệnh và xử lý khi phiên gặp sự cố.
+    \item Theo dõi các giao dịch đang thực hiện, xử lý vụ việc và tranh chấp từ hợp đồng đến thanh toán, dựa trên lịch sử thao tác đầy đủ.
+    \item Quản lý danh bạ đơn vị vận tải để các bên tra cứu.
+\end{itemize}
+
+\paragraph{Quản trị viên}
+\begin{itemize}[beginpenalty=10000]
+    \item Quản lý tài khoản nội bộ và phân quyền.
+    \item Quản lý danh mục dùng chung như loại cây trồng, giống, đơn vị đo, tiêu chuẩn và hạng chất lượng, vùng giao hàng, và cấu hình các quy tắc vận hành.
+    \item Quản lý nội dung trang và thông báo chung.
+\end{itemize}
+
+\paragraph{Mọi vai trò}
+\begin{itemize}[beginpenalty=10000]
+    \item Hỏi trợ lý AI về quy trình, chính sách và dữ liệu giao dịch của chính mình, và xem nguồn của câu trả lời.
+    \item Nhận thông báo và nhắc hạn cho các bước cần xử lý, và chọn cách nhận thông báo.
+\end{itemize}
+
+\subsubsection{Yêu cầu hệ thống}
+\label{sec:system-requirements}
+
+Yêu cầu hệ thống là những năng lực Farmora phải bảo đảm trên toàn nền tảng, xuất phát từ năm mục tiêu nghiệp vụ và phạm vi của hệ thống:
+\begin{itemize}
+    \item Chỉ nhà cung cấp và đơn vị thu mua đã được xác minh mới tham gia giao dịch, và mọi lô hàng được công bố đều truy ngược được về kế hoạch sản xuất, vùng sản xuất và nhà cung cấp đã được xác minh.
+    \item Mỗi lô hàng có một bộ đếm số lượng duy nhất, trong đó tổng số lượng bằng phần khả dụng cộng phần đang giữ chỗ và phần đã vào giao dịch. Bộ đếm dùng chung cho cả ba cơ chế giao dịch, nên lô hàng không bị cam kết vượt số lượng.
+    \item Hỗ trợ đồng thời thu mua theo nhu cầu, đấu giá và khớp lệnh theo phiên với một giá khớp thống nhất; kết quả của mỗi cơ chế được chuẩn hóa thành một giao dịch có cùng cấu trúc.
+    \item Tự động sinh bảng điều khoản từ giao dịch và hợp đồng từ bảng điều khoản đã thống nhất, chuẩn hóa tám nhóm điều khoản thương mại; giá và số lượng đã chốt được giữ nguyên qua các bước.
+    \item Lưu kế hoạch vận chuyển, hành trình, sự cố và kết quả nghiệm thu của từng chuyến hàng kèm bằng chứng.
+    \item Tính giá trị đối soát từ khối lượng thực tế được nghiệm thu, đơn giá và các khoản điều chỉnh đã thống nhất, chính xác đến đơn vị đồng, và theo dõi nghĩa vụ thanh toán đến khi hoàn tất.
+    \item Khi dữ liệu thay đổi, chủ động đẩy thay đổi tới những người được phép xem mà không chờ tải lại trang; kết quả khớp lệnh được công bố ngay khi phiên kết thúc.
+    \item Mỗi tài khoản mang một vai trò, mỗi yêu cầu được kiểm tra danh tính và vai trò trước khi xử lý, và người dùng chỉ nhận dữ liệu trong phạm vi được xem: dữ liệu thị trường chung công bố cho mọi người, còn lệnh, giá đặt và giao dịch chỉ đến với các bên liên quan.
+    \item Ghi lại người thực hiện và thời điểm của mọi thao tác thay đổi trạng thái.
+    \item Theo dõi thời hạn của các bước, đánh dấu các khoản quá hạn, gửi thông báo và nhắc hạn.
+    \item Trợ lý AI chỉ trả lời trong phạm vi quyền của vai trò người hỏi, kèm nguồn trích dẫn; thao tác có hệ quả chỉ được thực hiện khi người dùng đồng ý.
+    \item Chỉ điều phối thông tin, quy trình và hồ sơ giao dịch: không mua bán nông sản, không điều xe hay theo dõi xe bằng GPS, không kiểm định tại hiện trường, không giữ hay chuyển tiền. Với các việc này, hệ thống lưu danh bạ, khai báo và bằng chứng do người dùng cung cấp.
+\end{itemize}
 
 \subsubsection{Yêu cầu chức năng}
 \label{sec:functional-requirements}
@@ -275,7 +345,7 @@ Nhóm này giúp các bên trao đổi và không bỏ lỡ các bước cần x
 \label{sec:non-functional-requirements}
 
 \paragraph{Hiệu năng}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-01.} Hệ thống phản hồi 95\% yêu cầu xem và cập nhật dữ liệu, như mở trang danh sách hay lưu biểu mẫu, trong không quá 2 giây khi có 200 người dùng truy cập đồng thời. Mô-đun nghiệp vụ Spring Boot có thể chạy nhiều bản song song, và dữ liệu được đọc thường xuyên được lưu đệm trên Redis.
     \item \textbf{NFR-02.} Việc tra cứu lô hàng và danh bạ đơn vị vận tải với nhiều bộ lọc kết hợp trả kết quả trong không quá 2 giây, nhờ chỉ mục tìm kiếm trên Elasticsearch.
     \item \textbf{NFR-03.} Khi đơn vị thu mua ghi nhận đã nhận hàng, công bố kết quả nghiệm thu hoặc báo sai lệch, thông báo phải đến nhà cung cấp trong không quá 5 giây.
@@ -285,7 +355,7 @@ Nhóm này giúp các bên trao đổi và không bỏ lỡ các bước cần x
 \end{itemize}
 
 \paragraph{Độ tin cậy}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-07.} Hệ thống sẵn sàng ít nhất 99,5\% thời gian mỗi tháng, không tính thời gian bảo trì có kế hoạch, và không bảo trì trong khung giờ diễn ra các phiên khớp lệnh. Redis được triển khai có nút dự phòng để tiếp tục hoạt động khi nút chính gặp sự cố.
     \item \textbf{NFR-08.} Khi xảy ra sự cố, dịch vụ được khôi phục trong không quá 30 phút và lượng dữ liệu bị mất không vượt quá 5 phút gần nhất; cơ sở dữ liệu PostgreSQL được sao lưu ít nhất mỗi ngày một lần.
     \item \textbf{NFR-09.} Mọi mốc thời gian, gồm hạn nhận hồ sơ, giờ đóng phiên đấu giá, giờ chốt sổ lệnh và giờ khớp lệnh, được tính theo đồng hồ máy chủ ở múi giờ Việt Nam (UTC+7). Mọi thao tác đến sau thời điểm đóng, dù chỉ trễ 1 giây, đều bị từ chối hoặc chuyển sang phiên sau.
@@ -293,32 +363,32 @@ Nhóm này giúp các bên trao đổi và không bỏ lỡ các bước cần x
 \end{itemize}
 
 \paragraph{Toàn vẹn dữ liệu}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-11.} Khi có ít nhất 100 yêu cầu giữ chỗ đồng thời trên cùng một lô hàng từ các cơ chế giao dịch khác nhau, tổng số lượng được giữ chỗ không bao giờ vượt số lượng khả dụng của lô.
     \item \textbf{NFR-12.} Không có giá đặt nào được ghi nhận sau khi phiên đấu giá kết thúc. Kết quả của một phiên khớp lệnh được ghi trọn vẹn hoặc không ghi phần nào, và chạy lại phiên với cùng dữ liệu, cùng cấu hình cho kết quả giống hệt lần đầu.
     \item \textbf{NFR-13.} Mọi số tiền được tính và lưu chính xác đến đơn vị đồng, không dùng số thực dấu phẩy động; giá trị đối soát và số tiền còn lại phải trùng khớp với kết quả tính tay trên cùng dữ liệu.
 \end{itemize}
 
 \paragraph{Bảo mật}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-14.} Việc đăng nhập và quản lý tài khoản do Keycloak đảm nhận. Mật khẩu dài ít nhất 8 ký tự và chỉ được lưu ở dạng băm; tài khoản bị khóa tạm thời sau 5 lần đăng nhập sai liên tiếp, và phiên đăng nhập hết hạn sau 30 phút không hoạt động.
     \item \textbf{NFR-15.} Toàn bộ dữ liệu trao đổi giữa trình duyệt và máy chủ được mã hóa khi truyền qua HTTPS.
     \item \textbf{NFR-16.} Mỗi yêu cầu gửi tới mô-đun nghiệp vụ đều được kiểm tra danh tính và vai trò của người gửi trước khi xử lý. Khi kiểm thử theo từng vai trò, 100\% lần truy cập trái quyền vào hồ sơ xác minh, giá đề xuất, giá giới hạn trong lệnh, hợp đồng, bằng chứng và chứng từ thanh toán đều bị từ chối, kể cả khi hỏi qua trợ lý AI.
 \end{itemize}
 
 \paragraph{Khả năng truy vết}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-17.} Mọi thao tác thay đổi trạng thái đều được ghi lại người thực hiện và thời điểm thực hiện. Lịch sử xác minh, lệnh, giá đặt, kết quả khớp, phiên bản bảng điều khoản, nhật ký hành trình và bằng chứng không thể bị sửa hay xóa sau khi đã ghi nhận.
 \end{itemize}
 
 \paragraph{Khả năng sử dụng}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-18.} Các thao tác chính, gồm khai báo hồ sơ, tạo lô hàng, trả giá, đặt lệnh, cập nhật hành trình, nghiệm thu và chụp ảnh bằng chứng, hoàn thành được trên điện thoại có màn hình rộng từ 360 điểm ảnh; giao diện React tự điều chỉnh theo kích thước màn hình.
     \item \textbf{NFR-19.} Một người dùng mới có thể tự tạo một lô hàng hoặc đặt một lệnh trong không quá 5 phút mà không cần hướng dẫn trực tiếp.
 \end{itemize}
 
 \paragraph{Tính tương thích}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-20.} Giao diện hoạt động đúng trên hai phiên bản mới nhất của các trình duyệt Chrome, Edge, Firefox và Safari, trên cả máy tính và điện thoại.
 \end{itemize}
 
@@ -352,7 +422,7 @@ Khi hàng tới nơi, đơn vị thu mua lập biên bản giao nhận (\texttt{
 Sau nghiệm thu, mỗi giao dịch có một bản đối soát (\texttt{SETTLEMENT}) tính số tiền cuối cùng, gồm cả các khoản điều chỉnh do sai lệch (\texttt{SETTLEMENT\_ADJUSTMENT}). Số tiền này được chia thành các đợt thanh toán (\texttt{PAYMENT\_OBLIGATION}); mỗi lần trả tiền được khai báo (\texttt{PAYMENT\_RECORD}) kèm chứng từ (\texttt{PAYMENT\_EVIDENCE}).
 
 \paragraph{Yêu cầu chung về dữ liệu}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{Số lượng luôn khớp:} với mỗi lô hàng, số lượng còn bán, đang giữ chỗ và đã vào giao dịch cộng lại luôn bằng tổng số lượng, và không phần nào âm.
     \item \textbf{Truy xuất được nguồn gốc:} từ một khoản thanh toán có thể lần ngược về giao dịch, lô hàng, vùng sản xuất và nhà cung cấp đã được xác minh.
     \item \textbf{Giữ nguyên lịch sử:} dữ liệu đã tham gia nghiệp vụ không bị xóa mà chỉ chuyển sang trạng thái hủy; các bản ghi xác minh, phiên bản và nhật ký chỉ được thêm mới.

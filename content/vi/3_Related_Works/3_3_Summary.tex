@@ -1,8 +1,57 @@
 % !TEX root = ../../../main_vi.tex
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
-\subsection{Kết chương}
-Việc rà soát các công trình khoa học và hệ thống phần mềm cho thấy các cách tiếp cận hiện nay giải quyết những khía cạnh khác nhau của chuỗi cung ứng nông sản. Các công trình khoa học tập trung vào dữ liệu và hỗ trợ quyết định, công nghệ số và cơ chế đấu giá hai phía; các hệ thống phần mềm cung cấp chức năng về giao dịch nông sản, đấu giá hoặc đặt giá, đăng tải nhu cầu và quan sát chuỗi cung ứng. Khi đối sánh theo mười bốn tiêu chí, nhiều ô không có thông tin trong các nguồn đã rà soát, và các kết luận chỉ áp dụng cho các nguồn đó. Trong phạm vi này, ba nhóm nội dung chưa được mô tả đầy đủ hoặc chưa được tổ chức chung trên một nền tảng: các cơ chế giao dịch (thu mua do bên mua khởi xướng, đấu giá do bên bán tổ chức, khớp lệnh theo phiên); ghép nối, phân bổ nhiều lô và giữ hàng; và dữ liệu cung -- cầu tổng hợp gắn với giao dịch và điều phối.
+\subsection{Tổng hợp khoảng trống nghiên cứu và định hướng giải pháp}
+\label{sec:gap-synthesis-direction}
 
-Farmora được định vị là nền tảng giao dịch và điều phối nhiều bên cho nông sản tươi, không phải một chợ nông sản thông thường. Theo thiết kế đề xuất, Farmora hướng đến việc cung cấp ba cơ chế giao dịch (khớp lệnh theo phiên là kênh chính, thu mua do bên mua khởi xướng và đấu giá do nhà cung cấp tổ chức) dùng chung một bộ đếm số lượng cho mỗi lô hàng. Giao dịch chỉ hình thành sau khi hai bên xác nhận, rồi chuyển sang điều khoản, hợp đồng và theo dõi thực hiện. Farmora không sở hữu hàng hóa, không xử lý thanh toán và điều phối viên không quyết định kết quả giao dịch thông thường. Các chức năng theo dõi, cảnh báo, giải cứu và phân tích do AI hỗ trợ đóng vai trò hỗ trợ quyết định, còn quyết định cuối cùng thuộc về con người. Chương tiếp theo trình bày hệ thống đề xuất theo định vị này.
-% TODO: đối chiếu lại điểm số với S3/S4; B4+ (ghép nối có điểm, FEFO, giải cứu) và tài liệu kiến trúc AI chưa có trong farmora_docs.
+Sau khi phân tích riêng lẻ sáu công trình khoa học và sáu hệ thống hiện có theo mười bốn tiêu chí ở Bảng~\ref{tab:comparison-criteria}, mục này tổng hợp những hạn chế mang tính hệ thống giữa hai nhóm tài liệu và xác định định hướng giải pháp mà Farmora tập trung giải quyết.
+
+\subsubsection{Tổng hợp khoảng trống nghiên cứu}
+
+Các khoảng trống rút ra từ hai nhóm tài liệu thể hiện ở hai cấp độ khác nhau. Ở nhóm công trình nghiên cứu khoa học, hạn chế tập trung vào phương pháp, mô hình và khả năng chuyển hóa thành quy trình nghiệp vụ đầu--cuối: từng công trình thường tách biệt một khía cạnh như phân tích dữ liệu, hậu cần thời gian thực, đấu giá hai phía đa thuộc tính hay tối ưu lựa chọn nhà cung cấp, trong khi bỏ qua bài toán quản lý nguồn cung theo lô, cơ chế giữ chỗ chống cam kết trùng và luồng thực hiện sau giao dịch (các tiêu chí A1--A3, B4 và C1--C3 hầu như không được mô tả trong Bảng~\ref{tab:research-comparison}). Ở nhóm hệ thống và nền tảng hiện có, hạn chế lại nằm ở mức độ tích hợp chức năng và tính liên thông nghiệp vụ: mỗi sàn được thiết kế cho một lát cắt thương mại cụ thể như đăng bán, đặt giá, đồng hồ đấu giá hoặc quan sát chuỗi cung ứng, nhưng thiếu sự phối hợp giữa nhiều cơ chế giao dịch trên cùng một tồn kho lô hàng và thiếu hồ sơ hậu giao dịch khép kín.
+
+Khi đặt hai cấp độ hạn chế cạnh nhau, có thể quy tụ các khoảng trống riêng lẻ thành bốn chủ đề giao nhau, được đối chiếu trong Bảng~\ref{tab:gap-synthesis}.
+
+{
+\renewcommand{\arraystretch}{1.25}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{5.8cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+        \hline
+        \textbf{Chủ đề khoảng trống} & \textbf{Hạn chế ở công trình khoa học} & \textbf{Hạn chế ở hệ thống hiện có} \\
+        \hline
+    \endfirsthead
+        \hline
+        \textbf{Chủ đề khoảng trống} & \textbf{Hạn chế ở công trình khoa học} & \textbf{Hạn chế ở hệ thống hiện có} \\
+        \hline
+    \endhead
+    \caption{Tổng hợp khoảng trống giữa hai nhóm tài liệu theo các chủ đề chung}
+    \label{tab:gap-synthesis}
+    \endlastfoot
+        Cơ chế giao dịch và hình thành giá (A1--A3) & Đấu giá hai phía được xét ở mức mô hình khớp một lần; chưa mô tả khớp lệnh theo phiên định kỳ, thu mua theo nhu cầu hay đấu giá do bên bán chọn người thắng & Thường chỉ hỗ trợ một kênh giao dịch đơn lẻ (đấu giá hoặc rao bán -- đặt giá), thiếu sự chuyển đổi linh hoạt giữa nhiều hình thái mua bán B2B \\
+        \hline
+        Quản lý theo lô, phân bổ đa nguồn và giữ hàng (B2--B4, C1) & Mô hình chọn nhà cung cấp và ghép đa thuộc tính giả định dữ liệu đầu vào đã chuẩn hóa, chưa gắn với trạng thái từng lô hàng và cơ chế giữ chỗ chống cam kết trùng & Chưa mô tả việc phân bổ một đơn hàng từ nhiều lô hoặc duy trì một bộ đếm tồn kho dùng chung cho nhiều cơ chế giao dịch cùng lúc \\
+        \hline
+        Liên thông thực hiện sau khi chốt giao dịch (C2--C3) & Tách rời khâu khớp giá với các bước lập hợp đồng, vận chuyển, nghiệm thu, xử lý sai lệch và đối soát & Phần lớn dừng vai trò sau khi chốt giá (hoặc chỉ thu tiền hộ -- giải ngân), thiếu hồ sơ dùng chung xuyên suốt từ hợp đồng đến đối soát \\
+        \hline
+        Gắn kết dữ liệu cung -- cầu với hỗ trợ quyết định (D1--D4) & Nhấn mạnh dữ liệu thời gian thực và phân tích hỗ trợ quyết định nhưng thiếu hạ tầng giao dịch vận hành thực tế để tạo dữ liệu & Có dữ liệu giao dịch hoặc theo dõi chuyến hàng nhưng chưa tổng hợp thành bức tranh cung -- cầu chung hay tích hợp trợ lý hỗ trợ người dùng theo vai trò \\
+        \hline
+\end{longtable}
+}
+}
+
+Nhìn tổng thể, giao điểm của bốn chủ đề trên phản ánh một khoảng trống nghiên cứu mang tính hệ thống trong phạm vi các nguồn đã khảo sát: thiếu một cách tiếp cận tích hợp cho nền tảng nông sản B2B có khả năng nối liền nguồn cung chuẩn hóa theo lô gắn với vùng trồng, đa dạng cơ chế hình thành giá dùng chung tồn kho chống cam kết trùng, và chuỗi điều phối thực hiện sau chốt đơn trên cùng một nguồn dữ liệu thời gian thực.
+
+\subsubsection{Định hướng giải pháp đề xuất}
+
+Thay vì tìm cách giải quyết toàn bộ mọi khoảng trống nêu trên trong một đồ án duy nhất, Farmora lựa chọn giải quyết trực tiếp những khoảng trống gắn chặt với mục tiêu và phạm vi của đề tài, đồng thời xác định rõ giới hạn triển khai của giai đoạn hiện tại.
+
+\textbf{Các khoảng trống được giải quyết trực tiếp.} Đề tài tập trung vào ba trọng tâm:
+\begin{itemize}
+    \item \textbf{Tổ chức ba cơ chế giao dịch trên một bộ đếm lô hàng dùng chung (A1--A3, B4, C1):} chuẩn hóa nguồn cung từ vùng sản xuất đã xác minh đến kế hoạch mùa vụ và từng lô hàng cung ứng; vận hành đồng thời khớp lệnh nông sản theo phiên, thu mua do đơn vị thu mua khởi xướng và đấu giá tăng dần do nhà cung cấp tổ chức trên cùng một bộ đếm số lượng nguyên tử (khả dụng, đang giữ chỗ, đang trong giao dịch) nhằm ngăn cam kết trùng lặp.
+    \item \textbf{Khép kín vòng đời thực hiện sau chốt giao dịch (C2--C3):} tự động chuyển kết quả giao dịch đã được hai bên xác nhận sang bảng điều khoản giao dịch và hợp đồng điện tử, kế tiếp là kế hoạch vận chuyển, theo dõi hành trình -- sự cố, giao nhận -- nghiệm thu kế thừa tiêu chí hợp đồng, thương lượng sai lệch và đối soát thanh toán trên cùng một hồ sơ truy vết.
+    \item \textbf{Cập nhật trạng thái thời gian thực và hỗ trợ người dùng bằng AI (D2 và một phần D4):} thiết kế luồng đẩy sự kiện thời gian thực cho giá khớp, phiên đấu giá, trạng thái lệnh -- giao dịch -- chuyến hàng, đồng thời xây dựng trợ lý AI hội thoại phân quyền theo vai trò giúp tra cứu quy chế vận hành có trích nguồn và thao tác giao diện có xác nhận của con người.
+\end{itemize}
+
+\textbf{Phạm vi giải quyết và những phần không đặt mục tiêu giải quyết trực tiếp.} Farmora giữ vai trò nền tảng điều phối thông tin và quy trình, không tham gia sở hữu nông sản, không điều phối xe hay kiểm định hiện trường và không xử lý dòng tiền hay giữ tiền ký quỹ như một số sàn thương mại. Bên cạnh đó, đối với khoảng trống về tối ưu hóa toán học phân bổ đa nguồn tự động hoàn toàn (B2--B3) và mô hình học máy dự báo cung -- cầu hoặc cảnh báo hư hỏng (D1, D3, D4 nâng cao), đề tài chỉ dừng ở mức chấm điểm đa tiêu chí mang tính tham khảo cho đề xuất thu mua, khảo sát quy tắc đánh giá rủi ro có thể giải thích và xây dựng nền dữ liệu giao dịch chuẩn hóa làm tiền đề, chưa huấn luyện hay triển khai mô hình học máy dự báo trong phạm vi Đồ án chuyên ngành.
+
+\textbf{Điểm khác biệt so với các công trình và hệ thống hiện có.} So với các nghiên cứu khoa học tách rời từng bài toán mô hình hóa, Farmora đặt các cơ chế giao dịch và quản lý lô hàng vào một kiến trúc phần mềm B2B đầu--cuối có mô hình dữ liệu, phân quyền và quy trình nghiệp vụ liên thông. So với các sàn giao dịch nông sản hiện có vốn thường tập trung vào một kênh khớp giá đơn lẻ hoặc can thiệp vào dòng tiền, Farmora kết hợp ba cơ chế giao dịch không xung đột tồn kho trên cùng một lô hàng, bảo toàn quyền lựa chọn đối tác của hai bên, kéo dài hồ sơ số đến tận khâu nghiệm thu -- đối soát và tích hợp trợ lý AI bám quy chế theo nguyên tắc con người giữ quyền quyết định cuối cùng. Chương~\ref{sec:proposed-system} tiếp theo trình bày chi tiết ngữ cảnh nghiệp vụ, mô tả hệ thống và đặc tả yêu cầu của Farmora theo định hướng này.

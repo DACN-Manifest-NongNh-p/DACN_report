@@ -2,7 +2,7 @@
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Phạm vi của đề tài}
-Phạm vi của đề tài được xác định trên bốn khía cạnh: chức năng nghiệp vụ của nền tảng, dữ liệu được quản lý, ứng dụng trí tuệ nhân tạo và những hoạt động nằm ngoài ranh giới hệ thống. Các Mục~\ref{sec:functional-scope} đến~\ref{sec:out-of-scope} trình bày phạm vi thiết kế tổng thể mà Farmora hướng tới, đồng thời phân định rõ phần đã hiện thực vận hành trong giai đoạn đồ án chuyên ngành và phần tiếp tục hoàn thiện ở giai đoạn sau.
+Phạm vi của đề tài được xác định trên bốn khía cạnh: chức năng nghiệp vụ của nền tảng, dữ liệu được quản lý, ứng dụng trí tuệ nhân tạo và những hoạt động nằm ngoài ranh giới hệ thống. Các Mục~\ref{sec:functional-scope} đến~\ref{sec:ai-scope} trình bày phạm vi thiết kế tổng thể mà Farmora hướng tới, đồng thời phân định rõ phần đã hiện thực vận hành trong giai đoạn đồ án chuyên ngành và phần tiếp tục hoàn thiện ở giai đoạn sau.
 
 \subsubsection{Phạm vi chức năng}
 \label{sec:functional-scope}
@@ -32,6 +32,7 @@ Dữ liệu được quản lý trong Farmora bao phủ xuyên suốt vòng đ�
 Các nhóm dữ liệu trên liên kết chặt chẽ theo dòng chảy nghiệp vụ, bảo đảm mọi bước hậu giao dịch đều truy ngược được về giao dịch, lô hàng và vùng sản xuất ban đầu.
 
 \subsubsection{Phạm vi trí tuệ nhân tạo}
+\label{sec:ai-scope}
 Đề tài khảo sát, thiết kế và ứng dụng AI, ML và LLM theo ba hướng bổ trợ nhau. Trong ba hướng này, hướng thứ hai (trợ lý AI hội thoại) đã được hiện thực thành dịch vụ vận hành thực tế và đánh giá thực nghiệm; hai hướng còn lại dừng ở mức khảo sát và thiết kế định hướng.
 
 \textbf{Thứ nhất, AI hỗ trợ phân tích và điều phối chuỗi cung ứng nông sản.} Các kỹ thuật AI, ML và hệ quy tắc có thể giải thích được khảo sát nhằm khai thác dữ liệu cung -- cầu, hỗ trợ nhận diện sớm nguy cơ mất cân đối, ước lượng rủi ro hư hỏng theo thời gian bảo quản còn lại và xếp hạng phương án ghép nối -- phân bổ nhiều lô hàng. Hướng này hiện ở mức khảo sát kiến thức nền và thiết kế quy tắc; mã nguồn hiện tại chưa huấn luyện hay triển khai mô hình ML cho các tác vụ dự báo nêu trên.

@@ -1,5 +1,153 @@
 % !TEX root = ../../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora-frontend (feat/confirmation) ruleFe.md §1-3 and src/styles/tokens.css (font: Inter, as ruleFe.md
+%          states, decided by the writer on 2026-12-20; index.html currently loads Be Vietnam Pro);
+%          screenshots of image/chapter8/ (taken from the running system).
+
 \subsubsection{Thiết kế UI/UX}
-% TODO
+\label{sec:ui-ux-design}
+
+Giao diện của Farmora phục vụ hai nhóm người dùng có cách làm việc khác nhau: nông hộ và hợp tác xã thao tác chủ yếu trên điện thoại, còn doanh nghiệp thu mua và điều phối viên làm việc trên máy tính với nhiều dữ liệu. Mọi màn hình theo cùng một bộ quy ước giao diện; màu, chữ, khoảng cách và bo góc được khai báo một lần thành các design token và chỉ được dùng qua token đó.
+
+\paragraph{Nguyên tắc thiết kế.}
+\begin{itemize}[beginpenalty=10000]
+    \item Mỗi màn hình có một việc chính và đúng một nút chính.
+    \item Mỗi trường thông tin có một nhãn riêng; cùng loại thông tin luôn hiện cùng cách, cùng màu, cùng vị trí trên mọi trang.
+    \item Dùng nhãn, nhóm, biểu tượng và màu trạng thái thay cho đoạn giải thích dài.
+    \item Mọi thao tác có phản hồi trong 100~ms: trạng thái nhấn, khung chờ khi tải, thông báo khi xong, lỗi hiện ngay tại trường nhập sai.
+    \item Thiết kế cho điện thoại trước, với bề rộng 390~px, rồi mở rộng lên màn hình lớn.
+    \item Quy tắc nghiệp vụ, trạng thái và quyền sửa lấy từ máy chủ, không tự tính ở trình duyệt.
+\end{itemize}
+
+\paragraph{Màu sắc.} Bảng~\ref{tab:ui-colors} nêu bảng màu của giao diện sáng; mỗi màu có giá trị tương ứng cho giao diện tối. Mỗi trạng thái có cặp màu chữ và màu nền, và luôn đi kèm chữ cùng chấm màu để không chỉ dựa vào màu; màu đỏ chỉ dùng cho lỗi và thao tác không hoàn tác.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{7.9cm}|}
+    \caption{Bảng màu của giao diện} \label{tab:ui-colors} \\
+    \hline
+    \textbf{Nhóm màu} & \textbf{Giá trị} & \textbf{Dùng cho} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Nhóm màu} & \textbf{Giá trị} & \textbf{Dùng cho} \\
+    \hline
+    \endhead
+    Nền ứng dụng & \texttt{\#f6f7f4} & Nền chung của mọi trang \\
+    \hline
+    Bề mặt & \texttt{\#ffffff} & Thẻ, thanh trên cùng, thanh bên, bảng \\
+    \hline
+    Chữ chính, chữ phụ & \texttt{\#17231b}, \texttt{\#5f6b62} & Nội dung; nhãn và chữ phụ \\
+    \hline
+    Thương hiệu & \texttt{\#3d7a4e} (nhấn: \texttt{\#2f6340}) & Nút chính, liên kết, thanh tiến độ; chiếm không quá 10\% diện tích màn hình \\
+    \hline
+    Điểm nhấn & \texttt{\#e8a33d} & Phần tử hiếm cần chú ý, như huy hiệu ``mới \\
+    \hline
+    Thành công & \texttt{\#1f7a43} / \texttt{\#e7f5ec} & Đã xác minh, đã xác nhận, hoàn tất \\
+    \hline
+    Thông tin & \texttt{\#1e5fa8} / \texttt{\#e8f1fb} & Đang chào bán, đang chờ xét, đang xử lý \\
+    \hline
+    Cần chú ý & \texttt{\#9a5b00} / \texttt{\#fff4e0} & Cần bổ sung, sắp hết hạn \\
+    \hline
+    Lỗi & \texttt{\#b42318} / \texttt{\#fdecea} & Bị từ chối, lỗi, thao tác hủy hoặc xóa \\
+    \hline
+    Kết thúc & \texttt{\#5f6b62} / \texttt{\#eef0ec} & Đã hủy, hết hạn, đã đóng \\
+    \hline
+\end{longtable}
+}
+
+\paragraph{Chữ.} Font chữ là Inter, có đủ dấu tiếng Việt, dự phòng bằng font của hệ điều hành; chữ số dùng độ rộng đều để các cột số thẳng hàng. Bảng~\ref{tab:ui-type} nêu thang cỡ chữ; một thẻ dùng tối đa ba cỡ chữ.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
+    \caption{Thang cỡ chữ của giao diện} \label{tab:ui-type} \\
+    \hline
+    \textbf{Dùng cho} & \textbf{Cỡ / dòng (px)} & \textbf{Độ đậm} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Dùng cho} & \textbf{Cỡ / dòng (px)} & \textbf{Độ đậm} \\
+    \hline
+    \endhead
+    Tiêu đề trang & 30 / 38 & 700 \\
+    \hline
+    Tiêu đề thẻ, hộp thoại & 20 / 28 & 650 \\
+    \hline
+    Tiêu đề nhóm & 16 / 24 & 600 \\
+    \hline
+    Nội dung, ô nhập, bảng & 14 / 22 & 400 \\
+    \hline
+    Nhãn trường, tiêu đề cột & 13 / 18 & 500 \\
+    \hline
+    Thời gian, mã phụ & 12 / 16 & 500 \\
+    \hline
+    Số nổi bật (giá, số lượng) & 24 / 30 & 700 \\
+    \hline
+\end{longtable}
+}
+
+\paragraph{Khoảng cách và bố cục.}
+\begin{itemize}[beginpenalty=10000]
+    \item Khoảng cách theo bội số của 4~px, từ 4 đến 40~px; bo góc 6~px cho nhãn, 10~px cho nút và ô nhập, 14~px cho thẻ, 20~px cho hộp thoại.
+    \item Khung làm việc gồm thanh trên cùng cao 64~px, thanh bên rộng 240~px và vùng nội dung rộng tối đa 1280~px.
+    \item Dưới 960~px, thanh bên thành thanh thẻ ngang; dưới 640~px, các nhóm chức năng chuyển xuống thanh điều hướng ở đáy màn hình và nút chính của trang trở thành nút nổi cao 48~px.
+    \item Chuyển động ngắn, từ 120 đến 280~ms; khi người dùng chọn giảm chuyển động, các chuyển động trượt được tắt.
+\end{itemize}
+
+\paragraph{Màn hình chính.} Hình~\ref{fig:demo-supply}, Hình~\ref{fig:demo-matching} và Hình~\ref{fig:demo-contract} là giao diện của ba phần trung tâm của hệ thống: nguồn cung, khớp lệnh theo phiên, và bảng điều khoản cùng hợp đồng. Giao diện khớp lệnh, bảng điều khoản và hợp đồng hiện chạy trên dữ liệu mẫu.
+
+\begin{itemize}[beginpenalty=10000]
+    \item Hình~\ref{fig:demo-supply}: nhà cung cấp lập kế hoạch sản xuất trên vùng đã xác minh, tạo lô hàng từ kế hoạch và công bố lô; trang chi tiết lô cho thấy số lượng khả dụng, đang giữ chỗ và đang giao dịch.
+    \item Hình~\ref{fig:demo-matching}: đơn vị thu mua đặt lệnh mua, theo dõi phiên khớp kế tiếp và bảng giá thị trường gồm giá khớp và khối lượng khớp của từng mặt hàng.
+    \item Hình~\ref{fig:demo-contract}: sau khi giao dịch được xác nhận, hai bên hoàn thiện bảng điều khoản, trong đó giá và số lượng đã chốt được giữ nguyên, rồi xác nhận hợp đồng.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-plan.jpg}
+        \caption{Kế hoạch sản xuất}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-lot.jpg}
+        \caption{Chi tiết lô hàng}
+    \end{subfigure}
+    \caption{Kế hoạch sản xuất và lô hàng}
+    \label{fig:demo-supply}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.jpg}
+        \caption{Lệnh mua và phiên khớp kế tiếp}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-price-board.jpg}
+        \caption{Bảng giá thị trường}
+    \end{subfigure}
+    \caption{Khớp lệnh theo phiên}
+    \label{fig:demo-matching}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.jpg}
+        \caption{Bảng điều khoản}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-contract.jpg}
+        \caption{Hợp đồng}
+    \end{subfigure}
+    \caption{Bảng điều khoản và hợp đồng}
+    \label{fig:demo-contract}
+\end{figure}
+
+Giao diện của các chức năng còn lại được trình bày tại Phụ lục~\ref{app:ui-screens}.

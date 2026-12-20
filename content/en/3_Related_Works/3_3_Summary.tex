@@ -1,8 +1,57 @@
 % !TEX root = ../../../main_en.tex
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
-\subsection{Chapter summary}
-The review of scientific works and software systems shows that current approaches address different aspects of the agricultural supply chain. The scientific works focus on data and decision support, digital technologies and double-auction mechanisms; the software systems provide functions for agricultural trading, auctions or bidding, demand posting and supply-chain visibility. When compared on fourteen criteria, many cells have no information in the reviewed sources, and the conclusions apply only to those sources. Within that scope, three areas are not fully described or not organized together on one platform: the trading mechanisms (buyer-led procurement, supplier-led auction, session-based order matching); matching, multi-lot allocation and reservation; and aggregated supply--demand data tied to trading and coordination.
+\subsection{Research gap synthesis and proposed solution direction}
+\label{sec:gap-synthesis-direction}
 
-Based on these gaps, Farmora is positioned as a multi-party trading and coordination platform for fresh agricultural products rather than a conventional marketplace. By the proposed design, Farmora aims to provide three trading mechanisms (session-based order matching as the main channel, buyer-led procurement and supplier-led auction) sharing one quantity counter per lot. A transaction is created only after both sides confirm, then moves on to terms, contract and fulfillment tracking. Farmora does not own goods, does not process payments, and the coordinator does not decide the outcome of normal transactions. Monitoring, alerting, rescue and AI-supported analysis serve as decision support, while final decisions remain with humans. The next chapter presents the proposed system following this positioning.
-% TODO: re-check the scores against S3/S4; B4+ (scored matching, FEFO, rescue) and the AI architecture documents are not in farmora_docs.
+After examining six scientific studies and six existing systems individually against the fourteen criteria in Table~\ref{tab:comparison-criteria}, this section synthesizes the systemic limitations across both groups of sources and defines the solution direction that Farmora focuses on addressing.
+
+\subsubsection{Research gap synthesis}
+
+The gaps emerging from the two groups of literature operate at two distinct levels. Among scientific research works, limitations center on methodology, modeling scope and transferability into end-to-end business workflows: individual studies typically isolate one slice---such as data analytics, real-time logistics, multi-attribute double auctions or supplier-selection optimization---while omitting lot-level supply tracking, double-commitment prevention and post-deal fulfillment workflows (criteria A1--A3, B4 and C1--C3 are largely absent in Table~\ref{tab:research-comparison}). Among existing systems and platforms, limitations center instead on functional integration and workflow continuity: each platform is tailored to a specific commercial slice such as listing, bidding, auction clocks or shipment visibility, yet lacks multi-mechanism trading over a shared lot inventory counter and closed-loop post-deal records.
+
+Placing both levels side by side consolidates the individual limitations into four cross-cutting themes, summarized in Table~\ref{tab:gap-synthesis}.
+
+{
+\renewcommand{\arraystretch}{1.25}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{5.8cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+        \hline
+        \textbf{Gap theme} & \textbf{Limitations in research works} & \textbf{Limitations in existing systems} \\
+        \hline
+    \endfirsthead
+        \hline
+        \textbf{Gap theme} & \textbf{Limitations in research works} & \textbf{Limitations in existing systems} \\
+        \hline
+    \endhead
+    \caption{Synthesis of gaps across both source levels by common themes}
+    \label{tab:gap-synthesis}
+    \endlastfoot
+        Trading mechanisms and price formation (A1--A3) & Double auctions are modeled as one-shot clearing; periodic session matching, buyer-led procurement and seller-chosen auctions are not addressed & Typically support a single trading channel (auction or listing/bidding), lacking flexibility across diverse B2B agricultural trade forms \\
+        \hline
+        Lot-level management, multi-source allocation and reservation (B2--B4, C1) & Supplier-selection and multi-attribute matching models assume standardized inputs without lot-state tracking or concurrency-safe stock reservation & Do not describe allocating one demand across multiple lots or maintaining a single lot inventory counter shared across multiple trading mechanisms \\
+        \hline
+        Post-deal execution continuity (C2--C3) & Decouple price matching from contract formation, transport coordination, acceptance, discrepancy handling and settlement & Mostly end platform involvement once a price is agreed (or handle isolated escrow/payout), lacking a shared record from contract to settlement \\
+        \hline
+        Linking supply--demand data with decision support (D1--D4) & Emphasize real-time data and analytical decision support without an operational trading infrastructure to generate live data & Capture trade or shipment data without aggregating market-wide supply--demand visibility or integrating role-aware user assistance \\
+        \hline
+\end{longtable}
+}
+}
+
+Taken together, the intersection of these four themes points to an overarching systemic gap within the reviewed literature: the absence of an integrated B2B agricultural platform architecture that connects verified lot-level supply traceable to growing areas, multiple price-formation mechanisms sharing a concurrency-safe lot inventory counter, and closed-loop post-deal execution on a single real-time data source.
+
+\subsubsection{Proposed solution direction}
+
+Rather than attempting to resolve every gap identified above within a single project, Farmora targets the gaps directly aligned with its objectives and scope while stating clear boundaries for the current phase.
+
+\textbf{Gaps directly addressed.} The proposed solution focuses on three core directions:
+\begin{itemize}
+    \item \textbf{Three trading mechanisms over one shared lot counter (A1--A3, B4, C1):} standardizing supply from verified production areas to seasonal plans and individual supply lots, while operating session-based agricultural order matching, buyer-led procurement and supplier-led ascending auctions over a single atomic quantity counter (available, reserved, in transaction) to prevent double commitment.
+    \item \textbf{Closed-loop post-deal execution (C2--C3):} carrying every two-sided confirmed transaction directly into a structured Term Sheet and electronic contract, followed by transportation planning, journey and incident tracking, acceptance against inherited contract criteria, discrepancy negotiation and settlement tracking on one shared audit trail.
+    \item \textbf{Real-time status updates and AI-assisted user support (D2 and partial D4):} designing an event-driven real-time pipeline for clearing prices, auction activity and order, transaction and shipment states, alongside implementing a role-filtered conversational AI assistant that cites operating regulations and performs guided interface actions subject to user confirmation.
+\end{itemize}
+
+\textbf{Scope boundaries and gaps not directly addressed in this phase.} Farmora remains a neutral information and workflow coordination platform: it does not own produce, dispatch vehicles, perform on-site quality inspection or process payments and escrow as some commercial marketplaces do. Likewise, for fully automated mathematical multi-source allocation optimization (B2--B3) and predictive machine-learning models for supply--demand forecasting or spoilage warning (D1, D3 and advanced D4), this project limits its scope to advisory multi-criteria proposal scoring, surveying explainable spoilage-risk rules and establishing a clean transactional data foundation, without training or deploying predictive machine-learning models in the Specialized Project phase.
+
+\textbf{Key differentiators relative to prior works and systems.} Compared with isolated academic models, Farmora integrates trading mechanisms and lot-level control into an end-to-end B2B software architecture with unified data models, role-based access control and operational workflows. Compared with existing agricultural marketplaces that focus on a single trading channel or act as financial intermediaries, Farmora combines three non-conflicting trading mechanisms over one lot inventory counter, preserves counterparty choice, extends digital traceability through acceptance and settlement, and embeds a regulation-grounded AI assistant under human-in-the-loop control. Chapter~\ref{sec:proposed-system} next details the business context, system description and requirements of Farmora following this direction.

@@ -8,83 +8,11 @@
 
 \subsubsection{Directory structure}
 
-The \texttt{farmora-backend} repository has the following structure, shortened:
-
-\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
-farmora-backend/
-|-- src/main/java/com/agrisupply/platform/
-|   |-- AgriSupplyApplication.java  # starts the application
-|   |-- config/              # security, roles, scheduled jobs
-|   |-- controller/          # REST API by role area
-|   |-- service/             # business rules and flows
-|   |-- repository/          # database reads and writes
-|   |-- domain/, dto/        # data types, API input and output
-|   `-- exception/           # errors as Problem Details
-|-- src/main/resources/
-|   |-- application.yml      # configuration
-|   `-- db/                  # schema and sample data scripts
-|-- src/test/                # tests
-|-- keycloak/                # realm, theme, extension
-|-- docs/                    # setup, authentication, admin guides
-|-- compose.yml              # Keycloak and PostgreSQL
-|-- Dockerfile               # Docker image of the API
-|-- pom.xml                  # libraries and build
-|-- .env.example             # sample environment variables
-`-- .github/workflows/       # automatic checks
-\end{minted}
-
-The role of each part:
-\begin{itemize}\raggedright
-    \item \texttt{config/}: \texttt{SecurityConfig} declares the path areas by role (\texttt{/api/public} open to everyone; \texttt{/api/supplier}, \texttt{/api/buyer}, \texttt{/api/coordinator} and \texttt{/api/admin} only for their role; every other path needs an access token); \texttt{KeycloakRoleConverter} reads the roles from the access token; \texttt{SchedulingConfig} turns on scheduled jobs, such as the job that takes expired lots off sale.
-    \item \texttt{controller/}: each class serves one group of endpoints, for example \texttt{SupplierVerificationController}, \texttt{CoordinatorVerificationController}, \texttt{SupplierPlanController}, \texttt{SupplierLotController}, \texttt{MarketController}, \texttt{AdminSiteController} and \texttt{AssistantController}.
-    \item \texttt{service/}: business rules sit in classes of their own so that they can be tested alone (\texttt{VerificationRules}, \texttt{PlanRules}, \texttt{LotRules}); the other classes handle each flow (\texttt{SupplierVerificationService}, \texttt{ProductionPlanService}, \texttt{SupplyLotService}, and \texttt{LotQuantityService}, which keeps a lot's quantity counters) and connect to other services (\texttt{KeycloakUserDirectory} reads accounts from Keycloak, \texttt{AddressSearchService} calls Goong, \texttt{AssistantService} forwards questions to the AI Service, \texttt{DocumentStorage} stores uploaded files).
-    \item \texttt{repository/}: the SQL queries, written with \texttt{NamedParameterJdbcTemplate} and partly with Spring Data JPA; for example, \texttt{MarketRepository} searches lots with several filters and paging.
-    \item \texttt{domain/} and \texttt{dto/}: \texttt{domain/} holds the business data types and the list of operating parameters (\texttt{PlatformRule}); \texttt{dto/} groups the API's input and output by functional group (\texttt{VerificationDtos}, \texttt{SupplyDtos}\ldots).
-    \item \texttt{exception/}: \texttt{ApiExceptionHandler} returns errors as Problem Details: invalid data gives 422 with the list of faulty fields, a data conflict gives 409.
-    \item \texttt{src/main/resources/}: \texttt{application.yml} takes every configuration value from environment variables; \texttt{db/} holds the scripts that create the schema and the sample data.
-    \item \texttt{src/test/}: security tests of the controllers and service tests, which run without a database, Keycloak or the AI Service.
-    \item \texttt{keycloak/}: \texttt{Dockerfile} builds Farmora's own Keycloak image; \texttt{realms/} holds the \texttt{agri-platform} realm with the \texttt{farmora-web} and \texttt{farmora-api} clients and the roles; \texttt{themes/} is Farmora's sign-in theme; \texttt{extensions/role-assigner} grants the supplier or buyer role from the account type chosen at sign-up; \texttt{user-profile.json} adds the phone number and account type fields to the sign-up form; \texttt{seed/} holds the test accounts.
-    \item \texttt{docs/}: guides for setup (\texttt{setup}), authentication and access tokens (\texttt{auth}) and the admin area (\texttt{admin}).
-    \item Files at the root: \texttt{compose.yml} runs the two PostgreSQL databases and Keycloak; \texttt{Dockerfile} builds the API with Maven and runs it on Java 21; \texttt{pom.xml} declares the libraries; \texttt{.env.example} is the sample of environment variables; \texttt{.github/workflows/} runs the tests and a test build of the two Docker images on GitHub Actions on every push.
-\end{itemize}
+The Business Service is organized in layers: \texttt{config/} declares the path areas by role, \texttt{controller/} serves each API group, \texttt{service/} holds the business rules, \texttt{repository/} holds the SQL queries and \texttt{exception/} returns errors as Problem Details; \texttt{src/main/resources/} holds the configuration and the database scripts, and \texttt{keycloak/} holds the realm and the sign-in theme. The directory tree and the role of each part are given in Appendix~\ref{app:implementation-details}.
 
 \subsubsection{Configuration and setup}
 
-The back-end needs Docker Desktop, JDK 21 and Maven 3.9 or later. The configuration lives in \texttt{.env}, copied from \texttt{.env.example}; both Docker Compose and the API read this file, and real environment variables take precedence over its values. Table~\ref{tab:backend-env} lists the main variables.
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
-    \caption{Main environment variables of the back-end} \label{tab:backend-env} \\
-    \hline
-    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
-    \hline
-    \endhead
-    \texttt{APP\_DB\_URL}, \texttt{APP\_DB\_USER}, \texttt{APP\_DB\_PASSWORD} & Connection to the application database & \texttt{jdbc:postgresql://\allowbreak localhost:5433/farmora} \\
-    \hline
-    \texttt{KEYCLOAK\_ISSUER\_URI} & Keycloak realm address, as the browser sees it & \texttt{http://localhost:8081/\allowbreak realms/agri-platform} \\
-    \hline
-    \texttt{KEYCLOAK\_SYNC\_CLIENT\_ID}, \texttt{KEYCLOAK\_SYNC\_CLIENT\_SECRET} & Service account used to sync users from Keycloak & \texttt{farmora-api} \\
-    \hline
-    \texttt{FRONTEND\_URL}, \texttt{APP\_CORS\_ALLOWED\_ORIGIN} & Web application address that Keycloak and the API allow & \texttt{http://localhost:5173} \\
-    \hline
-    \texttt{AI\_SERVICE\_URL} & AI Service address & \texttt{http://localhost:8000} \\
-    \hline
-    \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & Maximum messages per minute one user may send to the assistant & 10 \\
-    \hline
-    \texttt{APP\_STORAGE\_DIR} & Folder for uploaded documents and evidence & \texttt{./data/uploads} \\
-    \hline
-    \texttt{GOONG\_API\_KEY} & Key of the address suggestion service; when empty, users type the address & (empty) \\
-    \hline
-    \texttt{SERVER\_PORT} & Port of the API & 8082 \\
-    \hline
-\end{longtable}
-}
-
-When the three \texttt{APP\_DB\_*} variables are left empty, the API uses the local \texttt{app-db} container; to use the shared database on Neon, fill them in with the address Neon gives. The back-end is started in three steps, run at the root of the repository:
+The back-end needs Docker Desktop, JDK 21 and Maven 3.9 or later. The configuration is in \texttt{.env}, copied from \texttt{.env.example} and read by both Docker Compose and the API: the database connection, the Keycloak address, the web application address and the AI Service address. The back-end is started in three steps, at the root of the repository:
 
 \begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
 # 1. Create the configuration file
@@ -95,10 +23,4 @@ docker compose up -d --build
 mvn spring-boot:run
 \end{minted}
 
-On the first start, Keycloak imports the \texttt{agri-platform} realm, and the Keycloak admin console opens at \url{http://localhost:8081/admin}. The API runs on port 8082 and is checked with the command below; the expected result is \texttt{\{"status":"UP"\}}.
-
-\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
-Invoke-RestMethod http://localhost:8082/api/health
-\end{minted}
-
-\texttt{mvn -q test} runs all the tests. \texttt{docker compose down} stops the services but keeps the data; adding \texttt{-v} also deletes the data of Keycloak and of the application database. For a deployment, the API is packaged as the \texttt{farmora-api} image from \texttt{Dockerfile} and Keycloak as the \texttt{farmora-keycloak} image from \texttt{keycloak/Dockerfile}; \texttt{KEYCLOAK\_ISSUER\_URI} must then be Keycloak's public address, the same for the browser and the API.
+The API runs on port 8082; \texttt{/api/health} returns \texttt{\{"status":"UP"\}} when it is ready, and \texttt{mvn -q test} runs all tests. The environment variables and the packaging of the API are described in Appendix~\ref{app:implementation-details}.

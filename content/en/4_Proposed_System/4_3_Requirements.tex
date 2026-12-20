@@ -1,13 +1,83 @@
 % !TEX root = ../../../main_en.tex
 % Type: individual
 % Owner: Huỳnh Minh Tiến (2313425)
-% Sources: S1 docs/analysis (FR, NFR of B0--B8), docs/srd/01 (SRD-01), docs/data-specification (M01--M15);
+% Sources: S1 docs/README.md (sections 1--3: objectives, scope, actors) for user and system requirements;
+%          S1 docs/analysis (actors, FR, NFR of B0--B8), docs/srd/01 (SRD-01), docs/data-specification (M01--M15);
 %          S2 docs/admin, ai/README.md.
 % TODO: NFR target values proposed by the writer, not in S1, to be confirmed by the team:
 %       NFR-01, NFR-06, NFR-07, NFR-08, NFR-10, NFR-11, NFR-14, NFR-15, NFR-18, NFR-19, NFR-20.
 %       NFR-02 (lots), NFR-05 (5 minutes is the example given in NFR-B3.3-02).
 \subsection{Requirements}
 \label{sec:requirements}
+
+\subsubsection{User requirements}
+\label{sec:user-requirements}
+
+User requirements state what each role needs to achieve on Farmora, according to its responsibilities in a trade.
+
+\paragraph{Supplier}
+\begin{itemize}[beginpenalty=10000]
+    \item Have its identity and production areas verified, and follow the status of its submission, so that it can offer goods on the platform.
+    \item Plan production by season and declare lots with their quality indicators, evidence and delivery conditions.
+    \item Know exactly how much of each lot is still for sale, so that a lot is never committed to buyers beyond its quantity.
+    \item Choose the way to sell each lot: submit a supply proposal to a procurement demand, run an auction or place a sell order.
+    \item Add execution terms and confirm the contract without the agreed price and quantity being changed.
+    \item Create or confirm the transportation plan, update the journey and report incidents.
+    \item Be told at once when the buyer records receipt of the goods, publishes the acceptance result or reports a discrepancy, and respond to the discrepancy.
+    \item Confirm the settlement, confirm receipt of payment and follow the outstanding amount.
+\end{itemize}
+
+\paragraph{Buyer}
+\begin{itemize}[beginpenalty=10000]
+    \item Have its business records and representative verified, and follow the status of its submission, so that it can create purchase commitments.
+    \item Search and filter the lots on offer, and know that each lot traces back to a verified production area and supplier.
+    \item Choose the way to buy: post a procurement demand and compare proposals with their reference ranking scores, bid in an auction or place a buy order.
+    \item Follow market prices, the time left in an auction and the status of its orders without reloading the page.
+    \item Review the term sheet, request changes to it and confirm the contract.
+    \item Create or confirm the transportation plan and follow the shipment.
+    \item Record the quantity received and the acceptance result against the criteria in the contract, with evidence.
+    \item Pay only for the quantity actually accepted; declare each payment installment with supporting documents and receive due-date reminders.
+\end{itemize}
+
+\paragraph{Coordinator}
+\begin{itemize}[beginpenalty=10000]
+    \item Have a list of submissions awaiting verification to review, request more information, approve or reject, and order an on-site check when needed.
+    \item Monitor the matching sessions and handle a session that runs into a problem.
+    \item Follow ongoing transactions and handle cases and disputes from contract to payment, based on a complete history of actions.
+    \item Manage the logistics partner directory for the parties to look up.
+\end{itemize}
+
+\paragraph{Admin}
+\begin{itemize}[beginpenalty=10000]
+    \item Manage internal accounts and permissions.
+    \item Manage the shared catalog, such as crop categories, varieties, units of measure, quality standards and grades, and delivery zones, and configure the operating rules.
+    \item Manage site content and general announcements.
+\end{itemize}
+
+\paragraph{All roles}
+\begin{itemize}[beginpenalty=10000]
+    \item Ask the AI assistant about processes, policies and their own trading data, and see the sources of the answer.
+    \item Receive notifications and reminders for the steps they must handle, and choose how to receive notifications.
+\end{itemize}
+
+\subsubsection{System requirements}
+\label{sec:system-requirements}
+
+System requirements are the capabilities Farmora must provide across the whole platform, derived from its five business objectives and its scope:
+\begin{itemize}
+    \item Only verified suppliers and buyers take part in trading, and every published lot traces back to its production plan, production area and verified supplier.
+    \item Each lot has a single quantity counter, in which the total quantity equals the available quantity plus the reserved quantity plus the in-transaction quantity. The counter is shared by all three trading mechanisms, so a lot is never committed beyond its quantity.
+    \item Support buyer-led procurement, auctions and session-based order matching with a single clearing price at the same time; the result of each mechanism is standardized into a transaction with the same structure.
+    \item Generate the term sheet from the transaction and the contract from the agreed term sheet automatically, with eight standardized groups of commercial terms; the agreed price and quantity stay unchanged through these steps.
+    \item Record the transportation plan, the journey, incidents and the acceptance result of each shipment, with evidence.
+    \item Compute the settlement amount from the quantity actually accepted, the unit price and the agreed adjustments, accurate to the dong, and track payment obligations until they are fulfilled.
+    \item When data changes, push the change to the people allowed to see it without waiting for a page reload; matching results are published as soon as the session ends.
+    \item Each account has one role, every request is checked for identity and role before it is processed, and users receive only the data they are allowed to see: general market data is published to everyone, while orders, bids and transactions reach only the parties involved.
+    \item Record who performed every action that changes a status, and when.
+    \item Track the deadlines of the steps, mark overdue items, and send notifications and reminders.
+    \item The AI assistant answers only within the permissions of the asking user's role, with cited sources; an action with consequences is carried out only with the user's consent.
+    \item Coordinate only information, processes and trading records: do not buy or sell produce, dispatch or GPS-track vehicles, inspect on site, or hold or transfer money. For these activities, the system keeps the directory, declarations and evidence provided by users.
+\end{itemize}
 
 \subsubsection{Functional requirements}
 \label{sec:functional-requirements}
@@ -275,7 +345,7 @@ This group helps the parties communicate and not miss the steps they need to act
 \label{sec:non-functional-requirements}
 
 \paragraph{Performance}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-01.} The system answers 95\% of requests to view and update data, such as opening a list page or saving a form, within 2 seconds with 200 concurrent users. The Spring Boot business module can run several instances in parallel, and frequently read data is cached in Redis.
     \item \textbf{NFR-02.} Searching lots and the logistics partner directory with several combined filters returns results within 2 seconds, using search indexes in Elasticsearch.
     \item \textbf{NFR-03.} When the buyer records receipt of goods, publishes an acceptance result or reports a discrepancy, the notice reaches the supplier within 5 seconds.
@@ -285,7 +355,7 @@ This group helps the parties communicate and not miss the steps they need to act
 \end{itemize}
 
 \paragraph{Reliability}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-07.} The system is available at least 99.5\% of the time each month, excluding planned maintenance, and no maintenance takes place while matching sessions run. Redis is deployed with standby nodes so that it keeps working when the primary node fails.
     \item \textbf{NFR-08.} After a failure, service is restored within 30 minutes and no more than the last 5 minutes of data is lost; the PostgreSQL database is backed up at least once a day.
     \item \textbf{NFR-09.} Every deadline, including submission deadlines, auction closing times, order book cut-off and matching times, follows the server clock in the Vietnam time zone (UTC+7). Every action arriving after a closing time, even 1 second late, is rejected or moved to the next session.
@@ -293,32 +363,32 @@ This group helps the parties communicate and not miss the steps they need to act
 \end{itemize}
 
 \paragraph{Data integrity}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-11.} With at least 100 concurrent hold requests on the same lot from different trading mechanisms, the total quantity on hold never exceeds the available quantity of the lot.
     \item \textbf{NFR-12.} No bid is recorded after an auction has ended. The result of a matching session is written in full or not at all, and rerunning the session with the same data and configuration gives exactly the same result as the first run.
     \item \textbf{NFR-13.} Every amount of money is computed and stored exactly to the dong, without floating-point numbers; settlement values and remaining amounts must match a manual calculation on the same data.
 \end{itemize}
 
 \paragraph{Security}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-14.} Sign-in and account management are handled by Keycloak. Passwords are at least 8 characters long and stored only as hashes; an account is locked temporarily after 5 failed sign-ins in a row, and a session expires after 30 minutes of inactivity.
     \item \textbf{NFR-15.} All data exchanged between the browser and the server is encrypted in transit over HTTPS.
     \item \textbf{NFR-16.} Every request to the business module is checked for the sender's identity and role before it is handled. In role-by-role testing, 100\% of unauthorized attempts to access verification records, proposed prices, order limit prices, contracts, evidence and payment documents are refused, including through the AI assistant.
 \end{itemize}
 
 \paragraph{Accountability}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-17.} Every status change records who made it and when. The history of verification, orders, bids, match results, term sheet versions, shipment logs and evidence cannot be changed or deleted once recorded.
 \end{itemize}
 
 \paragraph{Usability}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-18.} The main tasks, namely filing a profile, creating a lot, bidding, placing an order, updating a shipment, accepting goods and photographing evidence, can be completed on a phone with a screen at least 360 pixels wide; the React interface adapts to the screen size.
     \item \textbf{NFR-19.} A new user can create a lot or place an order on their own within 5 minutes without hands-on guidance.
 \end{itemize}
 
 \paragraph{Compatibility}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{NFR-20.} The interface works correctly on the two latest versions of Chrome, Edge, Firefox and Safari, on both desktop and mobile.
 \end{itemize}
 
@@ -354,7 +424,7 @@ When the goods arrive, the buyer makes a delivery record (\texttt{DELIVERY\_RECO
 After acceptance, each transaction has one settlement (\texttt{SETTLEMENT}) that works out the final amount, including adjustments for discrepancies (\texttt{SETTLEMENT\_ADJUSTMENT}). This amount is split into payment instalments (\texttt{PAYMENT\_OBLIGATION}); each payment made is declared (\texttt{PAYMENT\_RECORD}) with its receipt (\texttt{PAYMENT\_EVIDENCE}).
 
 \paragraph{Common data requirements}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item \textbf{Quantities always add up:} for each supply lot, the quantity still for sale, the quantity on hold and the quantity already in transactions always add up to the total, and none is negative.
     \item \textbf{Origin can be traced:} from a payment it is possible to go back to the transaction, the supply lot, the production area and the verified supplier.
     \item \textbf{History is kept:} data that took part in a business process is never deleted, only marked as cancelled; verification records, versions and logs are only ever added to.

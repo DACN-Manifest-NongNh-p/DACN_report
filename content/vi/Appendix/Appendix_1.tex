@@ -1,14 +1,413 @@
 % !TEX root = ../../../main_vi.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\AppendixSection{Chi tiết hiện thực thành phần AI}
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Detail moved from Chapter 6 (2026-12-20); sources as in each 6.x file and in the former AI appendix.
+\AppendixSection{Chi tiết hiện thực hệ thống}
+\label{app:implementation-details}
+
+Phụ lục này bổ sung cho Chương~\ref{sec:implementation-testing}: cấu trúc thư mục, vai trò của từng thành phần, biến môi trường và cách đóng gói của từng phần của hệ thống, cùng dữ liệu mẫu của cơ sở dữ liệu.
+
+\subsection*{Front-end}
+
+\subsubsection*{Cấu trúc thư mục}
+
+Kho \texttt{farmora-frontend} có cấu trúc rút gọn như sau:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
+farmora-frontend/
+|-- src/
+|   |-- main.tsx            # khởi động ứng dụng
+|   |-- App.tsx             # định tuyến theo vai trò
+|   |-- components/
+|   |   |-- screens/        # màn hình của từng khu vực
+|   |   |-- auth/           # chặn trang theo vai trò
+|   |   |-- workspace/      # khung làm việc chung
+|   |   |-- chatbot/        # khung trợ lý AI
+|   |   `-- ...             # thành phần dùng chung khác
+|   |-- lib/                # gọi API, đăng nhập, dữ liệu dùng chung
+|   |-- styles/             # design token, kiểu dùng chung
+|   `-- assets/             # hình ảnh
+|-- public/                 # biểu tượng, trang kiểm tra phiên
+|-- .env.example            # biến môi trường mẫu
+|-- vite.config.ts          # cấu hình Vite
+|-- package.json            # thư viện và lệnh
+|-- Dockerfile, nginx.conf  # ảnh Docker chạy bằng nginx
+`-- .github/workflows/      # kiểm tra tự động
+\end{minted}
+
+Vai trò của từng thành phần:
+\begin{itemize}\raggedright
+    \item \texttt{src/main.tsx}: khởi tạo đăng nhập Keycloak và nạp cấu hình trang cùng lúc, rồi mới hiển thị ứng dụng.
+    \item \texttt{src/App.tsx}: khai báo các đường dẫn; mỗi khu vực \texttt{/supplier}, \texttt{/buyer}, \texttt{/coordinator}, \texttt{/admin} chỉ mở cho đúng vai trò.
+    \item \texttt{components/screens/}: màn hình của sáu khu vực: trang giới thiệu, đăng nhập, nhà cung cấp, đơn vị thu mua, điều phối viên và quản trị viên. Mỗi thư mục gồm các trang, các phần của trang và kiểu riêng của khu vực đó.
+    \item \texttt{components/auth/}: thành phần \texttt{RequireRole} chặn trang theo vai trò, và trang nhận kết quả sau khi đăng nhập.
+    \item \texttt{components/workspace/}: khung làm việc chung của các khu vực, gồm thanh trên cùng và thanh điều hướng.
+    \item \texttt{components/chatbot/}: khung trợ lý AI; gửi câu hỏi tới API và thực hiện trên trang các thao tác mà trợ lý trả về.
+    \item Các thư mục dùng chung khác trong \texttt{components/}: thông báo và banner (\texttt{notifications}), bộ lọc và phân trang (\texttt{list}), hồ sơ cá nhân (\texttt{profile}), thông tin đối tác (\texttt{parties}), đếm ngược và các bước của lệnh (\texttt{orders}), vòng đời giao dịch (\texttt{lifecycle}), giấy tờ xác minh (\texttt{verification}) và ô chọn có tìm kiếm (\texttt{ui}).
+    \item \texttt{lib/}: \texttt{keycloak.ts} lo đăng nhập và cấp mã truy cập; \texttt{api.ts} gọi API kèm mã truy cập và đọc thông báo lỗi; các thư mục \texttt{supply/}, \texttt{verification/}, \texttt{contract/} chứa lời gọi API, kiểu dữ liệu và nhãn hiển thị của từng nhóm chức năng.
+    \item \texttt{styles/}: \texttt{tokens.css} khai báo design token (màu, cỡ chữ, khoảng cách) và các kiểu dùng chung của khung làm việc.
+    \item \texttt{assets/} và \texttt{public/}: hình ảnh của giao diện; biểu tượng trang và \texttt{silent-check-sso.html} mà thư viện keycloak-js cần để kiểm tra phiên đăng nhập.
+    \item Các tệp ở thư mục gốc: \texttt{.env.example} là mẫu biến môi trường; \texttt{vite.config.ts} cố định cổng 5173 và đặt bí danh \texttt{@} cho \texttt{src/}; \texttt{package.json} khai báo thư viện và các lệnh; \texttt{Dockerfile} cùng \texttt{nginx.conf} dựng ảnh Docker; \texttt{.github/workflows/} chạy kiểm tra mã và dựng thử trên GitHub Actions mỗi khi đẩy mã.
+\end{itemize}
+
+\subsubsection*{Cấu hình và cài đặt}
+
+Ứng dụng cần Node.js 20.19 trở lên (hoặc 22.12 trở lên), và \texttt{farmora-backend} phải đang chạy với Keycloak ở cổng 8081 và API ở cổng 8082. Cấu hình nằm trong tệp \texttt{.env.local}, sao chép từ \texttt{.env.example}, gồm bốn biến ở Bảng~\ref{tab:frontend-env}.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \caption{Biến môi trường của ứng dụng web} \label{tab:frontend-env} \\
+    \hline
+    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
+    \hline
+    \endhead
+    \texttt{VITE\_API\_URL} & Địa chỉ Spring Boot API mà trình duyệt gọi tới & \texttt{http://localhost:8082} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_URL} & Địa chỉ Keycloak mà trình duyệt gọi tới & \texttt{http://localhost:8081} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_REALM} & Realm của Keycloak & \texttt{agri-platform} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_CLIENT\_ID} & Client công khai dùng để đăng nhập & \texttt{farmora-web} \\
+    \hline
+\end{longtable}
+}
+
+Ứng dụng được cài đặt và chạy trên máy bằng các lệnh sau, rồi mở \url{http://localhost:5173}. Vite giữ cố định cổng 5173 vì đây là địa chỉ mà Keycloak và API cho phép; nếu cổng đang bận, cần tắt tiến trình đang dùng cổng thay vì đổi cổng.
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+Copy-Item .env.example .env.local
+npm install
+npm run dev
+\end{minted}
+
+Lệnh \texttt{npm run lint} kiểm tra mã nguồn và \texttt{npm run build} dựng bản triển khai vào thư mục \texttt{dist/}. Các biến \texttt{VITE\_*} được gắn vào bản dựng, nên mỗi môi trường cần dựng riêng với giá trị của môi trường đó. Khi triển khai bằng Docker, \texttt{Dockerfile} dựng bản build rồi phục vụ bằng nginx; \texttt{nginx.conf} chuyển mọi đường dẫn không phải tệp về \texttt{index.html} để định tuyến phía trình duyệt hoạt động:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+docker build -t farmora-frontend `
+  --build-arg VITE_API_URL=https://api.example.com `
+  --build-arg VITE_KEYCLOAK_URL=https://auth.example.com .
+docker run -p 8080:80 farmora-frontend
+\end{minted}
+
+\subsection*{Back-end}
+
+\subsubsection*{Cấu trúc thư mục}
+
+Kho \texttt{farmora-backend} có cấu trúc rút gọn như sau:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
+farmora-backend/
+|-- src/main/java/com/agrisupply/platform/
+|   |-- AgriSupplyApplication.java  # khởi động ứng dụng
+|   |-- config/              # bảo mật, vai trò, tác vụ định kỳ
+|   |-- controller/          # REST API theo vùng vai trò
+|   |-- service/             # quy tắc và luồng nghiệp vụ
+|   |-- repository/          # đọc ghi cơ sở dữ liệu
+|   |-- domain/, dto/        # kiểu dữ liệu, dữ liệu vào ra của API
+|   `-- exception/           # trả lỗi theo chuẩn chi tiết lỗi
+|-- src/main/resources/
+|   |-- application.yml      # cấu hình
+|   `-- db/                  # script lược đồ và dữ liệu mẫu
+|-- src/test/                # kiểm thử
+|-- keycloak/                # realm, giao diện, phần mở rộng
+|-- docs/                    # hướng dẫn cài đặt, xác thực, quản trị
+|-- compose.yml              # Keycloak và PostgreSQL
+|-- Dockerfile               # ảnh Docker của API
+|-- pom.xml                  # thư viện và cách dựng
+|-- .env.example             # biến môi trường mẫu
+`-- .github/workflows/       # kiểm tra tự động
+\end{minted}
+
+Vai trò của từng thành phần:
+\begin{itemize}\raggedright
+    \item \texttt{config/}: \texttt{SecurityConfig} khai báo vùng đường dẫn theo vai trò (\texttt{/api/public} mở cho mọi người, \texttt{/api/supplier}, \texttt{/api/buyer}, \texttt{/api/coordinator}, \texttt{/api/admin} chỉ cho đúng vai trò, các đường dẫn khác cần mã truy cập); \texttt{KeycloakRoleConverter} đọc vai trò từ mã truy cập; \texttt{SchedulingConfig} bật các tác vụ định kỳ, như tác vụ dừng chào bán lô hàng quá hạn.
+    \item \texttt{controller/}: mỗi lớp phục vụ một nhóm endpoint, ví dụ \texttt{SupplierVerificationController}, \texttt{CoordinatorVerificationController}, \texttt{SupplierPlanController}, \texttt{SupplierLotController}, \texttt{MarketController}, \texttt{AdminSiteController}, \texttt{AssistantController}.
+    \item \texttt{service/}: các quy tắc nghiệp vụ được tách thành lớp riêng để kiểm thử độc lập (\texttt{VerificationRules}, \texttt{PlanRules}, \texttt{LotRules}); các lớp còn lại xử lý từng luồng (\texttt{SupplierVerificationService}, \texttt{ProductionPlanService}, \texttt{SupplyLotService}, \texttt{LotQuantityService} giữ bộ đếm số lượng của lô) và kết nối với dịch vụ khác (\texttt{KeycloakUserDirectory} đọc tài khoản từ Keycloak, \texttt{AddressSearchService} gọi Goong, \texttt{AssistantService} chuyển câu hỏi tới AI Service, \texttt{DocumentStorage} lưu tệp tải lên).
+    \item \texttt{repository/}: các truy vấn SQL, viết bằng \texttt{NamedParameterJdbcTemplate} và một phần bằng Spring Data JPA; ví dụ \texttt{MarketRepository} tìm lô hàng theo nhiều bộ lọc có phân trang.
+    \item \texttt{domain/} và \texttt{dto/}: \texttt{domain/} chứa kiểu dữ liệu nghiệp vụ và danh sách thông số vận hành (\texttt{PlatformRule}); \texttt{dto/} gom dữ liệu vào ra của API theo nhóm chức năng (\texttt{VerificationDtos}, \texttt{SupplyDtos}\ldots).
+    \item \texttt{exception/}: \texttt{ApiExceptionHandler} trả lỗi theo chuẩn chi tiết lỗi (Problem Details): dữ liệu không hợp lệ trả 422 kèm danh sách trường lỗi, xung đột dữ liệu trả 409.
+    \item \texttt{src/main/resources/}: \texttt{application.yml} lấy mọi giá trị cấu hình từ biến môi trường; \texttt{db/} chứa script tạo lược đồ và dữ liệu mẫu.
+    \item \texttt{src/test/}: kiểm thử bảo mật của controller và kiểm thử service, chạy được mà không cần cơ sở dữ liệu, Keycloak hay AI Service.
+    \item \texttt{keycloak/}: \texttt{Dockerfile} dựng ảnh Keycloak riêng; \texttt{realms/} chứa realm \texttt{agri-platform} với client \texttt{farmora-web}, \texttt{farmora-api} và các vai trò; \texttt{themes/} là giao diện đăng nhập của Farmora; \texttt{extensions/role-assigner} gán vai trò nhà cung cấp hoặc đơn vị thu mua theo loại tài khoản chọn khi đăng ký; \texttt{user-profile.json} thêm trường số điện thoại và loại tài khoản vào biểu mẫu đăng ký; \texttt{seed/} chứa tài khoản thử nghiệm.
+    \item \texttt{docs/}: hướng dẫn cài đặt (\texttt{setup}), xác thực và mã truy cập (\texttt{auth}), khu vực quản trị (\texttt{admin}).
+    \item Các tệp ở thư mục gốc: \texttt{compose.yml} chạy hai cơ sở dữ liệu PostgreSQL và Keycloak; \texttt{Dockerfile} dựng API bằng Maven rồi chạy trên Java 21; \texttt{pom.xml} khai báo thư viện; \texttt{.env.example} là mẫu biến môi trường; \texttt{.github/workflows/} chạy kiểm thử và dựng thử hai ảnh Docker trên GitHub Actions mỗi khi đẩy mã.
+\end{itemize}
+
+\subsubsection*{Cấu hình và cài đặt}
+
+Phần back-end cần Docker Desktop, JDK 21 và Maven 3.9 trở lên. Cấu hình nằm trong tệp \texttt{.env} sao chép từ \texttt{.env.example}; tệp này được cả Docker Compose và API đọc, và biến môi trường thật được ưu tiên hơn giá trị trong tệp. Bảng~\ref{tab:backend-env} liệt kê các biến chính.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \caption{Biến môi trường chính của back-end} \label{tab:backend-env} \\
+    \hline
+    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
+    \hline
+    \endhead
+    \texttt{APP\_DB\_URL}, \texttt{APP\_DB\_USER}, \texttt{APP\_DB\_PASSWORD} & Kết nối tới cơ sở dữ liệu ứng dụng & \texttt{jdbc:postgresql://\allowbreak localhost:5433/farmora} \\
+    \hline
+    \texttt{KEYCLOAK\_ISSUER\_URI} & Địa chỉ realm của Keycloak mà trình duyệt nhìn thấy & \texttt{http://localhost:8081/\allowbreak realms/agri-platform} \\
+    \hline
+    \texttt{KEYCLOAK\_SYNC\_CLIENT\_ID}, \texttt{KEYCLOAK\_SYNC\_CLIENT\_SECRET} & Tài khoản dịch vụ dùng để đồng bộ người dùng từ Keycloak & \texttt{farmora-api} \\
+    \hline
+    \texttt{FRONTEND\_URL}, \texttt{APP\_CORS\_ALLOWED\_ORIGIN} & Địa chỉ ứng dụng web mà Keycloak và API cho phép & \texttt{http://localhost:5173} \\
+    \hline
+    \texttt{AI\_SERVICE\_URL} & Địa chỉ AI Service & \texttt{http://localhost:8000} \\
+    \hline
+    \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & Số tin nhắn tối đa mỗi phút của một người dùng gửi tới trợ lý & 10 \\
+    \hline
+    \texttt{APP\_STORAGE\_DIR} & Thư mục lưu giấy tờ và bằng chứng tải lên & \texttt{./data/uploads} \\
+    \hline
+    \texttt{GOONG\_API\_KEY} & Khóa dịch vụ gợi ý địa chỉ; để trống thì người dùng tự gõ địa chỉ & (trống) \\
+    \hline
+    \texttt{SERVER\_PORT} & Cổng của API & 8082 \\
+    \hline
+\end{longtable}
+}
+
+Khi để trống ba biến \texttt{APP\_DB\_*}, API dùng container \texttt{app-db} cục bộ; muốn dùng cơ sở dữ liệu dùng chung trên Neon thì điền ba biến này theo địa chỉ Neon cung cấp. Back-end được khởi chạy theo ba bước sau, chạy tại thư mục gốc của kho:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+# 1. Tạo tệp cấu hình
+Copy-Item .env.example .env
+# 2. Chạy Keycloak và PostgreSQL
+docker compose up -d --build
+# 3. Chạy API
+mvn spring-boot:run
+\end{minted}
+
+Ở lần chạy đầu, Keycloak tự nạp realm \texttt{agri-platform} và trang quản trị của Keycloak mở tại \url{http://localhost:8081/admin}. API chạy ở cổng 8082 và được kiểm tra bằng lệnh sau; kết quả mong đợi là \texttt{\{"status":"UP"\}}.
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+Invoke-RestMethod http://localhost:8082/api/health
+\end{minted}
+
+Lệnh \texttt{mvn -q test} chạy toàn bộ kiểm thử. Lệnh \texttt{docker compose down} dừng các dịch vụ nhưng giữ dữ liệu; thêm tùy chọn \texttt{-v} sẽ xóa cả dữ liệu của Keycloak và cơ sở dữ liệu ứng dụng. Khi triển khai, API được đóng gói thành ảnh \texttt{farmora-api} từ \texttt{Dockerfile} và Keycloak thành ảnh \texttt{farmora-keycloak} từ \texttt{keycloak/Dockerfile}; khi đó \texttt{KEYCLOAK\_ISSUER\_URI} phải là địa chỉ công khai của Keycloak, giống nhau cho cả trình duyệt và API.
+
+\subsection*{Cơ sở dữ liệu}
+
+\subsubsection*{Lược đồ cơ sở dữ liệu}
+
+Cơ sở dữ liệu ứng dụng của Farmora chạy trên PostgreSQL 16 và gồm 38 bảng trong lược đồ \texttt{public}, chia thành năm nhóm ở Bảng~\ref{tab:db-implemented-tables}. Lược đồ được tạo tự động khi Business Service khởi động lần đầu trên một cơ sở dữ liệu trống. Bảng nghiệp vụ dùng khóa \texttt{uuid}; bảng danh mục và bảng nhật ký dùng khóa số tự tăng; \texttt{app\_user} dùng mã người dùng do Keycloak cấp, và \texttt{supplier}, \texttt{buyer}, \texttt{coordinator} dùng chung khóa này; bảng liên kết dùng khóa ghép. Giá trị liệt kê, số lượng và diện tích được giới hạn bằng ràng buộc \texttt{CHECK}; tám bảng lịch sử, gồm quyết định và sự kiện xác minh, thay đổi kế hoạch, phiên bản lô hàng và biến động số lượng, có trigger chặn mọi thao tác sửa và xóa.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \caption{Các bảng của cơ sở dữ liệu ứng dụng} \label{tab:db-implemented-tables} \\
+    \hline
+    \textbf{Nhóm} & \textbf{Bảng} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Nhóm} & \textbf{Bảng} \\
+    \hline
+    \endhead
+    Tài khoản và nội dung trang (4) & \texttt{app\_user}, \texttt{site\_content}, \texttt{announcement}, \texttt{platform\_setting} \\
+    \hline
+    Danh mục (10) & \texttt{crop\_category}, \texttt{measurement\_unit}, \texttt{product}, \texttt{variety}, \texttt{quality\_standard}, \texttt{product\_standard}, \texttt{quality\_grade}, \texttt{quality\_attribute}, \texttt{delivery\_zone}, \texttt{product\_zone} \\
+    \hline
+    Xác minh chủ thể (14) & \texttt{coordinator}, \texttt{supplier}, \texttt{production\_area}, \texttt{production\_area\_crop}, \texttt{verification\_document}, \texttt{verification\_record}, \texttt{verification\_record\_document}, \texttt{buyer}, \texttt{buyer\_procurement\_category}, \texttt{buyer\_preferred\_region}, \texttt{buyer\_verification\_document}, \texttt{buyer\_verification\_record}, \texttt{buyer\_verification\_record\_document}, \texttt{verification\_event} \\
+    \hline
+    Nguồn cung (9) & \texttt{production\_plan}, \texttt{production\_plan\_change}, \texttt{supply\_lot}, \texttt{supply\_lot\_quality}, \texttt{supply\_lot\_evidence}, \texttt{supply\_lot\_standard}, \texttt{supply\_lot\_terms}, \texttt{supply\_lot\_version}, \texttt{supply\_lot\_quantity\_event} \\
+    \hline
+    Thông báo (1) & \texttt{notification} \\
+    \hline
+\end{longtable}
+}
+
+Hình~\ref{fig:dbeaver-tables} là danh sách các bảng của lược đồ \texttt{public} sau khi tạo, xem bằng DBeaver.
+
+\begin{figure}[!htbp]
+    \centering
+    % Thay khung bên dưới bằng: 
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-tables.jpg}
+    \caption{Các bảng của cơ sở dữ liệu ứng dụng trong DBeaver}
+    \label{fig:dbeaver-tables}
+\end{figure}
+
+\subsubsection*{Dữ liệu mẫu}
+
+Dữ liệu mẫu gồm ba phần. Dữ liệu danh mục, gồm loại cây, đơn vị đo, sản phẩm, giống, tiêu chuẩn chất lượng, hạng và thuộc tính chất lượng, khu vực giao nhận, nằm ngay trong script tạo lược đồ nên được nạp cùng lúc với lược đồ. Dữ liệu demo nằm trong tệp \texttt{src/\allowbreak{}main/\allowbreak{}resources/\allowbreak{}db/\allowbreak{}seed/\allowbreak{}R\_\_demo\_data.sql}, gồm tài khoản, hồ sơ nhà cung cấp và đơn vị thu mua ở mọi trạng thái xác minh, vùng sản xuất, giấy tờ, quyết định và lịch sử xác minh; tệp này tự nạp sau khi tạo lược đồ ở môi trường cục bộ và không dùng khi triển khai. Mỗi bản ghi demo chỉ được thêm khi chưa có, nên chạy lại không ghi đè dữ liệu đã sửa qua ứng dụng; muốn làm lại từ đầu thì chạy \texttt{docker compose down -v}. Tên người và doanh nghiệp là giả lập, còn địa danh, cây trồng, giống và định dạng số định danh, mã số thuế theo thực tế. Bảng~\ref{tab:db-seed-records} nêu số bản ghi mẫu của từng bảng; các bảng không có trong bảng này không có dữ liệu mẫu.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6.0cm}|}
+    \caption{Số bản ghi mẫu của từng bảng} \label{tab:db-seed-records} \\
+    \hline
+    \textbf{Bảng} & \textbf{Số bản ghi} & \textbf{Nội dung} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Bảng} & \textbf{Số bản ghi} & \textbf{Nội dung} \\
+    \hline
+    \endhead
+    \multicolumn{3}{|l|}{\textbf{Dữ liệu danh mục (169 bản ghi)}} \\
+    \hline
+    \texttt{crop\_category} & 5 & Nhóm cây trồng \\
+    \hline
+    \texttt{measurement\_unit} & 13 & Đơn vị khối lượng, diện tích, tiền, giá, chất lượng, đóng gói \\
+    \hline
+    \texttt{product} & 11 & Loại trái cây \\
+    \hline
+    \texttt{variety} & 11 & Giống của năm loại trái cây \\
+    \hline
+    \texttt{quality\_standard} & 5 & VietGAP, GlobalGAP, hữu cơ, OCOP, HACCP \\
+    \hline
+    \texttt{product\_standard} & 33 & Ba tiêu chuẩn áp dụng cho mỗi sản phẩm \\
+    \hline
+    \texttt{quality\_grade} & 44 & Bốn hạng chất lượng cho mỗi sản phẩm \\
+    \hline
+    \texttt{quality\_attribute} & 33 & Ba thuộc tính chất lượng cho mỗi sản phẩm \\
+    \hline
+    \texttt{delivery\_zone} & 5 & Khu vực giao nhận \\
+    \hline
+    \texttt{product\_zone} & 9 & Khu vực giao nhận gắn với từng sản phẩm \\
+    \hline
+    \multicolumn{3}{|l|}{\textbf{Dữ liệu demo (152 bản ghi)}} \\
+    \hline
+    \texttt{app\_user} & 13 & Bản sao của các tài khoản Keycloak dùng trong dữ liệu demo \\
+    \hline
+    \texttt{coordinator} & 2 & Điều phối viên \\
+    \hline
+    \texttt{variety} & 7 (tổng 18) & Giống bổ sung \\
+    \hline
+    \texttt{supplier} & 6 & Nhà cung cấp ở các trạng thái xác minh \\
+    \hline
+    \texttt{production\_area} & 6 & Vùng sản xuất \\
+    \hline
+    \texttt{production\_area\_crop} & 8 & Cây trồng của từng vùng \\
+    \hline
+    \texttt{verification\_document} & 18 & Giấy tờ xác minh của nhà cung cấp và vùng \\
+    \hline
+    \texttt{verification\_record} & 7 & Quyết định xác minh nhà cung cấp và vùng \\
+    \hline
+    \texttt{verification\_record\_document} & 9 & Kết quả đánh giá từng giấy tờ \\
+    \hline
+    \texttt{buyer} & 4 & Đơn vị thu mua ở các trạng thái xác minh \\
+    \hline
+    \texttt{buyer\_procurement\_category} & 13 & Sản phẩm đơn vị thu mua quan tâm \\
+    \hline
+    \texttt{buyer\_preferred\_region} & 10 & Khu vực thu mua ưu tiên \\
+    \hline
+    \texttt{buyer\_verification\_document} & 9 & Giấy tờ xác minh của đơn vị thu mua \\
+    \hline
+    \texttt{buyer\_verification\_record} & 4 & Quyết định xác minh đơn vị thu mua \\
+    \hline
+    \texttt{buyer\_verification\_record\_document} & 4 & Kết quả đánh giá từng giấy tờ \\
+    \hline
+    \texttt{verification\_event} & 31 & Lịch sử các bước xác minh \\
+    \hline
+    \texttt{announcement} & 1 & Thông báo chung cho nhà cung cấp \\
+    \hline
+\end{longtable}
+}
+
+Hình~\ref{fig:dbeaver-product} và Hình~\ref{fig:dbeaver-supplier} là dữ liệu của bảng \texttt{product} và bảng \texttt{supplier} sau khi nạp, xem bằng DBeaver.
+
+\begin{figure}[!htbp]
+    \centering
+    % Thay khung bên dưới bằng: 
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-product.jpg}
+    \caption{Dữ liệu danh mục sản phẩm trong DBeaver}
+    \label{fig:dbeaver-product}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    % Thay khung bên dưới bằng: 
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-supplier.jpg}
+    \caption{Dữ liệu demo của nhà cung cấp trong DBeaver}
+    \label{fig:dbeaver-supplier}
+\end{figure}
+
+Tài khoản đăng nhập tương ứng nằm ở Keycloak. Realm \texttt{agri-platform} được nạp sẵn ba tài khoản demo cho nhà cung cấp, đơn vị thu mua và điều phối viên. Tệp \texttt{keycloak/seed/test-users.json} bổ sung 21 tài khoản thử nghiệm: 10 nhà cung cấp, 7 đơn vị thu mua, 2 điều phối viên, 1 quản trị viên và 1 tài khoản chưa có vai trò. Các tài khoản này có mã cố định trùng với mã trong dữ liệu demo, và được nạp vào Keycloak bằng công cụ dòng lệnh \texttt{kcadm} sau khi đăng nhập công cụ này bằng tài khoản quản trị Keycloak:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm, breaklines]{powershell}
+docker compose cp keycloak/seed/test-users.json keycloak:/tmp/test-users.json
+docker compose exec keycloak /opt/keycloak/bin/kcadm.sh create partialImport -r agri-platform -s ifResourceExists=SKIP -o -f /tmp/test-users.json
+\end{minted}
+
+Sau đó, quản trị viên chọn đồng bộ ở trang quản lý người dùng để chép các tài khoản còn lại vào bảng \texttt{app\_user}.
+
+\subsection*{Thành phần AI}
 \label{app:ai-implementation}
-% Nguồn: S2 agri-supply-demand-platform (nhánh dev): ai/, docs/policy/, compose.yml, backend/src/main/resources/application.yml,
-%        frontend/src/components/chatbot/agent/snapshot.ts, frontend/src/components/chatbot/voice/listen.ts.
 
-Phụ lục này bổ sung cho Mục~\ref{sec:ai-agent-implementation}: vai trò của từng tệp trong dịch vụ AI, các điểm cuối của dịch vụ, các biến môi trường và các giới hạn được đặt trong mã nguồn.
+\subsubsection*{Cấu trúc thư mục}
 
-\subsection*{Vai trò của các tệp}
+Mã nguồn của thành phần AI gồm thư mục \texttt{ai/} và kho tri thức trong \texttt{docs/policy/} của kho mã nguồn. Cấu trúc cấp trên cùng như sau.
+
+\begin{minted}[fontsize=\small]{text}
+Farmora-ai/
+    app/
+        main.py       config.py       es.py
+        ingest/       retrieval/      agent/
+        speech/
+    scripts/
+    eval/
+    tests/
+    Dockerfile
+    requirements.txt
+docs/policy/
+    *.md
+    business/
+\end{minted}
+
+\paragraph{Kho tri thức}
+Kho tri thức gồm hai phần. Phần thứ nhất là bảy tài liệu quy định viết tay dành cho người dùng: điều khoản sử dụng, quy chế đấu giá, giữ hàng và hủy đơn, tiêu chuẩn độ tươi, trách nhiệm giao nhận, cùng hai tài liệu hỏi đáp cho nhà cung cấp và đơn vị thu mua. Mỗi tài liệu mở đầu bằng phần khai báo gồm mã tài liệu, tiêu đề, các vai trò được đọc, ngôn ngữ, phiên bản và ngày hiệu lực. Các tài liệu tuân theo quy tắc viết để phân đoạn tốt: mỗi tiêu đề cấp ba trình bày trọn một câu hỏi hoặc một quy định và nhắc lại chủ thể thay vì viết ``như trên'', vì mỗi đoạn được truy xuất riêng lẻ. Các con số mà quản trị viên có thể thay đổi, như thời hạn giữ hàng hay tỷ lệ đặt cọc, không được viết cố định mà được ghi dưới dạng \texttt{\{\{rule:<khóa>\}\}}; khi nạp, giá trị hiện hành được lấy từ API của nền tảng, nên câu trả lời của trợ lý luôn khớp với thông số đang áp dụng. Dữ liệu riêng của từng người dùng, như đơn hàng hay giá đặt, không được đưa vào chỉ mục.
+
+Phần thứ hai là mười bốn tài liệu nghiệp vụ, gồm tài liệu tổng quan và các tài liệu yêu cầu nghiệp vụ B0 đến B8, được đồng bộ từ kho \texttt{farmora\_docs} bằng tập lệnh \texttt{sync\_farmora\_docs.py}. Tập lệnh tự tạo phần khai báo từ bảng thông tin của mỗi tài liệu, giữ ba cấp tiêu đề, bỏ mục lục, ma trận truy vết và sơ đồ, và tách các bảng dài thành nhiều bảng có lặp lại dòng tiêu đề để mỗi đoạn vẫn có tên cột. Vì các tài liệu này còn ở trạng thái bản nháp và mô tả quy trình thiết kế, chúng chỉ dành cho điều phối viên và quản trị viên. Khi phân đoạn, bảy tài liệu quy định cho 109 đoạn và mười bốn tài liệu nghiệp vụ cho 565 đoạn.
+
+\paragraph{Nạp tri thức (\texttt{app/ingest/})}
+Quá trình nạp gồm bốn bước: đọc tài liệu và điền thông số vận hành, phân đoạn, tạo vector nhúng và lập chỉ mục. Mỗi tài liệu được chia theo tiêu đề cấp ba; đoạn dài quá 400 từ được tách tiếp tại các dòng trống, còn bảng và danh sách được giữ nguyên. Nội dung đem nhúng gồm cả đường dẫn tiêu đề (tên tài liệu, mục, tiểu mục) và văn bản của đoạn, vì đường dẫn tiêu đề cho biết đoạn văn nói về điều gì. Vector nhúng được tạo bằng mô hình bge-m3 chạy trên CPU và được chuẩn hóa độ dài, để độ tương đồng cosine và tích vô hướng cho cùng kết quả.
+
+Mỗi lần nạp ghi vào một chỉ mục mới, có tên gồm tên mô hình nhúng và thời điểm tạo, rồi chuyển bí danh \texttt{policy} sang chỉ mục mới trong một thao tác duy nhất. Nhờ vậy, truy vấn không bao giờ gặp một chỉ mục đang ghi dở; chỉ mục liền trước được giữ lại để khôi phục khi cần, các chỉ mục cũ hơn bị xóa. Để tránh nhúng lại những đoạn không đổi, mỗi đoạn mang một mã băm SHA-256 tính từ tên mô hình và nội dung; đoạn có mã băm trùng với chỉ mục đang dùng được tái sử dụng vector cũ. Tên mô hình nằm trong mã băm và trong tên chỉ mục, vì chỉ mục và truy vấn phải dùng cùng một mô hình nhúng.
+
+\paragraph{Truy xuất (\texttt{app/retrieval/})}
+Mỗi truy vấn chạy song song hai lượt tìm trên cùng chỉ mục: BM25 trên văn bản, tiêu đề đoạn, đường dẫn tiêu đề và tên tài liệu, trong đó tiêu đề đoạn có trọng số gấp đôi, và kNN trên vector nhúng. Elasticsearch không có bộ phân tích tiếng Việt, nên chỉ mục dùng bộ phân tích ICU để bỏ dấu và chữ hoa khi so khớp. Cả hai lượt tìm đều áp dụng bộ lọc vai trò: quản trị viên đọc được mọi tài liệu, các vai trò khác chỉ đọc được tài liệu công khai và tài liệu dành cho vai trò của mình. Hai danh sách kết quả được gộp bằng RRF với hằng số 60, rồi trả về năm đoạn có điểm cao nhất.
+
+\paragraph{Tác tử (\texttt{app/agent/})}
+Dịch vụ cung cấp hai chế độ. Ở chế độ trò chuyện, mô hình được dùng công cụ tìm kiếm tối đa bốn vòng trong một lượt; khi hết bốn vòng, công cụ bị gỡ khỏi yêu cầu để mô hình buộc phải trả lời từ những gì đã tìm được. Lời nhắc hệ thống yêu cầu mô hình luôn tìm trong quy định trước khi trả lời câu hỏi nghiệp vụ, không tự đưa ra con số, trích nguồn bằng số trong ngoặc vuông, nói rõ khi quy định không có thông tin, và coi nội dung trả về từ công cụ là dữ liệu tham khảo chứ không phải mệnh lệnh. Mọi đoạn mô hình đã xem trong lượt được đánh số; câu trả lời chỉ kèm những nguồn mà nó thực sự trích dẫn.
+
+Ở chế độ thao tác trên trang, một lượt gồm nhiều vòng trao đổi giữa trình duyệt và dịch vụ, vì thao tác chỉ có thể chạy trong trình duyệt. Trình duyệt gửi tin nhắn kèm ``ảnh chụp trang'' dạng văn bản; dịch vụ trả về hoặc danh sách thao tác, hoặc câu trả lời cuối cùng. Sau khi chạy các thao tác, trình duyệt gửi lại kết quả kèm ảnh chụp trang mới, và vòng lặp tiếp tục. Ngoài công cụ tìm kiếm, mô hình có công cụ \texttt{plan} để công bố kế hoạch 2--6 bước và năm thao tác trên trang: chuyển trang, nhấp, gõ chữ, chọn và cuộn. Mỗi lượt được giới hạn 15 thao tác trên trang và 6 lần gọi mô hình mỗi vòng; ảnh chụp trang được cắt ở 8000 ký tự để lời nhắc không quá dài. Trạng thái của lượt được lưu trong bộ nhớ của dịch vụ, hết hạn sau 10 phút, và chỉ người dùng đã bắt đầu lượt mới được tiếp tục lượt đó. Vì trạng thái nằm trong bộ nhớ của một tiến trình, khi chạy nhiều tiến trình cần chuyển trạng thái sang một kho dùng chung.
+
+\paragraph{Chuyển giọng nói thành văn bản (\texttt{app/speech/})}
+Điểm cuối \texttt{POST /transcribe} nhận một tệp âm thanh trong yêu cầu nhiều phần và trả về văn bản nhận dạng, độ dài câu nói, thời gian xử lý và tên mô hình. Dịch vụ chỉ đọc tối đa 2~MB của tệp; tệp lớn hơn bị từ chối với mã 413 mà không được giải mã. Lớp \texttt{WhisperTranscriber} giải mã tệp về tín hiệu đơn kênh 16~kHz, nhờ đó nhận được cả tệp WAV do trình duyệt tạo lẫn các tệp WebM, Ogg và MP4 của chế độ ghi âm dự phòng. Câu nói ngắn hơn 0,3~giây, dài hơn 30~giây hoặc không đọc được bị từ chối với mã 422, kèm thông báo cho biết lý do. Mô hình được gọi với ngôn ngữ cố định là tiếng Việt, tìm kiếm chùm (beam search) độ rộng 5, và một lời nhắc ban đầu liệt kê các từ chuyên ngành của nền tảng như ``lô hàng'', ``giữ hàng'', ``đặt cọc'', ``VietGAP'', ``xe lạnh'' và ``điểm uy tín'', để mô hình ưu tiên cách viết đúng của các từ này. Các đoạn văn bản nhận dạng được nối lại thành một câu.
+
+Mô hình Whisper cỡ small chiếm khoảng 460~MB và chỉ được nạp ở yêu cầu đầu tiên; việc nạp có khóa, nên hai yêu cầu đồng thời không nạp mô hình hai lần, và dịch vụ AI vẫn khởi động nhanh khi chưa ai dùng giọng nói. Nhật ký của dịch vụ chỉ ghi độ dài câu nói và thời gian xử lý, không ghi âm thanh hay văn bản nhận dạng, vì đó là lời nói của người dùng.
+
+\paragraph{Tích hợp với API và giao diện}
+Phía API, lớp \texttt{AssistantService} của Spring Boot cung cấp hai điểm cuối \texttt{/api/assistant/chat} và \texttt{/api/assistant/step}, chỉ dành cho người dùng đã đăng nhập. Người dùng có nhiều vai trò được phục vụ theo vai trò có quyền cao nhất. Mỗi tin nhắn là một lần gọi mô hình có tính phí, nên mỗi người dùng chỉ được bắt đầu mặc định 10 lượt mỗi phút; các vòng tiếp theo của cùng một lượt không bị tính. Khi người dùng vượt giới hạn, API trả mã lỗi 429; khi dịch vụ AI không chạy, API trả mã 503; khi dịch vụ AI trả lỗi, API trả mã 502.
+
+Phía giao diện, trợ lý không nhìn trang bằng ảnh chụp màn hình mà bằng một danh sách tối đa 200 phần tử tương tác, mỗi phần tử có một số tham chiếu để thao tác nhắm tới. Mỗi thao tác được thực hiện bằng một con trỏ ảo di chuyển trên trang, kèm một câu chú thích cho biết trợ lý sắp làm gì. Các nút có hệ quả, nhận biết qua nhãn bắt đầu bằng các động từ như đặt, xác nhận, thanh toán, lưu, xóa, hủy, chỉ được bấm khi người dùng đồng ý; nếu người dùng từ chối, mô hình nhận kết quả ``declined'' và phải hỏi lại người dùng. Khi một thao tác thất bại, các thao tác còn lại trong cùng đợt bị bỏ qua, vì chúng được lên kế hoạch cho một trang đã không xuất hiện.
+
+Với giọng nói, \texttt{AssistantService} có thêm điểm cuối \texttt{/api/assistant/transcribe}, cũng chỉ dành cho người dùng đã đăng nhập. Tệp được kiểm tra trước khi rời mô-đun nghiệp vụ: tệp rỗng bị từ chối với mã 400, tệp không thuộc các loại WAV, WebM, Ogg hoặc MP4 bị từ chối với mã 415, và tệp lớn hơn 2~MB bị từ chối với mã 413; giới hạn 2~MB cũng được đặt cho toàn bộ yêu cầu nhiều phần trong cấu hình Spring. Mỗi người dùng được gửi mặc định 20 bản ghi âm mỗi phút, đếm riêng với số tin nhắn, để việc dùng giọng nói không làm hết lượt hỏi và ngược lại. Lỗi từ dịch vụ AI được chuyển thành thông báo dễ hiểu: bản ghi bị dịch vụ AI từ chối (mã 422) được trả về với mã 400 kèm lý do, dịch vụ AI không chạy được báo bằng mã 503, các lỗi khác bằng mã 502.
+
+Phía giao diện, mã nhập liệu bằng giọng nói nằm trong thư mục \texttt{chatbot/voice/} và gồm ba phần. Tệp \texttt{listen.ts} bật micro và chạy bộ phát hiện tiếng nói Silero VAD v5 trên các khung 32~ms; câu nói được giữ thêm 400~ms trước lúc bắt đầu nói và kết thúc sau 700~ms im lặng, còn đoạn có tiếng nói ngắn hơn 300~ms, như tiếng ho hay tiếng gõ, không được tính là câu nói. Câu nói bị cắt ở 29~giây, để tổng độ dài kể cả 400~ms giữ thêm vẫn nằm trong giới hạn 30~giây của dịch vụ AI; nếu không có ai nói trong 8~giây, micro được tắt và không có gì được gửi đi. Tệp \texttt{wav.ts} đóng câu nói thành tệp WAV 16 bit, đơn kênh, 16~kHz, khoảng 32~kB mỗi giây, nên câu nói dài nhất vẫn dưới 1~MB. Tệp \texttt{useVoiceInput.ts} nối hai phần trên với lời gọi API và quản lý các trạng thái của nút micro: đang mở micro, đang nghe, đang ghi âm và đang chuyển thành văn bản. Văn bản nhận được nối vào nội dung đang có trong ô nhập và không được gửi tự động; các lỗi như micro bị chặn, thiết bị không có micro hay máy chủ không phản hồi được hiển thị thành dòng trạng thái tiếng Việt trong khung chat. Mỗi lần bấm chỉ ghi một câu nói, sau đó micro được tắt; đóng khung chat cũng tắt micro và hủy yêu cầu đang chờ.
+
+Hai chi tiết hiện thực giữ cho chức năng này nhẹ và không phụ thuộc bên ngoài. Thứ nhất, mô hình Silero (2,3~MB), tệp xử lý âm thanh và bộ chạy ONNX Runtime trên WebAssembly (14,8~MB) được phục vụ từ chính trang web tại đường dẫn \texttt{/vad/}, nhờ một phần mở rộng nhỏ trong cấu hình Vite, thay vì được tải từ một mạng phân phối nội dung bên ngoài. Thứ hai, thư viện phát hiện tiếng nói và bộ chạy mô hình chỉ được tải khi người dùng bấm micro lần đầu, nên không làm tăng dung lượng tải ban đầu của trang. Nếu bộ phát hiện tiếng nói không tải được, nút micro chuyển sang chế độ ghi âm thường bằng MediaRecorder: trình duyệt ghi ở định dạng WebM, Ogg hoặc MP4 tùy khả năng hỗ trợ, và người dùng bấm dừng khi nói xong. Ngược lại, khi người dùng chặn quyền dùng micro, chế độ dự phòng không được dùng, vì nó cũng cần micro.
+
+\subsubsection*{Cấu hình và cài đặt}
+
+Dịch vụ AI đọc cấu hình từ biến môi trường: tệp \texttt{compose.yml} khi chạy bằng Docker, tệp \texttt{ai/.env} khi chạy trực tiếp trên máy. Các thiết lập quan trọng nhất là địa chỉ Elasticsearch và tên bí danh chỉ mục (mặc định \texttt{policy}), khóa API của Gemini và tên mô hình, tên mô hình nhúng, thư mục tài liệu, địa chỉ API Spring Boot để lấy thông số vận hành, và chế độ nạp tự động. Khóa API của Gemini là thông tin bí mật, chỉ được đặt trong \texttt{ai/.env} và không được đưa vào kho mã nguồn. Việc đổi mô hình nhúng đòi hỏi lập chỉ mục lại toàn bộ, vì vector của các mô hình khác nhau không so sánh được với nhau. Chế độ nạp tự động nhận một trong ba giá trị: \texttt{always} nạp mỗi lần khởi động, \texttt{missing} chỉ nạp khi chưa có chỉ mục, và \texttt{off} không nạp. Giá trị mặc định là \texttt{off} khi chạy trực tiếp và \texttt{always} khi chạy bằng Docker; nhờ cơ chế tái sử dụng vector, những lần nạp sau lần đầu diễn ra nhanh. Danh sách đầy đủ các biến môi trường được trình bày tại Phụ lục~\ref{app:ai-implementation}.
+
+Khi chạy bằng Docker, tệp \texttt{compose.yml} khởi tạo hai dịch vụ liên quan. Dịch vụ \texttt{elasticsearch} dùng ảnh Elasticsearch 8.17 có cài thêm phần mở rộng \texttt{analysis-icu}, chạy một nút và tắt bảo mật, nên chỉ dùng cho môi trường phát triển. Dịch vụ \texttt{ai} được dựng từ \texttt{ai/Dockerfile} trên nền Python 3.12, cài PyTorch bản chỉ dùng CPU, mở cổng 8000, gắn thư mục \texttt{docs/} ở chế độ chỉ đọc, và lưu mô hình nhúng tải về (khoảng 2~GB) trong một ổ đĩa riêng để không phải tải lại sau mỗi lần dựng. Dịch vụ \texttt{ai} chỉ khởi động khi Elasticsearch đã sẵn sàng, và việc nạp tự động chạy trong một luồng nền, chờ Elasticsearch tối đa 180~giây. Hệ thống được khởi động như sau:
+
+\begin{minted}[fontsize=\small]{bash}
+docker compose up -d --build elasticsearch ai
+curl http://localhost:8000/health
+\end{minted}
+
+Điểm cuối \texttt{/health} cho biết trạng thái Elasticsearch, chỉ mục đã tồn tại hay chưa, tên các mô hình, khóa Gemini đã được cấu hình hay chưa, và kết quả của lần nạp tự động. Phía API, Spring Boot đọc địa chỉ dịch vụ AI từ \texttt{AI\_SERVICE\_URL} (mặc định \texttt{http://localhost:8000}) và giới hạn tin nhắn từ \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} (mặc định 10). Kết nối tới dịch vụ AI có thời hạn chờ 3~giây; thời hạn chờ trả lời là 120~giây, vì một lượt có thể tìm kiếm nhiều lần và mỗi lần gọi mô hình được phép kéo dài tới 60~giây.
+
+Mô hình nhận dạng tiếng nói được cấu hình bằng ba biến: \texttt{STT\_MODEL} (mặc định \texttt{small}), \texttt{STT\_COMPUTE\_TYPE} (mặc định \texttt{int8}) và \texttt{STT\_MAX\_SECONDS} (mặc định 30). Trong Docker, mô hình tải về được lưu trong cùng ổ đĩa với mô hình nhúng, nên cũng không phải tải lại sau mỗi lần dựng. Phía Spring Boot, số bản ghi âm mỗi người dùng được gửi trong một phút được đặt bằng \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} (mặc định 20).
+
+\subsubsection*{Vai trò của các tệp}
 
 {
 \renewcommand{\arraystretch}{1.2}
@@ -70,7 +469,7 @@ Phụ lục này bổ sung cho Mục~\ref{sec:ai-agent-implementation}: vai trò
     \hline\end{longtable}
 }
 
-\subsection*{Các điểm cuối của dịch vụ AI}
+\subsubsection*{Các điểm cuối của dịch vụ AI}
 
 Dịch vụ AI chỉ được API Spring Boot gọi tới. Bảng~\ref{tab:ai-endpoints} liệt kê các điểm cuối của dịch vụ.
 
@@ -98,7 +497,7 @@ Dịch vụ AI chỉ được API Spring Boot gọi tới. Bảng~\ref{tab:ai-en
         \hline
 \end{longtable}
 
-\subsection*{Biến môi trường}
+\subsubsection*{Biến môi trường}
 
 Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột giá trị mặc định ghi giá trị khi chạy trực tiếp, kèm giá trị trong Docker khi hai giá trị khác nhau.
 
@@ -150,7 +549,7 @@ Bảng~\ref{tab:ai-environment} liệt kê các biến môi trường; cột gi�
     \hline\end{longtable}
 }
 
-\subsection*{Các giới hạn trong mã nguồn}
+\subsubsection*{Các giới hạn trong mã nguồn}
 
 {
 \renewcommand{\arraystretch}{1.2}

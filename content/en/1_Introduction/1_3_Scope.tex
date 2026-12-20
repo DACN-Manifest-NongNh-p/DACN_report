@@ -2,7 +2,7 @@
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Scope}
-The scope of the project is defined along four dimensions: the business functions of the platform, the data it manages, the applications of artificial intelligence, and the activities that lie outside the system boundary. Sections~\ref{sec:functional-scope} to~\ref{sec:out-of-scope} set out the overall design scope of Farmora while clearly distinguishing the components running end to end in the Specialized Project from those scheduled for completion in the next phase.
+The scope of the project is defined along four dimensions: the business functions of the platform, the data it manages, the applications of artificial intelligence, and the activities that lie outside the system boundary. Sections~\ref{sec:functional-scope} to~\ref{sec:ai-scope} set out the overall design scope of Farmora while clearly distinguishing the components running end to end in the Specialized Project from those scheduled for completion in the next phase.
 
 \subsubsection{Functional scope}
 \label{sec:functional-scope}
@@ -32,6 +32,7 @@ The data managed in Farmora spans the entire transaction lifecycle from upstream
 These data groups are linked continuously along the business flow so that every post-deal record traces back to its originating transaction, supply lot and verified production area.
 
 \subsubsection{Artificial intelligence scope}
+\label{sec:ai-scope}
 The project surveys, designs and applies AI, ML and LLMs across three complementary directions. Of these three, the second direction (the conversational AI assistant) has been implemented as a running service and experimentally evaluated; the other two remain at the level of survey and architectural design.
 
 \textbf{First, AI supporting agricultural supply-chain analysis and coordination.} AI, ML and explainable rule-based techniques are surveyed for exploiting supply--demand data, detecting early signs of regional imbalance, estimating spoilage risk from remaining shelf life and ranking multi-lot matching and allocation options. This direction is currently positioned at the background-survey and rule-design level; no predictive ML model is trained or deployed in the current codebase.

@@ -6,46 +6,13 @@
 % Hình: docs/report-diagrams/chapter5/gen_ch5_activity.py -> image/chapter5/activity-*-vi.png
 \subsubsection{Mô hình hóa quy trình nghiệp vụ}
 
-\Needspace{0.66\textheight}
-\paragraph{Xác minh chủ thể}
-
-Hình~\ref{fig:activity-verification} mô tả cách một nhà cung cấp hoặc một đơn vị thu mua được xác minh trước khi giao dịch trên Farmora.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.64\textwidth]{image/chapter5/activity-verification-vi.png}
-    \caption{Lược đồ hoạt động của nhóm xác minh chủ thể}
-    \label{fig:activity-verification}
-\end{figure}
-
-Sau khi đăng ký tài khoản, người dùng khai báo hồ sơ và tải lên các giấy tờ cần thiết. Hồ sơ của nhà cung cấp gồm thông tin danh tính và các vùng sản xuất; hồ sơ của đơn vị thu mua gồm thông tin doanh nghiệp và người đại diện. Farmora kiểm tra hồ sơ đã đủ và đúng yêu cầu hay chưa: hồ sơ còn thiếu hoặc sai được trả lại để người dùng sửa, hồ sơ hợp lệ được chuyển tới điều phối viên.
-
-Điều phối viên xét duyệt hồ sơ. Nếu hồ sơ còn thiếu, người dùng được yêu cầu bổ sung. Hồ sơ không đạt bị từ chối kèm lý do; với hồ sơ được chấp thuận, Farmora ghi nhận kết quả, thông báo cho người dùng, và từ đó người dùng được tham gia giao dịch.
-
-\Needspace{0.74\textheight}
-\paragraph{Quản lý nguồn cung}
-
-Hình~\ref{fig:activity-supply} mô tả cách nhà cung cấp đưa nguồn hàng lên Farmora, từ kế hoạch sản xuất đến lô hàng được chào bán.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.59\textwidth]{image/chapter5/activity-supply-vi.png}
-    \caption{Lược đồ hoạt động của nhóm quản lý nguồn cung}
-    \label{fig:activity-supply}
-\end{figure}
-
-Nhà cung cấp lập kế hoạch sản xuất trên một vùng đã được xác minh, gồm giống cây trồng, diện tích, thời gian thu hoạch và sản lượng dự kiến. Farmora kiểm tra kế hoạch, chẳng hạn diện tích có vượt phần còn trống của vùng hay không và các mốc thời gian có hợp lý không; kế hoạch chưa hợp lệ được trả lại để sửa.
-
-Từ kế hoạch đã được ghi nhận, nhà cung cấp tạo lô hàng, khai báo chất lượng kèm hình ảnh và giấy tờ chứng minh, rồi khai báo giá và điều kiện giao hàng. Farmora kiểm tra lô hàng trước khi công bố; lô hàng chưa đạt được trả lại để bổ sung. Sau khi được công bố, lô hàng xuất hiện trong danh sách hàng đang chào bán để đơn vị thu mua tìm và xem chi tiết. Vì mỗi lô hàng đều gắn với một kế hoạch và một vùng đã xác minh, đơn vị thu mua luôn biết hàng đến từ đâu.
-
-\Needspace{0.70\textheight}
 \paragraph{Kết nối giao dịch}
 
 Hình~\ref{fig:activity-trading} mô tả cách bên mua và bên bán đi đến một giao dịch qua một trong ba cách: thu mua theo nhu cầu, khớp lệnh theo phiên và đấu giá.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.70\textwidth]{image/chapter5/activity-trading-vi.png}
+    \includegraphics[width=0.70\textwidth]{image/chapter5/activity-trading-vi.pdf}
     \caption{Lược đồ hoạt động của nhóm kết nối giao dịch}
     \label{fig:activity-trading}
 \end{figure}
@@ -54,72 +21,4 @@ Khi thu mua theo nhu cầu, đơn vị thu mua đăng nhu cầu, các nhà cung 
 
 Dù theo cách nào, Farmora cũng tạm giữ phần số lượng đã chốt để lô hàng không bị bán trùng, rồi gửi kết quả cho hai bên. Giao dịch chỉ được tạo khi cả hai bên xác nhận; nếu một bên từ chối hoặc không xác nhận đúng hạn, phần số lượng tạm giữ được trả lại cho lô hàng.
 
-\Needspace{0.74\textheight}
-\paragraph{Hợp đồng và vận chuyển}
-
-Nhóm này gồm hai quy trình nối tiếp nhau: xác lập hợp đồng trong Hình~\ref{fig:activity-contract} và vận chuyển hàng trong Hình~\ref{fig:activity-transport}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.70\textwidth]{image/chapter5/activity-contract-vi.png}
-    \caption{Lược đồ hoạt động xác lập hợp đồng}
-    \label{fig:activity-contract}
-\end{figure}
-
-Từ giao dịch đã được xác lập, Farmora lập sẵn bảng điều khoản với giá và số lượng hai bên đã thống nhất. Nhà cung cấp bổ sung các điều khoản thực hiện như đóng gói, giao hàng, nghiệm thu và thanh toán, rồi gửi cho đơn vị thu mua xem xét. Đơn vị thu mua có thể yêu cầu chỉnh sửa cho đến khi đồng ý. Khi đó, Farmora lập hợp đồng từ bảng điều khoản đã chốt và gửi cho hai bên. Hợp đồng có hiệu lực khi cả hai bên xác nhận; nếu một bên từ chối, trường hợp được chuyển cho điều phối viên xử lý.
-
-\Needspace{0.75\textheight}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.60\textwidth]{image/chapter5/activity-transport-vi.png}
-    \caption{Lược đồ hoạt động vận chuyển hàng}
-    \label{fig:activity-transport}
-\end{figure}
-
-Bên chịu trách nhiệm vận chuyển theo hợp đồng lập kế hoạch cho chuyến hàng. Khi cần thuê xe, bên này tra cứu danh bạ đơn vị vận tải trên Farmora rồi tự liên hệ và thỏa thuận với đơn vị vận tải bên ngoài nền tảng. Kế hoạch được gửi cho bên còn lại; nếu bên còn lại yêu cầu điều chỉnh, kế hoạch được lập lại, còn khi bên còn lại đồng ý, Farmora ghi nhận kế hoạch đã thống nhất.
-
-Trên đường đi, bên vận chuyển cập nhật các mốc hành trình và Farmora hiển thị ngay tiến độ cho cả hai bên. Khi có sự cố, sự cố được báo cáo kèm bằng chứng và được xử lý trước khi chuyến hàng tiếp tục. Quy trình kết thúc khi hàng đến điểm giao và việc đến nơi được xác nhận.
-
-\Needspace{0.74\textheight}
-\paragraph{Nghiệm thu và đối soát}
-
-Nhóm này gồm hai quy trình nối tiếp nhau: giao nhận và nghiệm thu trong Hình~\ref{fig:activity-acceptance}, đối soát và thanh toán trong Hình~\ref{fig:activity-settlement}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.62\textwidth]{image/chapter5/activity-acceptance-vi.png}
-    \caption{Lược đồ hoạt động giao nhận và nghiệm thu}
-    \label{fig:activity-acceptance}
-\end{figure}
-
-Khi hàng đến, đơn vị thu mua nhận hàng, ghi khối lượng thực giao, kiểm tra hàng theo các tiêu chí nghiệm thu trong hợp đồng và ghi lại kết quả: chấp nhận toàn bộ, chấp nhận một phần hoặc từ chối. Nhận hàng tại điểm giao chưa có nghĩa là chấp nhận chất lượng. Farmora thông báo kết quả nghiệm thu cho nhà cung cấp.
-
-Nếu có sai lệch về khối lượng hoặc chất lượng, nhà cung cấp phản hồi và hai bên trao đổi cách xử lý; khi hai bên không thống nhất được, Farmora chuyển trường hợp cho điều phối viên hỗ trợ. Sau đó, hai bên cùng xác nhận kết quả giao nhận, và Farmora tổng hợp khối lượng đã giao, đã chấp nhận và đã từ chối để làm căn cứ đối soát.
-
-\Needspace{0.75\textheight}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.62\textwidth]{image/chapter5/activity-settlement-vi.png}
-    \caption{Lược đồ hoạt động đối soát và thanh toán}
-    \label{fig:activity-settlement}
-\end{figure}
-
-Farmora tổng hợp dữ liệu của giao dịch, gồm đơn giá, khối lượng được chấp nhận và các khoản điều chỉnh đã thỏa thuận, rồi tính giá trị đối soát. Hai bên đối chiếu bản đối soát; nếu cần điều chỉnh, giá trị được tính lại cho đến khi cả hai bên xác nhận. Từ bản đối soát đã xác nhận, Farmora ghi nhận nghĩa vụ thanh toán theo điều khoản của hợp đồng.
-
-Việc chuyển tiền diễn ra bên ngoài Farmora. Sau mỗi lần thanh toán, đơn vị thu mua ghi nhận lại kèm chứng từ, nhà cung cấp xác nhận đã nhận tiền và Farmora cập nhật số tiền còn phải trả. Khi toàn bộ nghĩa vụ đã được trả đủ, giao dịch hoàn tất.
-
-\Needspace{0.62\textheight}
-\paragraph{Điều phối vận hành}
-
-Hình~\ref{fig:activity-operations} mô tả cách điều phối viên xử lý những trường hợp mà các bên không tự giải quyết được.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.70\textwidth]{image/chapter5/activity-operations-vi.png}
-    \caption{Lược đồ hoạt động của nhóm điều phối vận hành}
-    \label{fig:activity-operations}
-\end{figure}
-
-Một vụ việc có thể bắt đầu theo hai cách. Cách thứ nhất là một bên giao dịch báo cáo vấn đề kèm bằng chứng, chẳng hạn bất đồng về hợp đồng, sự cố vận chuyển, tranh chấp khi nghiệm thu hoặc vướng mắc khi đối soát và thanh toán; khi đó Farmora mở vụ việc gắn với giao dịch liên quan và thông báo cho điều phối viên. Cách thứ hai là điều phối viên tự phát hiện bất thường khi theo dõi các phiên khớp lệnh và các giao dịch đang thực hiện.
-
-Điều phối viên xem xét vụ việc cùng các bằng chứng và yêu cầu các bên bổ sung khi còn thiếu thông tin, rồi hỗ trợ các bên đi đến một phương án chung. Điều phối viên không quyết định thay các bên; phương án đã thống nhất được Farmora cập nhật vào giao dịch và thông báo cho các bên, sau đó vụ việc được đóng lại.
+Lược đồ hoạt động của các nhóm chức năng còn lại được trình bày tại Phụ lục~\ref{app:activity-diagrams}.

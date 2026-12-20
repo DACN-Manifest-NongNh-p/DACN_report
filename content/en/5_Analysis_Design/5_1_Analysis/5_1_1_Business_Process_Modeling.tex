@@ -6,46 +6,13 @@
 % Figures: docs/report-diagrams/chapter5/gen_ch5_activity.py -> image/chapter5/activity-*-en.png
 \subsubsection{Business process modeling}
 
-\Needspace{0.66\textheight}
-\paragraph{Party verification}
-
-Figure~\ref{fig:activity-verification} shows how a supplier or a buyer is verified before trading on Farmora.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.64\textwidth]{image/chapter5/activity-verification-en.png}
-    \caption{Activity diagram of party verification}
-    \label{fig:activity-verification}
-\end{figure}
-
-After registering an account, the user fills in a profile and uploads the required documents. A supplier's profile covers its identity and its production areas; a buyer's profile covers the company and its representative. Farmora checks whether the profile is complete and correct: an incomplete or wrong profile is returned for the user to fix, and a valid one is passed to a coordinator.
-
-The coordinator reviews the profile. If the profile is still missing something, the user is asked to complete it. A profile that falls short is rejected with a reason; for an approved profile, Farmora records the result and notifies the user, who can then take part in trading.
-
-\Needspace{0.74\textheight}
-\paragraph{Supply management}
-
-Figure~\ref{fig:activity-supply} shows how a supplier brings its produce onto Farmora, from a production plan to a supply lot on offer.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.59\textwidth]{image/chapter5/activity-supply-en.png}
-    \caption{Activity diagram of supply management}
-    \label{fig:activity-supply}
-\end{figure}
-
-The supplier plans production on a verified area, stating the crop variety, the area, the harvest period and the expected yield. Farmora checks the plan, for example whether the area exceeds what is still free on the production area and whether the dates make sense; an invalid plan is returned for correction.
-
-From a recorded plan, the supplier creates a supply lot, declares its quality with photos and supporting documents, and then states the price and delivery terms. Farmora checks the lot before publishing it; a lot that falls short is returned to be completed. Once published, the lot appears in the list of produce on offer, where buyers can find it and view its details. Because every lot is tied to a plan and a verified area, buyers always know where the produce comes from.
-
-\Needspace{0.70\textheight}
 \paragraph{Trade matching}
 
 Figure~\ref{fig:activity-trading} shows how a buyer and a supplier reach a transaction in one of three ways: buyer-led procurement, session-based order matching and supplier-led auction.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.70\textwidth]{image/chapter5/activity-trading-en.png}
+    \includegraphics[width=0.70\textwidth]{image/chapter5/activity-trading-en.pdf}
     \caption{Activity diagram of trade matching}
     \label{fig:activity-trading}
 \end{figure}
@@ -54,72 +21,4 @@ In buyer-led procurement, the buyer posts a demand, suppliers send proposals and
 
 Whichever way is used, Farmora holds the agreed quantity so that the lot is not sold twice, and then sends the result to both sides. A transaction is created only when both sides confirm; if one side rejects the result or does not confirm in time, the held quantity is returned to the lot.
 
-\Needspace{0.74\textheight}
-\paragraph{Contract and transportation}
-
-This group consists of two consecutive processes: setting up the contract in Figure~\ref{fig:activity-contract} and transporting the goods in Figure~\ref{fig:activity-transport}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.70\textwidth]{image/chapter5/activity-contract-en.png}
-    \caption{Activity diagram of contract setup}
-    \label{fig:activity-contract}
-\end{figure}
-
-From an established transaction, Farmora drafts a term sheet with the price and quantity both sides agreed on. The supplier adds the performance terms, such as packaging, delivery, acceptance and payment, and sends the term sheet to the buyer for review. The buyer can ask for changes until it accepts. Farmora then draws up the contract from the agreed term sheet and sends it to both sides. The contract takes effect when both sides confirm it; if one side rejects it, the case is passed to a coordinator.
-
-\Needspace{0.75\textheight}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.61\textwidth]{image/chapter5/activity-transport-en.png}
-    \caption{Activity diagram of transportation}
-    \label{fig:activity-transport}
-\end{figure}
-
-The party in charge of transport under the contract plans the shipment. When a truck has to be hired, this party looks up the logistics partner directory on Farmora and then contacts and agrees with a carrier outside the platform. The plan is sent to the other party; if the other party asks for changes, the plan is redone, and once the other party accepts, Farmora records the agreed plan.
-
-On the way, the party in charge updates the milestones of the journey, and Farmora shows the progress to both sides at once. When an incident occurs, it is reported with evidence and handled before the shipment continues. The process ends when the goods reach the delivery point and their arrival is confirmed.
-
-\Needspace{0.74\textheight}
-\paragraph{Acceptance and settlement}
-
-This group consists of two consecutive processes: delivery and acceptance in Figure~\ref{fig:activity-acceptance}, and settlement and payment in Figure~\ref{fig:activity-settlement}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.62\textwidth]{image/chapter5/activity-acceptance-en.png}
-    \caption{Activity diagram of delivery and acceptance}
-    \label{fig:activity-acceptance}
-\end{figure}
-
-When the goods arrive, the buyer receives them, records the quantity actually delivered, inspects the goods against the acceptance criteria in the contract and records the result: fully accepted, partly accepted or rejected. Receiving goods at the delivery point does not mean accepting their quality. Farmora notifies the supplier of the acceptance result.
-
-If there is a discrepancy in quantity or quality, the supplier responds and the two sides discuss how to settle it; when they cannot agree, Farmora passes the case to a coordinator for support. Both sides then confirm the delivery result, and Farmora summarizes the quantities delivered, accepted and rejected as the basis for settlement.
-
-\Needspace{0.75\textheight}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.62\textwidth]{image/chapter5/activity-settlement-en.png}
-    \caption{Activity diagram of settlement and payment}
-    \label{fig:activity-settlement}
-\end{figure}
-
-Farmora gathers the data of the transaction, including the unit price, the accepted quantity and the agreed adjustments, and calculates the settlement amount. Both sides review the settlement; if an adjustment is needed, the amount is recalculated until both sides confirm it. From the confirmed settlement, Farmora records the payment obligations according to the terms of the contract.
-
-Money is transferred outside Farmora. After each payment, the buyer records it with proof, the supplier confirms that the money has arrived and Farmora updates the amount still due. When all obligations have been paid in full, the transaction is complete.
-
-\Needspace{0.62\textheight}
-\paragraph{Operations coordination}
-
-Figure~\ref{fig:activity-operations} shows how a coordinator handles the cases that the parties cannot resolve on their own.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.69\textwidth]{image/chapter5/activity-operations-en.png}
-    \caption{Activity diagram of operations coordination}
-    \label{fig:activity-operations}
-\end{figure}
-
-A case can start in two ways. In the first, a party to a transaction reports an issue with evidence, such as a disagreement over the contract, a transport incident, a dispute at acceptance or a problem with settlement and payment; Farmora then opens a case linked to the transaction and notifies a coordinator. In the second, the coordinator detects an anomaly while monitoring the matching sessions and the ongoing transactions.
-
-The coordinator reviews the case and its evidence, asks the parties for more information when something is missing, and then helps them reach a common solution. The coordinator does not decide on the parties' behalf; the agreed solution is recorded in the transaction by Farmora and sent to the parties, and the case is then closed.
+The activity diagrams of the other functional groups are given in Appendix~\ref{app:activity-diagrams}.

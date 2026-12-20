@@ -9,12 +9,12 @@
 
 \paragraph{Choice of architecture}
 
-Table~\ref{tab:architecture-comparison} compares four common architecture styles, the layered monolith, microservices, event-driven and serverless, against criteria in common use.
+Table~\ref{tab:architecture-comparison} compares four common architecture styles, the layered monolith, microservices, event-driven and serverless, against criteria in common use \cite{microsoft2026architecture}.
 
 {\small
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.45cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{3.08cm}|}
-    \caption[Comparison of architecture styles against Farmora's needs]{Comparison of architecture styles against Farmora's needs \cite{microsoft2026architecture,microsoft2026ntier,microsoft2026microservices,microsoft2026event,aws2026monolithic,aws2026event,aws2026lambda,aws2026what,fowler2015monolith,fowler2015microservice,lewis2014microservices}} \label{tab:architecture-comparison} \\
+    \caption[Comparison of architecture styles against Farmora's needs]{Comparison of architecture styles against Farmora's needs} \label{tab:architecture-comparison} \\
     \hline
     \textbf{Criterion} & \textbf{Layered monolith} & \textbf{Microservices} & \textbf{Event-driven} & \textbf{Serverless} \\
     \hline
@@ -23,15 +23,15 @@ Table~\ref{tab:architecture-comparison} compares four common architecture styles
     \textbf{Criterion} & \textbf{Layered monolith} & \textbf{Microservices} & \textbf{Event-driven} & \textbf{Serverless} \\
     \hline
     \endhead
-    \textbf{Data consistency} & Suitable: one database, changes inside one transaction & Unsuitable: each service owns its data and must accept eventual consistency & Unsuitable: producers and consumers are only eventually consistent; compensating transactions are needed & Partly: functions keep no state between invocations, so data must live in a separate store \\
+    \textbf{Data consistency} & Suitable: one database, changes inside one transaction \cite{microsoft2026ntier} & Unsuitable: each service owns its data and must accept eventual consistency \cite{lewis2014microservices} & Unsuitable: producers and consumers are only eventually consistent; compensating transactions are needed & Partly: functions keep no state between invocations, so data must live in a separate store \\
     \hline
-    \textbf{Development and testing complexity} & Suitable: easy to start, one code base & Unsuitable: service boundaries must be designed up front; testing and debugging across services is hard & Partly: asynchronous flows are hard to test end to end and to debug & Partly: functions are meant for short tasks, so long business flows must be split into several functions \\
+    \textbf{Development and testing complexity} & Suitable: easy to start, one code base & Unsuitable: service boundaries must be designed up front; testing and debugging across services is hard \cite{fowler2015microservice} & Partly: asynchronous flows are hard to test end to end and to debug & Partly: functions are meant for short tasks, so long business flows must be split into several functions \\
     \hline
-    \textbf{Deployment and operations} & Suitable: one deployable unit; changing one feature means redeploying the whole application & Unsuitable: many separately deployed services, needing container orchestration and central monitoring & Partly: an event broker must also be operated & Partly: the provider handles servers and scaling, and the system runs on the provider's platform \\
+    \textbf{Deployment and operations} & Suitable: one deployable unit; changing one feature means redeploying the whole application \cite{fowler2015monolith} & Unsuitable: many separately deployed services, needing container orchestration and central monitoring \cite{microsoft2026microservices} & Partly: an event broker must also be operated \cite{microsoft2026event} & Partly: the provider handles servers and scaling, and the system runs on the provider's platform \cite{aws2026what} \\
     \hline
-    \textbf{Scalability} & Partly: the whole application must be replicated & Suitable: each service scales on its own & Suitable: consumers run as several instances and scale independently & Suitable: scales automatically with demand \\
+    \textbf{Scalability} & Partly: the whole application must be replicated & Suitable: each service scales on its own \cite{aws2026monolithic} & Suitable: consumers run as several instances and scale independently & Suitable: scales automatically with demand \\
     \hline
-    \textbf{Real-time updates} & Partly: requests follow a request--reply path; pushing data needs an added asynchronous messaging channel & Partly: a message broker can be used for asynchronous communication & Suitable: events are pushed to consumers in near real time & Unsuitable: each function run has a time limit, which makes long-lived push connections hard to keep \\
+    \textbf{Real-time updates} & Partly: requests follow a request--reply path; pushing data needs an added asynchronous messaging channel & Partly: a message broker can be used for asynchronous communication & Suitable: events are pushed to consumers in near real time \cite{aws2026event} & Unsuitable: each function run has a time limit, which makes long-lived push connections hard to keep \cite{aws2026lambda} \\
     \hline
     \textbf{Fault isolation} & Unsuitable: the whole application is a single point of failure & Suitable: when one service fails, the others keep running & Suitable: producers and consumers fail independently & Suitable: the platform handles fault tolerance for each function \\
     \hline
@@ -173,10 +173,10 @@ Table~\ref{tab:component-interfaces} lists the interfaces on the diagram with th
 
 Of Farmora's three trading mechanisms, agricultural order matching (B3.3) is designated as the main channel. Buyers place buy orders and suppliers place sell orders from a Supply Lot; the orders are kept in an order book and matched in three sessions a day, at 08:00, 11:00 and 14:00, with the order book closing 10 minutes before each match time. In auctions (B3.2), the remaining time of a session must be updated for buyers without reloading the page. These requirements call for data to be pushed to users when it changes. At the same time, the B3.3 specification limits what is public: users see only their own orders, other users' limit prices are not public, and the clearing price and aggregate volume are published after each session. The real-time architecture in Figure~\ref{fig:realtime-architecture} is therefore designed around one principle: data is classified by who may see it at the moment it is published, instead of being broadcast to every user.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \IfFileExists{image/chapter5/realtime-architecture.png}{%
-        \includegraphics[width=\textwidth]{image/chapter5/realtime-architecture.png}%
+    \IfFileExists{image/chapter5/realtime-architecture.jpg}{%
+        \includegraphics[width=\textwidth]{image/chapter5/realtime-architecture.jpg}%
     }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: realtime-architecture.png}}}
     \caption{Real-time architecture of Farmora}
     \label{fig:realtime-architecture}

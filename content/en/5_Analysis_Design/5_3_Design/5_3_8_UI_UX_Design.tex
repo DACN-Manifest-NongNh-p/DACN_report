@@ -1,5 +1,153 @@
 % !TEX root = ../../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: farmora-frontend (feat/confirmation) ruleFe.md §1-3 and src/styles/tokens.css (font: Inter, as ruleFe.md
+%          states, decided by the writer on 2026-12-20; index.html currently loads Be Vietnam Pro);
+%          screenshots of image/chapter8/ (taken from the running system).
+
 \subsubsection{UI/UX design}
-% TODO
+\label{sec:ui-ux-design}
+
+Farmora's interface serves two groups of users who work differently: farm households and cooperatives mostly use phones, while buying companies and coordinators work on computers with a lot of data. Every screen follows one set of interface conventions; colors, type, spacing and corner radii are declared once as design tokens and are used only through those tokens.
+
+\paragraph{Design principles.}
+\begin{itemize}[beginpenalty=10000]
+    \item Each screen has one main task and exactly one primary button.
+    \item Each field has its own label; the same kind of information always appears the same way, in the same color and place on every page.
+    \item Labels, groups, icons and status colors replace long explanations.
+    \item Every action gets feedback within 100~ms: pressed state, a skeleton while loading, a notice when done, and the error shown at the faulty field.
+    \item Phones come first: screens are designed for a width of 390~px, then extended to larger screens.
+    \item Business rules, states and edit rights come from the server and are never computed in the browser.
+\end{itemize}
+
+\paragraph{Colors.} Table~\ref{tab:ui-colors} gives the palette of the light theme; each color has a matching value in the dark theme. Each status has a text and a background color and always comes with a label and a colored dot, so it does not rely on color alone; red is used only for errors and irreversible actions.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{7.9cm}|}
+    \caption{Color palette of the interface} \label{tab:ui-colors} \\
+    \hline
+    \textbf{Color group} & \textbf{Value} & \textbf{Used for} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Color group} & \textbf{Value} & \textbf{Used for} \\
+    \hline
+    \endhead
+    Application background & \texttt{\#f6f7f4} & Common background of every page \\
+    \hline
+    Surface & \texttt{\#ffffff} & Cards, top bar, sidebar, tables \\
+    \hline
+    Main and secondary text & \texttt{\#17231b}, \texttt{\#5f6b62} & Content; labels and secondary text \\
+    \hline
+    Brand & \texttt{\#3d7a4e} (pressed: \texttt{\#2f6340}) & Primary buttons, links, progress bars; no more than 10\% of the screen area \\
+    \hline
+    Accent & \texttt{\#e8a33d} & Rare elements that need attention, such as a ``new badge \\
+    \hline
+    Success & \texttt{\#1f7a43} / \texttt{\#e7f5ec} & Verified, confirmed, completed \\
+    \hline
+    Information & \texttt{\#1e5fa8} / \texttt{\#e8f1fb} & On sale, awaiting review, in progress \\
+    \hline
+    Warning & \texttt{\#9a5b00} / \texttt{\#fff4e0} & More information needed, expiring soon \\
+    \hline
+    Error & \texttt{\#b42318} / \texttt{\#fdecea} & Rejected, error, cancel or delete actions \\
+    \hline
+    Closed & \texttt{\#5f6b62} / \texttt{\#eef0ec} & Cancelled, expired, closed \\
+    \hline
+\end{longtable}
+}
+
+\paragraph{Typography.} The typeface is Inter, which covers Vietnamese diacritics, with the operating system font as fallback; digits have equal widths so that number columns line up. Table~\ref{tab:ui-type} gives the type scale; a card uses at most three sizes.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
+    \caption{Type scale of the interface} \label{tab:ui-type} \\
+    \hline
+    \textbf{Used for} & \textbf{Size / line (px)} & \textbf{Weight} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Used for} & \textbf{Size / line (px)} & \textbf{Weight} \\
+    \hline
+    \endhead
+    Page title & 30 / 38 & 700 \\
+    \hline
+    Card or dialog title & 20 / 28 & 650 \\
+    \hline
+    Group title & 16 / 24 & 600 \\
+    \hline
+    Content, inputs, tables & 14 / 22 & 400 \\
+    \hline
+    Field label, column head & 13 / 18 & 500 \\
+    \hline
+    Time, secondary code & 12 / 16 & 500 \\
+    \hline
+    Highlighted number (price, quantity) & 24 / 30 & 700 \\
+    \hline
+\end{longtable}
+}
+
+\paragraph{Spacing and layout.}
+\begin{itemize}[beginpenalty=10000]
+    \item Spacing is a multiple of 4~px, from 4 to 40~px; corner radii are 6~px for chips, 10~px for buttons and inputs, 14~px for cards and 20~px for dialogs.
+    \item The workspace has a 64~px top bar, a 240~px sidebar and a content area at most 1280~px wide.
+    \item Below 960~px the sidebar becomes a horizontal tab bar; below 640~px the functional groups move to a bottom navigation bar and the page's primary button becomes a 48~px floating button.
+    \item Motion is short, from 120 to 280~ms; when the user asks for reduced motion, sliding motion is turned off.
+\end{itemize}
+
+\paragraph{Main screens.} Figure~\ref{fig:demo-supply}, Figure~\ref{fig:demo-matching} and Figure~\ref{fig:demo-contract} show the interface of three central parts of the system: supply, session-based order matching, and the term sheet with the contract. The order matching, term sheet and contract screens currently run on sample data.
+
+\begin{itemize}[beginpenalty=10000]
+    \item Figure~\ref{fig:demo-supply}: the supplier plans production on a verified area, creates lots from the plan and publishes them; the lot detail page shows the available, reserved and in-transaction quantities.
+    \item Figure~\ref{fig:demo-matching}: the buyer places buy orders and follows the next session and the market price board with the clearing price and matched quantity of each product.
+    \item Figure~\ref{fig:demo-contract}: once a transaction is confirmed, both sides complete the term sheet, in which the agreed price and quantity stay unchanged, and confirm the contract.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-plan.jpg}
+        \caption{Production plan}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-lot.jpg}
+        \caption{Lot detail}
+    \end{subfigure}
+    \caption{Production plans and supply lots}
+    \label{fig:demo-supply}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.jpg}
+        \caption{Buy orders and the next session}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-price-board.jpg}
+        \caption{Market price board}
+    \end{subfigure}
+    \caption{Session-based order matching}
+    \label{fig:demo-matching}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.jpg}
+        \caption{Term sheet}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-contract.jpg}
+        \caption{Contract}
+    \end{subfigure}
+    \caption{Term sheet and contract}
+    \label{fig:demo-contract}
+\end{figure}
+
+The screens of the other functions are given in Appendix~\ref{app:ui-screens}.

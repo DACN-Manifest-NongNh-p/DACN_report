@@ -45,6 +45,21 @@
 % Table captions go ABOVE the table: in a longtable, the first row is \caption{...}\label{...}\\ before \endfirsthead.
 \captionsetup[table]{position=top}
 
+% Figures float ([!htbp]) so text fills the page instead of leaving a blank gap before a figure that does not fit.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+% A page made only of floats starts at the top instead of centering them, so no blank band above the figures.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
 \newtheorem{theorem}{\LblTheorem}[section]
 \newtheorem{defn}{\LblDefinition}[section]
 \newtheorem{vd}{\LblExample}[section]
@@ -128,3 +143,13 @@
 \fancyfoot[R]{\scriptsize \ttfamily \LblPage{} {\thepage}/\pageref{LastPage}}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\footrulewidth}{0.3pt}
+
+% ---- Floats stay in their own part: a figure or table float never moves past the next \subsection,
+% \subsubsection or \subsubsubsection heading (placeins [section] already does this for \section).
+\makeatletter
+\AtBeginDocument{%
+  \expandafter\renewcommand\expandafter\subsection\expandafter{\expandafter\@fb@secFB\subsection}%
+  \expandafter\renewcommand\expandafter\subsubsection\expandafter{\expandafter\@fb@secFB\subsubsection}%
+  \expandafter\renewcommand\expandafter\subsubsubsection\expandafter{\expandafter\@fb@secFB\subsubsubsection}%
+}
+\makeatother

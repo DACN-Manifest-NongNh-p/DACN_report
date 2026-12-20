@@ -8,83 +8,11 @@
 
 \subsubsection{Cấu trúc thư mục}
 
-Kho \texttt{farmora-backend} có cấu trúc rút gọn như sau:
-
-\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
-farmora-backend/
-|-- src/main/java/com/agrisupply/platform/
-|   |-- AgriSupplyApplication.java  # khởi động ứng dụng
-|   |-- config/              # bảo mật, vai trò, tác vụ định kỳ
-|   |-- controller/          # REST API theo vùng vai trò
-|   |-- service/             # quy tắc và luồng nghiệp vụ
-|   |-- repository/          # đọc ghi cơ sở dữ liệu
-|   |-- domain/, dto/        # kiểu dữ liệu, dữ liệu vào ra của API
-|   `-- exception/           # trả lỗi theo chuẩn chi tiết lỗi
-|-- src/main/resources/
-|   |-- application.yml      # cấu hình
-|   `-- db/                  # script lược đồ và dữ liệu mẫu
-|-- src/test/                # kiểm thử
-|-- keycloak/                # realm, giao diện, phần mở rộng
-|-- docs/                    # hướng dẫn cài đặt, xác thực, quản trị
-|-- compose.yml              # Keycloak và PostgreSQL
-|-- Dockerfile               # ảnh Docker của API
-|-- pom.xml                  # thư viện và cách dựng
-|-- .env.example             # biến môi trường mẫu
-`-- .github/workflows/       # kiểm tra tự động
-\end{minted}
-
-Vai trò của từng thành phần:
-\begin{itemize}\raggedright
-    \item \texttt{config/}: \texttt{SecurityConfig} khai báo vùng đường dẫn theo vai trò (\texttt{/api/public} mở cho mọi người, \texttt{/api/supplier}, \texttt{/api/buyer}, \texttt{/api/coordinator}, \texttt{/api/admin} chỉ cho đúng vai trò, các đường dẫn khác cần mã truy cập); \texttt{KeycloakRoleConverter} đọc vai trò từ mã truy cập; \texttt{SchedulingConfig} bật các tác vụ định kỳ, như tác vụ dừng chào bán lô hàng quá hạn.
-    \item \texttt{controller/}: mỗi lớp phục vụ một nhóm endpoint, ví dụ \texttt{SupplierVerificationController}, \texttt{CoordinatorVerificationController}, \texttt{SupplierPlanController}, \texttt{SupplierLotController}, \texttt{MarketController}, \texttt{AdminSiteController}, \texttt{AssistantController}.
-    \item \texttt{service/}: các quy tắc nghiệp vụ được tách thành lớp riêng để kiểm thử độc lập (\texttt{VerificationRules}, \texttt{PlanRules}, \texttt{LotRules}); các lớp còn lại xử lý từng luồng (\texttt{SupplierVerificationService}, \texttt{ProductionPlanService}, \texttt{SupplyLotService}, \texttt{LotQuantityService} giữ bộ đếm số lượng của lô) và kết nối với dịch vụ khác (\texttt{KeycloakUserDirectory} đọc tài khoản từ Keycloak, \texttt{AddressSearchService} gọi Goong, \texttt{AssistantService} chuyển câu hỏi tới AI Service, \texttt{DocumentStorage} lưu tệp tải lên).
-    \item \texttt{repository/}: các truy vấn SQL, viết bằng \texttt{NamedParameterJdbcTemplate} và một phần bằng Spring Data JPA; ví dụ \texttt{MarketRepository} tìm lô hàng theo nhiều bộ lọc có phân trang.
-    \item \texttt{domain/} và \texttt{dto/}: \texttt{domain/} chứa kiểu dữ liệu nghiệp vụ và danh sách thông số vận hành (\texttt{PlatformRule}); \texttt{dto/} gom dữ liệu vào ra của API theo nhóm chức năng (\texttt{VerificationDtos}, \texttt{SupplyDtos}\ldots).
-    \item \texttt{exception/}: \texttt{ApiExceptionHandler} trả lỗi theo chuẩn chi tiết lỗi (Problem Details): dữ liệu không hợp lệ trả 422 kèm danh sách trường lỗi, xung đột dữ liệu trả 409.
-    \item \texttt{src/main/resources/}: \texttt{application.yml} lấy mọi giá trị cấu hình từ biến môi trường; \texttt{db/} chứa script tạo lược đồ và dữ liệu mẫu.
-    \item \texttt{src/test/}: kiểm thử bảo mật của controller và kiểm thử service, chạy được mà không cần cơ sở dữ liệu, Keycloak hay AI Service.
-    \item \texttt{keycloak/}: \texttt{Dockerfile} dựng ảnh Keycloak riêng; \texttt{realms/} chứa realm \texttt{agri-platform} với client \texttt{farmora-web}, \texttt{farmora-api} và các vai trò; \texttt{themes/} là giao diện đăng nhập của Farmora; \texttt{extensions/role-assigner} gán vai trò nhà cung cấp hoặc đơn vị thu mua theo loại tài khoản chọn khi đăng ký; \texttt{user-profile.json} thêm trường số điện thoại và loại tài khoản vào biểu mẫu đăng ký; \texttt{seed/} chứa tài khoản thử nghiệm.
-    \item \texttt{docs/}: hướng dẫn cài đặt (\texttt{setup}), xác thực và mã truy cập (\texttt{auth}), khu vực quản trị (\texttt{admin}).
-    \item Các tệp ở thư mục gốc: \texttt{compose.yml} chạy hai cơ sở dữ liệu PostgreSQL và Keycloak; \texttt{Dockerfile} dựng API bằng Maven rồi chạy trên Java 21; \texttt{pom.xml} khai báo thư viện; \texttt{.env.example} là mẫu biến môi trường; \texttt{.github/workflows/} chạy kiểm thử và dựng thử hai ảnh Docker trên GitHub Actions mỗi khi đẩy mã.
-\end{itemize}
+Business Service được tổ chức theo tầng: \texttt{config/} khai báo vùng đường dẫn theo vai trò, \texttt{controller/} phục vụ từng nhóm API, \texttt{service/} giữ các quy tắc nghiệp vụ, \texttt{repository/} chứa các truy vấn SQL và \texttt{exception/} trả lỗi theo chuẩn Problem Details; \texttt{src/main/resources/} chứa cấu hình và các script tạo cơ sở dữ liệu, còn \texttt{keycloak/} chứa realm và giao diện đăng nhập. Cây thư mục và vai trò của từng thành phần được trình bày tại Phụ lục~\ref{app:implementation-details}.
 
 \subsubsection{Cấu hình và cài đặt}
 
-Phần back-end cần Docker Desktop, JDK 21 và Maven 3.9 trở lên. Cấu hình nằm trong tệp \texttt{.env} sao chép từ \texttt{.env.example}; tệp này được cả Docker Compose và API đọc, và biến môi trường thật được ưu tiên hơn giá trị trong tệp. Bảng~\ref{tab:backend-env} liệt kê các biến chính.
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
-    \caption{Biến môi trường chính của back-end} \label{tab:backend-env} \\
-    \hline
-    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Giá trị mặc định} \\
-    \hline
-    \endhead
-    \texttt{APP\_DB\_URL}, \texttt{APP\_DB\_USER}, \texttt{APP\_DB\_PASSWORD} & Kết nối tới cơ sở dữ liệu ứng dụng & \texttt{jdbc:postgresql://\allowbreak localhost:5433/farmora} \\
-    \hline
-    \texttt{KEYCLOAK\_ISSUER\_URI} & Địa chỉ realm của Keycloak mà trình duyệt nhìn thấy & \texttt{http://localhost:8081/\allowbreak realms/agri-platform} \\
-    \hline
-    \texttt{KEYCLOAK\_SYNC\_CLIENT\_ID}, \texttt{KEYCLOAK\_SYNC\_CLIENT\_SECRET} & Tài khoản dịch vụ dùng để đồng bộ người dùng từ Keycloak & \texttt{farmora-api} \\
-    \hline
-    \texttt{FRONTEND\_URL}, \texttt{APP\_CORS\_ALLOWED\_ORIGIN} & Địa chỉ ứng dụng web mà Keycloak và API cho phép & \texttt{http://localhost:5173} \\
-    \hline
-    \texttt{AI\_SERVICE\_URL} & Địa chỉ AI Service & \texttt{http://localhost:8000} \\
-    \hline
-    \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & Số tin nhắn tối đa mỗi phút của một người dùng gửi tới trợ lý & 10 \\
-    \hline
-    \texttt{APP\_STORAGE\_DIR} & Thư mục lưu giấy tờ và bằng chứng tải lên & \texttt{./data/uploads} \\
-    \hline
-    \texttt{GOONG\_API\_KEY} & Khóa dịch vụ gợi ý địa chỉ; để trống thì người dùng tự gõ địa chỉ & (trống) \\
-    \hline
-    \texttt{SERVER\_PORT} & Cổng của API & 8082 \\
-    \hline
-\end{longtable}
-}
-
-Khi để trống ba biến \texttt{APP\_DB\_*}, API dùng container \texttt{app-db} cục bộ; muốn dùng cơ sở dữ liệu dùng chung trên Neon thì điền ba biến này theo địa chỉ Neon cung cấp. Back-end được khởi chạy theo ba bước sau, chạy tại thư mục gốc của kho:
+Phần back-end cần Docker Desktop, JDK 21 và Maven 3.9 trở lên. Cấu hình nằm trong tệp \texttt{.env} sao chép từ \texttt{.env.example}, được cả Docker Compose và API đọc, gồm kết nối cơ sở dữ liệu, địa chỉ Keycloak, địa chỉ ứng dụng web và địa chỉ AI Service. Back-end được khởi chạy theo ba bước sau, tại thư mục gốc của kho:
 
 \begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
 # 1. Tạo tệp cấu hình
@@ -95,10 +23,4 @@ docker compose up -d --build
 mvn spring-boot:run
 \end{minted}
 
-Ở lần chạy đầu, Keycloak tự nạp realm \texttt{agri-platform} và trang quản trị của Keycloak mở tại \url{http://localhost:8081/admin}. API chạy ở cổng 8082 và được kiểm tra bằng lệnh sau; kết quả mong đợi là \texttt{\{"status":"UP"\}}.
-
-\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
-Invoke-RestMethod http://localhost:8082/api/health
-\end{minted}
-
-Lệnh \texttt{mvn -q test} chạy toàn bộ kiểm thử. Lệnh \texttt{docker compose down} dừng các dịch vụ nhưng giữ dữ liệu; thêm tùy chọn \texttt{-v} sẽ xóa cả dữ liệu của Keycloak và cơ sở dữ liệu ứng dụng. Khi triển khai, API được đóng gói thành ảnh \texttt{farmora-api} từ \texttt{Dockerfile} và Keycloak thành ảnh \texttt{farmora-keycloak} từ \texttt{keycloak/Dockerfile}; khi đó \texttt{KEYCLOAK\_ISSUER\_URI} phải là địa chỉ công khai của Keycloak, giống nhau cho cả trình duyệt và API.
+API chạy ở cổng 8082; điểm cuối \texttt{/api/health} trả về \texttt{\{"status":"UP"\}} khi API sẵn sàng, và lệnh \texttt{mvn -q test} chạy toàn bộ kiểm thử. Danh sách biến môi trường và cách đóng gói API được trình bày tại Phụ lục~\ref{app:implementation-details}.

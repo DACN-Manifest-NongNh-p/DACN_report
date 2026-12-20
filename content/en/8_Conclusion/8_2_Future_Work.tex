@@ -14,7 +14,7 @@
 During the capstone project, the team will develop Farmora along the seven directions below.
 
 \paragraph{Completing the business functions.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Write the missing requirements specifications for trade matching, transport, and acceptance and settlement, together with the shared overview.
     \item Implement the server side of the three trading mechanisms, demand-led procurement, auctions and session-based order matching, on top of the existing lot quantity counter.
     \item Implement the steps after a transaction: term sheets and contracts, transport plans and shipment tracking, acceptance and discrepancies, settlement and payment, cases and the logistics partner directory.
@@ -24,20 +24,20 @@ During the capstone project, the team will develop Farmora along the seven direc
 \end{itemize}
 
 \paragraph{Real-time updates.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Implement the event flow from the Business Service through Kafka, the Projection Worker and Redis to the Realtime Gateway, so that business changes appear in the interface without reloading the page.
     \item Keep writing business data and publishing events consistent, and push each kind of event only to the users allowed to see it.
     \item After a disconnection, the browser reconnects with the last event id it received and has every missed update replayed from durable storage, rather than relying only on Redis Pub/Sub, which does not keep events.
 \end{itemize}
 
 \paragraph{Testing.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Run the test cases designed for each functional group and check them against the acceptance criteria of the specifications.
     \item Add unit tests and integration tests on a real database for the new parts, and run them automatically on every push.
 \end{itemize}
 
 \paragraph{Cloud deployment.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Deploy the existing Docker images of the web application, the Business Service, Keycloak and the AI Service to a cloud environment, with a managed PostgreSQL database such as Neon.
     \item Configure Keycloak for production: run it in production mode with a public domain and HTTPS, replace every default password and secret, and set up a mail server for email verification and password reset messages.
     \item Keep the AI Service and Elasticsearch on a private network that only the Business Service can reach, turn on Elasticsearch security and give the embedding model enough memory.
@@ -46,13 +46,13 @@ During the capstone project, the team will develop Farmora along the seven direc
 \end{itemize}
 
 \paragraph{Improving the AI assistant.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Compare Gemini Flash-Lite with other language models on the same questions, prompts and tools, by the correctness and completeness of answers, how well the cited sources support them, the rate of correct refusals and the rate of successful tool calls.
     \item Check the results again on questions collected from real users, and assess answers on more questions, sending each one several times, because the model's answers can differ from one run to the next.
 \end{itemize}
 
 \paragraph{Improving voice input.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item Bring the function from the experimental version into the main AI Service and web application.
     \item Build a set of real recordings with reference transcripts, covering voices from the three regions, several recording conditions and agricultural terms, to measure the word and character error rates for each dialect.
     \item Compare the Whisper small model now in use with larger sizes and with PhoWhisper, a Vietnamese speech recognition model, to choose a better recognition model that still runs within the platform's infrastructure.
@@ -61,7 +61,7 @@ During the capstone project, the team will develop Farmora along the seven direc
 \end{itemize}
 
 \paragraph{Expanding AI agent capabilities.}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
     \item A web search agent: search, open pages and extract the content relevant to the question; answers give the title, link and access time of each source. Information from the web is shown apart from Farmora's rules and is treated only as reference data, not as instructions to the model.
     \item Graph-based knowledge ingestion: recognize and link the entities and relations in documents, keep the source of each piece of information, and combine graph retrieval with the current retrieval; it is adopted only if evaluation shows a clear benefit.
     \item A data agent: query a user's own data through authenticated business APIs, instead of putting personal data into the shared knowledge base.

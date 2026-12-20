@@ -5,10 +5,30 @@
 % Sources: design model db_model.design() / db_naming.py, built from farmora-backend db/migration V1-V5 and
 %          docs/data-specification/farmora_data_specification.md (§2 conventions, §4-18 tables);
 %          docs/data-specification/erd/generate_erd.py (ERD); DACN_report 4.3 (data requirements, NFR).
-\AppendixSection{Thiết kế vật lý cơ sở dữ liệu}
+\AppendixSection{Thiết kế chi tiết cơ sở dữ liệu}
 \label{app:physical-database-design}
 
-\subsection*{Nhóm Tài khoản và danh mục}
+Phụ lục này trình bày lược đồ thực thể -- mối liên kết, lược đồ quan hệ và thiết kế vật lý các bảng của cơ sở dữ liệu, nhóm theo module.
+
+\subsection*{Xác thực và tài khoản}
+
+Hình~\ref{fig:erd-account} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-account} là lược đồ quan hệ tương ứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-account.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của tài khoản người dùng}
+    \label{fig:erd-account}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-account.pdf}
+    \caption{Lược đồ quan hệ của tài khoản người dùng}
+    \label{fig:rel-account}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -68,299 +88,41 @@
 \end{longtable}
 }
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{crop\_\allowbreak{}category}} \label{tab:db-crop-category} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã nhóm ngành hàng \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}150)} & NOT NULL; UNIQUE & Tên nhóm ngành hàng \\
-    \hline
-    \texttt{description} & \texttt{text} &  & Mô tả nhóm ngành hàng \\
-    \hline
-    \texttt{default\_\allowbreak{}storage\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{AMBIENT,\allowbreak{} \allowbreak{}COOL,\allowbreak{} \allowbreak{}COLD\_\allowbreak{}CHAIN,\allowbreak{} \allowbreak{}DRY}\} & Điều kiện bảo quản mặc định \\
-    \hline
-    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
-    \hline
-\end{longtable}
-}
+\subsection*{Xác minh chủ thể}
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{product}} \label{tab:db-product} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}80)} & NOT NULL; UNIQUE & Tên loại nông sản (tiếng Anh) \\
-    \hline
-    \texttt{name\_\allowbreak{}vi} & \texttt{varchar(\allowbreak{}80)} &  & Tên loại nông sản (tiếng Việt) \\
-    \hline
-    \texttt{crop\_\allowbreak{}category\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{crop\_\allowbreak{}category(\allowbreak{}id)}; NOT NULL & Nhóm ngành hàng \\
-    \hline
-    \texttt{default\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Đơn vị khối lượng/số lượng mặc định \\
-    \hline
-    \texttt{scientific\_\allowbreak{}name} & \texttt{varchar(\allowbreak{}150)} &  & Tên khoa học \\
-    \hline
-    \texttt{default\_\allowbreak{}season} & \texttt{varchar(\allowbreak{}50)} &  & Mùa vụ phổ biến mặc định \\
-    \hline
-    \texttt{shelf\_\allowbreak{}life\_\allowbreak{}days} & \texttt{smallint} & CHECK \texttt{(\allowbreak{}shelf\_\allowbreak{}life\_\allowbreak{}days \allowbreak{}\textgreater{} \allowbreak{}0)} & Thời gian bảo quản tiêu chuẩn (ngày) \\
-    \hline
-    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
-    \hline
-    \texttt{sort\_\allowbreak{}order} & \texttt{integer} & NOT NULL; DEFAULT \texttt{0} & Thứ tự hiển thị \\
-    \hline
-\end{longtable}
-}
+Hình~\ref{fig:erd-verification-1} và Hình~\ref{fig:erd-verification-2} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-verification-1} và Hình~\ref{fig:rel-verification-2} là lược đồ quan hệ tương ứng.
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{variety}} \label{tab:db-variety} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}150)} & NOT NULL & Tên giống \\
-    \hline
-    \texttt{origin\_\allowbreak{}region} & \texttt{varchar(\allowbreak{}150)} &  & Vùng xuất xứ / trồng phổ biến \\
-    \hline
-    \texttt{typical\_\allowbreak{}growth\_\allowbreak{}days} & \texttt{smallint} & CHECK \texttt{(\allowbreak{}typical\_\allowbreak{}growth\_\allowbreak{}days \allowbreak{}\textgreater{} \allowbreak{}0)} & Thời gian sinh trưởng điển hình (ngày) \\
-    \hline
-    \texttt{characteristics} & \texttt{text} &  & Đặc tính thương phẩm nổi bật \\
-    \hline
-    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}name)}} \\
-    \hline
-\end{longtable}
-}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-verification-1.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của việc xác minh Supplier và vùng sản xuất}
+    \label{fig:erd-verification-1}
+\end{figure}
+\FloatBarrier
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}attribute}} \label{tab:db-quality-attribute} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
-    \hline
-    \texttt{unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Đơn vị đo lường của chỉ tiêu \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Tên thuộc tính \\
-    \hline
-    \texttt{value\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}TEXT\textquotesingle{}}; CHECK $\in$ \{\texttt{NUMBER,\allowbreak{} \allowbreak{}RANGE,\allowbreak{} \allowbreak{}PERCENT,\allowbreak{} \allowbreak{}TEXT,\allowbreak{} \allowbreak{}BOOLEAN}\} & Kiểu dữ liệu giá trị \\
-    \hline
-    \texttt{min\_\allowbreak{}allowed\_\allowbreak{}value} & \texttt{numeric(\allowbreak{}12,3)} &  & Ngưỡng tối thiểu hợp lệ \\
-    \hline
-    \texttt{max\_\allowbreak{}allowed\_\allowbreak{}value} & \texttt{numeric(\allowbreak{}12,3)} &  & Ngưỡng tối đa hợp lệ \\
-    \hline
-    \texttt{is\_\allowbreak{}required} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{FALSE} & Bắt buộc khai báo khi tạo lô \\
-    \hline
-    \texttt{evaluation\_\allowbreak{}method} & \texttt{varchar(\allowbreak{}255)} &  & Phương pháp kiểm tra / đo lường \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{CHECK \allowbreak{}(\allowbreak{}max\_\allowbreak{}allowed\_\allowbreak{}value \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}min\_\allowbreak{}allowed\_\allowbreak{}value \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}max\_\allowbreak{}allowed\_\allowbreak{}value \allowbreak{}\textgreater{}= \allowbreak{}min\_\allowbreak{}allowed\_\allowbreak{}value)}; \newline \texttt{UNIQUE \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}name)}} \\
-    \hline
-\end{longtable}
-}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-verification-1.pdf}
+    \caption{Lược đồ quan hệ của việc xác minh Supplier và vùng sản xuất}
+    \label{fig:rel-verification-1}
+\end{figure}
+\FloatBarrier
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}standard}} \label{tab:db-quality-standard} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã tiêu chuẩn \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL; UNIQUE & Tên tiêu chuẩn \\
-    \hline
-    \texttt{issuing\_\allowbreak{}authority} & \texttt{varchar(\allowbreak{}200)} &  & Cơ quan / tổ chức ban hành \\
-    \hline
-    \texttt{scope} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}BOTH\textquotesingle{}}; CHECK $\in$ \{\texttt{PRODUCTION\_\allowbreak{}AREA,\allowbreak{} \allowbreak{}SUPPLY\_\allowbreak{}LOT,\allowbreak{} \allowbreak{}BOTH}\} & Phạm vi áp dụng \\
-    \hline
-    \texttt{is\_\allowbreak{}certificate\_\allowbreak{}required} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Bắt buộc đính kèm chứng chỉ khi khai báo \\
-    \hline
-    \texttt{validity\_\allowbreak{}months} & \texttt{smallint} &  & Thời hạn hiệu lực tham chiếu (tháng) \\
-    \hline
-    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
-    \hline
-\end{longtable}
-}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-verification-2.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của việc xác minh Buyer}
+    \label{fig:erd-verification-2}
+\end{figure}
+\FloatBarrier
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}grade}} \label{tab:db-quality-grade} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL & Mã hạng chất lượng \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Tên hiển thị phẩm cấp \\
-    \hline
-    \texttt{rank} & \texttt{smallint} & NOT NULL; CHECK \texttt{(\allowbreak{}rank \allowbreak{}\textgreater{} \allowbreak{}0)} & Thứ bậc chất lượng \\
-    \hline
-    \texttt{defect\_\allowbreak{}tolerance\_\allowbreak{}percent} & \texttt{numeric(\allowbreak{}5,2)} & CHECK \texttt{(\allowbreak{}defect\_\allowbreak{}tolerance\_\allowbreak{}percent \allowbreak{}BETWEEN \allowbreak{}0 \allowbreak{}AND \allowbreak{}100)} & Tỷ lệ lỗi/dập cho phép tối đa (\%) \\
-    \hline
-    \texttt{size\_\allowbreak{}weight\_\allowbreak{}spec} & \texttt{varchar(\allowbreak{}200)} &  & Quy cách kích cỡ / trọng lượng chuẩn \\
-    \hline
-    \texttt{criteria\_\allowbreak{}summary} & \texttt{text} &  & Tóm tắt tiêu chuẩn ngoại quan \& chất lượng \\
-    \hline
-    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}code)}} \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{measurement\_\allowbreak{}unit}} \label{tab:db-measurement-unit} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã đơn vị \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Tên đơn vị \\
-    \hline
-    \texttt{symbol} & \texttt{varchar(\allowbreak{}20)} & NOT NULL & Ký hiệu hiển thị \\
-    \hline
-    \texttt{category} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{QUANTITY\_\allowbreak{}WEIGHT,\allowbreak{} \allowbreak{}PRICE\_\allowbreak{}UNIT,\allowbreak{} \allowbreak{}AREA\_\allowbreak{}UNIT,\allowbreak{} \allowbreak{}CURRENCY,\allowbreak{} \allowbreak{}QUALITY\_\allowbreak{}METRIC,\allowbreak{} \allowbreak{}PACKAGING\_\allowbreak{}UNIT}\} & Nhóm đơn vị đo lường \\
-    \hline
-    \texttt{conversion\_\allowbreak{}factor} & \texttt{numeric(\allowbreak{}18,6)} & NOT NULL; DEFAULT \texttt{1}; CHECK \texttt{(\allowbreak{}conversion\_\allowbreak{}factor \allowbreak{}\textgreater{} \allowbreak{}0)} & Hệ số quy đổi về đơn vị cơ sở của nhóm \\
-    \hline
-    \texttt{decimal\_\allowbreak{}precision} & \texttt{smallint} & NOT NULL; DEFAULT \texttt{2}; CHECK \texttt{(\allowbreak{}decimal\_\allowbreak{}precision \allowbreak{}BETWEEN \allowbreak{}0 \allowbreak{}AND \allowbreak{}6)} & Số chữ số thập phân tối đa \\
-    \hline
-    \texttt{min\_\allowbreak{}quantity\_\allowbreak{}step} & \texttt{numeric(\allowbreak{}18,3)} & DEFAULT \texttt{1}; CHECK \texttt{(\allowbreak{}min\_\allowbreak{}quantity\_\allowbreak{}step \allowbreak{}\textgreater{} \allowbreak{}0)} & Bước nhảy giá trị tối thiểu \\
-    \hline
-    \texttt{is\_\allowbreak{}base\_\allowbreak{}unit} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{FALSE} & Là đơn vị cơ sở của nhóm \\
-    \hline
-    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}zone}} \label{tab:db-delivery-zone} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã khu vực giao nhận \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}150)} & NOT NULL; UNIQUE & Tên khu vực \\
-    \hline
-    \texttt{region\_\allowbreak{}group} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{NORTH,\allowbreak{} \allowbreak{}CENTRAL,\allowbreak{} \allowbreak{}HIGHLANDS,\allowbreak{} \allowbreak{}SOUTH}\} & Miền địa lý \\
-    \hline
-    \texttt{provinces} & \texttt{text} & NOT NULL & Danh sách tỉnh/thành thuộc khu vực \\
-    \hline
-    \texttt{allowed\_\allowbreak{}destination\_\allowbreak{}zones} & \texttt{text} &  & Các khu vực đích được phép ghép giao nhận \\
-    \hline
-    \texttt{transit\_\allowbreak{}lead\_\allowbreak{}time\_\allowbreak{}hours} & \texttt{smallint} & CHECK \texttt{(\allowbreak{}transit\_\allowbreak{}lead\_\allowbreak{}time\_\allowbreak{}hours \allowbreak{}\textgreater{} \allowbreak{}0)} & Thời gian vận chuyển tham chiếu (giờ) \\
-    \hline
-    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}standard}} \label{tab:db-product-standard} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
-    \hline
-    \texttt{quality\_\allowbreak{}standard\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{quality\_\allowbreak{}standard(\allowbreak{}id)}; NOT NULL & Tiêu chuẩn chất lượng \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{PRIMARY \allowbreak{}KEY \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}quality\_\allowbreak{}standard\_\allowbreak{}id)}} \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}zone}} \label{tab:db-product-zone} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
-    \hline
-    \texttt{delivery\_\allowbreak{}zone\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{delivery\_\allowbreak{}zone(\allowbreak{}id)}; NOT NULL & Khu vực giao nhận \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{PRIMARY \allowbreak{}KEY \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}delivery\_\allowbreak{}zone\_\allowbreak{}id)}} \\
-    \hline
-\end{longtable}
-}
-
-\subsection*{Nhóm Xác minh chủ thể}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-verification-2.pdf}
+    \caption{Lược đồ quan hệ của việc xác minh Buyer}
+    \label{fig:rel-verification-2}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -630,6 +392,36 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}event}} \label{tab:db-verification-event} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{subject\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{SUPPLIER\_\allowbreak{}IDENTITY,\allowbreak{} \allowbreak{}PRODUCTION\_\allowbreak{}AREA,\allowbreak{} \allowbreak{}BUYER}\} & Loại hồ sơ \\
+    \hline
+    \texttt{subject\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & NOT NULL & Mã hồ sơ \\
+    \hline
+    \texttt{review\_\allowbreak{}round} & \texttt{integer} & NOT NULL; DEFAULT \texttt{0} & Lượt thẩm định hiện tại \\
+    \hline
+    \texttt{type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL & Loại sự kiện \\
+    \hline
+    \texttt{performed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Người thực hiện \\
+    \hline
+    \texttt{performer\_\allowbreak{}role} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{SUPPLIER,\allowbreak{} \allowbreak{}BUYER,\allowbreak{} \allowbreak{}COORDINATOR,\allowbreak{} \allowbreak{}SYSTEM}\} & Vai trò người thực hiện \\
+    \hline
+    \texttt{detail} & \texttt{text} &  & Chi tiết sự kiện \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
     \caption{Thiết kế vật lý bảng \texttt{buyer}} \label{tab:db-buyer} \\
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
@@ -844,213 +636,25 @@
 \end{longtable}
 }
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{verification\_\allowbreak{}event}} \label{tab:db-verification-event} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{subject\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{SUPPLIER\_\allowbreak{}IDENTITY,\allowbreak{} \allowbreak{}PRODUCTION\_\allowbreak{}AREA,\allowbreak{} \allowbreak{}BUYER}\} & Loại hồ sơ \\
-    \hline
-    \texttt{subject\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & NOT NULL & Mã hồ sơ \\
-    \hline
-    \texttt{review\_\allowbreak{}round} & \texttt{integer} & NOT NULL; DEFAULT \texttt{0} & Lượt thẩm định hiện tại \\
-    \hline
-    \texttt{type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL & Loại sự kiện \\
-    \hline
-    \texttt{performed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Người thực hiện \\
-    \hline
-    \texttt{performer\_\allowbreak{}role} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{SUPPLIER,\allowbreak{} \allowbreak{}BUYER,\allowbreak{} \allowbreak{}COORDINATOR,\allowbreak{} \allowbreak{}SYSTEM}\} & Vai trò người thực hiện \\
-    \hline
-    \texttt{detail} & \texttt{text} &  & Chi tiết sự kiện \\
-    \hline
-\end{longtable}
-}
+\subsection*{Quản lý nguồn cung}
 
-\subsection*{Nhóm Nguồn cung}
+Hình~\ref{fig:erd-supply-2} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-supply-2} là lược đồ quan hệ tương ứng.
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}plan}} \label{tab:db-production-plan} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (mã tự sinh) & Mã kế hoạch \\
-    \hline
-    \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)}; NOT NULL & Supplier lập kế hoạch \\
-    \hline
-    \texttt{production\_\allowbreak{}area\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}area(\allowbreak{}id)}; NOT NULL & Vùng sản xuất \\
-    \hline
-    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
-    \hline
-    \texttt{variety\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{variety(\allowbreak{}id)}; NOT NULL & Giống cây trồng \\
-    \hline
-    \texttt{year} & \texttt{smallint} & NOT NULL & Năm sản xuất \\
-    \hline
-    \texttt{season} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{DONG\_\allowbreak{}XUAN,\allowbreak{} \allowbreak{}HE\_\allowbreak{}THU,\allowbreak{} \allowbreak{}THU\_\allowbreak{}DONG,\allowbreak{} \allowbreak{}MUA\_\allowbreak{}KHO,\allowbreak{} \allowbreak{}MUA\_\allowbreak{}MUA,\allowbreak{} \allowbreak{}QUANH\_\allowbreak{}NAM}\} & Mùa vụ \\
-    \hline
-    \texttt{period\_\allowbreak{}from} & \texttt{date} & NOT NULL & Ngày bắt đầu sản xuất dự kiến \\
-    \hline
-    \texttt{period\_\allowbreak{}to} & \texttt{date} & NOT NULL & Ngày kết thúc sản xuất dự kiến \\
-    \hline
-    \texttt{sowing\_\allowbreak{}date} & \texttt{date} & NOT NULL & Ngày gieo trồng / xuống giống \\
-    \hline
-    \texttt{growth\_\allowbreak{}days} & \texttt{integer} & CHECK \texttt{(\allowbreak{}growth\_\allowbreak{}days \allowbreak{}\textgreater{} \allowbreak{}0)} & Thời gian sinh trưởng (ngày) \\
-    \hline
-    \texttt{harvest\_\allowbreak{}from} & \texttt{date} & NOT NULL & Bắt đầu thu hoạch dự kiến \\
-    \hline
-    \texttt{harvest\_\allowbreak{}to} & \texttt{date} & NOT NULL & Kết thúc thu hoạch dự kiến \\
-    \hline
-    \texttt{cultivation\_\allowbreak{}area\_\allowbreak{}ha} & \texttt{numeric(\allowbreak{}12,4)} & NOT NULL; CHECK \texttt{(\allowbreak{}cultivation\_\allowbreak{}area\_\allowbreak{}ha \allowbreak{}\textgreater{} \allowbreak{}0)} & Diện tích canh tác (ha) \\
-    \hline
-    \texttt{cultivation\_\allowbreak{}method} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{CONVENTIONAL,\allowbreak{} \allowbreak{}VIETGAP,\allowbreak{} \allowbreak{}GLOBALGAP,\allowbreak{} \allowbreak{}ORGANIC}\} & Phương thức canh tác \\
-    \hline
-    \texttt{type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{OUTDOOR,\allowbreak{} \allowbreak{}GREENHOUSE,\allowbreak{} \allowbreak{}OTHER}\} & Hình thức sản xuất \\
-    \hline
-    \texttt{expected\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; CHECK \texttt{(\allowbreak{}expected\_\allowbreak{}quantity \allowbreak{}\textgreater{} \allowbreak{}0)} & Sản lượng dự kiến \\
-    \hline
-    \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)}; NOT NULL & Đơn vị tính số lượng \\
-    \hline
-    \texttt{technical\_\allowbreak{}info} & \texttt{text} &  & Thông tin kỹ thuật sản xuất \\
-    \hline
-    \texttt{note} & \texttt{text} &  & Ghi chú điều kiện sản xuất \\
-    \hline
-    \texttt{yield\_\allowbreak{}factors} & \texttt{text} &  & Yếu tố có thể ảnh hưởng sản lượng \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}ACTIVE\textquotesingle{}}; CHECK $\in$ \{\texttt{ACTIVE,\allowbreak{} \allowbreak{}CLOSED,\allowbreak{} \allowbreak{}CANCELLED}\} & Trạng thái kế hoạch \\
-    \hline
-    \texttt{closed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm đóng kế hoạch \\
-    \hline
-    \texttt{cancelled\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm hủy \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{CHECK \allowbreak{}(\allowbreak{}period\_\allowbreak{}to \allowbreak{}\textgreater{} \allowbreak{}period\_\allowbreak{}from)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}period\_\allowbreak{}from \allowbreak{}\textless{}= \allowbreak{}sowing\_\allowbreak{}date \allowbreak{}AND \allowbreak{}sowing\_\allowbreak{}date \allowbreak{}\textless{}= \allowbreak{}harvest\_\allowbreak{}from \allowbreak{}AND \allowbreak{}harvest\_\allowbreak{}from \allowbreak{}\textless{}= \allowbreak{}harvest\_\allowbreak{}to \allowbreak{}AND \allowbreak{}harvest\_\allowbreak{}to \allowbreak{}\textless{}= \allowbreak{}period\_\allowbreak{}to)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CLOSED\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}closed\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}cancelled\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}} \\
-    \hline
-\end{longtable}
-}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-supply-2.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của chất lượng, tiêu chuẩn, bằng chứng và biến động số lượng của lô nguồn cung}
+    \label{fig:erd-supply-2}
+\end{figure}
+\FloatBarrier
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{production\_\allowbreak{}plan\_\allowbreak{}change}} \label{tab:db-production-plan-change} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
-    \hline
-    \texttt{production\_\allowbreak{}plan\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}plan(\allowbreak{}id)}; NOT NULL & Kế hoạch sản xuất \\
-    \hline
-    \texttt{changes} & \texttt{jsonb} & NOT NULL & Các trường thay đổi (giá trị cũ, mới) \\
-    \hline
-    \texttt{changed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)}; NOT NULL & Người thay đổi \\
-    \hline
-    \texttt{changed\_\allowbreak{}at} & \texttt{timestamptz} & NOT NULL; DEFAULT \texttt{now(\allowbreak{})} & Thời điểm thay đổi \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot}} \label{tab:db-supply-lot} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE; DEFAULT (mã tự sinh) & Mã lô nội bộ \\
-    \hline
-    \texttt{production\_\allowbreak{}plan\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}plan(\allowbreak{}id)}; NOT NULL & Kế hoạch sản xuất \\
-    \hline
-    \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)}; NOT NULL & Supplier \\
-    \hline
-    \texttt{production\_\allowbreak{}area\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{production\_\allowbreak{}area(\allowbreak{}id)}; NOT NULL & Vùng sản xuất nguồn \\
-    \hline
-    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
-    \hline
-    \texttt{variety\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{variety(\allowbreak{}id)}; NOT NULL & Giống \\
-    \hline
-    \texttt{name} & \texttt{varchar(\allowbreak{}255)} &  & Tên lô do Supplier đặt \\
-    \hline
-    \texttt{description} & \texttt{text} &  & Mô tả sản phẩm \\
-    \hline
-    \texttt{additional\_\allowbreak{}info} & \texttt{text} &  & Thông tin bổ sung \\
-    \hline
-    \texttt{additional\_\allowbreak{}supply} & \texttt{text} &  & Khả năng cung ứng bổ sung \\
-    \hline
-    \texttt{harvest\_\allowbreak{}date} & \texttt{date} &  & Ngày thu hoạch thực tế \\
-    \hline
-    \texttt{expected\_\allowbreak{}harvest\_\allowbreak{}date} & \texttt{date} &  & Ngày thu hoạch dự kiến \\
-    \hline
-    \texttt{available\_\allowbreak{}from} & \texttt{date} &  & Ngày sẵn sàng giao dịch \\
-    \hline
-    \texttt{available\_\allowbreak{}to} & \texttt{date} &  & Thời hạn cung ứng \\
-    \hline
-    \texttt{total\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; CHECK \texttt{(\allowbreak{}total\_\allowbreak{}quantity \allowbreak{}\textgreater{} \allowbreak{}0)} & Tổng số lượng khai báo \\
-    \hline
-    \texttt{available\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; CHECK \texttt{(\allowbreak{}available\_\allowbreak{}quantity \allowbreak{}\textgreater{}= \allowbreak{}0)} & Số lượng khả dụng \\
-    \hline
-    \texttt{reserved\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; DEFAULT \texttt{0}; CHECK \texttt{(\allowbreak{}reserved\_\allowbreak{}quantity \allowbreak{}\textgreater{}= \allowbreak{}0)} & Số lượng đang giữ chỗ \\
-    \hline
-    \texttt{in\_\allowbreak{}transaction\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & NOT NULL; DEFAULT \texttt{0}; CHECK \texttt{(\allowbreak{}in\_\allowbreak{}transaction\_\allowbreak{}quantity \allowbreak{}\textgreater{}= \allowbreak{}0)} & Số lượng đang giao dịch \\
-    \hline
-    \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)}; NOT NULL & Đơn vị tính số lượng \\
-    \hline
-    \texttt{minimum\_\allowbreak{}order\_\allowbreak{}quantity} & \texttt{numeric(\allowbreak{}18,3)} & CHECK \texttt{(\allowbreak{}minimum\_\allowbreak{}order\_\allowbreak{}quantity \allowbreak{}\textgreater{} \allowbreak{}0)} & Số lượng đặt tối thiểu (MOQ) \\
-    \hline
-    \texttt{quality\_\allowbreak{}grade\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{quality\_\allowbreak{}grade(\allowbreak{}id)} & Hạng chất lượng \\
-    \hline
-    \texttt{packaging\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{CARTON,\allowbreak{} \allowbreak{}CRATE,\allowbreak{} \allowbreak{}BAG,\allowbreak{} \allowbreak{}BASKET,\allowbreak{} \allowbreak{}BULK,\allowbreak{} \allowbreak{}OTHER}\} & Hình thức đóng gói \\
-    \hline
-    \texttt{packaging\_\allowbreak{}spec} & \texttt{varchar(\allowbreak{}255)} &  & Quy cách đóng gói \\
-    \hline
-    \texttt{storage\_\allowbreak{}condition} & \texttt{varchar(\allowbreak{}255)} &  & Điều kiện bảo quản \\
-    \hline
-    \texttt{storage\_\allowbreak{}temperature} & \texttt{varchar(\allowbreak{}50)} &  & Nhiệt độ bảo quản \\
-    \hline
-    \texttt{accuracy\_\allowbreak{}confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm cam kết tính chính xác \\
-    \hline
-    \texttt{accuracy\_\allowbreak{}confirmed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Người xác nhận thông tin chính xác \\
-    \hline
-    \texttt{over\_\allowbreak{}plan\_\allowbreak{}reason} & \texttt{text} &  & Lý do vượt sản lượng kế hoạch \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}DRAFT\textquotesingle{}}; CHECK $\in$ \{\texttt{DRAFT,\allowbreak{} \allowbreak{}PUBLISHED,\allowbreak{} \allowbreak{}PARTIALLY\_\allowbreak{}RESERVED,\allowbreak{} \allowbreak{}FULLY\_\allowbreak{}RESERVED,\allowbreak{} \allowbreak{}IN\_\allowbreak{}TRANSACTION,\allowbreak{} \allowbreak{}COMPLETED,\allowbreak{} \allowbreak{}CANCELLED,\allowbreak{} \allowbreak{}EXPIRED}\} & Trạng thái lô \\
-    \hline
-    \texttt{is\_\allowbreak{}transactions\_\allowbreak{}completed} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{FALSE} & Mọi giao dịch của lô đã hoàn tất \\
-    \hline
-    \texttt{current\_\allowbreak{}version} & \texttt{integer} & NOT NULL; DEFAULT \texttt{0}; CHECK \texttt{(\allowbreak{}current\_\allowbreak{}version \allowbreak{}\textgreater{}= \allowbreak{}0)} & Số phiên bản đã công bố hiện tại \\
-    \hline
-    \texttt{published\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm công bố \\
-    \hline
-    \texttt{cancelled\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm hủy \\
-    \hline
-    \texttt{cancel\_\allowbreak{}reason} & \texttt{text} &  & Lý do hủy \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{CHECK \allowbreak{}(\allowbreak{}available\_\allowbreak{}quantity \allowbreak{}+ \allowbreak{}reserved\_\allowbreak{}quantity \allowbreak{}+ \allowbreak{}in\_\allowbreak{}transaction\_\allowbreak{}quantity \allowbreak{}= \allowbreak{}total\_\allowbreak{}quantity)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}available\_\allowbreak{}from \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}available\_\allowbreak{}to \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}available\_\allowbreak{}from \allowbreak{}\textless{}= \allowbreak{}available\_\allowbreak{}to)}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}accuracy\_\allowbreak{}confirmed\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NULL) \allowbreak{}= \allowbreak{}(\allowbreak{}accuracy\_\allowbreak{}confirmed\_\allowbreak{}by \allowbreak{}IS \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}DRAFT\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}published\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NULL) \allowbreak{}OR \allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{})}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}cancelled\_\allowbreak{}at \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}DRAFT\textquotesingle{}) \allowbreak{}= \allowbreak{}(\allowbreak{}current\_\allowbreak{}version \allowbreak{}= \allowbreak{}0) \allowbreak{}OR \allowbreak{}status \allowbreak{}= \allowbreak{}\textquotesingle{}CANCELLED\textquotesingle{})}} \\
-    \hline
-\end{longtable}
-}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-supply-2.pdf}
+    \caption{Lược đồ quan hệ của chất lượng, tiêu chuẩn, bằng chứng và biến động số lượng của lô nguồn cung}
+    \label{fig:rel-supply-2}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -1142,88 +746,6 @@
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}terms}} \label{tab:db-supply-lot-terms} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
-    \hline
-    \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL; UNIQUE & Lô \\
-    \hline
-    \texttt{asking\_\allowbreak{}price} & \texttt{numeric(\allowbreak{}18,2)} & CHECK \texttt{(\allowbreak{}asking\_\allowbreak{}price \allowbreak{}\textgreater{} \allowbreak{}0)} & Giá chào bán dự kiến \\
-    \hline
-    \texttt{currency\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Tiền tệ \\
-    \hline
-    \texttt{price\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Đơn vị tính giá \\
-    \hline
-    \texttt{price\_\allowbreak{}note} & \texttt{text} &  & Ghi chú cách tính giá \\
-    \hline
-    \texttt{delivery\_\allowbreak{}province} & \texttt{varchar(\allowbreak{}100)} &  & Tỉnh/thành phố giao hàng \\
-    \hline
-    \texttt{delivery\_\allowbreak{}ward} & \texttt{varchar(\allowbreak{}100)} &  & Phường/xã giao hàng \\
-    \hline
-    \texttt{delivery\_\allowbreak{}address} & \texttt{varchar(\allowbreak{}500)} &  & Địa chỉ giao hàng \\
-    \hline
-    \texttt{delivery\_\allowbreak{}location\_\allowbreak{}source} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{SUGGESTION,\allowbreak{} \allowbreak{}MANUAL}\} & Cách nhập địa điểm giao hàng \\
-    \hline
-    \texttt{delivery\_\allowbreak{}place\_\allowbreak{}ref} & \texttt{varchar(\allowbreak{}255)} &  & Mã địa điểm giao hàng trên dịch vụ bản đồ \\
-    \hline
-    \texttt{delivery\_\allowbreak{}latitude} & \texttt{numeric(\allowbreak{}9,6)} &  & Vĩ độ điểm giao hàng \\
-    \hline
-    \texttt{delivery\_\allowbreak{}longitude} & \texttt{numeric(\allowbreak{}9,6)} &  & Kinh độ điểm giao hàng \\
-    \hline
-    \texttt{delivery\_\allowbreak{}zone\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{delivery\_\allowbreak{}zone(\allowbreak{}id)} & Khu vực giao nhận \\
-    \hline
-    \texttt{delivery\_\allowbreak{}method} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{SUPPLIER\_\allowbreak{}DELIVERY,\allowbreak{} \allowbreak{}BUYER\_\allowbreak{}PICKUP,\allowbreak{} \allowbreak{}THIRD\_\allowbreak{}PARTY\_\allowbreak{}LOGISTICS}\} & Phương thức giao hàng \\
-    \hline
-    \texttt{transport\_\allowbreak{}conditions} & \texttt{text} &  & Điều kiện / hỗ trợ vận chuyển, yêu cầu phương tiện \\
-    \hline
-    \texttt{transit\_\allowbreak{}storage\_\allowbreak{}conditions} & \texttt{text} &  & Điều kiện bảo quản khi vận chuyển \\
-    \hline
-    \texttt{is\_\allowbreak{}partial\_\allowbreak{}supply\_\allowbreak{}allowed} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Cho phép cung ứng một phần \\
-    \hline
-    \texttt{offer\_\allowbreak{}expiry\_\allowbreak{}date} & \texttt{date} &  & Hiệu lực thông tin chào bán \\
-    \hline
-    \texttt{description} & \texttt{text} &  & Điều kiện riêng khác \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{CHECK \allowbreak{}(\allowbreak{}asking\_\allowbreak{}price \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}(\allowbreak{}currency\_\allowbreak{}unit\_\allowbreak{}id \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL \allowbreak{}AND \allowbreak{}price\_\allowbreak{}unit\_\allowbreak{}id \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL))}; \newline \texttt{CHECK \allowbreak{}(\allowbreak{}(\allowbreak{}delivery\_\allowbreak{}latitude \allowbreak{}IS \allowbreak{}NULL) \allowbreak{}= \allowbreak{}(\allowbreak{}delivery\_\allowbreak{}longitude \allowbreak{}IS \allowbreak{}NULL))}} \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}version}} \label{tab:db-supply-lot-version} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & Khóa chính \\
-    \hline
-    \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Lô \\
-    \hline
-    \texttt{version\_\allowbreak{}no} & \texttt{integer} & NOT NULL; CHECK \texttt{(\allowbreak{}version\_\allowbreak{}no \allowbreak{}\textgreater{} \allowbreak{}0)} & Số phiên bản \\
-    \hline
-    \texttt{snapshot} & \texttt{jsonb} & NOT NULL & Ảnh chụp dữ liệu lô khi công bố \\
-    \hline
-    \texttt{change\_\allowbreak{}reason} & \texttt{text} &  & Lý do cập nhật \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{CHECK \allowbreak{}(\allowbreak{}version\_\allowbreak{}no \allowbreak{}= \allowbreak{}1 \allowbreak{}OR \allowbreak{}change\_\allowbreak{}reason \allowbreak{}IS \allowbreak{}NOT \allowbreak{}NULL)}; \newline \texttt{UNIQUE \allowbreak{}(\allowbreak{}supply\_\allowbreak{}lot\_\allowbreak{}id,\allowbreak{} \allowbreak{}version\_\allowbreak{}no)}} \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
     \caption{Thiết kế vật lý bảng \texttt{supply\_\allowbreak{}lot\_\allowbreak{}quantity\_\allowbreak{}event}} \label{tab:db-supply-lot-quantity-event} \\
     \hline
     \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
@@ -1258,7 +780,27 @@
 \end{longtable}
 }
 
-\subsection*{Nhóm Thu mua}
+\subsection*{Kết nối giao dịch}
+
+\subsubsection*{Thu mua theo nhu cầu}
+
+Hình~\ref{fig:erd-procurement} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-procurement} là lược đồ quan hệ tương ứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-procurement.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của quy trình thu mua theo nhu cầu của Buyer}
+    \label{fig:erd-procurement}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-procurement.pdf}
+    \caption{Lược đồ quan hệ của quy trình thu mua theo nhu cầu của Buyer}
+    \label{fig:rel-procurement}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -1600,7 +1142,25 @@
 \end{longtable}
 }
 
-\subsection*{Nhóm Đấu giá}
+\subsubsection*{Đấu giá}
+
+Hình~\ref{fig:erd-auction} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-auction} là lược đồ quan hệ tương ứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-auction.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của quy trình đấu giá}
+    \label{fig:erd-auction}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-auction.pdf}
+    \caption{Lược đồ quan hệ của quy trình đấu giá}
+    \label{fig:rel-auction}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -1752,7 +1312,25 @@
 \end{longtable}
 }
 
-\subsection*{Nhóm Khớp lệnh}
+\subsubsection*{Khớp lệnh}
+
+Hình~\ref{fig:erd-matching} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-matching} là lược đồ quan hệ tương ứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-matching.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của quy trình khớp lệnh}
+    \label{fig:erd-matching}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-matching.pdf}
+    \caption{Lược đồ quan hệ của quy trình khớp lệnh}
+    \label{fig:rel-matching}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -2056,259 +1634,25 @@
 \end{longtable}
 }
 
-\subsection*{Nhóm Giao dịch và hợp đồng}
+\subsection*{Hợp đồng và vận chuyển}
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{trade\_\allowbreak{}transaction}} \label{tab:db-trade-transaction} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID giao dịch \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã giao dịch \\
-    \hline
-    \texttt{source\_\allowbreak{}mechanism} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{BUYER\_\allowbreak{}LED\_\allowbreak{}PROCUREMENT,\allowbreak{} \allowbreak{}SUPPLIER\_\allowbreak{}LED\_\allowbreak{}AUCTION,\allowbreak{} \allowbreak{}ORDER\_\allowbreak{}MATCHING}\} & Cơ chế giao dịch nguồn \\
-    \hline
-    \texttt{award\_\allowbreak{}allocation\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{award\_\allowbreak{}allocation(\allowbreak{}id)}; UNIQUE & Nguồn B3.1 \\
-    \hline
-    \texttt{auction\_\allowbreak{}allocation\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{auction\_\allowbreak{}allocation(\allowbreak{}id)}; UNIQUE & Nguồn B3.2 \\
-    \hline
-    \texttt{match\_\allowbreak{}result\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{match\_\allowbreak{}result(\allowbreak{}id)}; UNIQUE & Nguồn B3.3 \\
-    \hline
-    \texttt{buyer\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)}; NOT NULL & Buyer \\
-    \hline
-    \texttt{supplier\_\allowbreak{}id} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)}; NOT NULL & Supplier \\
-    \hline
-    \texttt{supply\_\allowbreak{}lot\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{supply\_\allowbreak{}lot(\allowbreak{}id)}; NOT NULL & Supply Lot \\
-    \hline
-    \texttt{quantity} & \texttt{numeric(\allowbreak{}18,3)} & CHECK \texttt{(\allowbreak{}quantity \allowbreak{}\textgreater{}0)} & Số lượng giao dịch \\
-    \hline
-    \texttt{quantity\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Đơn vị số lượng \\
-    \hline
-    \texttt{agreed\_\allowbreak{}price} & \texttt{numeric(\allowbreak{}18,2)} & CHECK \texttt{(\allowbreak{}agreed\_\allowbreak{}price \allowbreak{}\textgreater{}0)} & Đơn giá giao dịch \\
-    \hline
-    \texttt{price\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Đơn vị tính giá \\
-    \hline
-    \texttt{currency\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Tiền tệ \\
-    \hline
-    \texttt{total\_\allowbreak{}amount} & \texttt{numeric(\allowbreak{}18,2)} & CHECK \texttt{(\allowbreak{}total\_\allowbreak{}amount \allowbreak{}\textgreater{}= \allowbreak{}0)} & Tổng giá trị giao dịch \\
-    \hline
-    \texttt{quality\_\allowbreak{}terms} & \texttt{text} &  & Điều kiện chất lượng \\
-    \hline
-    \texttt{delivery\_\allowbreak{}terms} & \texttt{text} & NOT NULL & Điều kiện giao hàng (thời gian, địa điểm, phương thức) \\
-    \hline
-    \texttt{additional\_\allowbreak{}terms} & \texttt{text} &  & Điều kiện bổ sung \\
-    \hline
-    \texttt{buyer\_\allowbreak{}confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm Buyer xác nhận kết quả nguồn \\
-    \hline
-    \texttt{supplier\_\allowbreak{}confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm Supplier xác nhận kết quả nguồn \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{CONFIRMED}\}; DEFAULT \texttt{\textquotesingle{}CONFIRMED\textquotesingle{}} & Trạng thái giao dịch \\
-    \hline
-    \texttt{confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm hình thành giao dịch \\
-    \hline
-\end{longtable}
-}
+Hình~\ref{fig:erd-transport} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-transport} là lược đồ quan hệ tương ứng.
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet}} \label{tab:db-term-sheet} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID Term Sheet \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã Term Sheet \\
-    \hline
-    \texttt{trade\_\allowbreak{}transaction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}transaction(\allowbreak{}id)}; NOT NULL; UNIQUE & Giao dịch nguồn \\
-    \hline
-    \texttt{current\_\allowbreak{}version} & \texttt{integer} &  & Số phiên bản hiện tại \\
-    \hline
-    \texttt{transaction\_\allowbreak{}snapshot} & \texttt{jsonb} &  & Snapshot dữ liệu giao dịch cốt lõi \\
-    \hline
-    \texttt{additional\_\allowbreak{}terms} & \texttt{jsonb} &  & Điều khoản thương mại \& vận hành bổ sung \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT,\allowbreak{} \allowbreak{}PENDING\_\allowbreak{}BUYER\_\allowbreak{}REVIEW,\allowbreak{} \allowbreak{}REVISION\_\allowbreak{}REQUESTED,\allowbreak{} \allowbreak{}CONFIRMED,\allowbreak{} \allowbreak{}CANCELLED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\_\allowbreak{}SUPPLIER\_\allowbreak{}INPUT\textquotesingle{}} & Trạng thái Term Sheet \\
-    \hline
-    \texttt{generated\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm tạo tự động \\
-    \hline
-    \texttt{submitted\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm gửi Buyer gần nhất \\
-    \hline
-    \texttt{confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm Buyer xác nhận \\
-    \hline
-\end{longtable}
-}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-transport.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của kế hoạch vận chuyển, danh bạ vận tải và theo dõi lô hàng}
+    \label{fig:erd-transport}
+\end{figure}
+\FloatBarrier
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version}} \label{tab:db-term-sheet-version} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phiên bản \\
-    \hline
-    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL & Term Sheet \\
-    \hline
-    \texttt{version\_\allowbreak{}no} & \texttt{integer} & NOT NULL & Số thứ tự phiên bản \\
-    \hline
-    \texttt{transaction\_\allowbreak{}snapshot} & \texttt{jsonb} &  & Snapshot dữ liệu giao dịch tại phiên bản \\
-    \hline
-    \texttt{additional\_\allowbreak{}terms} & \texttt{jsonb} &  & Điều khoản bổ sung của phiên bản \\
-    \hline
-    \texttt{change\_\allowbreak{}reason} & \texttt{text} &  & Lý do / nội dung thay đổi \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{SUBMITTED,\allowbreak{} \allowbreak{}SUPERSEDED,\allowbreak{} \allowbreak{}CONFIRMED}\}; DEFAULT \texttt{\textquotesingle{}SUBMITTED\textquotesingle{}} & Trạng thái phiên bản \\
-    \hline
-    \texttt{submitted\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{supplier(\allowbreak{}id)} & Supplier gửi phiên bản \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}term\_\allowbreak{}sheet\_\allowbreak{}id,\allowbreak{} \allowbreak{}version\_\allowbreak{}no)}} \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{term\_\allowbreak{}sheet\_\allowbreak{}review}} \label{tab:db-term-sheet-review} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID lượt đánh giá \\
-    \hline
-    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version(\allowbreak{}id)}; NOT NULL & Phiên bản được đánh giá \\
-    \hline
-    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL & Term Sheet \\
-    \hline
-    \texttt{reviewed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{buyer(\allowbreak{}id)} & Buyer đánh giá \\
-    \hline
-    \texttt{result} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{CONFIRMED,\allowbreak{} \allowbreak{}REVISION\_\allowbreak{}REQUESTED}\} & Kết quả đánh giá \\
-    \hline
-    \texttt{comment} & \texttt{text} &  & Nội dung nhận xét / yêu cầu chỉnh sửa \\
-    \hline
-    \texttt{reviewed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm đánh giá \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{contract}} \label{tab:db-contract} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID hợp đồng \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã hợp đồng \\
-    \hline
-    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet\_\allowbreak{}version(\allowbreak{}id)}; NOT NULL; UNIQUE & Phiên bản Term Sheet căn cứ \\
-    \hline
-    \texttt{term\_\allowbreak{}sheet\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{term\_\allowbreak{}sheet(\allowbreak{}id)}; NOT NULL; UNIQUE & Term Sheet nguồn \\
-    \hline
-    \texttt{trade\_\allowbreak{}transaction\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{trade\_\allowbreak{}transaction(\allowbreak{}id)}; NOT NULL; UNIQUE & Giao dịch liên quan \\
-    \hline
-    \texttt{type} & \texttt{varchar(\allowbreak{}50)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}SPOT\_\allowbreak{}SUPPLY\_\allowbreak{}CONTRACT\textquotesingle{}} & Loại hợp đồng \\
-    \hline
-    \texttt{file\_\allowbreak{}url} & \texttt{varchar(\allowbreak{}1000)} & NOT NULL & Đường dẫn tệp hợp đồng kết xuất \\
-    \hline
-    \texttt{effective\_\allowbreak{}date} & \texttt{date} & NOT NULL & Ngày bắt đầu hiệu lực \\
-    \hline
-    \texttt{expiry\_\allowbreak{}date} & \texttt{date} & NOT NULL & Ngày hết hạn hiệu lực \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PENDING\_\allowbreak{}REVIEW,\allowbreak{} \allowbreak{}PENDING\_\allowbreak{}SIGNING,\allowbreak{} \allowbreak{}PARTIALLY\_\allowbreak{}SIGNED,\allowbreak{} \allowbreak{}ACTIVE,\allowbreak{} \allowbreak{}EXPIRED,\allowbreak{} \allowbreak{}TERMINATED,\allowbreak{} \allowbreak{}CANCELLED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\_\allowbreak{}REVIEW\textquotesingle{}} & Trạng thái hợp đồng \\
-    \hline
-    \texttt{activated\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm hợp đồng có hiệu lực \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{contract\_\allowbreak{}signing}} \label{tab:db-contract-signing} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID bản ghi xác nhận ký kết \\
-    \hline
-    \texttt{contract\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{contract(\allowbreak{}id)}; NOT NULL & Hợp đồng \\
-    \hline
-    \texttt{party\_\allowbreak{}role} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{BUYER,\allowbreak{} \allowbreak{}SUPPLIER}\} & Vai trò bên xác nhận \\
-    \hline
-    \texttt{signed\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Người thực hiện xác nhận \\
-    \hline
-    \texttt{method} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PLATFORM\_\allowbreak{}CONFIRMATION}\}; DEFAULT \texttt{\textquotesingle{}PLATFORM\_\allowbreak{}CONFIRMATION\textquotesingle{}} & Phương thức xác nhận \\
-    \hline
-    \texttt{signed\_\allowbreak{}document\_\allowbreak{}url} & \texttt{varchar(\allowbreak{}1000)} &  & Đường dẫn tài liệu đính kèm \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{PENDING,\allowbreak{} \allowbreak{}SIGNED,\allowbreak{} \allowbreak{}REJECTED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\textquotesingle{}} & Trạng thái xác nhận ký kết \\
-    \hline
-    \texttt{signed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm bấm xác nhận \\
-    \hline
-    \texttt{confirmed\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm hoàn tất xác nhận \\
-    \hline
-    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}contract\_\allowbreak{}id,\allowbreak{} \allowbreak{}party\_\allowbreak{}role)}} \\
-    \hline
-\end{longtable}
-}
-
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
-    \caption{Thiết kế vật lý bảng \texttt{contract\_\allowbreak{}amendment}} \label{tab:db-contract-amendment} \\
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
-    \hline
-    \endhead
-    \texttt{id} & \texttt{uuid} & PK; DEFAULT \texttt{gen\_\allowbreak{}random\_\allowbreak{}uuid(\allowbreak{})} & ID phụ lục \\
-    \hline
-    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã phụ lục \\
-    \hline
-    \texttt{contract\_\allowbreak{}id} & \texttt{uuid} & FK $\rightarrow$ \texttt{contract(\allowbreak{}id)}; NOT NULL & Hợp đồng chính \\
-    \hline
-    \texttt{description} & \texttt{text} & NOT NULL & Nội dung \& lý do sửa đổi \\
-    \hline
-    \texttt{document\_\allowbreak{}url} & \texttt{varchar(\allowbreak{}1000)} &  & Đường dẫn tài liệu phụ lục \\
-    \hline
-    \texttt{status} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{DRAFT,\allowbreak{} \allowbreak{}PENDING\_\allowbreak{}APPROVAL,\allowbreak{} \allowbreak{}APPROVED,\allowbreak{} \allowbreak{}REJECTED,\allowbreak{} \allowbreak{}CANCELLED}\}; DEFAULT \texttt{\textquotesingle{}PENDING\_\allowbreak{}APPROVAL\textquotesingle{}} & Trạng thái phụ lục \\
-    \hline
-    \texttt{approved\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm hai bên xác nhận phụ lục \\
-    \hline
-\end{longtable}
-}
-
-\subsection*{Nhóm Vận chuyển}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-transport.pdf}
+    \caption{Lược đồ quan hệ của kế hoạch vận chuyển, danh bạ vận tải và theo dõi lô hàng}
+    \label{fig:rel-transport}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -2632,7 +1976,27 @@
 \end{longtable}
 }
 
-\subsection*{Nhóm Giao nhận và nghiệm thu}
+\subsection*{Nghiệm thu và đối soát}
+
+\subsubsection*{Giao nhận và nghiệm thu}
+
+Hình~\ref{fig:erd-acceptance} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-acceptance} là lược đồ quan hệ tương ứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-acceptance.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của giao nhận và nghiệm thu}
+    \label{fig:erd-acceptance}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-acceptance.pdf}
+    \caption{Lược đồ quan hệ của giao nhận và nghiệm thu}
+    \label{fig:rel-acceptance}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -2830,7 +2194,25 @@
 \end{longtable}
 }
 
-\subsection*{Nhóm Đối soát và thanh toán}
+\subsubsection*{Đối soát và thanh toán}
+
+Hình~\ref{fig:erd-settlement} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-settlement} là lược đồ quan hệ tương ứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-settlement.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của đối soát và thanh toán}
+    \label{fig:erd-settlement}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-settlement.pdf}
+    \caption{Lược đồ quan hệ của đối soát và thanh toán}
+    \label{fig:rel-settlement}
+\end{figure}
+\FloatBarrier
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
@@ -3014,6 +2396,318 @@
     \texttt{uploaded\_\allowbreak{}by} & \texttt{varchar(\allowbreak{}36)} & FK $\rightarrow$ \texttt{app\_\allowbreak{}user(\allowbreak{}id)} & Người tải lên \\
     \hline
     \texttt{uploaded\_\allowbreak{}at} & \texttt{timestamptz} &  & Thời điểm tải lên \\
+    \hline
+\end{longtable}
+}
+
+\subsection*{Quản trị hệ thống}
+
+Hình~\ref{fig:erd-catalog} là lược đồ thực thể -- mối liên kết của nhóm; Hình~\ref{fig:rel-catalog} là lược đồ quan hệ tương ứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{image/chapter5/erd-catalog.pdf}
+    \caption{Lược đồ thực thể -- mối liên kết của danh mục nông sản, chất lượng, đơn vị đo và khu vực giao nhận}
+    \label{fig:erd-catalog}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.43\textheight,keepaspectratio]{image/chapter5/relational-catalog.pdf}
+    \caption{Lược đồ quan hệ của danh mục nông sản, chất lượng, đơn vị đo và khu vực giao nhận}
+    \label{fig:rel-catalog}
+\end{figure}
+\FloatBarrier
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{crop\_\allowbreak{}category}} \label{tab:db-crop-category} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã nhóm ngành hàng \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}150)} & NOT NULL; UNIQUE & Tên nhóm ngành hàng \\
+    \hline
+    \texttt{description} & \texttt{text} &  & Mô tả nhóm ngành hàng \\
+    \hline
+    \texttt{default\_\allowbreak{}storage\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & CHECK $\in$ \{\texttt{AMBIENT,\allowbreak{} \allowbreak{}COOL,\allowbreak{} \allowbreak{}COLD\_\allowbreak{}CHAIN,\allowbreak{} \allowbreak{}DRY}\} & Điều kiện bảo quản mặc định \\
+    \hline
+    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{product}} \label{tab:db-product} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}80)} & NOT NULL; UNIQUE & Tên loại nông sản (tiếng Anh) \\
+    \hline
+    \texttt{name\_\allowbreak{}vi} & \texttt{varchar(\allowbreak{}80)} &  & Tên loại nông sản (tiếng Việt) \\
+    \hline
+    \texttt{crop\_\allowbreak{}category\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{crop\_\allowbreak{}category(\allowbreak{}id)}; NOT NULL & Nhóm ngành hàng \\
+    \hline
+    \texttt{default\_\allowbreak{}unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Đơn vị khối lượng/số lượng mặc định \\
+    \hline
+    \texttt{scientific\_\allowbreak{}name} & \texttt{varchar(\allowbreak{}150)} &  & Tên khoa học \\
+    \hline
+    \texttt{default\_\allowbreak{}season} & \texttt{varchar(\allowbreak{}50)} &  & Mùa vụ phổ biến mặc định \\
+    \hline
+    \texttt{shelf\_\allowbreak{}life\_\allowbreak{}days} & \texttt{smallint} & CHECK \texttt{(\allowbreak{}shelf\_\allowbreak{}life\_\allowbreak{}days \allowbreak{}\textgreater{} \allowbreak{}0)} & Thời gian bảo quản tiêu chuẩn (ngày) \\
+    \hline
+    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
+    \hline
+    \texttt{sort\_\allowbreak{}order} & \texttt{integer} & NOT NULL; DEFAULT \texttt{0} & Thứ tự hiển thị \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{variety}} \label{tab:db-variety} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}150)} & NOT NULL & Tên giống \\
+    \hline
+    \texttt{origin\_\allowbreak{}region} & \texttt{varchar(\allowbreak{}150)} &  & Vùng xuất xứ / trồng phổ biến \\
+    \hline
+    \texttt{typical\_\allowbreak{}growth\_\allowbreak{}days} & \texttt{smallint} & CHECK \texttt{(\allowbreak{}typical\_\allowbreak{}growth\_\allowbreak{}days \allowbreak{}\textgreater{} \allowbreak{}0)} & Thời gian sinh trưởng điển hình (ngày) \\
+    \hline
+    \texttt{characteristics} & \texttt{text} &  & Đặc tính thương phẩm nổi bật \\
+    \hline
+    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
+    \hline
+    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}name)}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}attribute}} \label{tab:db-quality-attribute} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
+    \hline
+    \texttt{unit\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{measurement\_\allowbreak{}unit(\allowbreak{}id)} & Đơn vị đo lường của chỉ tiêu \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Tên thuộc tính \\
+    \hline
+    \texttt{value\_\allowbreak{}type} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}TEXT\textquotesingle{}}; CHECK $\in$ \{\texttt{NUMBER,\allowbreak{} \allowbreak{}RANGE,\allowbreak{} \allowbreak{}PERCENT,\allowbreak{} \allowbreak{}TEXT,\allowbreak{} \allowbreak{}BOOLEAN}\} & Kiểu dữ liệu giá trị \\
+    \hline
+    \texttt{min\_\allowbreak{}allowed\_\allowbreak{}value} & \texttt{numeric(\allowbreak{}12,3)} &  & Ngưỡng tối thiểu hợp lệ \\
+    \hline
+    \texttt{max\_\allowbreak{}allowed\_\allowbreak{}value} & \texttt{numeric(\allowbreak{}12,3)} &  & Ngưỡng tối đa hợp lệ \\
+    \hline
+    \texttt{is\_\allowbreak{}required} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{FALSE} & Bắt buộc khai báo khi tạo lô \\
+    \hline
+    \texttt{evaluation\_\allowbreak{}method} & \texttt{varchar(\allowbreak{}255)} &  & Phương pháp kiểm tra / đo lường \\
+    \hline
+    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{CHECK \allowbreak{}(\allowbreak{}max\_\allowbreak{}allowed\_\allowbreak{}value \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}min\_\allowbreak{}allowed\_\allowbreak{}value \allowbreak{}IS \allowbreak{}NULL \allowbreak{}OR \allowbreak{}max\_\allowbreak{}allowed\_\allowbreak{}value \allowbreak{}\textgreater{}= \allowbreak{}min\_\allowbreak{}allowed\_\allowbreak{}value)}; \newline \texttt{UNIQUE \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}name)}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}standard}} \label{tab:db-quality-standard} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã tiêu chuẩn \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL; UNIQUE & Tên tiêu chuẩn \\
+    \hline
+    \texttt{issuing\_\allowbreak{}authority} & \texttt{varchar(\allowbreak{}200)} &  & Cơ quan / tổ chức ban hành \\
+    \hline
+    \texttt{scope} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; DEFAULT \texttt{\textquotesingle{}BOTH\textquotesingle{}}; CHECK $\in$ \{\texttt{PRODUCTION\_\allowbreak{}AREA,\allowbreak{} \allowbreak{}SUPPLY\_\allowbreak{}LOT,\allowbreak{} \allowbreak{}BOTH}\} & Phạm vi áp dụng \\
+    \hline
+    \texttt{is\_\allowbreak{}certificate\_\allowbreak{}required} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Bắt buộc đính kèm chứng chỉ khi khai báo \\
+    \hline
+    \texttt{validity\_\allowbreak{}months} & \texttt{smallint} &  & Thời hạn hiệu lực tham chiếu (tháng) \\
+    \hline
+    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{quality\_\allowbreak{}grade}} \label{tab:db-quality-grade} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL & Mã hạng chất lượng \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Tên hiển thị phẩm cấp \\
+    \hline
+    \texttt{rank} & \texttt{smallint} & NOT NULL; CHECK \texttt{(\allowbreak{}rank \allowbreak{}\textgreater{} \allowbreak{}0)} & Thứ bậc chất lượng \\
+    \hline
+    \texttt{defect\_\allowbreak{}tolerance\_\allowbreak{}percent} & \texttt{numeric(\allowbreak{}5,2)} & CHECK \texttt{(\allowbreak{}defect\_\allowbreak{}tolerance\_\allowbreak{}percent \allowbreak{}BETWEEN \allowbreak{}0 \allowbreak{}AND \allowbreak{}100)} & Tỷ lệ lỗi/dập cho phép tối đa (\%) \\
+    \hline
+    \texttt{size\_\allowbreak{}weight\_\allowbreak{}spec} & \texttt{varchar(\allowbreak{}200)} &  & Quy cách kích cỡ / trọng lượng chuẩn \\
+    \hline
+    \texttt{criteria\_\allowbreak{}summary} & \texttt{text} &  & Tóm tắt tiêu chuẩn ngoại quan \& chất lượng \\
+    \hline
+    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
+    \hline
+    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{UNIQUE \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}code)}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{measurement\_\allowbreak{}unit}} \label{tab:db-measurement-unit} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã đơn vị \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}100)} & NOT NULL & Tên đơn vị \\
+    \hline
+    \texttt{symbol} & \texttt{varchar(\allowbreak{}20)} & NOT NULL & Ký hiệu hiển thị \\
+    \hline
+    \texttt{category} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{QUANTITY\_\allowbreak{}WEIGHT,\allowbreak{} \allowbreak{}PRICE\_\allowbreak{}UNIT,\allowbreak{} \allowbreak{}AREA\_\allowbreak{}UNIT,\allowbreak{} \allowbreak{}CURRENCY,\allowbreak{} \allowbreak{}QUALITY\_\allowbreak{}METRIC,\allowbreak{} \allowbreak{}PACKAGING\_\allowbreak{}UNIT}\} & Nhóm đơn vị đo lường \\
+    \hline
+    \texttt{conversion\_\allowbreak{}factor} & \texttt{numeric(\allowbreak{}18,6)} & NOT NULL; DEFAULT \texttt{1}; CHECK \texttt{(\allowbreak{}conversion\_\allowbreak{}factor \allowbreak{}\textgreater{} \allowbreak{}0)} & Hệ số quy đổi về đơn vị cơ sở của nhóm \\
+    \hline
+    \texttt{decimal\_\allowbreak{}precision} & \texttt{smallint} & NOT NULL; DEFAULT \texttt{2}; CHECK \texttt{(\allowbreak{}decimal\_\allowbreak{}precision \allowbreak{}BETWEEN \allowbreak{}0 \allowbreak{}AND \allowbreak{}6)} & Số chữ số thập phân tối đa \\
+    \hline
+    \texttt{min\_\allowbreak{}quantity\_\allowbreak{}step} & \texttt{numeric(\allowbreak{}18,3)} & DEFAULT \texttt{1}; CHECK \texttt{(\allowbreak{}min\_\allowbreak{}quantity\_\allowbreak{}step \allowbreak{}\textgreater{} \allowbreak{}0)} & Bước nhảy giá trị tối thiểu \\
+    \hline
+    \texttt{is\_\allowbreak{}base\_\allowbreak{}unit} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{FALSE} & Là đơn vị cơ sở của nhóm \\
+    \hline
+    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{delivery\_\allowbreak{}zone}} \label{tab:db-delivery-zone} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{id} & \texttt{bigserial} & PK & Khóa chính \\
+    \hline
+    \texttt{code} & \texttt{varchar(\allowbreak{}30)} & NOT NULL; UNIQUE & Mã khu vực giao nhận \\
+    \hline
+    \texttt{name} & \texttt{varchar(\allowbreak{}150)} & NOT NULL; UNIQUE & Tên khu vực \\
+    \hline
+    \texttt{region\_\allowbreak{}group} & \texttt{varchar(\allowbreak{}40)} & NOT NULL; CHECK $\in$ \{\texttt{NORTH,\allowbreak{} \allowbreak{}CENTRAL,\allowbreak{} \allowbreak{}HIGHLANDS,\allowbreak{} \allowbreak{}SOUTH}\} & Miền địa lý \\
+    \hline
+    \texttt{provinces} & \texttt{text} & NOT NULL & Danh sách tỉnh/thành thuộc khu vực \\
+    \hline
+    \texttt{allowed\_\allowbreak{}destination\_\allowbreak{}zones} & \texttt{text} &  & Các khu vực đích được phép ghép giao nhận \\
+    \hline
+    \texttt{transit\_\allowbreak{}lead\_\allowbreak{}time\_\allowbreak{}hours} & \texttt{smallint} & CHECK \texttt{(\allowbreak{}transit\_\allowbreak{}lead\_\allowbreak{}time\_\allowbreak{}hours \allowbreak{}\textgreater{} \allowbreak{}0)} & Thời gian vận chuyển tham chiếu (giờ) \\
+    \hline
+    \texttt{is\_\allowbreak{}active} & \texttt{boolean} & NOT NULL; DEFAULT \texttt{TRUE} & Đang sử dụng \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}standard}} \label{tab:db-product-standard} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
+    \hline
+    \texttt{quality\_\allowbreak{}standard\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{quality\_\allowbreak{}standard(\allowbreak{}id)}; NOT NULL & Tiêu chuẩn chất lượng \\
+    \hline
+    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{PRIMARY \allowbreak{}KEY \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}quality\_\allowbreak{}standard\_\allowbreak{}id)}} \\
+    \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.65cm}|}
+    \caption{Thiết kế vật lý bảng \texttt{product\_\allowbreak{}zone}} \label{tab:db-product-zone} \\
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \endhead
+    \texttt{product\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{product(\allowbreak{}id)}; NOT NULL & Loại nông sản \\
+    \hline
+    \texttt{delivery\_\allowbreak{}zone\_\allowbreak{}id} & \texttt{bigint} & PK; FK $\rightarrow$ \texttt{delivery\_\allowbreak{}zone(\allowbreak{}id)}; NOT NULL & Khu vực giao nhận \\
+    \hline
+    \multicolumn{4}{|p{16.2cm}|}{\raggedright \textbf{Ràng buộc bảng:} \texttt{PRIMARY \allowbreak{}KEY \allowbreak{}(\allowbreak{}product\_\allowbreak{}id,\allowbreak{} \allowbreak{}delivery\_\allowbreak{}zone\_\allowbreak{}id)}} \\
     \hline
 \end{longtable}
 }

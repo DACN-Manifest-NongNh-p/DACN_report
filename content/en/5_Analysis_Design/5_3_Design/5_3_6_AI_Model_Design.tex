@@ -16,10 +16,10 @@ The AI component of Farmora is designed as two separate architectures connected 
 
 Figure~\ref{fig:ai-ingestion-architecture} shows the ingestion flow, which passes through four consecutive stages: intake, document processing, knowledge building and release.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \IfFileExists{image/chapter5/ai-ingestion-architecture.png}{%
-        \includegraphics[width=\textwidth]{image/chapter5/ai-ingestion-architecture.png}%
+    \IfFileExists{image/chapter5/ai-ingestion-architecture.jpg}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-ingestion-architecture.jpg}%
     }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-ingestion-architecture.png}}}
     \caption{Ingestion architecture of the AI component}
     \label{fig:ai-ingestion-architecture}
@@ -62,10 +62,10 @@ In the release stage, the two branches meet at the cross-reference step, where e
 
 Figure~\ref{fig:ai-agent-architecture} shows the agent architecture. The user sends a request through the chatbox; the request passes through the business module, where the token is checked, the user's role is determined and the number of turns per user is limited, and only then reaches the agent orchestrator. The architecture has three parts: the orchestrator in the middle decides how a turn is processed; the large language model (LLM) and four agents on the right do the reasoning and the acting; the data sources sit behind the permission filter.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \IfFileExists{image/chapter5/ai-agent-architecture.png}{%
-        \includegraphics[width=\textwidth]{image/chapter5/ai-agent-architecture.png}%
+    \IfFileExists{image/chapter5/ai-agent-architecture.jpg}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-agent-architecture.jpg}%
     }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-agent-architecture.png}}}
     \caption{Agent architecture of the AI component}
     \label{fig:ai-agent-architecture}
@@ -143,9 +143,9 @@ Because page actions can only run in the user's browser, a turn may take several
 
 Besides the two architectures above, the assistant has a path for asking questions by voice, shown in Figure~\ref{fig:ai-speech-architecture}. This architecture sits in front of the agent orchestrator and has a single task: turning one utterance into text. That text enters the agent like a typed message, so the orchestrator, the permission filter and the turn limits do not change.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{image/chapter5/speech-detection-architecture.png}
+    \includegraphics[width=\textwidth]{image/chapter5/speech-detection-architecture.jpg}
     \caption{Voice input architecture of the assistant}
     \label{fig:ai-speech-architecture}
 \end{figure}

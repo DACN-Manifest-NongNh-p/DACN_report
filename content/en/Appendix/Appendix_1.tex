@@ -1,14 +1,414 @@
 % !TEX root = ../../../main_en.tex
-% Type: TODO (group | individual)
-% Owner: TODO (<full name> (<student ID>))
-\AppendixSection{AI component implementation details}
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Detail moved from Chapter 6 (2026-12-20); sources as in each 6.x file and in the former AI appendix.
+\AppendixSection{System implementation details}
+\label{app:implementation-details}
+
+This appendix complements Chapter~\ref{sec:implementation-testing}: the directory structure, the role of each part, the environment variables and the packaging of each part of the system, and the seed data of the database.
+
+\subsection*{Front-end}
+
+\subsubsection*{Directory structure}
+
+The \texttt{farmora-frontend} repository has the following structure, shortened:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
+farmora-frontend/
+|-- src/
+|   |-- main.tsx            # starts the application
+|   |-- App.tsx             # routes by role
+|   |-- components/
+|   |   |-- screens/        # screens of each area
+|   |   |-- auth/           # role guard for pages
+|   |   |-- workspace/      # shared workspace frame
+|   |   |-- chatbot/        # AI assistant panel
+|   |   `-- ...             # other shared components
+|   |-- lib/                # API calls, sign-in, shared data
+|   |-- styles/             # design tokens, shared styles
+|   `-- assets/             # images
+|-- public/                 # icons, session check page
+|-- .env.example            # sample environment variables
+|-- vite.config.ts          # Vite configuration
+|-- package.json            # libraries and commands
+|-- Dockerfile, nginx.conf  # Docker image served by nginx
+`-- .github/workflows/      # automatic checks
+\end{minted}
+
+The role of each part:
+\begin{itemize}\raggedright
+    \item \texttt{src/main.tsx}: starts the Keycloak sign-in and loads the site configuration at the same time, then renders the application.
+    \item \texttt{src/App.tsx}: declares the routes; each area, \texttt{/supplier}, \texttt{/buyer}, \texttt{/coordinator} and \texttt{/admin}, opens only for its role.
+    \item \texttt{components/screens/}: the screens of the six areas: landing page, sign-in, supplier, buyer, coordinator and admin. Each folder holds the area's pages, page sections and styles.
+    \item \texttt{components/auth/}: the \texttt{RequireRole} component that guards pages by role, and the page that receives the result after sign-in.
+    \item \texttt{components/workspace/}: the shared workspace frame of the areas, with the top bar and the navigation bar.
+    \item \texttt{components/chatbot/}: the AI assistant panel; it sends questions to the API and runs on the page the actions the assistant returns.
+    \item Other shared folders in \texttt{components/}: notifications and banners (\texttt{notifications}), filters and paging (\texttt{list}), the personal profile (\texttt{profile}), counterparty details (\texttt{parties}), countdowns and order steps (\texttt{orders}), the transaction life cycle (\texttt{lifecycle}), verification documents (\texttt{verification}) and a searchable select box (\texttt{ui}).
+    \item \texttt{lib/}: \texttt{keycloak.ts} handles sign-in and access tokens; \texttt{api.ts} calls the API with the access token and reads error messages; the \texttt{supply/}, \texttt{verification/} and \texttt{contract/} folders hold the API calls, data types and display labels of each functional group.
+    \item \texttt{styles/}: \texttt{tokens.css} declares the design tokens (colors, font sizes, spacing) and the shared styles of the workspace.
+    \item \texttt{assets/} and \texttt{public/}: the interface images; the site icons and \texttt{silent-check-sso.html}, which the keycloak-js library needs to check the sign-in session.
+    \item Files at the root: \texttt{.env.example} is the sample of environment variables; \texttt{vite.config.ts} fixes port 5173 and sets the \texttt{@} alias for \texttt{src/}; \texttt{package.json} declares the libraries and commands; \texttt{Dockerfile} and \texttt{nginx.conf} build the Docker image; \texttt{.github/workflows/} lints the code and runs a test build on GitHub Actions on every push.
+\end{itemize}
+
+\subsubsection*{Configuration and setup}
+
+The application needs Node.js 20.19 or later (or 22.12 or later), and \texttt{farmora-backend} must be running, with Keycloak on port 8081 and the API on port 8082. The configuration lives in \texttt{.env.local}, copied from \texttt{.env.example}, and holds the four variables of Table~\ref{tab:frontend-env}.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+    \caption{Environment variables of the web application} \label{tab:frontend-env} \\
+    \hline
+    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
+    \hline
+    \endhead
+    \texttt{VITE\_API\_URL} & Spring Boot API address, as the browser reaches it & \texttt{http://localhost:8082} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_URL} & Keycloak address, as the browser reaches it & \texttt{http://localhost:8081} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_REALM} & Keycloak realm & \texttt{agri-platform} \\
+    \hline
+    \texttt{VITE\_KEYCLOAK\_CLIENT\_ID} & Public client used to sign in & \texttt{farmora-web} \\
+    \hline
+\end{longtable}
+}
+
+The application is installed and run on one machine with the commands below; then open \url{http://localhost:5173}. Vite keeps port 5173 fixed because it is the address that Keycloak and the API allow; if the port is busy, stop the process using it rather than change the port.
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+Copy-Item .env.example .env.local
+npm install
+npm run dev
+\end{minted}
+
+\texttt{npm run lint} checks the source code and \texttt{npm run build} builds the deployable bundle into \texttt{dist/}. The \texttt{VITE\_*} variables are compiled into the bundle, so each environment needs its own build with its own values. For a Docker deployment, the \texttt{Dockerfile} builds the bundle and serves it with nginx; \texttt{nginx.conf} sends every path that is not a file to \texttt{index.html}, so that routing in the browser works:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+docker build -t farmora-frontend `
+  --build-arg VITE_API_URL=https://api.example.com `
+  --build-arg VITE_KEYCLOAK_URL=https://auth.example.com .
+docker run -p 8080:80 farmora-frontend
+\end{minted}
+
+\subsection*{Back-end}
+
+\subsubsection*{Directory structure}
+
+The \texttt{farmora-backend} repository has the following structure, shortened:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{text}
+farmora-backend/
+|-- src/main/java/com/agrisupply/platform/
+|   |-- AgriSupplyApplication.java  # starts the application
+|   |-- config/              # security, roles, scheduled jobs
+|   |-- controller/          # REST API by role area
+|   |-- service/             # business rules and flows
+|   |-- repository/          # database reads and writes
+|   |-- domain/, dto/        # data types, API input and output
+|   `-- exception/           # errors as Problem Details
+|-- src/main/resources/
+|   |-- application.yml      # configuration
+|   `-- db/                  # schema and sample data scripts
+|-- src/test/                # tests
+|-- keycloak/                # realm, theme, extension
+|-- docs/                    # setup, authentication, admin guides
+|-- compose.yml              # Keycloak and PostgreSQL
+|-- Dockerfile               # Docker image of the API
+|-- pom.xml                  # libraries and build
+|-- .env.example             # sample environment variables
+`-- .github/workflows/       # automatic checks
+\end{minted}
+
+The role of each part:
+\begin{itemize}\raggedright
+    \item \texttt{config/}: \texttt{SecurityConfig} declares the path areas by role (\texttt{/api/public} open to everyone; \texttt{/api/supplier}, \texttt{/api/buyer}, \texttt{/api/coordinator} and \texttt{/api/admin} only for their role; every other path needs an access token); \texttt{KeycloakRoleConverter} reads the roles from the access token; \texttt{SchedulingConfig} turns on scheduled jobs, such as the job that takes expired lots off sale.
+    \item \texttt{controller/}: each class serves one group of endpoints, for example \texttt{SupplierVerificationController}, \texttt{CoordinatorVerificationController}, \texttt{SupplierPlanController}, \texttt{SupplierLotController}, \texttt{MarketController}, \texttt{AdminSiteController} and \texttt{AssistantController}.
+    \item \texttt{service/}: business rules sit in classes of their own so that they can be tested alone (\texttt{VerificationRules}, \texttt{PlanRules}, \texttt{LotRules}); the other classes handle each flow (\texttt{SupplierVerificationService}, \texttt{ProductionPlanService}, \texttt{SupplyLotService}, and \texttt{LotQuantityService}, which keeps a lot's quantity counters) and connect to other services (\texttt{KeycloakUserDirectory} reads accounts from Keycloak, \texttt{AddressSearchService} calls Goong, \texttt{AssistantService} forwards questions to the AI Service, \texttt{DocumentStorage} stores uploaded files).
+    \item \texttt{repository/}: the SQL queries, written with \texttt{NamedParameterJdbcTemplate} and partly with Spring Data JPA; for example, \texttt{MarketRepository} searches lots with several filters and paging.
+    \item \texttt{domain/} and \texttt{dto/}: \texttt{domain/} holds the business data types and the list of operating parameters (\texttt{PlatformRule}); \texttt{dto/} groups the API's input and output by functional group (\texttt{VerificationDtos}, \texttt{SupplyDtos}\ldots).
+    \item \texttt{exception/}: \texttt{ApiExceptionHandler} returns errors as Problem Details: invalid data gives 422 with the list of faulty fields, a data conflict gives 409.
+    \item \texttt{src/main/resources/}: \texttt{application.yml} takes every configuration value from environment variables; \texttt{db/} holds the scripts that create the schema and the sample data.
+    \item \texttt{src/test/}: security tests of the controllers and service tests, which run without a database, Keycloak or the AI Service.
+    \item \texttt{keycloak/}: \texttt{Dockerfile} builds Farmora's own Keycloak image; \texttt{realms/} holds the \texttt{agri-platform} realm with the \texttt{farmora-web} and \texttt{farmora-api} clients and the roles; \texttt{themes/} is Farmora's sign-in theme; \texttt{extensions/role-assigner} grants the supplier or buyer role from the account type chosen at sign-up; \texttt{user-profile.json} adds the phone number and account type fields to the sign-up form; \texttt{seed/} holds the test accounts.
+    \item \texttt{docs/}: guides for setup (\texttt{setup}), authentication and access tokens (\texttt{auth}) and the admin area (\texttt{admin}).
+    \item Files at the root: \texttt{compose.yml} runs the two PostgreSQL databases and Keycloak; \texttt{Dockerfile} builds the API with Maven and runs it on Java 21; \texttt{pom.xml} declares the libraries; \texttt{.env.example} is the sample of environment variables; \texttt{.github/workflows/} runs the tests and a test build of the two Docker images on GitHub Actions on every push.
+\end{itemize}
+
+\subsubsection*{Configuration and setup}
+
+The back-end needs Docker Desktop, JDK 21 and Maven 3.9 or later. The configuration lives in \texttt{.env}, copied from \texttt{.env.example}; both Docker Compose and the API read this file, and real environment variables take precedence over its values. Table~\ref{tab:backend-env} lists the main variables.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \caption{Main environment variables of the back-end} \label{tab:backend-env} \\
+    \hline
+    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Variable} & \textbf{Meaning} & \textbf{Default value} \\
+    \hline
+    \endhead
+    \texttt{APP\_DB\_URL}, \texttt{APP\_DB\_USER}, \texttt{APP\_DB\_PASSWORD} & Connection to the application database & \texttt{jdbc:postgresql://\allowbreak localhost:5433/farmora} \\
+    \hline
+    \texttt{KEYCLOAK\_ISSUER\_URI} & Keycloak realm address, as the browser sees it & \texttt{http://localhost:8081/\allowbreak realms/agri-platform} \\
+    \hline
+    \texttt{KEYCLOAK\_SYNC\_CLIENT\_ID}, \texttt{KEYCLOAK\_SYNC\_CLIENT\_SECRET} & Service account used to sync users from Keycloak & \texttt{farmora-api} \\
+    \hline
+    \texttt{FRONTEND\_URL}, \texttt{APP\_CORS\_ALLOWED\_ORIGIN} & Web application address that Keycloak and the API allow & \texttt{http://localhost:5173} \\
+    \hline
+    \texttt{AI\_SERVICE\_URL} & AI Service address & \texttt{http://localhost:8000} \\
+    \hline
+    \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} & Maximum messages per minute one user may send to the assistant & 10 \\
+    \hline
+    \texttt{APP\_STORAGE\_DIR} & Folder for uploaded documents and evidence & \texttt{./data/uploads} \\
+    \hline
+    \texttt{GOONG\_API\_KEY} & Key of the address suggestion service; when empty, users type the address & (empty) \\
+    \hline
+    \texttt{SERVER\_PORT} & Port of the API & 8082 \\
+    \hline
+\end{longtable}
+}
+
+When the three \texttt{APP\_DB\_*} variables are left empty, the API uses the local \texttt{app-db} container; to use the shared database on Neon, fill them in with the address Neon gives. The back-end is started in three steps, run at the root of the repository:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+# 1. Create the configuration file
+Copy-Item .env.example .env
+# 2. Start Keycloak and PostgreSQL
+docker compose up -d --build
+# 3. Start the API
+mvn spring-boot:run
+\end{minted}
+
+On the first start, Keycloak imports the \texttt{agri-platform} realm, and the Keycloak admin console opens at \url{http://localhost:8081/admin}. The API runs on port 8082 and is checked with the command below; the expected result is \texttt{\{"status":"UP"\}}.
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm]{powershell}
+Invoke-RestMethod http://localhost:8082/api/health
+\end{minted}
+
+\texttt{mvn -q test} runs all the tests. \texttt{docker compose down} stops the services but keeps the data; adding \texttt{-v} also deletes the data of Keycloak and of the application database. For a deployment, the API is packaged as the \texttt{farmora-api} image from \texttt{Dockerfile} and Keycloak as the \texttt{farmora-keycloak} image from \texttt{keycloak/Dockerfile}; \texttt{KEYCLOAK\_ISSUER\_URI} must then be Keycloak's public address, the same for the browser and the API.
+
+\subsection*{Database}
+
+\subsubsection*{Database schema}
+
+Farmora's application database runs on PostgreSQL 16 and has 38 tables in the \texttt{public} schema, in the five groups of Table~\ref{tab:db-implemented-tables}. The schema is created automatically when the Business Service first starts on an empty database. Business tables use \texttt{uuid} keys; catalog and log tables use auto-increment numeric keys; \texttt{app\_user} uses the user id issued by Keycloak, and \texttt{supplier}, \texttt{buyer} and \texttt{coordinator} share this key; link tables use composite keys. Enumerated values, quantities and areas are limited by \texttt{CHECK} constraints; eight history tables, covering verification decisions and events, plan changes, lot versions and quantity changes, have triggers that block every update and delete.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+    \caption{Tables of the application database} \label{tab:db-implemented-tables} \\
+    \hline
+    \textbf{Group} & \textbf{Tables} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Group} & \textbf{Tables} \\
+    \hline
+    \endhead
+    Accounts and site content (4) & \texttt{app\_user}, \texttt{site\_content}, \texttt{announcement}, \texttt{platform\_setting} \\
+    \hline
+    Catalogs (10) & \texttt{crop\_category}, \texttt{measurement\_unit}, \texttt{product}, \texttt{variety}, \texttt{quality\_standard}, \texttt{product\_standard}, \texttt{quality\_grade}, \texttt{quality\_attribute}, \texttt{delivery\_zone}, \texttt{product\_zone} \\
+    \hline
+    Party verification (14) & \texttt{coordinator}, \texttt{supplier}, \texttt{production\_area}, \texttt{production\_area\_crop}, \texttt{verification\_document}, \texttt{verification\_record}, \texttt{verification\_record\_document}, \texttt{buyer}, \texttt{buyer\_procurement\_category}, \texttt{buyer\_preferred\_region}, \texttt{buyer\_verification\_document}, \texttt{buyer\_verification\_record}, \texttt{buyer\_verification\_record\_document}, \texttt{verification\_event} \\
+    \hline
+    Supply (9) & \texttt{production\_plan}, \texttt{production\_plan\_change}, \texttt{supply\_lot}, \texttt{supply\_lot\_quality}, \texttt{supply\_lot\_evidence}, \texttt{supply\_lot\_standard}, \texttt{supply\_lot\_terms}, \texttt{supply\_lot\_version}, \texttt{supply\_lot\_quantity\_event} \\
+    \hline
+    Notifications (1) & \texttt{notification} \\
+    \hline
+\end{longtable}
+}
+
+Figure~\ref{fig:dbeaver-tables} shows the tables of the \texttt{public} schema after creation, viewed in DBeaver.
+
+\begin{figure}[!htbp]
+    \centering
+    % Replace the box below with: 
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-tables.jpg}
+    \fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering [Insert DBeaver screenshot: the 38 tables of the \texttt{public} schema]}}
+    \caption{Tables of the application database in DBeaver}
+    \label{fig:dbeaver-tables}
+\end{figure}
+
+\subsubsection*{Seed data}
+
+The seed data has three parts. Catalog data, covering crop categories, measurement units, products, varieties, quality standards, quality grades and attributes, and delivery zones, sits in the schema scripts themselves and is loaded together with the schema. Demo data lives in \texttt{src/\allowbreak{}main/\allowbreak{}resources/\allowbreak{}db/\allowbreak{}seed/\allowbreak{}R\_\_demo\_data.sql} and covers accounts, supplier and buyer profiles in every verification status, production areas, documents, verification decisions and their history; this file is loaded automatically after the schema is created in the local environment and is not used in deployments. Each demo row is inserted only when it is missing, so running it again does not overwrite data changed through the application; to start over, run \texttt{docker compose down -v}. Names of people and businesses are invented, while places, crops, varieties and the formats of ID and tax numbers follow reality. Table~\ref{tab:db-seed-records} gives the number of seed rows of each table; tables not listed there have no seed data.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6.0cm}|}
+    \caption{Number of seed rows of each table} \label{tab:db-seed-records} \\
+    \hline
+    \textbf{Table} & \textbf{Rows} & \textbf{Content} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Table} & \textbf{Rows} & \textbf{Content} \\
+    \hline
+    \endhead
+    \multicolumn{3}{|l|}{\textbf{Catalog data (169 rows)}} \\
+    \hline
+    \texttt{crop\_category} & 5 & Crop categories \\
+    \hline
+    \texttt{measurement\_unit} & 13 & Units of weight, area, money, price, quality and packaging \\
+    \hline
+    \texttt{product} & 11 & Kinds of fruit \\
+    \hline
+    \texttt{variety} & 11 & Varieties of five kinds of fruit \\
+    \hline
+    \texttt{quality\_standard} & 5 & VietGAP, GlobalGAP, organic, OCOP, HACCP \\
+    \hline
+    \texttt{product\_standard} & 33 & Three standards for each product \\
+    \hline
+    \texttt{quality\_grade} & 44 & Four quality grades for each product \\
+    \hline
+    \texttt{quality\_attribute} & 33 & Three quality attributes for each product \\
+    \hline
+    \texttt{delivery\_zone} & 5 & Delivery zones \\
+    \hline
+    \texttt{product\_zone} & 9 & Delivery zones linked to each product \\
+    \hline
+    \multicolumn{3}{|l|}{\textbf{Demo data (152 rows)}} \\
+    \hline
+    \texttt{app\_user} & 13 & Copies of the Keycloak accounts used in the demo data \\
+    \hline
+    \texttt{coordinator} & 2 & Coordinators \\
+    \hline
+    \texttt{variety} & 7 (18 in total) & Additional varieties \\
+    \hline
+    \texttt{supplier} & 6 & Suppliers in different verification statuses \\
+    \hline
+    \texttt{production\_area} & 6 & Production areas \\
+    \hline
+    \texttt{production\_area\_crop} & 8 & Crops of each area \\
+    \hline
+    \texttt{verification\_document} & 18 & Verification documents of suppliers and areas \\
+    \hline
+    \texttt{verification\_record} & 7 & Verification decisions on suppliers and areas \\
+    \hline
+    \texttt{verification\_record\_document} & 9 & Assessment of each document \\
+    \hline
+    \texttt{buyer} & 4 & Buyers in different verification statuses \\
+    \hline
+    \texttt{buyer\_procurement\_category} & 13 & Products each buyer is interested in \\
+    \hline
+    \texttt{buyer\_preferred\_region} & 10 & Preferred sourcing regions \\
+    \hline
+    \texttt{buyer\_verification\_document} & 9 & Verification documents of buyers \\
+    \hline
+    \texttt{buyer\_verification\_record} & 4 & Verification decisions on buyers \\
+    \hline
+    \texttt{buyer\_verification\_record\_document} & 4 & Assessment of each document \\
+    \hline
+    \texttt{verification\_event} & 31 & History of the verification steps \\
+    \hline
+    \texttt{announcement} & 1 & Announcement for suppliers \\
+    \hline
+\end{longtable}
+}
+
+Figure~\ref{fig:dbeaver-product} and Figure~\ref{fig:dbeaver-supplier} show the data of the \texttt{product} and \texttt{supplier} tables after loading, viewed in DBeaver.
+
+\begin{figure}[!htbp]
+    \centering
+    % Replace the box below with: 
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-product.jpg}
+    \caption{Product catalog data in DBeaver}
+    \label{fig:dbeaver-product}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    % Replace the box below with: 
+    \includegraphics[width=0.80\textwidth]{image/chapter6/dbeaver-supplier.jpg}
+    \caption{Supplier demo data in DBeaver}
+    \label{fig:dbeaver-supplier}
+\end{figure}
+
+The matching sign-in accounts are in Keycloak. The \texttt{agri-platform} realm comes with three demo accounts for a supplier, a buyer and a coordinator. The file \texttt{keycloak/seed/test-users.json} adds 21 test accounts: 10 suppliers, 7 buyers, 2 coordinators, 1 admin and 1 account without a role. These accounts have fixed ids that match the ids in the demo data, and are loaded into Keycloak with the \texttt{kcadm} command-line tool after signing in to it with the Keycloak admin account:
+
+\begin{minted}[fontsize=\small, frame=single, framesep=2mm, breaklines]{powershell}
+docker compose cp keycloak/seed/test-users.json keycloak:/tmp/test-users.json
+docker compose exec keycloak /opt/keycloak/bin/kcadm.sh create partialImport -r agri-platform -s ifResourceExists=SKIP -o -f /tmp/test-users.json
+\end{minted}
+
+The admin then runs the sync on the user management page to copy the remaining accounts into the \texttt{app\_user} table.
+
+\subsection*{AI component}
 \label{app:ai-implementation}
-% Sources: S2 agri-supply-demand-platform (dev branch): ai/, docs/policy/, compose.yml, backend/src/main/resources/application.yml,
-%          frontend/src/components/chatbot/agent/snapshot.ts, frontend/src/components/chatbot/voice/listen.ts.
 
-This appendix complements Section~\ref{sec:ai-agent-implementation}: the role of each file of the AI service, the service's endpoints, the environment variables and the limits set in the source code.
+\subsubsection*{Directory structure}
 
-\subsection*{Role of the files}
+The source code of the AI component consists of the \texttt{ai/} folder and the knowledge base in \texttt{docs/policy/} of the code repository. The top-level structure is shown below.
+
+\begin{minted}[fontsize=\small]{text}
+ai/
+    app/
+        main.py       config.py       es.py
+        ingest/       retrieval/      agent/
+        speech/
+    scripts/
+    eval/
+    tests/
+    Dockerfile
+    requirements.txt
+docs/policy/
+    *.md
+    business/
+\end{minted}
+
+\paragraph{Knowledge base}
+The knowledge base has two parts. The first is seven hand-written policy documents for users: terms of use, auction rules, holds and cancellation, freshness standards, delivery responsibility, and two FAQ documents for suppliers and buyers. Each document starts with a header block giving its id, title, the roles allowed to read it, language, version and effective date. The documents follow writing rules that suit chunking: each level-three heading covers one whole question or rule and names its subject again instead of writing ``as above'', because each chunk is retrieved on its own. Numbers that the admin can change, such as the hold period or the deposit rate, are not written out but written as \texttt{\{\{rule:<key>\}\}}; at ingestion time the current value is fetched from the platform's API, so the assistant's answers always match the parameters in force. Per-user data, such as orders or bids, is never indexed.
+
+The second part is fourteen business documents, the overview and the business requirement documents B0 to B8, synchronized from the \texttt{farmora\_docs} repository by the \texttt{sync\_farmora\_docs.py} script. The script builds the header block from each document's information table, keeps three heading levels, drops the table of contents, the traceability matrix and the diagrams, and splits long tables into several tables that repeat the header row, so each chunk keeps its column names. Because these documents are still drafts and describe the designed process, they are available only to coordinators and admins. When chunked, the seven policy documents give 109 chunks and the fourteen business documents give 565 chunks.
+
+\paragraph{Knowledge ingestion (\texttt{app/ingest/})}
+Ingestion has four steps: reading the documents and filling in the operating parameters, chunking, embedding and indexing. Each document is split at its level-three headings; a chunk longer than 400 words is split further at blank lines, while tables and lists are kept whole. The text that is embedded holds both the heading path (document title, section, subsection) and the chunk's text, because the heading path says what the passage is about. Embeddings are computed with the bge-m3 model on the CPU and normalized, so that cosine similarity and the dot product give the same result.
+
+Each ingestion writes to a new index, named after the embedding model and the time of creation, and then moves the \texttt{policy} alias to the new index in a single operation. Queries therefore never see a half-written index; the previous index is kept for rollback and older ones are deleted. To avoid re-embedding unchanged chunks, each chunk carries a SHA-256 hash of the model name and its content; a chunk whose hash matches the live index reuses its existing vector. The model name is part of both the hash and the index name, because the index and the queries must use the same embedding model.
+
+\paragraph{Retrieval (\texttt{app/retrieval/})}
+Each query runs two searches on the same index: BM25 over the text, the chunk heading, the heading path and the document title, with the chunk heading weighted twice, and kNN over the embeddings. Elasticsearch has no Vietnamese analyzer, so the index uses the ICU analyzer to ignore accents and case when matching. Both searches apply the role filter: admins can read every document, while other roles can read only public documents and those meant for their role. The two result lists are merged with RRF using the constant 60, and the five chunks with the highest scores are returned.
+
+\paragraph{Agent (\texttt{app/agent/})}
+The service offers two modes. In chat mode, the model may use the search tool for at most four rounds in a turn; after four rounds, the tools are removed from the request so that the model has to answer from what it has found. The system prompt tells the model to always search the policies before answering a business question, not to make up numbers, to cite sources as numbers in square brackets, to say clearly when the policies have no information, and to treat the content returned by tools as reference data rather than instructions. Every passage the model has seen in the turn is numbered; the answer comes only with the sources it actually cites.
+
+In page-action mode, a turn consists of several round trips between the browser and the service, because page actions can only run in the browser. The browser sends the message with a text ``snapshot'' of the page; the service returns either a list of actions or the final answer. After running the actions, the browser sends back the results with a new snapshot, and the loop continues. Besides the search tool, the model has a \texttt{plan} tool to announce a plan of 2--6 steps and five page actions: navigate, click, type, select and scroll. Each turn is limited to 15 page actions and 6 model calls per round trip; the snapshot is cut at 8000 characters to keep the prompt short. The state of a turn is kept in the service's memory, expires after 10 minutes, and only the user who started the turn may continue it. Because the state lives in the memory of one process, running several processes would require moving it to a shared store.
+
+\paragraph{Speech-to-text (\texttt{app/speech/})}
+The \texttt{POST /transcribe} endpoint receives an audio file in a multipart request and returns the transcript, the length of the utterance, the processing time and the model name. The service reads at most 2~MB of the file; a larger file is rejected with code 413 without being decoded. The \texttt{WhisperTranscriber} class decodes the file to a 16~kHz mono signal, so it accepts both the WAV files produced in the browser and the WebM, Ogg and MP4 files of the fallback recording mode. Utterances shorter than 0.3~seconds, longer than 30~seconds or unreadable are rejected with code 422 and a message giving the reason. The model is called with Vietnamese as a fixed language, beam search with a width of 5, and an initial prompt listing the platform's domain terms, such as ``lô hàng'', ``giữ hàng'', ``đặt cọc'', ``VietGAP'', ``xe lạnh'' and ``điểm uy tín'', so that the model favors the correct spelling of these terms. The recognized segments are joined into one sentence.
+
+The small Whisper model takes about 460~MB and is loaded only on the first request; loading is guarded by a lock, so two concurrent requests do not load the model twice, and the AI service still starts quickly when nobody has used voice input yet. The service logs only the length of the utterance and the processing time, never the audio or the transcript, because they are the user's own words.
+
+\paragraph{Integration with the API and the user interface}
+On the API side, the Spring Boot class \texttt{AssistantService} provides two endpoints, \texttt{/api/assistant/chat} and \texttt{/api/assistant/step}, for signed-in users only. A user with several roles is served under the role with the highest privilege. Each message is a paid model call, so each user may start, by default, 10 turns per minute; the later round trips of the same turn are not counted. When a user exceeds the limit, the API returns status 429; when the AI service is not running, it returns 503; when the AI service returns an error, it returns 502.
+
+On the user interface side, the assistant does not see the page through a screenshot but through a list of at most 200 interactive elements, each with a reference number that actions target. Each action is carried out by a virtual pointer moving across the page, with a caption saying what the assistant is about to do. Consequential buttons, recognized by labels starting with verbs such as place, confirm, pay, save, delete or cancel, are clicked only with the user's consent; if the user declines, the model receives the result ``declined'' and must ask the user again. When an action fails, the remaining actions of the same batch are skipped, because they were planned for a page that did not appear.
+
+For voice input, \texttt{AssistantService} adds the \texttt{/api/assistant/transcribe} endpoint, also for signed-in users only. The file is checked before it leaves the business module: an empty file is rejected with code 400, a file that is not WAV, WebM, Ogg or MP4 with code 415, and a file larger than 2~MB with code 413; the 2~MB limit is also set for the whole multipart request in the Spring configuration. Each user may send 20 recordings per minute by default, counted separately from messages, so that using voice does not use up the question quota and vice versa. Errors from the AI service are turned into readable messages: a recording rejected by the AI service (code 422) is returned with code 400 and the reason, an unavailable AI service is reported with code 503, and other errors with code 502.
+
+On the user interface side, the voice input code lives in the \texttt{chatbot/voice/} folder and has three parts. The \texttt{listen.ts} file turns on the microphone and runs the Silero VAD v5 voice activity detector on 32~ms frames; an utterance keeps an extra 400~ms from before speech starts and ends after 700~ms of silence, while bursts of speech shorter than 300~ms, such as a cough or a tap, are not counted as utterances. An utterance is cut at 29~seconds, so that its total length including the extra 400~ms stays within the AI service's 30-second limit; if nobody speaks within 8~seconds, the microphone is turned off and nothing is sent. The \texttt{wav.ts} file packs the utterance into a 16-bit, mono, 16~kHz WAV file of about 32~kB per second, so the longest utterance stays under 1~MB. The \texttt{useVoiceInput.ts} file connects these two parts to the API call and manages the states of the microphone button: opening the microphone, listening, recording and transcribing. The transcript is appended to whatever is already in the input box and is never sent automatically; errors such as a blocked microphone, a device without a microphone or an unresponsive server are shown as Vietnamese status lines in the chatbox. Each press records only one utterance, after which the microphone is turned off; closing the chatbox also turns off the microphone and cancels any pending request.
+
+Two implementation details keep this feature light and free of outside dependencies. First, the Silero model (2.3~MB), the audio processing script and the ONNX Runtime WebAssembly engine (14.8~MB) are served from the site itself under \texttt{/vad/}, through a small plugin in the Vite configuration, rather than from an external content delivery network. Second, the voice activity detection library and the model engine are loaded only when the user first presses the microphone, so they do not add to the page's initial download. If the voice activity detector cannot load, the microphone button falls back to plain recording with MediaRecorder: the browser records in WebM, Ogg or MP4, depending on what it supports, and the user presses stop when done. Conversely, when the user blocks microphone access, the fallback is not used, because it needs the microphone too.
+
+\subsubsection*{Configuration and setup}
+
+The AI service reads its configuration from environment variables: \texttt{compose.yml} when it runs in Docker, \texttt{ai/.env} when it runs directly on the host. The most important settings are the Elasticsearch address and the index alias (\texttt{policy} by default), the Gemini API key and model name, the embedding model name, the documents folder, the Spring Boot API address used to fetch the operating parameters, and the automatic ingestion mode. The Gemini API key is a secret: it is set only in \texttt{ai/.env} and never committed to the repository. Changing the embedding model requires a full re-index, because vectors from different models cannot be compared with each other. The automatic ingestion mode takes one of three values: \texttt{always} ingests at every start, \texttt{missing} ingests only when there is no index yet, and \texttt{off} does not ingest. The default is \texttt{off} on the host and \texttt{always} in Docker; thanks to vector reuse, ingestions after the first one are fast. The full list of environment variables is given in Appendix~\ref{app:ai-implementation}.
+
+When run in Docker, \texttt{compose.yml} starts two related services. The \texttt{elasticsearch} service uses an Elasticsearch 8.17 image with the \texttt{analysis-icu} plugin installed, runs a single node with security turned off, and is therefore meant for development only. The \texttt{ai} service is built from \texttt{ai/Dockerfile} on Python 3.12, installs the CPU-only build of PyTorch, exposes port 8000, mounts the \texttt{docs/} folder read-only, and keeps the downloaded embedding model (about 2~GB) in a separate volume so that it is not downloaded again after each rebuild. The \texttt{ai} service starts only once Elasticsearch is healthy, and automatic ingestion runs in a background thread that waits up to 180~seconds for Elasticsearch. The services are started as follows:
+
+\begin{minted}[fontsize=\small]{bash}
+docker compose up -d --build elasticsearch ai
+curl http://localhost:8000/health
+\end{minted}
+
+The \texttt{/health} endpoint reports the state of Elasticsearch, whether the index exists, the model names, whether the Gemini key is configured, and the result of the automatic ingestion. On the API side, Spring Boot reads the AI service address from \texttt{AI\_SERVICE\_URL} (default \texttt{http://localhost:8000}) and the message limit from \texttt{ASSISTANT\_MESSAGES\_PER\_MINUTE} (default 10). The connection to the AI service times out after 3~seconds; the response timeout is 120~seconds, because a turn may search several times and each model call may take up to 60~seconds.
+
+The speech recognition model is configured with three variables: \texttt{STT\_MODEL} (default \texttt{small}), \texttt{STT\_COMPUTE\_TYPE} (default \texttt{int8}) and \texttt{STT\_MAX\_SECONDS} (default 30). In Docker, the downloaded model is kept in the same volume as the embedding model, so it is not downloaded again after each rebuild either. On the Spring Boot side, the number of recordings each user may send per minute is set with \texttt{ASSISTANT\_TRANSCRIPTIONS\_PER\_MINUTE} (default 20).
+
+\subsubsection*{Role of the files}
 
 {
 \renewcommand{\arraystretch}{1.2}
@@ -70,7 +470,7 @@ This appendix complements Section~\ref{sec:ai-agent-implementation}: the role of
     \hline\end{longtable}
 }
 
-\subsection*{Endpoints of the AI service}
+\subsubsection*{Endpoints of the AI service}
 
 The AI service is called only by the Spring Boot API. Table~\ref{tab:ai-endpoints} lists the service's endpoints.
 
@@ -98,7 +498,7 @@ The AI service is called only by the Spring Boot API. Table~\ref{tab:ai-endpoint
         \hline
 \end{longtable}
 
-\subsection*{Environment variables}
+\subsubsection*{Environment variables}
 
 Table~\ref{tab:ai-environment} lists the environment variables; the default column gives the value on the host, followed by the value in Docker when the two differ.
 
@@ -150,7 +550,7 @@ Table~\ref{tab:ai-environment} lists the environment variables; the default colu
     \hline\end{longtable}
 }
 
-\subsection*{Limits in the source code}
+\subsubsection*{Limits in the source code}
 
 {
 \renewcommand{\arraystretch}{1.2}

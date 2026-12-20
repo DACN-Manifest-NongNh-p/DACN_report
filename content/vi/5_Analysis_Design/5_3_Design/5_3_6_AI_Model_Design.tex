@@ -16,10 +16,10 @@ Thành phần AI của Farmora được thiết kế thành hai kiến trúc tá
 
 Hình~\ref{fig:ai-ingestion-architecture} mô tả luồng nạp tri thức (ingestion), đi qua bốn chặng nối tiếp: tiếp nhận, xử lý tài liệu, tạo tri thức và phát hành phiên bản.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \IfFileExists{image/chapter5/ai-ingestion-architecture.png}{%
-        \includegraphics[width=\textwidth]{image/chapter5/ai-ingestion-architecture.png}%
+    \IfFileExists{image/chapter5/ai-ingestion-architecture.jpg}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-ingestion-architecture.jpg}%
     }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-ingestion-architecture.png}}}
     \caption{Kiến trúc nạp tri thức của thành phần AI}
     \label{fig:ai-ingestion-architecture}
@@ -62,10 +62,10 @@ Tri thức đến từ ba nguồn: các tài liệu quy định dành cho ngư�
 
 Hình~\ref{fig:ai-agent-architecture} mô tả kiến trúc tác tử (agent). Người dùng gửi yêu cầu qua khung trò chuyện (chatbox); yêu cầu đi qua mô-đun nghiệp vụ, nơi token được kiểm tra, vai trò người dùng được xác định và số lượt của mỗi người dùng được giới hạn, rồi mới tới bộ điều phối tác tử (agent orchestrator). Kiến trúc có ba phần: bộ điều phối ở giữa quyết định một lượt được xử lý như thế nào; mô hình ngôn ngữ lớn (Large Language Model -- LLM) và bốn tác tử ở bên phải thực hiện suy luận và hành động; các nguồn dữ liệu nằm sau bộ lọc quyền (permission filter).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \IfFileExists{image/chapter5/ai-agent-architecture.png}{%
-        \includegraphics[width=\textwidth]{image/chapter5/ai-agent-architecture.png}%
+    \IfFileExists{image/chapter5/ai-agent-architecture.jpg}{%
+        \includegraphics[width=\textwidth]{image/chapter5/ai-agent-architecture.jpg}%
     }{\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: ai-agent-architecture.png}}}
     \caption{Kiến trúc tác tử của thành phần AI}
     \label{fig:ai-agent-architecture}
@@ -143,9 +143,9 @@ Vì thao tác trên trang chỉ chạy được trong trình duyệt của ngư�
 
 Ngoài hai kiến trúc trên, trợ lý có thêm một đường nhập câu hỏi bằng giọng nói, được mô tả trong Hình~\ref{fig:ai-speech-architecture}. Kiến trúc này đứng trước bộ điều phối tác tử và chỉ có một nhiệm vụ: chuyển một câu nói thành văn bản. Văn bản đó đi vào tác tử như một tin nhắn được gõ, nên bộ điều phối, bộ lọc quyền và các giới hạn của lượt không phải thay đổi.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{image/chapter5/speech-detection-architecture.png}
+    \includegraphics[width=\textwidth]{image/chapter5/speech-detection-architecture.jpg}
     \caption{Kiến trúc nhập liệu bằng giọng nói của trợ lý}
     \label{fig:ai-speech-architecture}
 \end{figure}

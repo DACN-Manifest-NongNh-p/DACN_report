@@ -34,10 +34,13 @@ Reference with the type word and a non-breaking space: `Hình~\ref{fig:erd}`, `B
 
 - Images live in `image/chapterN/`; file names are lowercase and hyphenated (`system-architecture.png`). Prefer `.pdf` (vector) or high-resolution `.png` for diagrams.
 - Every figure MUST have a `\caption` (below the figure) and a `\label`, and MUST be referred to in the text **before** it appears.
+- Figures MUST float (`[!htbp]`), never `[H]`, and `\Needspace` MUST NOT be used to force a break: text must fill every page, so no page may end with a large blank gap before a figure or heading (blank space is acceptable only before a new chapter or appendix, or where a single table row cannot be split). After a build, check the page images for gaps.
+- In an appendix where a diagram introduces the tables after it (use case specifications, database tables), put `\FloatBarrier` right after the figure, so the diagram is never pushed past its own tables.
+- A list placed directly under a `\paragraph{...}` heading MUST start with `\begin{itemize}[beginpenalty=10000]` (or `enumerate`), so the run-in heading is never left alone at the bottom of a page.
 - Text inside figures MUST be legible at print size.
 
 ```latex
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{image/chapter5/system-architecture.png}
     \caption{Kiến trúc tổng quan của hệ thống Farmora}
@@ -99,5 +102,5 @@ When to move material to an appendix: `01-structure.md`, "Main body vs. appendic
 
 - A space between a number and its unit: `50~ms`, `2~GB`.
 - Dashes: `--` for ranges (`2--5`), `---` for a dash within a sentence (EN).
-- Cite sources with `\cite{key}` (several keys: `\cite{a,b}`); never `\nocite` or hand-typed `[1]`. A caption with a citation needs a short caption without it, `\caption[short]{long \cite{key}}`, so the lists of figures/tables do not change the numbering (`05-references.md`).
+- Cite sources with `\cite{key}` (several keys: `\cite{a,b}`); never `\nocite` or hand-typed `[1]`. In a comparison table, put each `\cite` in the cell of the statement it supports, not in the caption. A caption with a citation needs a short caption without it, `\caption[short]{long \cite{key}}`, so the lists of figures/tables do not change the numbering (`05-references.md`).
 - After every build, there MUST be no LaTeX errors and no `Overfull \hbox` warnings in `build/*.log`.

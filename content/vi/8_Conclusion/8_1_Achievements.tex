@@ -1,229 +1,44 @@
 % !TEX root = ../../../main_vi.tex
 % Type: individual
 % Owner: Huỳnh Minh Tiến (2313425)
-% Sources: the report itself (Ch.2-7) for the research and design results; farmora-frontend and farmora-backend
-%          (feat/confirmation) and farmora-ai (main) for what runs with the server and what is a UI on sample data;
-%          agri-supply-demand-platform (dev) for voice input. Screenshots are inserted by the author: each box names
-%          the image file, the page to open and a suggested account (accounts from farmora-backend keycloak/seed).
+% Sources: the report itself (Ch.1-7: 4.2-4.3 requirements, Ch.5 design, 6.7 and 7.4 summaries); farmora-frontend and
+%          farmora-backend (feat/confirmation) and farmora-ai (main) for what runs with the server and what is a UI on
+%          sample data. Screenshots moved to 5.3.8 UI/UX design and the appendix (2026-12-20).
 \subsection{Kết quả đạt được}
 \label{sec:achievements}
 
-\subsubsection{Kết quả nghiên cứu và thiết kế}
+Các kết quả của đồ án chuyên ngành được tóm tắt theo từng phần của báo cáo.
 
-Về nghiên cứu, nhóm đã khảo sát thực tế giao dịch nông sản giữa doanh nghiệp tại Việt Nam, chỉ ra những điểm thông tin bị đứt gãy giữa các bên, từ việc kiểm chứng chủ thể và nguồn gốc đến khâu nghiệm thu và đối soát, cùng các quy định về thương mại, mã số vùng trồng, giao dịch điện tử và bảo vệ dữ liệu cá nhân mà một nền tảng như vậy phải tuân theo. Nhóm cũng tìm hiểu các kiến thức và công nghệ nền tảng, khảo sát các nghiên cứu và hệ thống liên quan, từ đó xác định khoảng trống mà Farmora hướng tới: một nền tảng giao dịch và điều phối nhiều bên cho nông sản tươi, quản lý trọn vòng đời giao dịch trên cùng một nguồn dữ liệu, thay vì một chợ nông sản thông thường.
+\paragraph{Khảo sát và cơ sở lý thuyết.}
+\begin{itemize}[beginpenalty=10000]
+    \item Khảo sát giao dịch nông sản giữa doanh nghiệp tại Việt Nam, chỉ ra các điểm đứt gãy thông tin từ khâu kiểm chứng chủ thể và nguồn gốc đến nghiệm thu và đối soát, cùng các quy định pháp lý mà nền tảng phải tuân theo.
+    \item Đối sánh các nghiên cứu và hệ thống liên quan, xác định khoảng trống mà Farmora giải quyết: một nền tảng điều phối nhiều bên quản lý trọn vòng đời giao dịch trên cùng một nguồn dữ liệu.
+\end{itemize}
 
-Từ kết quả khảo sát, hệ thống được mô tả với bốn vai trò người dùng và một luồng nghiệp vụ đi từ xác minh chủ thể đến đối soát và thanh toán, rồi được cụ thể hóa thành các yêu cầu chức năng, các yêu cầu phi chức năng có giá trị đo được và các yêu cầu dữ liệu. Song song với báo cáo, nhóm xây dựng bộ tài liệu dùng chung cho cả nhóm, gồm tài liệu phân tích nghiệp vụ cho từng quy trình, đặc tả yêu cầu phần mềm cho các module xác minh chủ thể, quản lý nguồn cung, điều khoản và hợp đồng, và đặc tả dữ liệu; cùng với đó là bộ quy chế vận hành viết cho người dùng, cũng là nguồn tri thức của trợ lý AI.
+\paragraph{Phân tích yêu cầu.}
+\begin{itemize}[beginpenalty=10000]
+    \item Mô tả hệ thống với bốn vai trò người dùng và luồng nghiệp vụ năm giai đoạn, từ xác minh chủ thể đến đối soát và thanh toán.
+    \item Đặc tả yêu cầu người dùng, yêu cầu hệ thống, 44 yêu cầu chức năng, 20 yêu cầu phi chức năng có giá trị đo được và các yêu cầu dữ liệu.
+    \item Xây dựng bộ tài liệu dùng chung gồm phân tích nghiệp vụ từng quy trình, đặc tả yêu cầu phần mềm, đặc tả dữ liệu và quy chế vận hành, đồng thời là nguồn tri thức của trợ lý AI.
+\end{itemize}
 
-Về thiết kế, các quy trình nghiệp vụ và tương tác của người dùng được mô hình hóa bằng lược đồ hoạt động, lược đồ use case và đặc tả use case. Kiến trúc của hệ thống được chọn sau khi so sánh các phương án, lấy kiến trúc nguyên khối phân lớp làm lõi, tách riêng dịch vụ AI và dịch vụ định danh, và dùng hướng sự kiện cho dữ liệu thời gian thực. Trên nền kiến trúc đó, nhóm thiết kế sơ đồ trang cho từng loại người dùng, lược đồ lớp miền, cơ sở dữ liệu với quy ước thống nhất cho toàn hệ thống, kiến trúc nạp tri thức và kiến trúc tác tử cho thành phần AI, đặc tả API theo vùng vai trò cùng các luồng thời gian thực, bộ test case cho từng nhóm chức năng, và các chính sách xử lý nghiệp vụ, bảo vệ dữ liệu và làm việc với bên thứ ba. Bản thiết kế bao quát cả những chức năng chưa hiện thực, nên là căn cứ trực tiếp cho giai đoạn phát triển tiếp theo.
+\paragraph{Thiết kế hệ thống.}
+\begin{itemize}[beginpenalty=10000]
+    \item Mô hình hóa quy trình bằng lược đồ hoạt động và mô hình hóa tương tác bằng 174 use case thuộc 11 module, kèm đặc tả.
+    \item Chọn kiến trúc nguyên khối phân lớp làm lõi sau khi so sánh các phương án, tách riêng AI Service và dịch vụ định danh, dùng hướng sự kiện cho dữ liệu thời gian thực.
+    \item Thiết kế sơ đồ trang, lược đồ lớp miền, cơ sở dữ liệu 84 bảng qua ba mức ý niệm, luận lý và vật lý, 216 API, quy ước giao diện, 75 test case và các chính sách xử lý của hệ thống; bản thiết kế bao quát cả các chức năng chưa hiện thực.
+\end{itemize}
 
-Đối với trợ lý AI, nhóm đã xây dựng một bộ câu hỏi đánh giá riêng, gồm cả câu hỏi diễn đạt khác văn bản, viết không dấu và viết theo phương ngữ, rồi dùng bộ câu hỏi này để so sánh các phương án truy xuất và đánh giá chất lượng câu trả lời. Kết quả cho thấy truy xuất lai, kết hợp tìm theo từ khóa và tìm theo ngữ nghĩa, là phương án ổn định nhất trên các nhóm câu hỏi.
+\paragraph{Hiện thực.}
+\begin{itemize}[beginpenalty=10000]
+    \item Farmora chạy được trên máy gồm ứng dụng web, Business Service, dịch vụ định danh Keycloak, cơ sở dữ liệu PostgreSQL và AI Service; mỗi kho mã nguồn có hướng dẫn cấu hình và cài đặt riêng, cơ sở dữ liệu được tạo tự động cùng dữ liệu danh mục và dữ liệu mẫu.
+    \item Đã vận hành với máy chủ: đăng ký và đăng nhập theo vai trò; xác minh nhà cung cấp, vùng sản xuất và đơn vị thu mua; kế hoạch sản xuất và lô hàng có lịch sử phiên bản và bộ đếm số lượng; chợ nguồn cung; trợ lý AI trả lời kèm trích dẫn và thao tác trên trang khi được người dùng đồng ý.
+    \item Giao diện các bước giao dịch, gồm thu mua theo nhu cầu, đấu giá, khớp lệnh, bảng điều khoản, hợp đồng, vận chuyển, nghiệm thu và đối soát, đã được dựng đủ luồng nhưng còn chạy trên dữ liệu mẫu trong trình duyệt; nhập câu hỏi bằng giọng nói có ở bản thử nghiệm.
+\end{itemize}
 
-\subsubsection{Hệ thống đã xây dựng}
-
-Đến thời điểm kết thúc đồ án chuyên ngành, Farmora là một nền tảng web chạy được trên máy, gồm ứng dụng web, Business Service, dịch vụ định danh, cơ sở dữ liệu và AI Service, phục vụ bốn vai trò: nhà cung cấp, đơn vị thu mua, điều phối viên và quản trị viên. Các chức năng được chia thành hai nhóm: nhóm đã vận hành đầy đủ với máy chủ, và nhóm giao diện của các bước giao dịch đang chạy bằng dữ liệu mẫu.
-
-\paragraph{Chức năng đã vận hành với máy chủ.} Khách xem trang giới thiệu của Farmora và tự đăng ký tài khoản, chọn vai trò nhà cung cấp hoặc đơn vị thu mua; sau khi đăng nhập, mỗi người dùng được đưa tới đúng khu vực làm việc của vai trò mình (Hình~\ref{fig:demo-auth}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-landing.png}
-        \caption{Trang giới thiệu}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-signup.png}
-        \caption{Đăng ký và chọn vai trò}
-    \end{subfigure}
-    \caption{Trang giới thiệu và đăng ký tài khoản}
-    \label{fig:demo-auth}
-\end{figure}
-
-Nhà cung cấp khai báo hồ sơ danh tính theo loại hình, tải giấy tờ và gửi xét; khi danh tính đã được xác minh, nhà cung cấp khai báo vùng sản xuất với địa chỉ được gợi ý trên bản đồ, cây trồng và giấy tờ của vùng (Hình~\ref{fig:demo-supplier-verification}). Trên vùng đã xác minh, nhà cung cấp lập kế hoạch sản xuất, tạo lô hàng từ kế hoạch, khai báo chất lượng, bằng chứng và điều kiện bán, rồi công bố lô; mỗi lần sửa lô đã công bố tạo một phiên bản mới, và trang chi tiết lô cho thấy số lượng khả dụng, đang giữ chỗ và đang giao dịch (Hình~\ref{fig:demo-supply}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-identity.png}
-        \caption{Hồ sơ danh tính và giấy tờ}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-area.png}
-        \caption{Vùng sản xuất}
-    \end{subfigure}
-    \caption{Xác minh nhà cung cấp và vùng sản xuất}
-    \label{fig:demo-supplier-verification}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-plan.png}
-        \caption{Kế hoạch sản xuất}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-lot.png}
-        \caption{Chi tiết lô hàng}
-    \end{subfigure}
-    \caption{Kế hoạch sản xuất và lô hàng}
-    \label{fig:demo-supply}
-\end{figure}
-
-Điều phối viên làm việc trên hàng chờ xác minh chung: lọc theo loại hồ sơ, nhận một hồ sơ để thẩm định, đối chiếu thông tin khai báo với từng giấy tờ trên cùng một màn hình, rồi chấp thuận, yêu cầu bổ sung hoặc từ chối; hồ sơ đơn vị thu mua được xét theo hai bước, doanh nghiệp trước rồi tới người đại diện (Hình~\ref{fig:demo-coordinator-verification}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-queue.png}
-        \caption{Hàng chờ xác minh}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-review.png}
-        \caption{Thẩm định hồ sơ}
-    \end{subfigure}
-    \caption{Xác minh hồ sơ của điều phối viên}
-    \label{fig:demo-coordinator-verification}
-\end{figure}
-
-\Needspace{0.50\textheight}
-Đơn vị thu mua khai báo hồ sơ doanh nghiệp để được xác minh, tìm lô hàng đang chào bán trên chợ nguồn cung theo sản phẩm, khu vực, hạng chất lượng và thời gian sẵn sàng, rồi xem chi tiết lô cùng nguồn gốc vùng trồng, chất lượng và bằng chứng; thông tin chất lượng do nhà cung cấp tự khai báo được ghi nhãn riêng (Hình~\ref{fig:demo-market}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-market-lot.png}
-    \caption{Chi tiết lô hàng trên chợ nguồn cung}
-    \label{fig:demo-market}
-\end{figure}
-
-% Chưa có ảnh: bỏ chú thích khối dưới đây khi đã chụp, và thêm lại câu dẫn tới hình trong đoạn văn.
-% \begin{figure}[H]
-%     \centering
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-users.png}
-%         % Chụp: /admin/users, tài khoản quản trị viên (ví dụ admin.quan).
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: quản lý người dùng]}}
-%         \caption{Quản lý người dùng}
-%     \end{subfigure}\hfill
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-admin-products.png}
-%         % Chụp: /admin/products.
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: danh mục sản phẩm]}}
-%         \caption{Danh mục sản phẩm}
-%     \end{subfigure}
-%     \caption{Khu vực quản trị}
-%     \label{fig:demo-admin}
-% \end{figure}
-
-Ở mọi trang, người dùng có thể mở trợ lý AI để hỏi về quy trình và quy định của nền tảng; câu trả lời kèm nguồn trích dẫn có thể mở ra xem. Người dùng cũng có thể nhờ trợ lý thao tác trên trang đang xem; trợ lý công bố các bước trước khi làm và dừng lại xin đồng ý trước những thao tác có hệ quả (Hình~\ref{fig:demo-assistant}). Trong hình bên trái, trợ lý trả lời một câu hỏi về mức dập nát cho phép khi nhận hàng, gắn số trích dẫn vào từng ý và chỉ ra đúng mục quy định được dùng. Trong hình bên phải, từ yêu cầu mua 500~kg thanh long, trợ lý lập kế hoạch ba bước, đánh dấu bước đang làm và nhập tên sản phẩm vào biểu mẫu đăng nhu cầu thu mua. Nhập câu hỏi bằng giọng nói đã có ở bản thử nghiệm: người dùng bấm micro trong khung trợ lý, lời nói được chuyển thành văn bản và điền vào ô nhập câu hỏi (Hình~\ref{fig:demo-voice}); chức năng này chưa được đưa vào AI Service chính.
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{0.3\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.png}
-        \caption{Trả lời có trích dẫn}
-    \end{subfigure}\hfill
-    \begin{subfigure}[b]{0.67\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.png}
-        \caption{Thao tác trên trang}
-    \end{subfigure}
-    \caption{Trợ lý AI}
-    \label{fig:demo-assistant}
-\end{figure}
-
-\Needspace{0.41\textheight}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-voice.png}
-    \caption{Nhập câu hỏi bằng giọng nói}
-    \label{fig:demo-voice}
-\end{figure}
-
-\Needspace{0.42\textheight}
-\paragraph{Giao diện các bước giao dịch.} Giao diện của các bước sau khi lô hàng được công bố đã được dựng đủ luồng cho cả ba vai trò nghiệp vụ, nhưng hiện chạy bằng dữ liệu mẫu lưu trong trình duyệt và chưa được lưu ở máy chủ. Đơn vị thu mua đăng nhu cầu thu mua, theo dõi tiến độ nhận đề xuất và chọn đề xuất của nhà cung cấp (Hình~\ref{fig:demo-demand}). Nhà cung cấp mở phiên đấu giá trên một lô và tự chọn các giá đặt khi phiên kết thúc, còn đơn vị thu mua theo dõi giá đặt của mình và kết quả từng phiên (Hình~\ref{fig:demo-auction}). Hai bên đặt lệnh mua, lệnh bán, theo dõi bảng giá của thị trường trước mỗi phiên khớp lệnh và xác nhận kết quả khớp (Hình~\ref{fig:demo-matching}). Sau khi giao dịch được xác nhận, hai bên hoàn thiện bảng điều khoản và xác nhận hợp đồng (Hình~\ref{fig:demo-contract}), rồi theo dõi vận chuyển, nghiệm thu, đối soát và thanh toán trên trang của giao dịch; những vướng mắc được chuyển thành vụ việc để điều phối viên hỗ trợ.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-demand.png}
-    \caption{Nhu cầu thu mua của đơn vị thu mua}
-    \label{fig:demo-demand}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-auction-supplier.png}
-        \caption{Nhà cung cấp chọn giá đặt}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-auction.png}
-        \caption{Giá đặt của đơn vị thu mua}
-    \end{subfigure}
-    \caption{Phiên đấu giá}
-    \label{fig:demo-auction}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-buy-orders.png}
-        \caption{Lệnh mua và phiên khớp kế tiếp}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-price-board.png}
-        \caption{Bảng giá thị trường}
-    \end{subfigure}
-    \caption{Khớp lệnh theo phiên}
-    \label{fig:demo-matching}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-term-sheet.png}
-        \caption{Bảng điều khoản}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{image/chapter8/demo-contract.png}
-        \caption{Hợp đồng}
-    \end{subfigure}
-    \caption{Bảng điều khoản và hợp đồng}
-    \label{fig:demo-contract}
-\end{figure}
-
-% Chưa có ảnh: bỏ chú thích khối dưới đây khi đã chụp, và thêm lại câu dẫn tới hình trong đoạn văn.
-% \begin{figure}[H]
-%     \centering
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-transaction.png}
-%         % Chụp: /buyer/transactions/:code.
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: chi tiết giao dịch]}}
-%         \caption{Vận chuyển, nghiệm thu và đối soát}
-%     \end{subfigure}\hfill
-%     \begin{subfigure}[t]{0.48\textwidth}
-%         \centering
-%         % Thay khung bằng: \includegraphics[width=\linewidth]{image/chapter8/demo-cases.png}
-%         % Chụp: /coordinator/cases.
-%         \fbox{\parbox[c][4.5cm][c]{0.94\linewidth}{\centering\small [Ảnh: vụ việc]}}
-%         \caption{Vụ việc của điều phối viên}
-%     \end{subfigure}
-%     \caption{Thực hiện giao dịch và xử lý vụ việc}
-%     \label{fig:demo-fulfilment}
-% \end{figure}
+\paragraph{Đánh giá.}
+\begin{itemize}[beginpenalty=10000]
+    \item Back-end: 44 trên 44 ca kiểm thử đạt với độ phủ 71,9\% số dòng lệnh; lược đồ cơ sở dữ liệu dựng lại được từ đầu.
+    \item Front-end: mã nguồn không có lỗi ESLint, bản dựng thành công và 46 ca kiểm thử đơn vị đều đạt; trang chủ còn chậm trên di động.
+    \item Thành phần AI: trả lời đúng 48 trên 52 câu hỏi, không để lộ tài liệu ngoài quyền của người hỏi; tác tử chọn đúng trang ở 10 trên 11 yêu cầu; truy xuất lai là phương án ổn định nhất trên các nhóm câu hỏi.
+\end{itemize}

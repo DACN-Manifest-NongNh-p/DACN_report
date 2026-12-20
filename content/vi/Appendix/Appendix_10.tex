@@ -1,0 +1,138 @@
+% !TEX root = ../../../main_vi.tex
+% Type: individual
+% Owner: Huỳnh Minh Tiến (2313425)
+% Sources: screenshots of image/chapter8/ (taken from the running system).
+
+\AppendixSection{Giao diện hệ thống}
+\label{app:ui-screens}
+
+Phụ lục này trình bày giao diện của các chức năng khác của Farmora, nhóm theo module.
+
+\subsection*{Xác thực và tài khoản}
+
+Hình~\ref{fig:demo-auth}: khách xem trang giới thiệu, tự đăng ký và chọn vai trò; sau khi đăng nhập, người dùng được đưa tới khu vực của vai trò mình.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-landing.jpg}
+        \caption{Trang giới thiệu}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-signup.jpg}
+        \caption{Đăng ký và chọn vai trò}
+    \end{subfigure}
+    \caption{Trang giới thiệu và đăng ký tài khoản}
+    \label{fig:demo-auth}
+\end{figure}
+\FloatBarrier
+
+\subsection*{Xác minh chủ thể}
+
+Hình~\ref{fig:demo-supplier-verification}: nhà cung cấp khai báo hồ sơ danh tính, giấy tờ và vùng sản xuất. Hình~\ref{fig:demo-coordinator-verification}: điều phối viên nhận hồ sơ từ hàng chờ, đối chiếu thông tin khai báo với từng giấy tờ rồi ra quyết định.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-identity.jpg}
+        \caption{Hồ sơ danh tính và giấy tờ}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-supplier-area.jpg}
+        \caption{Vùng sản xuất}
+    \end{subfigure}
+    \caption{Xác minh nhà cung cấp và vùng sản xuất}
+    \label{fig:demo-supplier-verification}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-queue.jpg}
+        \caption{Hàng chờ xác minh}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-verification-review.jpg}
+        \caption{Thẩm định hồ sơ}
+    \end{subfigure}
+    \caption{Xác minh hồ sơ của điều phối viên}
+    \label{fig:demo-coordinator-verification}
+\end{figure}
+\FloatBarrier
+
+\subsection*{Quản lý nguồn cung}
+
+Hình~\ref{fig:demo-market}: đơn vị thu mua xem chi tiết một lô trên chợ nguồn cung, cùng nguồn gốc vùng trồng, chất lượng và bằng chứng.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-market-lot.jpg}
+    \caption{Chi tiết lô hàng trên chợ nguồn cung}
+    \label{fig:demo-market}
+\end{figure}
+\FloatBarrier
+
+\subsection*{Kết nối giao dịch}
+
+Hình~\ref{fig:demo-demand}: đơn vị thu mua đăng nhu cầu thu mua và theo dõi các đề xuất. Hình~\ref{fig:demo-auction}: nhà cung cấp chọn giá đặt khi phiên đấu giá kết thúc, đơn vị thu mua theo dõi giá đặt của mình. Hai giao diện này hiện chạy trên dữ liệu mẫu.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-demand.jpg}
+    \caption{Nhu cầu thu mua của đơn vị thu mua}
+    \label{fig:demo-demand}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-auction-supplier.jpg}
+        \caption{Nhà cung cấp chọn giá đặt}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-auction.jpg}
+        \caption{Giá đặt của đơn vị thu mua}
+    \end{subfigure}
+    \caption{Phiên đấu giá}
+    \label{fig:demo-auction}
+\end{figure}
+\FloatBarrier
+
+\subsection*{Trợ lý AI}
+
+Hình~\ref{fig:demo-assistant}: trợ lý trả lời kèm nguồn trích dẫn và thao tác trên trang theo kế hoạch từng bước, dừng lại xin đồng ý trước thao tác có hệ quả. Hình~\ref{fig:demo-voice}: người dùng đặt câu hỏi bằng giọng nói ở bản thử nghiệm.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-chat.jpg}
+        \caption{Trả lời có trích dẫn}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.67\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image/chapter8/demo-assistant-agent.jpg}
+        \caption{Thao tác trên trang}
+    \end{subfigure}
+    \caption{Trợ lý AI}
+    \label{fig:demo-assistant}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.80\linewidth]{image/chapter8/demo-voice.jpg}
+    \caption{Nhập câu hỏi bằng giọng nói}
+    \label{fig:demo-voice}
+\end{figure}
+\FloatBarrier
