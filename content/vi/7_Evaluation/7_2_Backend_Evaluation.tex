@@ -15,13 +15,17 @@ Phía back-end được đánh giá trên ba mặt: kiểm thử tự động, k
 
 Bộ kiểm thử của back-end gồm 44 ca kiểm thử trong chín lớp, chạy bằng lệnh \texttt{mvn test}. Ba lớp kiểm thử tầng điều khiển (controller) chạy API trong môi trường kiểm thử của Spring với token giả lập theo từng vai trò, không cần cơ sở dữ liệu hay Keycloak; sáu lớp còn lại kiểm thử trực tiếp tầng dịch vụ, với kho dữ liệu được thay bằng đối tượng giả lập. Bảng~\ref{tab:be-tests} tóm tắt kết quả: cả 44 ca đều đạt, và toàn bộ lần chạy, kể cả biên dịch và đo độ phủ, mất khoảng 6~giây.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+\begin{longtable}{|p{5.4cm}|p{1.3cm}|p{6.2cm}|p{1.6cm}|}
+    \caption{Kết quả kiểm thử tự động phía back-end} \label{tab:be-tests} \\
         \hline
         \textbf{Lớp kiểm thử} & \textbf{Số ca} & \textbf{Nội dung} & \textbf{Kết quả} \\
         \hline
-        \texttt{User\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 5 & Ghi nhận người dùng khi đăng nhập; chỉ quản trị viên xem và đồng bộ danh sách người dùng & 5/5 đạt \\
+    \endfirsthead
+        \hline
+        \textbf{Lớp kiểm thử} & \textbf{Số ca} & \textbf{Nội dung} & \textbf{Kết quả} \\
+        \hline
+    \endhead
+        \texttt{UserControllerSecurityTest} & 5 & Ghi nhận người dùng khi đăng nhập; chỉ quản trị viên xem và đồng bộ danh sách người dùng & 5/5 đạt \\
         \hline
         \texttt{Site\allowbreak{}Controller\allowbreak{}Security\allowbreak{}Test} & 4 & Ai cũng đọc được nội dung trang; chỉ quản trị viên đổi thông số vận hành & 4/4 đạt \\
         \hline

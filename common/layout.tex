@@ -2,7 +2,22 @@
 % References use numbered citations [1], [2]... (biblatex-ieee), numbered in order of first citation.
 % Every source is cited inline with \cite{key} where it is used (see rules/05-references.md).
 \usepackage{csquotes}
-\usepackage[backend=biber, style=ieee]{biblatex}
+\usepackage[backend=biber, bibstyle=ieee, citestyle=numeric, sortcites=true]{biblatex}
+% Several sources in one citation read as [2, 3, 4] (citestyle=numeric); the entries keep the IEEE format.
+% Sources of the same author and year get a, b, c... after the year in the reference list.
+\ExecuteBibliographyOptions{labeldateparts=true, uniquelist=false}
+\newbibmacro*{FrameOrigAuthor}{%
+  \ifboolexpr{test \ifuseauthor and not test {\ifnameundef{author}}}
+    {\usebibmacro{author}}
+    {\ifboolexpr{test \ifuseeditor and not test {\ifnameundef{editor}}}
+      {\usebibmacro{editor+others}}
+      {\usebibmacro{translator+others}}}}
+\newcommand*{\FrameExtraDate}{%
+  \iffieldundef{extradate}{}{\addspace\mkbibparens{\printfield{labelyear}\printfield{extradate}}}}
+\renewbibmacro*{author/editor+others/translator+others}{%
+  \usebibmacro{FrameOrigAuthor}\FrameExtraDate}
+\renewbibmacro*{author/translator+others}{%
+  \usebibmacro{FrameOrigAuthor}\FrameExtraDate}
 % Vietnamese has no biblatex localization: print the entries with the English IEEE strings
 % (as ieee.bbx defines them for english) and English quotation marks.
 \DeclareLanguageMapping{vietnamese}{english}

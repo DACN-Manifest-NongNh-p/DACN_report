@@ -2,12 +2,25 @@
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Report structure}
-The rest of the report is organized as follows.
+The report is organized into eight chapters, followed by the implementation plan for the next phase and seven technical appendices, arranged in logical order from problem formulation, foundational knowledge, related-work review and system specification to analysis and design, implementation, evaluation and conclusions. Specifically:
+\begin{itemize}
+    \item \textbf{Chapter~\ref{sec:introduction} -- Introduction:} Presents the practical context, problems to be addressed, objectives, scope and significance of the project. This chapter establishes the research problem and defines the overarching direction of the report.
+    \item \textbf{Chapter~\ref{sec:background} -- Background knowledge and technologies:} Introduces core concepts of multi-sided platforms, lot-level fresh-produce coordination, trading mechanisms, change impact analysis and AI in software engineering together with the selected technology stack. This chapter provides the theoretical framework and technical foundation supporting system construction.
+    \item \textbf{Chapter~\ref{sec:related-works} -- Related works:} Surveys and compares academic studies and existing agricultural trading platforms against a unified set of criteria. This chapter identifies the gaps in prior solutions to position Farmora's approach.
+    \item \textbf{Chapter~\ref{sec:proposed-system} -- Proposed system:} Analyzes the real-world business context, defines user roles and the five-stage business flow, and specifies functional, non-functional and data requirements. This chapter clarifies the domain foundation and input constraints for system design.
+    \item \textbf{Chapter~\ref{sec:analysis-design} -- Analysis and design:} Models business processes and user interactions, justifies technology choices, and specifies the overall software architecture, database schema, API contracts, real-time flows, AI components and test scenarios. This chapter transforms the analyzed requirements into a concrete engineering design.
+    \item \textbf{Chapter~\ref{sec:implementation-testing} -- Implementation:} Describes the multi-repository codebase organization, environment setup and database initialization, together with the implementation and integration of the web client, business service, identity service and AI assistant. This chapter explains how the design is realized as an operational software system.
+    \item \textbf{Chapter~\ref{sec:evaluation} -- System evaluation:} Presents the measurement methodology and empirical evaluation results across the front-end, back-end and AI tiers. This chapter assesses how well the implemented components meet their requirements and analyzes remaining technical limitations.
+    \item \textbf{Chapter~\ref{sec:conclusion} -- Conclusion:} Summarizes the main achievements in research, design and implementation, evaluates objective completion and proposes seven future development directions derived from the identified limitations.
+\end{itemize}
 
-Chapter~\ref{sec:background} presents the background knowledge and technologies on which the project relies: concepts of multi-sided platforms, batch-level matching and allocation of fresh produce, change impact analysis, the use of AI and LLMs in software engineering, and the technologies used to implement the system.
-
-Chapter~\ref{sec:related-works} surveys related works, both scientific research and existing systems, compares them under one set of criteria and states the gaps that Farmora addresses.
-
-Chapter~\ref{sec:proposed-system} introduces the proposed system: the business context, the system description and the requirements. Chapter~\ref{sec:analysis-design} presents the analysis and design, including business process models, interaction models, the technology solution and the detailed design.
-
-Chapter~\ref{sec:implementation-testing} describes the implementation and testing of the system, and Chapter~\ref{sec:evaluation} evaluates it. Chapter~\ref{sec:conclusion} concludes with the achievements and future work; the capstone project plan follows in Section~\ref{sec:capstone-plan}. Detailed material is moved to the appendices.
+Following Chapter~\ref{sec:conclusion}, the \textbf{\hyperref[sec:capstone-plan]{Capstone Project Plan}} operationalizes those future directions into a 15-week schedule of work packages, milestones and deliverables. Beyond the main body, seven appendices provide detailed specifications and reference data:
+\begin{itemize}
+    \item \textbf{Appendix~\ref{app:use-case-specifications} -- Use case specifications:} Provides complete tabular user-interaction specifications by function group, supplementing the analysis in Chapter~\ref{sec:analysis-design}.
+    \item \textbf{Appendix~\ref{app:class-diagrams} -- Detailed class diagrams:} Presents per-package domain class models, supplementing the object structure in Chapter~\ref{sec:analysis-design}.
+    \item \textbf{Appendix~\ref{app:physical-database-design} -- Physical database design:} Specifies complete database tables, columns, data types and integrity constraints, supplementing the data design in Chapter~\ref{sec:analysis-design}.
+    \item \textbf{Appendix~\ref{app:api-specification} -- API specification:} Lists role-segmented endpoint contracts and real-time event streams, supplementing the integration design in Chapter~\ref{sec:analysis-design}.
+    \item \textbf{Appendix~\ref{app:test-case-specification} -- Test case specification:} Details functional and non-functional test scenarios with preconditions and expected outcomes, supplementing the test design in Chapter~\ref{sec:analysis-design}.
+    \item \textbf{Appendix~\ref{app:ai-implementation} -- AI component implementation details:} Documents source-file roles, internal endpoints, environment variables and runtime safety limits, supplementing Chapter~\ref{sec:implementation-testing}.
+    \item \textbf{Appendix~\ref{app:ai-eval-questions} -- AI evaluation question set:} Provides representative benchmark queries alongside retrieval rankings and grading verdicts, supplementing the empirical evidence in Chapter~\ref{sec:evaluation}.
+\end{itemize}

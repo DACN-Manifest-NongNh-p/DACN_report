@@ -2,12 +2,25 @@
 % Type: TODO (group | individual)
 % Owner: Nguyễn Ngọc Trúc Quỳnh (2312912)
 \subsection{Cấu trúc báo cáo}
-Phần còn lại của báo cáo được tổ chức như sau.
+Báo cáo được tổ chức thành tám chương, nối tiếp bởi kế hoạch thực hiện giai đoạn tiếp theo và bảy phụ lục kỹ thuật, sắp xếp theo trình tự từ giới thiệu bài toán, cơ sở nền tảng, khảo sát công trình liên quan, đặc tả hệ thống đề xuất đến phân tích -- thiết kế, hiện thực, đánh giá và tổng kết. Cụ thể:
+\begin{itemize}
+    \item \textbf{Chương~\ref{sec:introduction} -- Giới thiệu:} Trình bày bối cảnh thực tiễn, các vấn đề cần giải quyết, mục tiêu, phạm vi và ý nghĩa của đề tài. Chương này cung cấp cơ sở xác lập bài toán và định hướng mục tiêu xuyên suốt cho toàn bộ báo cáo.
+    \item \textbf{Chương~\ref{sec:background} -- Kiến thức và công nghệ nền tảng:} Trình bày các khái niệm cốt lõi về nền tảng đa bên, điều phối nông sản theo lô, cơ chế giao dịch, phân tích ảnh hưởng thay đổi, ứng dụng AI trong kỹ thuật phần mềm cùng bộ công nghệ sử dụng. Nội dung chương xác lập khung lý thuyết và công cụ kỹ thuật phục vụ việc phân tích, xây dựng hệ thống.
+    \item \textbf{Chương~\ref{sec:related-works} -- Công trình liên quan:} Khảo sát và đối sánh các nghiên cứu khoa học cùng các nền tảng giao dịch nông sản hiện có theo bộ tiêu chí thống nhất. Chương này làm rõ khoảng trống của các giải pháp đi trước để định vị hướng tiếp cận của Farmora.
+    \item \textbf{Chương~\ref{sec:proposed-system} -- Hệ thống đề xuất:} Phân tích ngữ cảnh nghiệp vụ thực tế, xác định mô hình vai trò người dùng, luồng nghiệp vụ năm giai đoạn và đặc tả các yêu cầu chức năng, phi chức năng cùng yêu cầu dữ liệu. Chương này làm rõ cơ sở nghiệp vụ và các ràng buộc đầu vào cho quá trình thiết kế.
+    \item \textbf{Chương~\ref{sec:analysis-design} -- Phân tích và thiết kế:} Mô hình hóa quy trình nghiệp vụ và tương tác, luận giải giải pháp công nghệ, đồng thời thiết kế kiến trúc tổng thể, cơ sở dữ liệu, giao tiếp API, luồng thời gian thực, thành phần AI và kịch bản kiểm thử. Chương này chuyển hóa các yêu cầu đã phân tích thành giải pháp thiết kế kỹ thuật cụ thể.
+    \item \textbf{Chương~\ref{sec:implementation-testing} -- Hiện thực:} Mô tả cách tổ chức mã nguồn đa kho, cấu hình môi trường, khởi tạo cơ sở dữ liệu, cũng như quá trình triển khai và tích hợp giao diện web, dịch vụ nghiệp vụ, dịch vụ định danh và trợ lý AI. Chương này làm rõ cách chuyển bản thiết kế thành hệ thống phần mềm vận hành thực tế.
+    \item \textbf{Chương~\ref{sec:evaluation} -- Đánh giá hệ thống:} Trình bày phương pháp đo lường và kết quả kiểm chứng thực nghiệm trên ba tầng giao diện, dịch vụ máy chủ và trợ lý AI. Chương này đánh giá mức độ đáp ứng yêu cầu của các thành phần đã xây dựng và phân tích những hạn chế kỹ thuật còn tồn tại.
+    \item \textbf{Chương~\ref{sec:conclusion} -- Tổng kết:} Tổng hợp những kết quả chính đạt được về nghiên cứu, thiết kế và hiện thực, đối chiếu mức độ hoàn thành mục tiêu và đề xuất bảy hướng phát triển tiếp theo từ các hạn chế đã ghi nhận.
+\end{itemize}
 
-Chương~\ref{sec:background} trình bày kiến thức nền và công nghệ mà đề tài dựa vào, gồm các khái niệm về nền tảng nhiều bên, ghép nối và phân bổ nông sản tươi theo lô, phân tích ảnh hưởng của thay đổi, ứng dụng AI và LLM trong kỹ thuật phần mềm, cùng các công nghệ được dùng để hiện thực hệ thống.
-
-Chương~\ref{sec:related-works} khảo sát các công trình liên quan, gồm các nghiên cứu khoa học và các hệ thống đang có, so sánh chúng theo cùng một bộ tiêu chí và nêu khoảng trống mà Farmora hướng tới.
-
-Chương~\ref{sec:proposed-system} giới thiệu hệ thống đề xuất: bối cảnh nghiệp vụ, mô tả hệ thống và các yêu cầu. Chương~\ref{sec:analysis-design} trình bày phân tích và thiết kế, gồm mô hình quy trình nghiệp vụ, mô hình tương tác, giải pháp công nghệ và thiết kế chi tiết.
-
-Chương~\ref{sec:implementation-testing} mô tả việc hiện thực hệ thống và kiểm thử, và Chương~\ref{sec:evaluation} đánh giá hệ thống. Chương~\ref{sec:conclusion} tổng kết kết quả đạt được và hướng phát triển; kế hoạch thực hiện Đồ án tốt nghiệp được trình bày tiếp theo trong Mục~\ref{sec:capstone-plan}. Các nội dung chi tiết được chuyển ra các phụ lục.
+Tiếp nối Chương~\ref{sec:conclusion}, phần \textbf{\hyperref[sec:capstone-plan]{Kế hoạch thực hiện Đồ án tốt nghiệp}} cụ thể hóa các hướng phát triển thành lộ trình 15 tuần với các gói công việc, mốc kiểm soát và sản phẩm bàn giao. Ngoài nội dung chính, báo cáo cung cấp bảy phụ lục chứa các tài liệu đặc tả và dữ liệu tra cứu chi tiết:
+\begin{itemize}
+    \item \textbf{Phụ lục~\ref{app:use-case-specifications} -- Đặc tả use case:} Cung cấp trọn bộ bảng đặc tả tương tác người dùng theo từng nhóm chức năng, bổ sung chi tiết phân tích cho Chương~\ref{sec:analysis-design}.
+    \item \textbf{Phụ lục~\ref{app:class-diagrams} -- Lược đồ lớp chi tiết:} Trình bày mô hình lớp miền theo từng gói nghiệp vụ, bổ sung cấu trúc đối tượng chi tiết cho Chương~\ref{sec:analysis-design}.
+    \item \textbf{Phụ lục~\ref{app:physical-database-design} -- Thiết kế vật lý cơ sở dữ liệu:} Đặc tả đầy đủ các bảng, thuộc tính, kiểu dữ liệu và ràng buộc toàn vẹn, bổ sung thiết kế dữ liệu cho Chương~\ref{sec:analysis-design}.
+    \item \textbf{Phụ lục~\ref{app:api-specification} -- Đặc tả API:} Liệt kê danh mục điểm cuối giao tiếp phân vùng theo vai trò và luồng sự kiện thời gian thực, bổ sung đặc tả tích hợp cho Chương~\ref{sec:analysis-design}.
+    \item \textbf{Phụ lục~\ref{app:test-case-specification} -- Đặc tả test case:} Trình bày bộ kịch bản kiểm thử chức năng và phi chức năng kèm điều kiện trước và kết quả mong đợi, bổ sung thiết kế kiểm thử cho Chương~\ref{sec:analysis-design}.
+    \item \textbf{Phụ lục~\ref{app:ai-implementation} -- Chi tiết hiện thực thành phần AI:} Mô tả vai trò từng tệp mã nguồn, điểm cuối nội bộ, biến môi trường và ngưỡng giới hạn an toàn, bổ sung thông tin triển khai cho Chương~\ref{sec:implementation-testing}.
+    \item \textbf{Phụ lục~\ref{app:ai-eval-questions} -- Bộ câu hỏi đánh giá thành phần AI:} Cung cấp các câu hỏi kiểm chuẩn tiêu biểu cùng thứ hạng truy xuất và kết luận chấm điểm, bổ sung minh chứng thực nghiệm chi tiết cho Chương~\ref{sec:evaluation}.
+\end{itemize}
